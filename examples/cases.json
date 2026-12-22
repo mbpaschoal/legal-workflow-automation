@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "Requer a concessão de tutela de urgência.",
+        "kind": "request"
+      },
+      {
+        "page": 2,
+        "quote": "Valor da causa de R$ 25.000,00.",
+        "kind": "amount",
+        "cents": 2500000
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "Precedente citado: a tutela foi concedida naquele processo.",
+        "kind": "precedent"
+      },
+      {
+        "page": 2,
+        "quote": "Valor da causa de R$ 12.000,00.",
+        "kind": "amount",
+        "cents": 1200000
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "Valor da causa de R$ 8.000,00.",
+        "kind": "amount",
+        "cents": 800000
+      },
+      {
+        "page": 2,
+        "quote": "Dá-se à causa o valor de R$ 9.000,00.",
+        "kind": "amount",
+        "cents": 900000
+      }
+    ]
+  }
+]
