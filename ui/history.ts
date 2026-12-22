@@ -87,3 +87,16 @@ export function persist(log: Log, entries: Entry[]): Log {
     return {...log, entries, error:"write"}
   }
 }
+
+// Keep unsent decisions. Only import a matching continuation of this PDF's history.
+export function reconcile(entries: Entry[], key: string, saved: Entry[]) {
+  const incoming = parseLog(JSON.stringify(saved))
+  const local = entries.filter(e => e.key === key)
+  if (incoming.some(e => e.key !== key) ||
+      incoming.slice(0, local.length).some((e,i) =>
+        e.at !== local[i].at || e.action !== local[i].action ||
+        e.original !== local[i].original || e.cents !== local[i].cents)) {
+    throw Error("Divergent history")
+  }
+  return entries.concat(incoming.slice(local.length))
+}

@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { latest, append, caseKey, parseLog, persist, storageKey } from "./history.ts"
+import { reconcile, latest, append, caseKey, parseLog, persist, storageKey } from "./history.ts"
 
 const key = caseKey({id:3})
 const event = {key, action:"approved", at:"2026-12-22T12:00:00.000Z", original:null, cents:900000}
@@ -58,4 +58,13 @@ test("v2 entries survive upgrades without carrying forward an amount", () => {
   const log = parseLog(JSON.stringify([{...event,key}]))
   assert.equal(latest(log,key).cents,900000)
   assert.equal(latest(log,caseKey({id:4,source:{sha256:digest}})),null)
+})
+
+test("restore saved decisions without dropping unsent edits or other cases", () => {
+  const other = {...event,key:"sample:1:2"}
+  assert.deepEqual(reconcile([other],key,[event]),[other,event])
+  assert.deepEqual(reconcile([event,undo],key,[event]),[event,undo])
+  assert.deepEqual(reconcile([event],key,[event,undo]),[event,undo])
+  assert.throws(()=>reconcile([event],key,[{...event,cents:1}]))
+  assert.throws(()=>reconcile([],key,[other]))
 })

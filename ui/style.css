@@ -199,3 +199,17 @@ dialog p {margin-bottom:16px}
 .delivery {display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #faf6e94f}
 .delivery [role=status] {font-size:14px;font-weight:700;color:#ffe075}
 .delivery [role=status]:empty {display:none}
+
+/* Local intake */
+.stored-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:2px solid;padding:12px 0}
+.stored-tools span,.stored .row small {color:var(--muted);font-size:14px;font-weight:450}
+.stored .row small {display:block;margin-top:5px}
+.stored .row .id {font:600 clamp(12px,1.3vw,17px) monospace;overflow-wrap:anywhere}
+.stored code {overflow-wrap:anywhere}
+.stored .saved-alert {color:#ffe075}
+.stored .row .tag {flex-wrap:wrap}
+@media(max-width:760px) {
+  .stored .row {grid-template-columns:1fr auto}
+  .stored .row .id,.stored .row b,.stored .row .tag {grid-column:1}
+  .stored .row svg {grid-area:2/2}
+}

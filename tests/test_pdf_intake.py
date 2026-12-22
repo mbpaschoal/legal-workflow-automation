@@ -87,3 +87,43 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((await client.post("/api/send-pdf", json=self.data)).status_code, 403)
                 response = await client.post("/api/send-pdf", json={"id": 1}, headers={"X-LegalFlow": "pdf:v3"})
                 self.assertEqual(response.status_code, 422)
+
+    async def test_queue_filtering_detail_and_order(self):
+        async def queue(**params):
+            return await self.client.get("/pdf-queue", headers={"X-LegalFlow": "pdf:v3"}, params=params)
+        self.assertEqual((await self.client.get("/pdf-queue")).status_code, 403)
+        self.assertEqual((await queue()).json(), {"cases": []})
+        self.assertEqual((await queue(sha256="bad")).status_code, 422)
+        self.assertEqual((await queue(sha256="a"*64)).status_code, 404)
+        await self.send(self.approved, 201)
+        await self.send(dict(self.data, source=dict(pages=2, sha256="b"*64)), 201)
+        demo = json.loads(Path("examples/pdf-v3.json").read_text())
+        await self.send(demo, 201)
+        result = await queue()
+        self.assertEqual(result.headers["cache-control"], "no-store")
+        self.assertNotIn("quote", result.text)
+        rows = result.json()["cases"]
+        self.assertEqual([r["state"] for r in rows], ["pending", "pending", "approved"])
+        self.assertEqual([r["priority"] for r in rows], [1, 2, 2])
+        self.assertTrue(rows[-1]["needsReview"])
+        self.assertEqual(rows[-1]["cents"], 1000)
+        self.assertEqual((await queue(sha256="a"*64)).json(), self.approved)
+        undo = dict(self.event, action="undone", cents=None)
+        reopened = dict(self.data, history=[self.event, undo])
+        await self.send(reopened, 200)
+        self.assertEqual((await queue()).json()["cases"][1]["state"], "pending")
+        referred = dict(action="forwarded", cents=None)
+        await self.send(dict(reopened, history=[self.event, undo, dict(self.event, **referred)],
+                             review=referred), 200)
+        self.assertEqual((await queue()).json()["cases"][-1]["state"], "forwarded")
+
+    async def test_queue_failure_is_not_zero(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            db.execute("CREATE TABLE pdf_cases (key TEXT, snapshot TEXT)")
+            with db:
+                db.execute("INSERT INTO pdf_cases VALUES ('wrong','{}')")
+        result = await self.client.get("/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})
+        self.assertEqual(result.status_code, 503)
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+            with patch.dict(os.environ, LEGALFLOW_N8N="0"):
+                self.assertEqual((await client.get("/api/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})).status_code, 403)

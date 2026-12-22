@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -58,3 +58,41 @@ def submit(case: Submission | PdfSubmission, response: Response):
         raise HTTPException(503, "Storage unavailable, retry with the same ID") from error
     response.status_code = 201 if created else 200
     return dict(id=case.id, created=created, priority=priority, reason=reason, cents=cents)
+
+
+@app.get("/pdf-queue")
+def pdf_queue(response: Response, request: Request,
+              sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$")):
+    """Return summaries by default. Load excerpts only for a selected document."""
+    if request.headers.get("x-legalflow") != "pdf:v3":
+        raise HTTPException(403, "Local reader required")
+    response.headers["Cache-Control"] = "no-store"
+    path = os.environ.get("LEGALFLOW_DB")
+    if not path or path == ":memory:":
+        raise HTTPException(503, "Persistent storage not configured")
+    rows = []
+    try:
+        # The first submission normally creates both database and table.
+        with closing(sqlite3.connect(path)) as db:
+            db.execute("PRAGMA query_only=ON")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'").fetchone():
+                sql = "SELECT key, snapshot FROM pdf_cases"
+                records = (db.execute(sql + " WHERE key=?", ("pdf:v3:" + sha256,))
+                           if sha256 else db.execute(sql))
+                for key, raw in records:
+                    case = PdfSubmission.model_validate_json(raw)
+                    if key != case.key:
+                        raise ValueError("Invalid document key")
+                    if sha256:
+                        return case.model_dump(exclude_unset=True)
+                    rows.append(dict(sha256=case.source.sha256, pages=case.source.pages,
+                                     priority=case.priority, needsReview=case.needsReview,
+                                     state=case.review.action if case.review else "pending",
+                                     cents=case.review.cents if case.review else case.cents))
+    except (sqlite3.Error, ValueError) as error:
+        raise HTTPException(503, "Cannot read stored PDFs") from error
+    if sha256:
+        raise HTTPException(404, "PDF not found")
+    order = {"pending": 0, "forwarded": 1, "approved": 2}
+    rows.sort(key=lambda r: (order[r["state"]], r["priority"], r["sha256"]))
+    return {"cases": rows}

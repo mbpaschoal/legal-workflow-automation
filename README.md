@@ -76,3 +76,5 @@ Each ID represents one immutable submission. A repeated ID with changed evidence
 [Run the n8n workflow](automation/README.md) with one synthetic JSON case. FastAPI validates the evidence and stores the result in SQLite. The integration test simulates a lost receipt after commit and verifies that retrying creates no duplicate. This local service is separate from the public demo.
 
 With the [local PDF integration](automation/README.md#pdf-reader--leitor-de-pdfs) enabled, **Send to local n8n** saves the selected PDF’s page references, excerpts, review flags and decision history. The file and filename stay in the browser. Sending is manual and only for synthetic documents.
+
+**Queue → Local database** shows PDFs received via n8n, with pending, urgent, referred and approved filters. Inspect saved evidence or reopen the original PDF to resume a review. [Local setup and workflow](automation/README.md#stored-pdfs--fila-persistente).

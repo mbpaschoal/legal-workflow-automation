@@ -7,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from fastapi.staticfiles import StaticFiles
@@ -37,10 +37,30 @@ def examples():
     return data
 
 
-@app.post("/api/send-pdf")
-def forward_pdf(data: dict, request: Request):
+def require_reader(request: Request):
     if os.getenv("LEGALFLOW_N8N") != "1" or request.headers.get("x-legalflow") != "pdf:v3":
         raise HTTPException(403, "Local delivery disabled")
+
+
+@app.get("/api/pdf-queue")
+def stored_pdfs(request: Request, sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$")):
+    require_reader(request)
+    try:
+        with httpx.Client(trust_env=False, timeout=10) as client:
+            result = client.get("http://127.0.0.1:18727/pdf-queue",
+                                params={"sha256": sha256} if sha256 else {},
+                                headers={"X-LegalFlow": "pdf:v3"})
+        if result.status_code == 404:
+            raise HTTPException(404, "PDF not found")
+        result.raise_for_status()
+        return JSONResponse(result.json(), headers={"Cache-Control": "no-store"})
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(503, "Queue unavailable") from None
+
+
+@app.post("/api/send-pdf")
+def forward_pdf(data: dict, request: Request):
+    require_reader(request)
     try:
         code, result = deliver(data)
     except ValidationError:

@@ -4,12 +4,13 @@ import { RotateCcw, Download, Check, ArrowUpRight, FileText, ChevronRight, Circl
 import "@fontsource-variable/public-sans"
 import "./style.css"
 
+import { StoredQueue, type Saved } from "./StoredQueue"
 import { Delivery } from "./Delivery"
 import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
 type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
 type Data = { n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
-import { append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
+import { reconcile, append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
 function App({ data }: { data: Data }) {
   const [english, setEnglish] = useState(false)
@@ -18,6 +19,9 @@ function App({ data }: { data: Data }) {
   const [eraseKey, setEraseKey] = useState<string | null>(null)
   const blocked = log.error === "invalid" || log.error === "conflict"
   const [view, setView] = useState<"home" | "queue" | "review" | "history">("home")
+  const enabled = data.mode === "api" && !!data.n8n
+  const [bank, setBank] = useState(enabled)
+  const stored = view === "queue" && bank
   const [filter, setFilter] = useState(0)
   const [verified, verify] = useState(false)
   const [sheet, setSheet] = useState(0)
@@ -88,6 +92,31 @@ function App({ data }: { data: Data }) {
     navigate("review")
   }
 
+  function openPdf(file: File, result: Analysis) {
+    const existing = imports.find(item => item.source.sha256 === result.source.sha256)
+    const id = existing?.id ?? Math.max(...cases.map(c => c.id)) + 1
+    if (!existing) setImports([...imports, { ...result, id, file }])
+    setFilter(0)
+    choose(id)
+    return !existing
+  }
+
+  function resume(file: File, result: Analysis, saved: Saved) {
+    if (log.error || result.source.sha256 !== saved.source.sha256) return false
+    const factKey = (f: Fact) => [f.page, f.kind, f.quote, f.cents, f.check]
+    if (JSON.stringify(result.evidence.map(factKey)) !== JSON.stringify(saved.evidence.map(factKey)) ||
+        result.source.pages !== saved.source.pages || result.cents !== saved.cents ||
+        result.unreadable.join() !== saved.unreadable.join()) return false
+    try {
+      const entries = reconcile(log.entries, "pdf:v3:" + result.source.sha256, saved.history)
+      const next = persist(log, entries)
+      setLog(next)
+      if (next.error) return false
+    } catch { return false }
+    openPdf(file, result)
+    return true
+  }
+
   function exportResults() {
     const rows = cases.map(c => ({ ...c, review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
     const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], {type:"application/json"}))
@@ -140,7 +169,7 @@ function App({ data }: { data: Data }) {
       <nav aria-label={t("Navegação principal","Main navigation")}>
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map(key =>
           <button key={key} aria-current={view === key ? "page" : undefined}
-            onClick={() => { if (key === "queue") setFilter(0); navigate(key) }}>{tabs[key]}</button>)}
+            onClick={() => { if (key === "queue") { setFilter(0); setBank(enabled) } navigate(key) }}>{tabs[key]}</button>)}
       </nav>
       <button className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
     </header>
@@ -169,21 +198,19 @@ function App({ data }: { data: Data }) {
         <img className="ribbon" src="./ribbon.svg" alt=""/>
       </div>}
       {view === "home" && <div className="metrics">
-        {groups.map(({label,rows},i) => <button key={i} onClick={() => {setFilter(i); navigate("queue")}}>
+        {groups.map(({label,rows},i) => <button key={i} onClick={() => {setBank(false); setFilter(i); navigate("queue")}}>
           <span>{label}</span><strong>{rows.length}<ArrowUpRight/></strong>
         </button>)}
       </div>}
-      <PdfTools key={generation} t={t} add={(file, result) => {
-        const existing = imports.find(item => item.source.sha256 === result.source.sha256)
-        const id = existing?.id ?? Math.max(...cases.map(c => c.id)) + 1
-        if (!existing) setImports([...imports, { ...result, id, file }])
-        setFilter(0)
-        choose(id)
-        return !existing
-      }}/>
+      {view === "queue" && enabled && <div className="pager sources">
+        <button aria-pressed={bank} onClick={() => setBank(true)}>{t("Banco local","Local database")}</button>
+        <button aria-pressed={!bank} onClick={() => setBank(false)}>{t("Nesta sessão","This session")}</button>
+      </div>}
+      {stored ? <StoredQueue t={t} money={money} kinds={kinds} resume={resume}/>
+        : <PdfTools key={generation} t={t} add={openPdf}/>}
       {view === "history" && <section className="journal">
-        <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O arquivo e os trechos não são salvos.",
-          "Decisions and amounts. Reopen the same PDF in Queue to view its pages. Files and excerpts are not saved.")}</p>
+        <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O histórico do navegador não guarda arquivos ou trechos.",
+          "Decisions and amounts. Reopen the same PDF in Queue to view its pages. Browser history excludes files and excerpts.")}</p>
         {!historyKeys.length && !blocked && <div className="empty">
           <h2>{t("Nenhuma decisão ainda.","No decisions yet.")}</h2>
           <button className="primary" onClick={() => navigate("queue")}>{tabs.queue}<ChevronRight/></button>
@@ -213,7 +240,7 @@ function App({ data }: { data: Data }) {
         })}
         {!!historyKeys.length && <small>{t("O JSON inclui os exemplos e os PDFs abertos nesta sessão, com seus históricos.","JSON includes the examples and PDFs opened in this session, with their histories.")}</small>}
       </section>}
-      {view === "queue" && <>
+      {view === "queue" && !stored && <>
         <div className="pager">{groups.map(({label,rows},i) =>
           <button key={i} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label} · {rows.length}</button>)}</div>
         <section className="list">
@@ -298,13 +325,13 @@ function App({ data }: { data: Data }) {
           {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}
         </section>
       </div>}
-      <div className="actions">
+      {!stored && <div className="actions">
         {view === "review" && <button onClick={() => navigate("queue")}><ArrowLeft/>{t("Voltar à fila","Back to queue")}</button>}
         <button onClick={exportResults}><Download/>{t("Exportar JSON","Export JSON")}</button>
         <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>
-      </div>
+      </div>}
     </main>
-    <footer><strong>Maria Beatriz Paschoal</strong><span>{imports.length ? t("PDFs locais · Arquivos temporários","Local PDFs · Temporary files") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
+    <footer><strong>Maria Beatriz Paschoal</strong><span>{stored ? t("Banco local · PDFs sintéticos","Local database · Synthetic PDFs") : imports.length ? t("PDFs locais · Arquivos temporários","Local PDFs · Temporary files") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
     {pdf && page && <PageViewer file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
     {(resetting || eraseKey) && <dialog aria-labelledby="confirm" ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => {reset(false); setEraseKey(null)}}>
       <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :

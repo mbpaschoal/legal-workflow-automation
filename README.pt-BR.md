@@ -76,3 +76,5 @@ Reenviar o mesmo ID com evidências diferentes, inclusive em outra ordem, rejeit
 [Execute o fluxo do n8n](automation/README.md) com um caso sintético em JSON. A FastAPI valida as evidências e grava o resultado em SQLite. O teste de integração simula a perda da confirmação após a gravação e verifica que o reenvio não cria duplicatas. O serviço local é independente da demonstração pública.
 
 Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao n8n local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. O envio é manual e exclusivo para documentos fictícios.
+
+**Fila → Banco local** reúne PDFs recebidos pelo n8n com filtros de pendentes, urgentes, encaminhados e aprovados. Consulte as evidências salvas ou reabra o PDF original para retomar uma revisão. [Configuração e uso](automation/README.md#stored-pdfs--fila-persistente).

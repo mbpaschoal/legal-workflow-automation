@@ -83,6 +83,13 @@ class WebhookTest(unittest.TestCase):
                 send(dict(pdf, needsReview=False), 422)
                 self.assertEqual([json.loads(r[0]) for r in db.execute("SELECT snapshot FROM pdf_cases")],
                                  [pdf])
+                queue_url = "http://127.0.0.1:18727/pdf-queue"
+                headers = {"X-LegalFlow": "pdf:v3"}
+                rows = client.get(queue_url, headers=headers).json()["cases"]
+                self.assertEqual([r["state"] for r in rows], ["pending"])
+                self.assertNotIn("evidence", rows[0])
+                detail = client.get(queue_url, headers=headers, params={"sha256": rows[0]["sha256"]})
+                self.assertEqual(detail.json(), pdf)
         finally:
             server.should_exit = True
             worker.join(5)

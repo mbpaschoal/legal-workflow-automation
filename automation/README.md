@@ -106,3 +106,15 @@ python -m automation.verify_export legalflow.json "$HOME/legalflow-synthetic.sql
 Only the selected PDF's SHA-256, page count, findings, review and history travel through the local workflow. The filename, browser ID and file bytes are excluded. The API checks consistency, not source authenticity. Limits per case are 50 pages, 500 facts, 4,000 characters per quote and 500 events. Oversized submissions are rejected without truncation.
 
 O fluxo local envia apenas o SHA-256, total de páginas, achados, revisão e histórico do PDF escolhido. O nome, ID do navegador e arquivo ficam de fora. A API confere a consistência dos dados. A autenticidade da fonte depende de conferência humana. Limites por caso de 50 páginas, 500 evidências, 4.000 caracteres por trecho e 500 eventos. Excedentes são recusados sem corte.
+
+## Stored PDFs · Fila persistente
+
+With the three services running, open **Queue → Local database**. Send a synthetic PDF from **This session**, then open the database again. **Refresh** retrieves confirmed records from the intake API. The home counters still reflect the browser session. Pending cases with an explicit request appear first. Urgent is a subset of pending. Referred and approved cases have separate filters. Undo reopens a case once you send the update.
+
+Select a row to read excerpts, original flags and decisions. **Reopen original** requires the same file. For the demo, [download the synthetic PDF](../ui/public/peticao-demo.pdf). A matching history can be restored in a new browser. Divergent events block the import. Unsent local events stay local until you send them. Browser reset does not clear SQLite. Restart the intake API with the same LEGALFLOW_DB path to keep the queue.
+
+Com os três serviços ativos, abra **Fila → Banco local**. Envie um PDF fictício em **Nesta sessão** e volte ao banco. **Atualizar** consulta os registros confirmados pela API de recebimento. Os contadores da página inicial continuam refletindo a sessão do navegador. Pendências com pedido expresso aparecem primeiro. Urgentes são parte das pendências. Encaminhados e aprovados têm filtros próprios. Desfazer reabre o caso após o reenvio.
+
+Abra uma linha para conferir trechos, alertas originais e decisões. **Reabrir original** exige o mesmo arquivo. Para a demonstração, [baixe o PDF fictício](../ui/public/peticao-demo.pdf). O histórico compatível pode ser recuperado em outro navegador. Eventos divergentes impedem a importação. Decisões locais ainda não enviadas ficam no navegador até o envio. Reiniciar o navegador não apaga o SQLite. Ao reiniciar a API de recebimento, reutilize o caminho de LEGALFLOW_DB para manter a fila.
+
+GET /api/pdf-queue · X-LegalFlow: pdf:v3 · optional SHA-256 lookup via ?sha256=… · summaries omit excerpts · local synthetic use only.
