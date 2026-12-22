@@ -1,5 +1,7 @@
 # Local n8n intake · Recepção local
 
+[Licensing and restrictions · Licença e restrições do n8n](../CREDITS.md)
+
 **Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5 or v6 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
 
 **Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3, v4, v5 ou v6. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.

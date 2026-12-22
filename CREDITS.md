@@ -1,0 +1,54 @@
+# Credits and provenance · Créditos e procedência
+
+[English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
+
+## Authorship · Autoria
+
+Maria Beatriz Paschoal defined the product direction, selected the Onda identity and requested adversarial document tests. OpenAI Codex assisted with design, implementation, evaluation and documentation. The project is independent. No endorsement by any referenced organization is implied.
+
+Maria Beatriz Paschoal definiu a direção do produto, aprovou a identidade Onda e solicitou testes com documentos difíceis. O Codex da OpenAI auxiliou no design, implementação, avaliação e documentação. O projeto é independente e não implica endosso das organizações citadas.
+
+## Visual references · Referências visuais
+
+Apple’s multicolor identity and historical iMac advertising, including [“Yum.” (1999)](https://mattjfuller.com/yum-poster-imac-packaging-version-1999/), informed the exploration of color and visual simplicity. This is a design reference only. The Onda project uses its own [M](ui/public/mark.svg), [ribbon](ui/public/ribbon.svg) and [wave](ui/public/wave.svg). No Apple artwork is distributed as part of these assets.
+
+A identidade multicolorida da Apple e a publicidade histórica do iMac, incluindo [“Yum.” (1999)](https://mattjfuller.com/yum-poster-imac-packaging-version-1999/), inspiraram o estudo de cor e simplicidade. A referência é conceitual. A marca M, a faixa e a onda foram desenhadas para o projeto. Nenhuma licença de marca da Apple é reivindicada.
+
+## Browser distribution · Distribuição no navegador
+
+Versions come from the [UI manifest](ui/package.json) and [lockfile](ui/pnpm-lock.yaml). Packages are integrated through imports and bundled for delivery. The repository carries no local source patches for these packages. The project maintains its own interface and extraction code. See the linked notices for the applicable copyright and license texts.
+
+Versões conforme o manifesto e o arquivo de dependências travadas. Os pacotes são importados e empacotados para distribuição. O repositório não mantém modificações locais no código-fonte desses pacotes. A interface e as regras de extração ficam no projeto. Consulte os avisos vinculados para os textos de direitos autorais e licenças.
+
+| Component / Componente | Source and authors / Origem e autoria | License / Licença | Use / Uso |
+|---|---|---|---|
+| react 19.2.4, react-dom 19.2.4, scheduler 0.27.0 | [React, Meta Platforms, Inc. and affiliates](https://github.com/facebook/react/tree/v19.2.4) | MIT, shared notice / aviso comum | UI and scheduling / Interface e agendamento |
+| lucide-react 0.577.0 | [Lucide Contributors](https://github.com/lucide-icons/lucide) and [Feather, Cole Bemis](https://github.com/feathericons/feather) | ISC and MIT for Feather portions / MIT nas partes Feather | Icons / Ícones |
+| @fontsource-variable/public-sans 5.2.7 | [Public Sans Project Authors](https://github.com/uswds/public-sans), [Fontsource](https://fontsource.org/fonts/public-sans) | OFL-1.1 | Typography / Tipografia |
+| pdfjs-dist 6.5.438 | [PDF.js, Mozilla Foundation and contributors](https://github.com/mozilla/pdf.js) | Apache-2.0 | PDF rendering and text extraction / Visualização e extração de texto |
+
+## Local tools · Ferramentas locais
+
+Selected direct dependencies and tools, installed separately. This list is not a full audit of all development environments or transitive dependencies.
+
+Dependências diretas e ferramentas selecionadas, instaladas separadamente. A lista não cobre todos os ambientes de desenvolvimento ou dependências transitivas.
+
+- [FastAPI](https://github.com/fastapi/fastapi) 0.168.4 (MIT), [Uvicorn](https://github.com/Kludex/uvicorn) 0.58.0 (BSD-3-Clause), [HTTPX](https://github.com/encode/httpx) 0.28.1 (BSD-3-Clause) — [local API / API local](requirements.txt).
+- [TypeScript](https://github.com/microsoft/TypeScript) 5.9.3 (Apache-2.0) and [Vite](https://github.com/vitejs/vite) 7.3.8 (MIT) — UI build / compilação da interface.
+- [ReportLab](https://pypi.org/project/reportlab/4.4.10/) 4.4.10 (BSD, ReportLab Inc.) — [synthetic PDF generation / geração de PDFs sintéticos](evaluation/generate.py).
+
+### Existing restricted integration · Integração preexistente com restrições
+
+The optional local [automation](automation/README.md) was tested with n8n 2.50.18 by Jan Oberhauser and n8n contributors. Its [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) has use restrictions and separate enterprise terms apply to some files. This is not an open-source dependency. The public demo runs without n8n. This repository contains integration workflows, not the n8n runtime. Check the terms for the installed version before deploying or offering a service.
+
+A automação local opcional foi testada com n8n 2.50.18, de Jan Oberhauser e colaboradores do n8n. A licença restringe usos e há termos empresariais separados para certos arquivos. O n8n não atende ao critério de software livre. A demonstração pública funciona sem ele. O repositório inclui fluxos de integração e não redistribui o programa. Consulte os [termos de uso](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) antes de implantar ou oferecer um serviço.
+
+## Evaluation and scope · Avaliação e escopo
+
+The public fixtures are synthetic. [Aggregate evaluation](evaluation/HOLDOUT.md) also used public filings from Brazilian prosecution services. The public test bundle excludes those filings and their individual labels.
+
+Os exemplos distribuídos são sintéticos. A avaliação agregada também usou peças públicas de Ministérios Públicos brasileiros. Os arquivos reais e gabaritos individuais ficam fora da distribuição.
+
+Third-party notices apply to their respective components. This document does not grant a license for the project as a whole.
+
+Os avisos de terceiros se aplicam aos componentes correspondentes. Este documento não concede uma licença para o projeto como um todo.
