@@ -6,11 +6,19 @@ Review synthetic banking petitions in English or Portuguese. Compare the origina
 
 ![Petition review workspace](docs/desktop.png)
 
+## Verify source evidence
+
+Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MB and 50 pages). Open a page from each excerpt. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
+
+![Page review](docs/pdf-review.png)
+
+PDF.js reads the document in the browser. Export includes filename, SHA-256, pages, quotes, amounts and review. Identical bytes reopen the same case during a session. Portuguese phrase matching can miss alternative wording or complex layouts. Pages without text require manual review. OCR is outside this version.
+
 ## Try a disputed amount
 
 Select LF-003. Two pages give different amounts. Approval requires a value. Use 9000 as a simulated correction or refer the case for verification. Export JSON to inspect the original evidence alongside the decision. Referrals are simulated.
 
-The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. PDF parsing and model evaluation are future work.
+The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. The PDF workflow below runs separately in your browser.
 
 ## Run the local API and UI
 
@@ -21,6 +29,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+node --test ui/evidence.test.mjs
 cd ui
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build

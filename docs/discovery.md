@@ -33,3 +33,9 @@ flowchart LR
 A API local valida cada lote em memória. O endpoint POST permite testar entradas sintéticas pela documentação interativa. O programa de terminal mantém o banco em disco. No site, cada visitante altera apenas sua própria sessão. O JSON exportado guarda o valor original, as evidências e a decisão. Para operar com usuários reais ainda faltam autenticação, armazenamento de decisões, encaminhamento externo e auditoria.
 
 Na validação inicial, a fila tinha dois casos pendentes entre três exemplos, um deles prioritário. Onze testes automatizados passaram. O fluxo de navegação foi verificado em Chrome de 320 a 1440 pixels de largura. A aplicação usa regras sobre rótulos fornecidos. Esses testes não estimam acurácia de leitura de documentos.
+
+## PDF no navegador
+
+PDF.js → texto separado por página → regras de identificação → trechos com página e tipo → conferência no PDF → exportação JSON. A amostra tem três páginas e quatro evidências esperadas. A execução no Chrome local e público encontrou as quatro. Essa conferência é um teste de regressão de uma amostra controlada. A precisão em outras petições continua sem medição.
+
+A API recebe dados rotulados. O caminho de PDF fica no navegador, inclusive no GitHub Pages. O arquivo permanece em memória para abrir a fonte e sai da sessão ao reiniciar. Uma assinatura de conteúdo SHA-256 identifica reenvios idênticos. O sistema preserva cada ocorrência com a numeração física do PDF. Ele prioriza pedidos explícitos e mantém todos os PDFs na fila para conferência.

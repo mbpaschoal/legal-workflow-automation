@@ -6,11 +6,19 @@ Revise petições bancárias sintéticas em português ou inglês. Confira os tr
 
 ![Área de triagem](docs/desktop.png)
 
+## Conferir a origem de um dado
+
+Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MB e 50 páginas). Clique na página de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
+
+![Revisão por página](docs/pdf-review.png)
+
+PDF.js lê o documento no navegador. A exportação inclui nome, SHA-256, páginas, trechos, valores e decisão. Reabrir os mesmos bytes seleciona o caso existente na sessão. A extração usa padrões em português e pode errar com outras redações ou colunas. Páginas sem texto exigem revisão manual. A versão atual não faz OCR.
+
 ## Experimentar uma divergência
 
 Selecione LF-003. Duas páginas apresentam valores diferentes. A aprovação exige um valor. Use 9000 para simular uma correção ou encaminhe para conferência. Exporte o JSON e compare a evidência original com a decisão. O encaminhamento é simulado.
 
-O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs e a avaliação de modelos são etapas futuras.
+O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs funciona separadamente no navegador.
 
 ## Executar a API e a interface localmente
 
@@ -21,6 +29,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+node --test ui/evidence.test.mjs
 cd ui
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build

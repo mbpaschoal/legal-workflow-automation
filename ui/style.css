@@ -83,3 +83,22 @@ dialog::backdrop { background:#102e3e88 }
   .filetitle { margin-bottom:10px }
   .brand { font-size:20px }
 }
+
+.imports { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:20px 0 }
+.imports span,.source { font-size:13px; color:#435f68 }
+.source,.row b,.excerpt p { overflow-wrap:anywhere; max-width:100% }
+.source { margin-bottom:14px }
+.workspace > * { min-width:0 }
+.preview { width:min(720px,94vw); padding:12px; background:#e6edef }
+.preview button { position:sticky; top:0 }
+.preview canvas { width:100%; display:block; margin-top:10px }
+.decision [role=alert] { color:#882913; font-weight:600 }
+@media(max-width:550px) {
+  .imports button { flex:1; padding:8px; font-size:13px }
+  .imports svg { flex-shrink:0 }
+}
+
+.pages { display:flex; flex-wrap:wrap; gap:4px }
+.pages button { min-width:44px }
+summary { cursor:pointer; color:#006958; padding:8px 0; font-weight:600; font-size:14px }
+.excerpt mark { white-space:pre-line }
