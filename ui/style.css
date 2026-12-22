@@ -213,3 +213,14 @@ dialog p {margin-bottom:16px}
   .stored .row .id,.stored .row b,.stored .row .tag {grid-column:1}
   .stored .row svg {grid-area:2/2}
 }
+
+.queue-search,.queue-range,.queue-pages {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
+.queue-search input[type=search] {flex:1;min-width:180px;border:1px solid var(--line);border-radius:24px;padding:0 18px;margin:0}
+.queue-range {justify-content:space-between;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.queue-pages {justify-content:center}
+.queue-pages input[type=number] {width:82px;border:1px solid var(--line);text-align:center}
+@media(max-width:600px) {
+  .queue-search input[type=search] {flex-basis:100%;font-size:14px}
+  .queue-pages {gap:8px}
+  .queue-pages .outline {padding:0 12px;font-size:14px}
+}

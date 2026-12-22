@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronRight, RefreshCw, FileSearch } from "lucide-react"
+import { ChevronRight, RefreshCw, FileSearch, Search } from "lucide-react"
 import type { Analysis } from "./PdfTools"
 import type { Entry, Review } from "./history"
 
@@ -23,8 +23,8 @@ type Props = {
   resume: (file: File, data: Analysis, saved: Saved) => boolean
 }
 
-async function readQueue(hash: string, signal: AbortSignal) {
-  const response = await fetch("./api/pdf-queue" + (hash ? "?sha256=" + hash : ""), {
+async function readQueue(params: URLSearchParams, signal: AbortSignal) {
+  const response = await fetch("./api/pdf-queue?" + params, {
     headers: {"X-LegalFlow": "pdf:v3"}, cache: "no-store", signal
   })
   if (!response.ok) throw Error("Queue unavailable")
@@ -34,27 +34,44 @@ async function readQueue(hash: string, signal: AbortSignal) {
 export function StoredQueue({ t, kinds, money, resume }: Props) {
   const [rows, setRows] = useState<Summary[]>([])
   const [filter, setFilter] = useState("all")
+  const [draft, setDraft] = useState("")
+  const [query, setQuery] = useState("")
+  const [page, setPage] = useState(1)
+  const [size, setSize] = useState(25)
+  const [counts, setCounts] = useState<Record<string,number>>({})
+  const [pages, setPages] = useState(1)
+  const [jump, setJump] = useState("1")
+  const top = useRef<HTMLDivElement>(null)
   const [version, refresh] = useState(0)
   const [hash, select] = useState("")
   const [item, show] = useState<Saved>()
-  const [phase, setPhase] = useState("loading")
+  const requestKey = JSON.stringify([hash,version,query,page,size,filter])
+  const [loaded, setLoaded] = useState({key:"", ok:false})
+  const phase = loaded.key !== requestKey ? "loading" : loaded.ok ? "ready" : "error"
   const [match, setMatch] = useState("")
   const fileInput = useRef<HTMLInputElement>(null)
   const detail = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    setPhase("loading")
     show(undefined)
     setMatch("")
-    readQueue(hash, signal).then(data => {
+    const params = hash ? new URLSearchParams({sha256:hash}) :
+      new URLSearchParams({q:query, state:filter, page:String(page), size:String(size)})
+    readQueue(params, signal).then(data => {
       if (signal.aborted) return
       if (hash) show(data)
-      else setRows(data.cases)
-      setPhase("ready")
-    }).catch(() => { if (!signal.aborted) setPhase("error") })
+      else {
+        setRows(data.cases)
+        setCounts(data.counts)
+        setPages(data.pages)
+        setPage(data.page)
+        setJump(String(data.page))
+      }
+      setLoaded({key:requestKey, ok:true})
+    }).catch(() => { if (!signal.aborted) setLoaded({key:requestKey, ok:false}) })
     return () => controller.abort()
-  }, [hash, version])
+  }, [requestKey])
   useEffect(() => { if (item) detail.current?.focus() }, [item])
 
   async function attach(file: File) {
@@ -77,8 +94,16 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
     ["urgent", t("Urgentes","Urgent")], ["forwarded", t("Encaminhados","Referred")],
     ["approved", t("Aprovados","Approved")]
   ]
-  const subset = (key:string) => rows.filter(r => key === "all" || r.state === key ||
-    (key === "urgent" && r.state === "pending" && r.priority === 1))
+  function move(next: number) {
+    setPage(next)
+    top.current?.scrollIntoView({block:"start"})
+  }
+  function search(value: string) {
+    setDraft(value)
+    setQuery(value.trim())
+    setPage(1)
+    refresh(v => v+1)
+  }
   const amount = (c: number | null) => c === null ? t("Indeterminado","Unconfirmed") : money(c)
   const errors: Record<string,string> = {
     wrong: t("O PDF é diferente. Selecione o arquivo original.","Different PDF. Select the original file."),
@@ -86,11 +111,17 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
     invalid: t("Não foi possível ler o arquivo.","Could not read this file.")
   }
   return <section className="stored">
-    <div className="stored-tools">
+    <div className="stored-tools" ref={top}>
       {hash ? <button className="outline" disabled={match==="reading"} onClick={() => select("")}>{t("Voltar aos registros","Back to records")}</button>
         : <span>{t("PDFs recebidos pelo n8n · Somente envios confirmados","PDFs received via n8n · Confirmed submissions only")}</span>}
       <button disabled={phase==="loading" || match==="reading"} onClick={() => refresh(v => v+1)}><RefreshCw/>{t("Atualizar","Refresh")}</button>
     </div>
+    {!hash && <form className="queue-search" role="search" onSubmit={e => {e.preventDefault(); search(draft)}}>
+      <input type="search" maxLength={120} value={draft} onChange={e => setDraft(e.target.value)}
+        aria-label={t("Buscar na fila","Search queue")} placeholder={t("Início do ID ou trecho da evidência","ID prefix or evidence excerpt")}/>
+      <button className="primary"><Search/>{t("Buscar","Search")}</button>
+      {(query || draft) && <button type="button" onClick={() => search("")}>{t("Limpar","Clear")}</button>}
+    </form>}
     {phase === "loading" ? <p role="status">{t("Carregando…","Loading…")}</p>
       : phase === "error" ? <p role="alert" className="warning">{t("Consulta indisponível. Confira a API de recebimento e atualize.","Queue unavailable. Check the intake API and refresh.")}</p>
       : item ? <div className="workspace">
@@ -124,11 +155,18 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
         </aside>
       </div> : <>
         <div className="pager">{groups.map(([key,label]) =>
-          <button key={key} aria-pressed={filter===key} onClick={() => setFilter(key)}>{label} · {subset(key).length}</button>)}</div>
+          <button key={key} aria-pressed={filter===key} onClick={() => {setFilter(key);setPage(1)}}>{label} · {counts[key]}</button>)}</div>
+        <div className="queue-range">
+          <span role="status">{rows.length ? ((page-1)*size+1)+"–"+((page-1)*size+rows.length) : 0} {t("de","of")} {counts[filter]}{query && <> · “{query}”</>}</span>
+          <label>{t("Por página","Per page")} <select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>
+            {[10,25,50,100].map(n=><option key={n}>{n}</option>)}
+          </select></label>
+        </div>
         <div className="list">
-          {!rows.length ? <p>{t("Nenhum PDF recebido. Abra um PDF fictício nesta sessão e envie ao n8n local.","No PDFs received. Open a synthetic PDF in this session and send it to local n8n.")}</p>
-            : !subset(filter).length && <p>{t("Nenhum PDF neste filtro.","No PDFs match this filter.")}</p>}
-          {subset(filter).map(row => <button key={row.sha256} className="row" onClick={() => select(row.sha256)}>
+          {!counts.all && !query ? <p>{t("Nenhum PDF recebido. Abra um PDF fictício nesta sessão e envie ao n8n local.","No PDFs received. Open a synthetic PDF in this session and send it to local n8n.")}</p>
+            : !rows.length && <p>{query ? t("Nenhum PDF corresponde à busca e ao filtro.","No PDFs match the search and filter.")
+              : t("Nenhum PDF neste filtro.","No PDFs match this filter.")}</p>}
+          {rows.map(row => <button key={row.sha256} className="row" onClick={() => select(row.sha256)}>
             <span className="id">{row.sha256.slice(0,10)}</span>
             <b>{amount(row.cents)}<small>{row.pages} {t("pág.","pp.")} {row.needsReview && t("· Confiança limitada","· Limited confidence")}</small></b>
             <span className={"tag "+(row.state==="approved" ? "green" : row.state==="pending" && row.priority===1 ? "red" : "gold")}>
@@ -136,6 +174,13 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
             </span><ChevronRight/>
           </button>)}
         </div>
+        {pages > 1 && <form className="queue-pages" onSubmit={e => {e.preventDefault();move(Number(jump))}}>
+          <button type="button" className="outline" disabled={page===1} onClick={()=>move(page-1)}>{t("Anterior","Previous")}</button>
+          <label>{t("Página","Page")} <input type="number" required min={1} max={pages} value={jump}
+            onChange={e=>setJump(e.target.value)}/> / {pages}</label>
+          <button type="submit">{t("Ir","Go")}</button>
+          <button type="button" className="outline" disabled={page===pages} onClick={()=>move(page+1)}>{t("Próxima","Next")}</button>
+        </form>}
       </>}
   </section>
 }

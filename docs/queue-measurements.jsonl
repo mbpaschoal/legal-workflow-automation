@@ -1,0 +1,16 @@
+{"run": "before", "n": 1000, "first_ms": 12.38}
+{"run": "before", "n": 1000, "query": "first", "runs": 30, "rows": 1000, "bytes": 152011, "median_ms": 8.04, "p95_ms": 8.41}
+{"run": "before", "n": 10000, "first_ms": 80.33}
+{"run": "before", "n": 10000, "query": "first", "runs": 30, "rows": 10000, "bytes": 1520011, "median_ms": 79.92, "p95_ms": 81.11}
+{"run": "after", "n": 1000, "first_ms": 17.05}
+{"run": "after", "n": 1000, "query": "first", "runs": 30, "rows": 25, "bytes": 3909, "median_ms": 0.57, "p95_ms": 0.68}
+{"run": "after", "n": 1000, "query": "last", "runs": 30, "rows": 25, "bytes": 3985, "median_ms": 0.61, "p95_ms": 0.66}
+{"run": "after", "n": 1000, "query": "urgent", "runs": 30, "rows": 25, "bytes": 3908, "median_ms": 0.57, "p95_ms": 0.58}
+{"run": "after", "n": 1000, "query": "text", "runs": 30, "rows": 25, "bytes": 3902, "median_ms": 0.83, "p95_ms": 0.89}
+{"run": "after", "n": 1000, "query": "id", "runs": 30, "rows": 1, "bytes": 270, "median_ms": 0.75, "p95_ms": 0.8}
+{"run": "after", "n": 10000, "first_ms": 121.91}
+{"run": "after", "n": 10000, "query": "first", "runs": 30, "rows": 25, "bytes": 3916, "median_ms": 0.82, "p95_ms": 0.89}
+{"run": "after", "n": 10000, "query": "last", "runs": 30, "rows": 25, "bytes": 3993, "median_ms": 0.89, "p95_ms": 0.92}
+{"run": "after", "n": 10000, "query": "urgent", "runs": 30, "rows": 25, "bytes": 3915, "median_ms": 0.82, "p95_ms": 0.84}
+{"run": "after", "n": 10000, "query": "text", "runs": 30, "rows": 25, "bytes": 3907, "median_ms": 5.04, "p95_ms": 5.11}
+{"run": "after", "n": 10000, "query": "id", "runs": 30, "rows": 1, "bytes": 270, "median_ms": 7.8, "p95_ms": 7.93}

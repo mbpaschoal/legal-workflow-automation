@@ -92,7 +92,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         async def queue(**params):
             return await self.client.get("/pdf-queue", headers={"X-LegalFlow": "pdf:v3"}, params=params)
         self.assertEqual((await self.client.get("/pdf-queue")).status_code, 403)
-        self.assertEqual((await queue()).json(), {"cases": []})
+        self.assertEqual((await queue()).json()["cases"], [])
         self.assertEqual((await queue(sha256="bad")).status_code, 422)
         self.assertEqual((await queue(sha256="a"*64)).status_code, 404)
         await self.send(self.approved, 201)

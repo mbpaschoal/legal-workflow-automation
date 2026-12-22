@@ -78,3 +78,5 @@ Each ID represents one immutable submission. A repeated ID with changed evidence
 With the [local PDF integration](automation/README.md#pdf-reader--leitor-de-pdfs) enabled, **Send to local n8n** saves the selected PDF’s page references, excerpts, review flags and decision history. The file and filename stay in the browser. Sending is manual and only for synthetic documents.
 
 **Queue → Local database** shows PDFs received via n8n, with pending, urgent, referred and approved filters. Inspect saved evidence or reopen the original PDF to resume a review. [Local setup and workflow](automation/README.md#stored-pdfs--fila-persistente).
+
+Search confirmed PDFs by ID prefix or evidence excerpt. Page size defaults to 25. [Results with 10,000 synthetic records](docs/queue-performance.md).

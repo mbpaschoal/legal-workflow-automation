@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .queue_index import build_index, index_case
 from .intake_types import Amount, Fact, SAFE_INTEGER
 
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
@@ -118,6 +119,7 @@ def save_pdf(db: sqlite3.Connection, case: PdfSubmission):
             key TEXT PRIMARY KEY, snapshot TEXT NOT NULL
         )""")
         db.execute("BEGIN IMMEDIATE")
+        build_index(db, PdfSubmission)
         row = db.execute("SELECT snapshot FROM pdf_cases WHERE key=?", (case.key,)).fetchone()
         status = "created"
         if row:
@@ -132,5 +134,6 @@ def save_pdf(db: sqlite3.Connection, case: PdfSubmission):
             db.execute("""INSERT INTO pdf_cases VALUES (?, ?)
                 ON CONFLICT(key) DO UPDATE SET snapshot=excluded.snapshot""",
                        (case.key, json.dumps(payload, ensure_ascii=False)))
+            index_case(db, case)
     return dict(key=case.key, status=status, needsReview=case.needsReview,
                 evidenceCount=len(case.evidence), historyCount=len(case.history))

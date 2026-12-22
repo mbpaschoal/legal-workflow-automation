@@ -118,3 +118,13 @@ Com os três serviços ativos, abra **Fila → Banco local**. Envie um PDF fict�
 Abra uma linha para conferir trechos, alertas originais e decisões. **Reabrir original** exige o mesmo arquivo. Para a demonstração, [baixe o PDF fictício](../ui/public/peticao-demo.pdf). O histórico compatível pode ser recuperado em outro navegador. Eventos divergentes impedem a importação. Decisões locais ainda não enviadas ficam no navegador até o envio. Reiniciar o navegador não apaga o SQLite. Ao reiniciar a API de recebimento, reutilize o caminho de LEGALFLOW_DB para manter a fila.
 
 GET /api/pdf-queue · X-LegalFlow: pdf:v3 · optional SHA-256 lookup via ?sha256=… · summaries omit excerpts · local synthetic use only.
+
+## Search and pages · Busca e páginas
+
+In **Queue → Local database**, enter the beginning of the PDF ID or a literal excerpt and press Enter. Search ignores case and accents. Counts cover every matching page. Changing the search, filter or size returns to page 1. Select 10, 25, 50 or 100 rows. Use the page number to jump directly. The identifier is derived from the file, not the filename. Search uses query parameters that can appear in local logs. Use synthetic terms only.
+
+Em **Fila → Banco local**, digite o início do ID do PDF ou parte de um trecho e pressione Enter. A busca ignora maiúsculas e acentos. Os totais incluem todas as páginas encontradas. Mudar a busca, o filtro ou o tamanho volta à primeira página. Escolha 10, 25, 50 ou 100 registros e use o número da página para ir diretamente a ela. O ID vem do conteúdo do PDF. O nome do arquivo fica fora da busca. Termos de busca podem aparecer em logs locais. Use apenas dados fictícios.
+
+`GET /api/pdf-queue?state=urgent&q=cartao&page=1&size=25` with header `X-LegalFlow: pdf:v3`. States are all, pending, urgent, forwarded and approved. The default size is 25. Query length is limited to 120 characters. Out-of-range pages above the last page return the last available page. Empty results return page 1 with zero cases.
+
+[Measurements and reproduction](../docs/queue-performance.md)

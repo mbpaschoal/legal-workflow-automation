@@ -78,3 +78,5 @@ Reenviar o mesmo ID com evidências diferentes, inclusive em outra ordem, rejeit
 Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao n8n local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. O envio é manual e exclusivo para documentos fictícios.
 
 **Fila → Banco local** reúne PDFs recebidos pelo n8n com filtros de pendentes, urgentes, encaminhados e aprovados. Consulte as evidências salvas ou reabra o PDF original para retomar uma revisão. [Configuração e uso](automation/README.md#stored-pdfs--fila-persistente).
+
+Busque PDFs confirmados pelo início do ID ou por um trecho da evidência. A fila mostra 25 registros por página por padrão. [Medições com 10 mil casos sintéticos](docs/queue-performance.md).
