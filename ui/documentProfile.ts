@@ -38,8 +38,14 @@ function findTitle(firstPage: string): { type: DocumentType; title: string } {
 }
 
 type Opening = { type: DocumentType; title:string; cuePage?:number }
+const individualAct = /\b(?:ajuizar|propor|intentar|interpor|promover|mover|ingressar\s+com)\s+(?:(?:a|esta|uma)\s+)?(?:(?:presente|competente),?\s+)?ação\s+(?:ordinária\s+)?(?:declaratória|anulatória|revisional|de\s+(?:indenização|reparação|restituição|obrigação\s+de\s+fazer))\b/iu
+// A missing verb needs three independent cues: direct address, formal
+// uppercase heading and a named opposing side in the same opening.
+const directHeading = /(?:,\s*|\n\s*)AÇÃO\s+(?:DECLARATÓRIA|ANULATÓRIA|REVISIONAL)\b(?=[^.!?;]{1,180}\bem\s+face\s+d[ao]\b)/u
 const actions: [DocumentType,RegExp][] = [
   ["initial", /\b(?:ajuizar|propor|intentar)\s+(?:(?:a|esta)\s+)?(?:(?:presente|competente)(?:\s+|[.…]{1,3}\s+[.…]{0,3}))?ação\s+civil\s+públ?ica(?=\d|\s|[.,:;]|$)/iu],
+  ["initial", individualAct],
+  ["initial", directHeading],
   ["defense", /\b(?:(?:apresentar|oferecer)\s+(?:(?:a|sua|presente)\s+){0,2}contestação|conte\s?star\s+a\s+ação)\b/iu],
   ["appeal", /\binterpor\s+(?:(?:o|a|presente|seu|sua)\s+){0,3}(?:recurso\s+de\s+)?apelação\b/iu]
 ]
@@ -91,10 +97,21 @@ function opening(first:string,second:string):Opening {
       if(!match)continue
       const prefix=start.slice(0,match.index)
       if(/(?:^|\n)\s*(?:precedente|ementa|jurisprudência|transcrição|relatório|dos fatos|fundamentação|dispositivo)\b/imu.test(prefix))continue
-      if(indirectAct(prefix))continue
+      const directPurpose=pattern===individualAct &&
+        /\bv[eê]m\s+(?:à\s+presença\s+de\s+)?vossa\s+excelência\s+para\s*$/iu.test(prefix)
+      if(indirectAct(prefix) && !directPurpose)continue
       const near=prefix.slice(-900).replace(/\s+/g," ").trim()
       if(!/\bv[eê]m\b/iu.test(near)) continue
       if(/\b(?:certifico|certidão|relata|noticia|informou|alegou|transcreve|intime-se)\b/iu.test(near.slice(-200))) continue
+      if(pattern===individualAct || pattern===directHeading){
+        if (/\b(?:não|jamais|nunca)\s+v[eê]m\b|(?:^|[.!?]\s+)(?:se|caso|conforme|segundo|na hipótese)\b[^.!?]*\bv[eê]m\b/iu.test(near)) continue
+        const clause=near.split(/\bv[eê]m\b/iu).at(-1)!
+        if (/(?:[.!?]\s+(?:em data|posteriormente|a parte|[oa] (?:autor|réu|terceir[oa]))|\b(?:resolveu|resolve|optou|decide)\b)/iu.test(clause)) continue
+        if(/\b(?:futuramente|intenção|planeja|cogita|informar|esclarecer|narrar|relatar|dizer|comunicar|decidiu|pretendia|poderia|teria|caso|se quiser|não|deixou|intimar|autorizar)\b/iu.test(clause))continue
+        if(/\bque\b/iu.test(clause.replace(/\b(?:advogad[oa]|procurador[a]?) que (?:esta|essa|a presente|subscreve)\b/giu,"")))continue
+        if(pattern===directHeading && (!/\b(?:vossa|v\.)\s*(?:excelência|meritíssima|ex[aª])/iu.test(clause) ||
+          /\b(?:propor|interpor|ajuizar|intentar|mover|promover|ingressar)\b/iu.test(clause)))continue
+      }
       // A closed quotation in a legal reference does not quote the filing act.
       const lead=near.slice(-200)
       if(lead.lastIndexOf("“")>lead.lastIndexOf("”") || lead.lastIndexOf("«")>lead.lastIndexOf("»") ||

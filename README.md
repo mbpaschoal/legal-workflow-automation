@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v9.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+**[Open LegalFlow AI v9.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+
+[Individual banking complaints](evaluation/v92/README.md#english) · 4/4 workflows on the first reserve and 1/2 on a further batch before corrections. Editorial texts, no court authentication.
 
 [Real filing evaluation](evaluation/v91/README.md#english) · 31/32 correct workflows after tuning, including 5/5 banking complaints. First-pass results on the reserved and additional batches were 7/9 and 3/7 respectively.
 

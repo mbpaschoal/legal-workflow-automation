@@ -67,7 +67,7 @@ function writtenReais(words: string) {
 
 // Limit new inferences to a direct declaration, never a quotation or attribution.
 const directClaim = /^(?:valor da causa|(?:atribui(?:-se)?|dá-se) à causa(?: (?:o valor|a quantia))?)(?:\s*[:=]\s*| (?:de |é (?:de )?)?)(.+?)\.?$/u
-function writtenAmount(line: string) {
+export function writtenAmount(line: string) {
   if (line.length > 260) return
   const text = directClaim.exec(line)?.[1].replace(/\bcatorze\b/g,"quatorze")
   if (!text) return

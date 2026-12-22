@@ -21,6 +21,7 @@ test("keeps original lines and page provenance for each topic", () => {
 test("overlapping topics keep the original qualifications and do not become rulings", () => {
   const quote = "Em caráter subsidiário, requer tutela de urgência e indenização por danos morais."
   assert.deepEqual(briefPage(`${quote}\n${quote}\nA sentença será examinada.`, 2), [
+    { kind: "reliefReview", quote, page: 2 },
     { kind: "moral", quote, page: 2 },
     { kind: "request", quote, page: 2 },
   ])
@@ -83,4 +84,29 @@ test("preserves two early and two closing request cues without a courtesy closin
   addBriefPage(excerpts,"Requer o provimento do presente recurso.",52)
   assert.deepEqual(excerpts.map(x=>x.page),[1,2,51,52])
   assert.ok(excerpts.every(x=>x.kind==="request"))
+})
+
+test("repeated currency is a separate suggestion with the unmodified source", async ()=>{
+  const {repeatedCurrency}=await import("./brief.ts")
+  const line="Dá-se à causa, o valor na ordem de R$ R$ 8.205,42."
+  const items=briefPage(line,4)
+  assert.deepEqual(items,[{kind:"valueReview",quote:line,page:4}])
+  assert.equal(repeatedCurrency(items),820542)
+  for(const extra of ["Valor da causa R$ R$ 90,000","Valor da causa R$ R$ ****","Valor da causa R$ 50,00","Multa R$ R$ 50,00"])
+    assert.equal(repeatedCurrency(briefPage(extra,4)),null)
+  assert.equal(repeatedCurrency([...items,...items]),null)
+})
+
+test("review map keeps a wrapped amount and distinguishes relief from a historical reference",()=>{
+  const wrapped="Dá-se a causa o\r\nvalor de R$ 4.000,00"
+  assert.ok(briefPage(wrapped,2).some(x=>x.kind==="valueReview" && x.quote===wrapped))
+  assert.ok(briefPage("O deferimento da medida (tutela antecipatória).",3).some(x=>x.kind==="reliefReview"))
+  assert.ok(!briefPage("Mesmo depois da liminar anterior.",4).some(x=>x.kind==="reliefReview"))
+})
+
+test("checks punctuation, extra digits and conflicting labels before suggesting a value",async()=>{
+  const {repeatedCurrency}=await import("./brief.ts")
+  const prefix="Dá-se à causa o valor de R$ R$ 300,00"
+  assert.equal(repeatedCurrency(briefPage(prefix+", para fins fiscais.",1)),30000)
+  assert.equal(repeatedCurrency(briefPage(prefix+"9",1)),null)
 })

@@ -1,6 +1,7 @@
 import React from "react"
 import type { Analysis } from "./PdfTools"
 import { workflow, type Context } from "./workflow"
+import { amountForReview } from "./brief"
 import "./brief.css"
 
 export type ReviewState = Context & {confirmed:boolean; checked:number[]}
@@ -14,6 +15,7 @@ export function Brief({pdf,docs,states,t,open,choose,save}:{
   const s:ReviewState = states[pdf.id] ?? {type:pdf.profile.type,role:"unknown",origin:"unknown",
     event:"unknown",folder:0,confirmed:false,checked:[]}
   const task = workflow(s)
+  const candidate = pdf.cents===null && !pdf.conflict ? amountForReview(pdf.excerpts) : null
   const folders = [...new Set(docs.map(d=>states[d.id]?.folder).filter(Boolean))]
   const related = docs.filter(d=>s.folder && d.id!==pdf.id && states[d.id]?.folder===s.folder)
   const folderName = (n:number)=>t("Processo ","Case ")+n
@@ -41,6 +43,8 @@ export function Brief({pdf,docs,states,t,open,choose,save}:{
   }
   const topics = {
     claim:t("Alegações","Allegations"), material:t("Danos materiais","Economic damages"), moral:t("Danos morais","Non-economic damages"),
+    reliefReview:t("Conferir possível pedido urgente","Check possible urgent request"),
+    valueReview:t("Conferir valor da causa","Check claim value"),
     argument:t("Argumentos","Arguments"), request:t("Pedidos","Requests"), proof:t("Provas mencionadas","Evidence mentioned"),
     ruling:t("Decisão ou relato","Ruling or report"),party:t("Partes","Parties")
   }
@@ -73,6 +77,9 @@ export function Brief({pdf,docs,states,t,open,choose,save}:{
       <input type="checkbox" checked={s.checked.includes(i)} onChange={e=>save({...s,checked:e.target.checked?[...s.checked,i]:s.checked.filter(k=>k!==i)})}/>{text}</label>)}
     <h3>{t("Mapa da peça","Document map")}</h3>
     <p>{t("Até quatro trechos por tema, em todas as páginas. Confira o original. Uma menção não comprova o fato nem a presença do anexo.","Up to four excerpts per topic across all pages. Verify the original. Mentions do not prove facts or confirm exhibits.")}</p>
+    {pdf.excerpts.some(e=>e.kind==="reliefReview" || e.kind==="valueReview") &&
+      <p>{t("Confira os trechos no original, mesmo quando a triagem não indicar urgência ou valor. O mapa não altera a fila.","Review the original passages even if triage shows no urgency or amount. The map does not change the queue.")}</p>}
+    {candidate!==null && <p><strong>{t("Confira o valor sugerido no original","Check the suggested amount against the original")} {new Intl.NumberFormat(t("pt-BR","en-US"),{style:"currency",currency:"BRL"}).format(candidate/100)}</strong></p>}
     {Object.entries(topics).map(([kind,label])=>{
       const matches=pdf.excerpts.filter(e=>e.kind===kind)
       return matches.length ? <details key={kind}><summary>{label} · {matches.length}</summary>

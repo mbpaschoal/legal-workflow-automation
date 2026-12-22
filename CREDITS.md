@@ -134,3 +134,8 @@ References only. No code, weights, corpus, text or assets imported or modified. 
 - [Lei 9.069/1995, art. 1](https://www.planalto.gov.br/ccivil_03/leis/l9069.htm), Brasil, [CPC, arts. 292, 293 e 343](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm) and [Manual de Padronização, p. 66](https://www.imasul.ms.gov.br/wp-content/uploads/2025/02/Manual-de-Padronizacao_ALTA-RESOLUCAO_compressed.pdf#page=66), Governo de Mato Grosso do Sul. Terminology and editorial conventions.
 
 Informational references only. No code, legal filings, models or external assets incorporated or modified. Regras e testes próprios. As capturas mostram os PDFs sintéticos do projeto.
+
+## v9.2 · Referências / References
+
+- [Jus Navigandi · Petições](https://jus.com.br/peticoes), autores das respectivas peças, consulta em 22/12/2026. Leitura editorial para avaliação agregada. Direitos dos titulares preservados. Nenhum texto ou documento redistribuído. Editorial reference only, no republication.
+- [scikit-learn contributors · Cross-validation](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/doc/modules/cross_validation.rst), v1.9.1, [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/COPYING). Separação por grupos como referência metodológica. Concept only, no code or new dependency.
