@@ -1,6 +1,6 @@
 export type Fact = { page: number; quote: string; kind: string; cents?: number; check?: "wording" }
 
-const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim()
+const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").replace(/r\$ *:/g, "r$").trim()
 const amountCue = /(?:\bdá à causa (?=o valor\b)|\bvlr[.]? da causa|\bvalor (?:da|atribuído à) causa|\b(?:d[áa]\s*-\s*se|atribui(?:ndo)?(?:\s*-\s*se)?) (?:à|a esta|à presente|a presente|a) (?:causa|ação)|\b(?:dá-se|atribui-se) à presente(?= (?:o valor|a quantia|r\$))|(?:^| )à (?:presente )?causa (?:se atribui|atribui-se|dá-se))\b/
 const otherAmount = /\b(?:multas?|astreintes|honorários?|parcelas?|indenizaç(?:ão|ões)|danos (?:morais|materiais)|custas|juros|saldo devedor)\b/
 
@@ -43,7 +43,7 @@ function numberWords(n: number): string {
 
 function wordingMismatch(tail: string, cents: number) {
   const rest = tail.slice(tail.search(/r\$/)).replace(/^r\$\s*[\d.]+(?:,\d{2})?/, "").trim()
-  const words = rest.match(/^\(([^)]{1,260})/)?.[1]
+  const words = rest.match(/^(?:[-–—]\s*)?\(([^)]{1,260})/)?.[1]
   if (!words || !/\b(?:real|reais|centavos?)\b/.test(words)) return false
   const normalized = words.replace(/ü/g,"u").replace(/\bhum\b/g, "um").replace(/\bcatorze\b/g, "quatorze")
     .replace(/\bum mil\b/g,"mil").replace(/\b(?:e|de)\b|,/g," ").replace(/\s+/g," ").trim()
@@ -89,14 +89,28 @@ function requestText(line: string) {
 const verb = /\b(?:requer(?:em)?|solicita[m]?|pede[m]?|pleiteia[m]?|postula[m]?)(?:-se)?\b/
 const relief = /\b(?:tutela|liminar(?:mente)?)\b/
 const explicit = /\b(?:com|c\/c) (?:pedido|requerimento) (?:de )?(?:concessão de )?(?:medida )?(?:tutela|liminar)\b/
+const prosecutorRequest = /^(?:(?:isso|isto)\s+posto,\s*)?requer\s+o\s+(?:mp|ministério\s+público(?:\s+(?:do|da|de)\s+[^,:;.!?]{1,100})?)\s*,?\s+com\s+(?:fundamento|fulcro)\s+/iu
+const petitionList = /\brequer-se\s+(?:respeitosamente\s+)?a\s+apreciação\s+dos\s+pedidos\s+a\s+seguir\s*$/iu
+const listedRelief = /:\s*[a-z]\)\s+a\s+concessão\s+d[ae]\s+(?:antecipaç[ãa]o\s+(?:dos\s+efeitos\s+)?da\s+)?tutela\b/iu
+const doctrineHeading = /^(?:(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*)?(?:da )?antecipação (?:dos efeitos )?da tutela[.:]?$/
+const sentenceEnd = /[!?;]|(?<!\b(?:arts?|n|n[º°]|inc|al|fls?|p|r))\.(?=\s|$)/iu
+
+function requestListEnd(text: string) {
+  const item = text.match(listedRelief)
+  if (!item || item.index === undefined) return 0
+  const introduction = text.slice(0, item.index)
+  if (amountCue.test(clean(introduction)) || /r\$/i.test(introduction)) return 0
+  if (sentenceEnd.test(introduction) || !(prosecutorRequest.test(introduction) || petitionList.test(introduction))) return 0
+  return introduction.length + item[0].length
+}
 
 function reliefKind(line: string) {
   const claim = line
     .replace(/^.*\b(?:mas|porém|contudo),? (?=(?:não )?(?:requer|pede|solicita)\b)/, "")
     .replace(/^(?:à luz|nos termos) do precedente(?: citado)?,\s+/, "")
     .replace(/^(?:com base|com fundamento|em conformidade) na jurisprudência(?: consolidada| dominante)?,\s+/, "")
-  if (/\b(?:alegou|afirmou|relatou|disse) que\b|\b(?:em|na) (?:ação diversa|outra ação)\b/.test(claim)) return "mention"
-  if (/precedente|jurisprudência|ementa|acórdão|outro processo/.test(claim)) return "precedent"
+  if (/\b(?:alegou|afirmou|relatou|informou|disse) que\b|\b(?:em|na) (?:ação diversa|outra ação)\b/.test(claim)) return "mention"
+  if (/\b(?:precedentes?|jurisprudência|ementas?|acórdãos?|outro processo)\b/.test(claim)) return "precedent"
   if (/\b(defiro|indefiro|concedo|nego)\b/.test(claim)) return "decision"
   if (/^(?:da )?tutela (?:provisória |de )*urgência \d+[.)] que .{0,80}\bimediatamente\b/.test(claim)
       && !/\b(?:não|sem efeito|revogue)\b/.test(claim)) return "request"
@@ -104,11 +118,12 @@ function reliefKind(line: string) {
   if (/^(?:\(?com pedido de|(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*do pedido de) antecipaç[ãa]o (?:dos efeitos )?da tutela\)?[.:]?$/.test(claim)) return "request"
   const start = claim.search(verb)
   const tail = start >= 0 ? claim.slice(start) : claim
+  const listEnd = requestListEnd(claim)
   const end = tail.search(relief)
-  if (end < 0 || end > 170) return "mention"
+  if (!listEnd && (end < 0 || end > 170)) return "mention"
   // Negation or opposition before relief matters. "Sem ouvir a ré" after it does not.
-  const prefix = claim.slice(0, Math.max(0,start) + end)
-  if (/\b(?:não|dispensa|desiste|afaste|afastamento|revogue|revogação|indeferimento|indefira|cassação|casse)\b|sem (?:pedido|requerer)/.test(prefix)) return "mention"
+  const prefix = claim.slice(0, listEnd ? listEnd - "tutela".length : Math.max(0, start) + end)
+  if (/\b(?:não|dispensa|desiste|afaste|afastamento|revogue|revogação|indeferimento|indefira|rejeição|rejeite|negue|cassação|casse)\b|sem (?:pedido|requerer)/.test(prefix)) return "mention"
   if (/^\d+[.)-] deferimento\b.{0,100}\bantecipaç[ãa]o dos efeitos da tutela\b/.test(claim)) return "request"
   if (start >= 0 || explicit.test(claim) || /^(?:\d+\s*[-–)]\s*)?a determinação liminar para que\b/.test(claim)) return "request"
   return "mention"
@@ -119,22 +134,40 @@ const numericField = /^valor da causa\s*:\s*(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})$/
 function pageBlocks(text: string) {
   const blocks: string[] = []
   // Keep the original text and never cross a page boundary.
-  for (const part of text.split(/(?<!\b[Aa][Rr][Tt]\.)(?<=[.!?;])\s+|\n+/)) {
+  const parts = text.split(/((?<!\b[Aa][Rr][Tt]\.)(?<=[.!?;])\s+|\n+)/)
+  let offset = 0
+  let joinListUntil = 0
+  for (let i = 0; i < parts.length; i += 2) {
+    const part = parts[i]
+    const partStart = offset
+    offset += part.length + (parts[i + 1]?.length ?? 0)
     if (!part.trim()) continue
     const prev = clean(blocks.at(-1) ?? "")
+    const current = clean(part)
     const tail = declaration(prev)
     const pendingValue = tail !== null && !numericField.test(prev) && !/r\$\s*\d/.test(tail)
     const wrappedWords = tail !== null && /r\$\s*[\d.,]+\s*\([^)]*$/.test(tail)
     const pendingRequest = (/^\d+[.)-] deferimento\b/.test(prev) || verb.test(prev) || /(?:com|c\/c) (pedido|requerimento)( de)?$/.test(prev)) && !relief.test(prev)
-    const splitVerb = /\bd[áa]\s*-$/.test(prev) && /^se (?:à|a) causa\b/.test(clean(part))
+    const splitVerb = /\bd[áa]\s*-$/.test(prev) && /^se (?:à|a) causa\b/.test(current)
     const continuation = /(?:\bvalor(?: da)?|à causa|dá-se à(?: presente)?|atribui-se à(?: presente)?)$/.test(prev)
     const heading = /^(?:da )?tutela (?:provisória |de )*urgência$/.test(prev) && /^\d+[.)]$/.test(part.trim())
     const numbered = /\btutela .*\d+[.)]$/.test(prev) && /^que /i.test(part.trim())
     const broken = /(?:\btu-|\blimi-|\breq\.|\bvalor correto)$/.test(prev)
-    if (prev.length < 265 && (heading || numbered || splitVerb || broken || pendingValue || wrappedWords || pendingRequest || continuation || (tail !== null && /^\s*\(/.test(part)))
-        && (numbered || !/[.!?;]$/.test(prev) || /\b(?:art|req)\.$/.test(prev)) && !amountCue.test(clean(part))) {
-      blocks[blocks.length - 1] += "\n" + part
-    } else blocks.push(part)
+    const judicialAbbreviation = pendingRequest && /\br\.$/.test(prev) && /^juízo\b/.test(current)
+    const anticipationContinuation = pendingRequest && /\b(?:a|da|concessão|deferimento|requer|pede|solicita)$/.test(prev) && /^(?:da )?antecipação\b/.test(current)
+    const ordinaryContinuation = prev.length < 265
+      && (heading || numbered || splitVerb || broken || pendingValue || wrappedWords || pendingRequest || continuation || (tail !== null && /^\s*(?:[-–—]\s*)?\(/.test(part)))
+      && (numbered || !/[.!?;]$/.test(prev) || /\b(?:art|req)\.$/.test(prev)) && !amountCue.test(current)
+      && (!doctrineHeading.test(current) || anticipationContinuation)
+    if (partStart < joinListUntil || judicialAbbreviation || ordinaryContinuation) {
+      blocks[blocks.length - 1] += parts[i - 1] + part
+    } else {
+      blocks.push(part)
+      const candidate = text.slice(partStart, partStart + 1800)
+      const trimmed = candidate.trimStart()
+      const listEnd = requestListEnd(trimmed)
+      joinListUntil = listEnd ? partStart + candidate.length - trimmed.length + listEnd : 0
+    }
   }
   return blocks
 }
@@ -196,7 +229,7 @@ export function extract(pages: string[]) {
           evidence.push({page,quote,kind:"mention"})
         }
       }
-      if (startsPage && /^\([^)]{1,260}\b(?:real|reais|centavos?)\b/.test(line) && /r\$\s*[\d.,]+$/.test(before)) {
+      if (startsPage && /^(?:[-–—]\s*)?\([^)]{1,260}\b(?:real|reais|centavos?)\b/.test(line) && /r\$\s*[\d.,]+$/.test(before)) {
         const prior = [...evidence].reverse().find(f=>f.page===page-1 && f.kind==="amount")
         if (prior && prior.cents !== undefined && clean(prior.quote).endsWith(before)
             && wordingMismatch(before+" "+line,prior.cents)) {
@@ -233,7 +266,9 @@ export function extract(pages: string[]) {
       }
       const tail = declaration(line)
       if (tail === null) continue
-      const splitDigits = /r\$\s*\d{1,3}\.$/.test(tail) && /^\d{3}(?:[.,]|$)/.test(next)
+      const continuation = next || clean(edges[index+1]?.[0] ?? "")
+      const splitDigits = /r\$\s*[\d.]*\d[.,]?$/.test(tail)
+        && /^(?:[.,]\s*\d|\d{3}(?:[.,]|\s|$))/.test(continuation)
       const cents = splitDigits ? null : claimAmount(tail)
       if (cents === null) evidence.push({page,quote,kind:"uncertain"})
       else if (wordingMismatch(tail,cents)) evidence.push({page,quote,kind:"uncertain",check:"wording"})

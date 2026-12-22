@@ -10,7 +10,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from .pdf_intake import PdfSubmission, save_pdf
+from .pdf_intake import CURRENT_READER, PdfSubmission, save_pdf
 
 READER = Path(__file__).resolve().parents[1] / "ui" / "batch.mjs"
 BATCH = 10
@@ -42,7 +42,7 @@ def extract_pdf(data, digest):
     if run.returncode:
         return result["error"]
     source = dict(sha256=digest, pages=result.pop("pages"))
-    return PdfSubmission.model_validate(dict(result, source=source, reader="pdf:v5",
+    return PdfSubmission.model_validate(dict(result, source=source, reader=CURRENT_READER,
                                               review=None, history=[]))
 
 
@@ -58,7 +58,7 @@ def ingest_file(db, directory, name, stamp):
         if len(data) != info.st_size or fingerprint(os.fstat(fd)) != stamp:
             return "pending"
     digest = hashlib.sha256(data).hexdigest()
-    key = "pdf:v5:" + digest
+    key = CURRENT_READER + ":" + digest
 
     def known():
         table = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'")

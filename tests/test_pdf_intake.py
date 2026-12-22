@@ -132,10 +132,12 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         await self.send(self.approved, 201)
         previous = dict(self.data, reader="pdf:v4")
         await self.send(previous, 201)
-        current = dict(self.data, reader="pdf:v5")
+        v5 = dict(self.data, reader="pdf:v5")
+        await self.send(v5, 201)
+        current = dict(self.data, reader="pdf:v6")
         await self.send(current, 201)
         await self.send(current, 200)
-        for reader, expected in (("pdf:v3", self.approved), ("pdf:v4", previous), ("pdf:v5", current)):
+        for reader, expected in (("pdf:v3", self.approved), ("pdf:v4", previous), ("pdf:v5", v5), ("pdf:v6", current)):
             result = await self.client.get("/pdf-queue", headers={"X-LegalFlow":"pdf:v3"},
                                            params={"sha256":"a"*64,"reader":reader})
             self.assertEqual(result.json(), expected)
@@ -146,6 +148,6 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
     async def test_queue_proxy_accepts_same_versions_as_intake(self):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
-                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "unknown"):
+                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})
                     self.assertEqual(response.status_code, 422 if version == "unknown" else 403)

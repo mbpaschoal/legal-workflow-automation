@@ -10,7 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .queue_index import build_index, index_case
 from .intake_types import Amount, Fact, SAFE_INTEGER
 
-ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5"]
+ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6"]
+CURRENT_READER: ReaderVersion = "pdf:v6"
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
 Page = Annotated[int, Field(ge=1, le=50)]
 

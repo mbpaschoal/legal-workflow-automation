@@ -1,5 +1,23 @@
 # Petições inéditas · Unseen petitions
 
+## Regressão da v6 · 22/12/2026
+
+O teste reutilizou quatro conjuntos conhecidos, com 65 arquivos distintos e 1.798 páginas. Em cada grupo mantivemos o gabarito de referência vigente antes da v6, incluindo a correção documentada para o grupo de oito. Os dados reais e os gabaritos individuais permanecem privados.
+
+| Conjunto / Set | Prioridade / Priority | Valor ou abstenção / Amount or expected blank | Ambos / Both |
+|---|---:|---:|---:|
+| Inicial | 32/32 | 32/32 | 32/32 |
+| Segunda amostra | 14/14 | 13/14 | 13/14 |
+| Oito adicionais | 8/8 | 8/8 | 8/8 |
+| Últimos três portais | 11/11 | 11/11 | 11/11 |
+| Total | 65/65 | 64/65 | 64/65 |
+
+A v6 recuperou os dois pedidos urgentes e o valor omitido no grupo de onze. O leitor reconhece a abreviação antes de Juízo, pedidos em alíneas após referências legais e dois-pontos após o símbolo monetário. Nos 65 arquivos, detectou 55 pedidos, preservou dez negativos, preencheu 60 dos 61 valores numéricos nas páginas esperadas e manteve quatro abstenções previstas. Uma capa sem camada de texto continuou bloqueando o preenchimento. A leitura direta e a fila local isolada concordaram em prioridade, valor, alerta e páginas das evidências. Não usamos o n8n com documentos reais.
+
+Estas peças orientaram mudanças no leitor. O resultado não estima a precisão em documentos inéditos. Uma pontuação correta nos dois campos também não prova que todos os trechos foram classificados corretamente. O histórico fica separado por versão do leitor e arquivo.
+
+**English** · This regression run covered 65 known filings and 1,798 pages. All priorities matched, including ten negatives. The reader recovered 60 of 61 expected numeric amounts on the reference pages and correctly left four fields blank. One unreadable cover still blocked a required amount. The release has yet to be evaluated on unseen filings. Earlier results below refer to their respective frozen versions.
+
 ## Validação da v5 publicada · 22/12/2026
 
 [Versão congelada 1452597](https://github.com/mbpaschoal/legal-workflow-automation/tree/1452597) · 11 peças públicas em português, 267 páginas. Os arquivos foram selecionados nos portais do MPDFT, MPGO e MPPI. O portal que publica uma peça pode ser diferente do órgão que a redigiu. Não verificamos protocolo judicial. O conjunto inclui uma peça com campos do paciente em branco. Não há PDFs reais neste repositório.

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Send } from "lucide-react"
 import type { Analysis } from "./PdfTools"
-import type { Entry, Review } from "./history"
+import { readerVersion, type Entry, type Review } from "./history"
 
 type Props = {
   pdf: Analysis
@@ -28,7 +28,7 @@ export function Delivery({ pdf, history, review, t, disabled }: Props) {
       const response = await fetch("./api/send-pdf", {
         method: "POST",
         headers: {"Content-Type":"application/json", "X-LegalFlow":"pdf:v3"},
-        body: JSON.stringify({ reader:"pdf:v5", source:{sha256:source.sha256, pages:source.pages},
+        body: JSON.stringify({ reader:readerVersion, source:{sha256:source.sha256, pages:source.pages},
           evidence, unreadable, conflict, confidence, needsReview, priority, reason, cents, review, history })
       })
       if (response.ok) set((await response.json()).status)

@@ -21,7 +21,7 @@ Imagine a bank’s legal department or its outside counsel receives a petition. 
 
 The public demo supports reading and review in the browser. The persistent queue requires the [local setup](automation/README.md). The reader uses Portuguese phrase matching and can miss requests. Image-only pages require human review.
 
-**Review every original.** On [11 previously unseen public pleadings](evaluation/HOLDOUT.md), the released v5 reader detected 7 of 9 urgent requests and recovered 9 of 10 stated amounts. Both missed urgent requests received review flags but remained in the ordinary queue. See the [synthetic stress test](evaluation/stress/README.md).
+**Review every original.** The v6 reader matched both fields on 64 of 65 [known public filings](evaluation/HOLDOUT.md), including two urgent requests missed by v5. This is a regression check. Review the [synthetic stress test](evaluation/stress/README.md) for remaining limitations.
 
 ![Petition review workspace](docs/desktop.png)
 

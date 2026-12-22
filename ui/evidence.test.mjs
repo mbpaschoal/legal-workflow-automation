@@ -223,3 +223,146 @@ test("hyphenated declarations keep the line break in their evidence", () => {
   assert.equal(extract(["Dá-\nse à causa o valor R$32.000,00 (três mil reais)."]).cents,null)
   assert.equal(extract(["Dá-se à causa o valor fiscal de R$.2.000.000,00 (dois mil reais)."]).cents,null)
 })
+
+test("a judicial abbreviation preserves the full operative request on its page", () => {
+  const request = "Requer que esse r. Juízo determine, em liminar, a entrega do equipamento."
+  const result = extract(["A parte descreve a entrega do equipamento.", request])
+  assert.equal(result.priority, 1)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [
+    { page: 2, quote: request, kind: "request" }
+  ])
+})
+
+test("a lettered request for anticipation is recognized after a long legal introduction", () => {
+  const introduction = "Diante dos elementos apresentados, com fundamento nos arts. 294, 297 e 300, " +
+    "e consideradas as circunstâncias descritas nas páginas anteriores, de acordo com a documentação " +
+    "indicada na exposição dos fatos e as informações complementares apresentadas no início da petição, " +
+    "requer-se respeitosamente a apreciação dos pedidos a seguir:"
+  const request = "a) a concessão da antecipação da tutela para entrega do equipamento."
+  const result = extract([introduction + "\n" + request])
+  assert.equal(result.priority, 1)
+  assert.ok(result.evidence.some(fact => fact.kind === "request" && fact.page === 1 && fact.quote.includes(request)))
+})
+
+test("quoted and negated judicial formulas do not create an urgent request", () => {
+  for (const text of [
+    "Precedente citado: Requer que esse r. Juízo determine, em liminar, a entrega do equipamento.",
+    "Não requer que esse r. Juízo determine, em liminar, a entrega do equipamento.",
+    "a) não requer a concessão da antecipação da tutela para entrega do equipamento."
+  ]) {
+    const result = extract([text])
+    assert.equal(result.priority, 2, text)
+    assert.equal(result.evidence.some(fact => fact.kind === "request"), false, text)
+  }
+})
+
+test("currency punctuation recognizes the declared amount and preserves the quotation", () => {
+  const amount = "Valor da causa: R$: 1.000,00 (um mil reais)."
+  const result = extract(["Pede tutela.", amount])
+  assert.equal(result.cents, 100000)
+  assert.equal(result.needsReview, false)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "amount"), [
+    { page: 2, quote: amount, kind: "amount", cents: 100000 }
+  ])
+})
+
+test("currency punctuation cannot hide a conflict between two declarations", () => {
+  const result = extract([
+    "Pede tutela.",
+    "Dá-se à causa o valor de R$ 2.000,00.",
+    "Valor da causa: R$: 1.000,00 (um mil reais)."
+  ])
+  assert.equal(result.conflict, true)
+  assert.equal(result.cents, null)
+  assert.equal(result.needsReview, true)
+})
+
+test("currency punctuation still rejects corrupted digits and inconsistent wording", () => {
+  const corrupt = extract(["Pede tutela.", "Valor da causa: R$: 1.0O0,00 (um mil reais)."])
+  assert.equal(corrupt.cents, null)
+  assert.equal(corrupt.needsReview, true)
+  assert.equal(corrupt.evidence.at(-1).kind, "uncertain")
+
+  const mismatch = extract(["Pede tutela.", "Valor da causa: R$: 1.000,00 (dois mil reais)."])
+  assert.equal(mismatch.cents, null)
+  assert.equal(mismatch.needsReview, true)
+  assert.equal(mismatch.evidence.at(-1).check, "wording")
+})
+
+const anticipationList = "Requer-se a apreciação dos pedidos a seguir:\na) A concessão da antecipação da tutela."
+
+test("a preceding sentence does not negate the separate operative request", () => {
+  const result = extract(["Não há prova. " + anticipationList])
+  assert.equal(result.priority, 1)
+  assert.deepEqual(result.evidence, [{ page: 1, quote: anticipationList, kind: "request" }])
+})
+
+test("a request list preserves the individual evidence for competing declarations", () => {
+  const first = "Valor da causa: R$ 100,00."
+  const second = "Valor da causa: R$ 200,00."
+  const result = extract([[first, second, anticipationList].join(" ")])
+  assert.equal(result.priority, 1)
+  assert.equal(result.conflict, true)
+  assert.equal(result.cents, null)
+  assert.equal(result.needsReview, true)
+  assert.deepEqual(result.evidence, [
+    { page: 1, quote: first, kind: "amount", cents: 10000 },
+    { page: 1, quote: second, kind: "amount", cents: 20000 },
+    { page: 1, quote: anticipationList, kind: "request" }
+  ])
+})
+
+test("a request for service does not turn the defense's next sentence into urgent relief", () => {
+  const defense = "A defesa contesta os seguintes pontos: a) a concessão da tutela."
+  const result = extract(["Requer o MP, com fundamento na lei, a intimação. " + defense])
+  assert.equal(result.priority, 2)
+  assert.deepEqual(result.evidence, [{ page: 1, quote: defense, kind: "mention" }])
+})
+
+test("urgent anticipation can wrap across lines within the same page", () => {
+  const request = "Requer a\nantecipação da tutela."
+  const result = extract([request])
+  assert.equal(result.priority, 1)
+  assert.deepEqual(result.evidence, [{ page: 1, quote: request, kind: "request" }])
+})
+
+test("asking the court to reject an injunction does not seek urgent relief", () => {
+  const opposition = "Requer que esse r. Juízo rejeite a liminar."
+  const result = extract([opposition])
+  assert.equal(result.priority, 2)
+  assert.deepEqual(result.evidence, [{ page: 1, quote: opposition, kind: "mention" }])
+})
+
+test("a line break within the digits requires a manual amount check", () => {
+  const result = extract(["Pede tutela. Valor da causa: R$: 1\n000,00 (mil reais)."])
+  assert.equal(result.priority, 1)
+  assert.equal(result.cents, null)
+  assert.equal(result.needsReview, true)
+})
+
+test("a dash before divergent wording still requires a manual amount check", () => {
+  const result = extract(["Pede tutela. Valor da causa: R$: 1.000,00 - (dois mil reais)"])
+  assert.equal(result.priority, 1)
+  assert.equal(result.cents, null)
+  assert.equal(result.needsReview, true)
+})
+
+test("a list never consumes separate declarations or a completed request", () => {
+  const first = "Valor da causa: R$ 100,00"
+  const second = "Valor da causa: R$ 200,00"
+  const result = extract([[first, second, anticipationList].join("\n")])
+  assert.equal(result.conflict, true)
+  assert.deepEqual(result.evidence.map(f=>f.quote),[first,second,anticipationList])
+  assert.equal(extract(["Requer o MP, com fundamento na lei, a intimação; A defesa contesta os seguintes pontos: a) a concessão da tutela."]).priority,2)
+  assert.equal(extract(["Requer a concessão\nda antecipação da tutela."]).priority,1)
+})
+
+test("a dash or decimal fragment after a line break cannot conceal uncertainty", () => {
+  for (const tail of ["1.000,00\n- (dois mil reais).", "1.000\n,50 (mil reais e cinquenta centavos)"]) {
+    const r=extract(["Pede tutela. Valor da causa: R$: "+tail])
+    assert.equal(r.cents,null)
+    assert.equal(r.needsReview,true)
+  }
+  assert.equal(extract(["Valor da causa: R$: 1.000,00", "– (dois mil reais)."]).cents,null)
+  assert.equal(extract(["Valor da causa: R$: 1.000,00\n– (mil reais)."]).cents,100000)
+})

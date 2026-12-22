@@ -10,7 +10,7 @@ import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
 type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
 type Data = { n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
-import { reconcile, append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
+import { readerVersion, reconcile, append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
 function App({ data }: { data: Data }) {
   const [english, setEnglish] = useState(false)
@@ -103,7 +103,7 @@ function App({ data }: { data: Data }) {
 
   function resume(file: File, result: Analysis, saved: Saved) {
     if (log.error || result.source.sha256 !== saved.source.sha256) return false
-    if (saved.reader !== "pdf:v5") {
+    if (saved.reader !== readerVersion) {
       openPdf(file, result)
       return true
     }
@@ -112,7 +112,7 @@ function App({ data }: { data: Data }) {
         result.source.pages !== saved.source.pages || result.cents !== saved.cents ||
         result.unreadable.join() !== saved.unreadable.join()) return false
     try {
-      const entries = reconcile(log.entries, "pdf:v5:" + result.source.sha256, saved.history)
+      const entries = reconcile(log.entries, readerVersion + ":" + result.source.sha256, saved.history)
       const next = persist(log, entries)
       setLog(next)
       if (next.error) return false
@@ -122,7 +122,7 @@ function App({ data }: { data: Data }) {
   }
 
   function exportResults() {
-    const rows = cases.map(c => ({ ...c, ...(c.source ? {reader:"pdf:v5"} : {}), review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
+    const rows = cases.map(c => ({ ...c, ...(c.source ? {reader:readerVersion} : {}), review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
     const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], {type:"application/json"}))
     const link = document.createElement("a")
     link.href = url
@@ -226,7 +226,7 @@ function App({ data }: { data: Data }) {
           return <section className="record" key={key}>
             <div>
               <h2>{label}</h2>
-              {key.startsWith("pdf:") && !key.startsWith("pdf:v5:") &&
+              {key.startsWith("pdf:") && !key.startsWith(readerVersion + ":") &&
                 <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
               <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
