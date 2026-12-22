@@ -32,7 +32,7 @@ The independent synthetic set had 24 documents and 27 simulated OCR pairs. All 2
 
 ## Reproduction
 
-Use Node 24 with Chrome, WebKit and Playwright. From the repository root run the following against a running local build. The optional strict mode exits with status 1 on the two documented differences. The reference hash is checked before scoring.
+Use Node 24 with Chrome, WebKit and Playwright. From the repository root run the following against a running local build. At commit cf1177a strict mode exits with status 1 on the two documented differences. [v8.1](../v81/README.md) corrects both on this known set. The reference hash is checked before scoring.
 
 ```sh
 node --test ui/*.test.mjs

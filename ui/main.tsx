@@ -53,7 +53,8 @@ function App({ data }: { data: Data }) {
     : c.priority ? t("Valores divergentes","Conflicting amounts") : t("Citação de precedente","Cited precedent"))
   const status = (r: Review) => r.action === "approved" ? t("Aprovado","Approved") : t("Encaminhado","Referred")
   const hasRequest = current.evidence.some(f => f.kind === "request")
-  const narrated = pdf?.profile.type==="decision" && hasRequest
+  const narrated = pdf?.profile.type==="decision" && (hasRequest ||
+    current.evidence.some(f => f.kind === "mention" && f.speaker && f.speaker !== "court"))
   const kinds: Record<string, string> = {
     amount: t("Valor da causa","Claim amount"), request: t("Pedido","Request"),
     decision: t("Decisão","Ruling"), precedent: t("Precedente","Precedent"),

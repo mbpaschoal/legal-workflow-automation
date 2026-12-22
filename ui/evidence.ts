@@ -1,3 +1,5 @@
+import { documentProfile } from "./documentProfile.ts"
+
 export type Fact = { page: number; quote: string; kind: string; speaker?: Speaker; stance?: Stance; cents?: number; check?: "wording" }
 
 const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").replace(/r\$ *:/g, "r$").trim()
@@ -281,6 +283,7 @@ export function documentReader() {
   const formValues = new Map<Fact, number>()
   let processed = 0
   let priorPage = ""
+  let judicial = false
   let defense = false
   let response = false
 
@@ -296,6 +299,7 @@ export function documentReader() {
   function consume(block: string[], lookahead?: string) {
     if (!block.length) return
     if (!processed) {
+      judicial = documentProfile(block[0], []).type === "decision"
       defense = defenseHeader.test(block.slice(0,3).map(p=>p.slice(0,5000)).join("\n").toLowerCase())
       const opening = clean(block.slice(0,2).map(p=>p.slice(0,3000)).join(" ")).slice(0,3000)
       response = /\brequerente\s*:/.test(opening) && /\b(?:manifestação|parecer)\b/.test(opening)
@@ -345,7 +349,11 @@ export function documentReader() {
               && !/\b(?:não|contra|sem|indeferimento|revogação|nega|impugna|indeferiu|negou|rejeitou|mantém|indeferido|negado)\b/.test(body)) kind="request"
           const switchesToDefense = authorSubject.test(body) && defenseSubject.test(next) && /^(?:mas|porém|contudo|enquanto) /.test(next)
           const attribution = attribute(context,kind,defense || switchesToDefense,next)
-          if (response && !attribution.speaker && kind==="request" && /medida cautelar/.test(body))
+          // A party's request in a ruling is reported, even in the present tense.
+          if (judicial && attribution.kind === "request")
+            evidence.push({page, quote, kind:"mention", speaker:attribution.speaker ?? "unknown",
+              stance:attribution.speaker ? "reported" : "unclear"})
+          else if (response && !attribution.speaker && kind==="request" && /medida cautelar/.test(body))
             evidence.push({page,quote,kind:"mention",speaker:"unknown",stance:"unclear"})
           else evidence.push({page,quote,...attribution})
         }

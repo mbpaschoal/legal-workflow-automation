@@ -63,7 +63,7 @@ def queue_page(db: sqlite3.Connection, model, *, state, q, page, size):
         where = "1"
         params = ()
         if term:
-            where = "(instr(substr(key,8), ?) = 1 OR instr(words, ?) > 0)"
+            where = "(instr(substr(key,-64), ?) = 1 OR instr(words, ?) > 0)"
             params = (term, term)
         for rank, priority, n in db.execute(
                 f"SELECT rank,priority,count(*) FROM queue_v1 WHERE {where} GROUP BY rank,priority", params):

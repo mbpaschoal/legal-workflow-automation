@@ -99,3 +99,12 @@ Ferramentas locais sem alterações ou redistribuição · Unmodified local tool
 - Formatos e validação · Formats and validation. [Unicode Consortium CLDR 49](https://www.unicode.org/cldr/charts/49/summary/pt.html), [Babel Team 2.17.0, BSD-3-Clause](https://github.com/python-babel/babel/tree/v2.17.0), [Great Expectations 1.23.1, Apache-2.0](https://github.com/fivetran/great_expectations/releases/tag/1.23.1), [Ribeiro et al., CheckList, 2020](https://aclanthology.org/2020.acl-main.442/).
 - Títulos e vozes · Headings and attribution. [Explosion spaCy 3.8.18, MIT](https://github.com/explosion/spaCy/blob/release-v3.8.18/spacy/pipeline/entityruler.py), [Kalamkar et al., 2022](https://aclanthology.org/2022.lrec-1.470/), [Pareti, 2016](https://aclanthology.org/L16-1619/).
 - Interação e medição · Interaction and measurement. [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog), [scikit-learn 1.7.2, BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/tree/1.7.2), [W3C PROV-DM](https://www.w3.org/TR/prov-dm/), [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+
+## v8.1 · Conceptual references / Referências conceituais
+
+- [BookNLP 1.0.7](https://github.com/booknlp/booknlp), David Bamman and contributors, MIT. Speaker attribution informed the paired tests.
+- [negspaCy 1.1.0](https://github.com/jenojp/negspacy/tree/v1.1.0), Jeno Pizarro and contributors, MIT. Local negation scope.
+- [ConText](https://pmc.ncbi.nlm.nih.gov/articles/PMC2757457/), Harkema et al., 2009. Clinical context and false triggers. Its clinical results do not validate legal extraction.
+- [Código de Processo Civil, art. 489](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm), Brasil, Lei 13.105/2015. Distinction between a summary of a request and a ruling.
+
+References only. No code, weights, corpus, text or assets imported or modified. Implementação e casos sintéticos próprios, sem incorporação de material dessas fontes.

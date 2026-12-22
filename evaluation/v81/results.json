@@ -1,0 +1,797 @@
+{
+  "version": "7.0",
+  "sample": "new-synthetic",
+  "goldSha256": "6e77b9c5deed0b35bb306082341d7439bf00fb9e2921c0b62c0a18a2de38edde",
+  "node": "v24.24.0",
+  "extraction": {
+    "overall": {
+      "documents": 24,
+      "amounts": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18,
+        "precision": 1,
+        "recall": 1
+      },
+      "urgent": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 19,
+        "precision": 1,
+        "recall": 1
+      },
+      "abstention": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "byReason": {
+          "missing": {
+            "expected": 13,
+            "observed": 13
+          },
+          "ambiguous": {
+            "expected": 2,
+            "observed": 2
+          },
+          "conflict": {
+            "expected": 1,
+            "observed": 1
+          },
+          "unreadable": {
+            "expected": 2,
+            "observed": 2
+          }
+        }
+      }
+    },
+    "byStratum": {
+      "clean": {
+        "documents": 4,
+        "amounts": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "urgent": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "abstention": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1,
+          "recall": 1,
+          "byReason": {
+            "missing": {
+              "expected": 1,
+              "observed": 1
+            },
+            "ambiguous": {
+              "expected": 0,
+              "observed": 0
+            },
+            "conflict": {
+              "expected": 0,
+              "observed": 0
+            },
+            "unreadable": {
+              "expected": 0,
+              "observed": 0
+            }
+          }
+        }
+      },
+      "negative": {
+        "documents": 7,
+        "amounts": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": 1,
+          "recall": 1
+        },
+        "urgent": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 7,
+          "precision": null,
+          "recall": null
+        },
+        "abstention": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1,
+          "precision": 1,
+          "recall": 1,
+          "byReason": {
+            "missing": {
+              "expected": 5,
+              "observed": 5
+            },
+            "ambiguous": {
+              "expected": 0,
+              "observed": 0
+            },
+            "conflict": {
+              "expected": 0,
+              "observed": 0
+            },
+            "unreadable": {
+              "expected": 1,
+              "observed": 1
+            }
+          }
+        }
+      },
+      "adverse": {
+        "documents": 6,
+        "amounts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null
+        },
+        "urgent": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1,
+          "recall": 1
+        },
+        "abstention": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1,
+          "recall": 1,
+          "byReason": {
+            "missing": {
+              "expected": 2,
+              "observed": 2
+            },
+            "ambiguous": {
+              "expected": 2,
+              "observed": 2
+            },
+            "conflict": {
+              "expected": 1,
+              "observed": 1
+            },
+            "unreadable": {
+              "expected": 1,
+              "observed": 1
+            }
+          }
+        }
+      },
+      "comparable": {
+        "documents": 7,
+        "amounts": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1,
+          "recall": 1
+        },
+        "urgent": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": 1,
+          "recall": 1
+        },
+        "abstention": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 1,
+          "recall": 1,
+          "byReason": {
+            "missing": {
+              "expected": 5,
+              "observed": 5
+            },
+            "ambiguous": {
+              "expected": 0,
+              "observed": 0
+            },
+            "conflict": {
+              "expected": 0,
+              "observed": 0
+            },
+            "unreadable": {
+              "expected": 0,
+              "observed": 0
+            }
+          }
+        }
+      }
+    },
+    "mismatches": []
+  },
+  "profile": {
+    "overall": {
+      "correct": 24,
+      "total": 24,
+      "perClass": {
+        "initial": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "tn": 13,
+          "precision": 1,
+          "recall": 1
+        },
+        "defense": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "precision": 1,
+          "recall": 1
+        },
+        "decision": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "precision": 1,
+          "recall": 1
+        },
+        "unknown": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 19,
+          "precision": 1,
+          "recall": 1
+        }
+      },
+      "confusion": {
+        "initial": {
+          "initial": 11,
+          "defense": 0,
+          "decision": 0,
+          "unknown": 0
+        },
+        "defense": {
+          "initial": 0,
+          "defense": 4,
+          "decision": 0,
+          "unknown": 0
+        },
+        "decision": {
+          "initial": 0,
+          "defense": 0,
+          "decision": 4,
+          "unknown": 0
+        },
+        "unknown": {
+          "initial": 0,
+          "defense": 0,
+          "decision": 0,
+          "unknown": 5
+        }
+      }
+    },
+    "byStratum": {
+      "clean": {
+        "correct": 4,
+        "total": 4,
+        "perClass": {
+          "initial": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "precision": 1,
+            "recall": 1
+          },
+          "defense": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1,
+            "recall": 1
+          },
+          "decision": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1,
+            "recall": 1
+          },
+          "unknown": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "confusion": {
+          "initial": {
+            "initial": 2,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "defense": {
+            "initial": 0,
+            "defense": 1,
+            "decision": 0,
+            "unknown": 0
+          },
+          "decision": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 1,
+            "unknown": 0
+          },
+          "unknown": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "negative": {
+        "correct": 7,
+        "total": 7,
+        "perClass": {
+          "initial": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "defense": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1,
+            "recall": 1
+          },
+          "decision": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "unknown": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          }
+        },
+        "confusion": {
+          "initial": {
+            "initial": 2,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "defense": {
+            "initial": 0,
+            "defense": 1,
+            "decision": 0,
+            "unknown": 0
+          },
+          "decision": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 2,
+            "unknown": 0
+          },
+          "unknown": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 2
+          }
+        }
+      },
+      "adverse": {
+        "correct": 6,
+        "total": 6,
+        "perClass": {
+          "initial": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1,
+            "precision": 1,
+            "recall": 1
+          },
+          "defense": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": null,
+            "recall": null
+          },
+          "decision": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": null,
+            "recall": null
+          },
+          "unknown": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          }
+        },
+        "confusion": {
+          "initial": {
+            "initial": 5,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "defense": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "decision": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 1
+          }
+        }
+      },
+      "comparable": {
+        "correct": 7,
+        "total": 7,
+        "perClass": {
+          "initial": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "defense": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "decision": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1,
+            "recall": 1
+          },
+          "unknown": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          }
+        },
+        "confusion": {
+          "initial": {
+            "initial": 2,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 0
+          },
+          "defense": {
+            "initial": 0,
+            "defense": 2,
+            "decision": 0,
+            "unknown": 0
+          },
+          "decision": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 1,
+            "unknown": 0
+          },
+          "unknown": {
+            "initial": 0,
+            "defense": 0,
+            "decision": 0,
+            "unknown": 2
+          }
+        }
+      }
+    },
+    "mismatches": []
+  },
+  "ocr": {
+    "unit": "presença de alerta por tipo e por par de leituras",
+    "overall": {
+      "cases": 27,
+      "correct": 27,
+      "perKind": {
+        "date": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23,
+          "precision": 1,
+          "recall": 1
+        },
+        "amount": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "precision": 1,
+          "recall": 1
+        },
+        "dateMismatch": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 25,
+          "precision": 1,
+          "recall": 1
+        },
+        "amountMismatch": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 25,
+          "precision": 1,
+          "recall": 1
+        },
+        "polarity": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    "byStratum": {
+      "clean": {
+        "cases": 5,
+        "correct": 5,
+        "perKind": {
+          "date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "amount": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "dateMismatch": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "amountMismatch": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "polarity": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "negative": {
+        "cases": 5,
+        "correct": 5,
+        "perKind": {
+          "date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "amount": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "dateMismatch": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "amountMismatch": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          },
+          "polarity": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "adverse": {
+        "cases": 11,
+        "correct": 11,
+        "perKind": {
+          "date": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1,
+            "recall": 1
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8,
+            "precision": 1,
+            "recall": 1
+          },
+          "dateMismatch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1,
+            "recall": 1
+          },
+          "amountMismatch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1,
+            "recall": 1
+          },
+          "polarity": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 9,
+            "precision": 1,
+            "recall": 1
+          }
+        }
+      },
+      "comparable": {
+        "cases": 6,
+        "correct": 6,
+        "perKind": {
+          "date": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": null,
+            "recall": null
+          },
+          "amount": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": null,
+            "recall": null
+          },
+          "dateMismatch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "amountMismatch": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          },
+          "polarity": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1
+          }
+        }
+      }
+    },
+    "mismatches": []
+  }
+}

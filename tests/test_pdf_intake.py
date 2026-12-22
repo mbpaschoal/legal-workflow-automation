@@ -134,8 +134,10 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2"):
             await self.send(with_pages(version, 50), 201)
             await self.send(with_pages(version, 51), 422)
-        current = with_pages("pdf:v6.3", 250)
-        await self.send(with_pages("pdf:v6.3", 251), 422)
+        current = with_pages("pdf:v8.1", 250)
+        await self.send(current, 201)
+        for version in ("pdf:v6.3", "pdf:v8.1"):
+            await self.send(with_pages(version, 251), 422)
         for change in (dict(unreadable=[251]), dict(unreadable=[50, 50]),
                        dict(evidence=[dict(self.fact, page=251)]),
                        dict(evidence=[dict(self.fact, page=250)], unreadable=[250])):
@@ -249,6 +251,51 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
     async def test_queue_proxy_accepts_same_versions_as_intake(self):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
-                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3", "unknown"):
+                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1",
+                                "pdf:v6.2", "pdf:v6.3", "pdf:v8.1", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})
                     self.assertEqual(response.status_code, 422 if version == "unknown" else 403)
+
+    async def test_v81_reopens_v63_storage_without_reusing_its_approval(self):
+        sha256 = "abcd" * 16
+        old_key = "pdf:v6.3:" + sha256
+        current_key = "pdf:v8.1:" + sha256
+        source = dict(pages=250, sha256=sha256)
+        amount = dict(page=250, kind="amount", quote="Valor da causa R$ 10,00.", cents=1000)
+        reference = dict(page=249, quote="A sentença relata que o autor pede tutela.")
+        event = dict(self.event, key=old_key, original=1000, cents=1100)
+        approved = dict(action="approved", cents=1100)
+        legacy = dict(self.data, reader="pdf:v6.3", source=source, cents=1000, priority=1,
+                      reason="Conferência de PDF / Pedido de tutela", confidence="direct",
+                      needsReview=False, review=approved, history=[event],
+                      evidence=[dict(reference, kind="request", speaker="author", stance="own"), amount])
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("CREATE TABLE pdf_cases (key TEXT PRIMARY KEY, snapshot TEXT NOT NULL)")
+            db.execute("INSERT INTO pdf_cases VALUES (?, ?)", (old_key, json.dumps(legacy)))
+
+        async def queue(**params):
+            response = await self.client.get("/pdf-queue", params=params,
+                                             headers={"X-LegalFlow": "pdf:v3"})
+            self.assertEqual(response.status_code, 200, response.text)
+            return response.json()
+
+        self.assertEqual(await queue(sha256=sha256), legacy)
+        current = dict(self.data, reader="pdf:v8.1", source=source, cents=1000, reason="Conferência de PDF",
+                       evidence=[dict(reference, kind="mention", speaker="court", stance="reported"), amount])
+        await self.send(dict(current, review=approved, history=[event]), 422)
+        receipt = await self.send(current, 201)
+        self.assertEqual((receipt["key"], receipt["status"], receipt["historyCount"]),
+                         (current_key, "created", 0))
+        self.assertEqual((await self.send(current, 200))["status"], "replayed")
+        self.assertEqual((await self.send(legacy, 200))["status"], "replayed")
+        self.assertEqual(await queue(sha256=sha256, reader="pdf:v6.3"), legacy)
+        self.assertEqual(await queue(sha256=sha256, reader="pdf:v8.1"), current)
+        self.assertEqual(await queue(sha256=sha256), current)
+
+        filtered = await queue(q=sha256[:7].upper())
+        self.assertEqual([(row["reader"], row["state"]) for row in filtered["cases"]],
+                         [("pdf:v8.1", "pending"), ("pdf:v6.3", "approved")])
+        self.assertEqual((await queue(q="bcda"))["total"], 0)
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute("SELECT key, snapshot FROM pdf_cases").fetchall()
+        self.assertEqual({key: json.loads(raw) for key, raw in rows}, {old_key: legacy, current_key: current})

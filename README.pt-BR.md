@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v8.0](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v8/README.md).
+**[Experimentar o LegalFlow AI v8.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v81/README.md).
 
 [Comparação de leituras](evaluation/ocr67/README.md) · Baixe o [PDF fictício inclinado](evaluation/ocr67/inclinada.pdf), importe no aplicativo e selecione **Conferir com OCR → Ler imagem com OCR**. Mesmo quando as leituras coincidem, confira o original.
 

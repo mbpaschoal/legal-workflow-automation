@@ -7,7 +7,7 @@ export type Entry = {
   cents: number | null
 }
 
-export const readerVersion = "pdf:v6.3"
+export const readerVersion = "pdf:v8.1"
 export const storageKey = "legalflow:reviews:v1"
 
 // Bump the sample version when replacing fixtures or changing extraction semantics.
@@ -41,7 +41,7 @@ export function parseLog(raw: string | null): Entry[] {
   if (!Array.isArray(rows)) throw Error("Invalid history")
   const state = new Map<string, Entry>()
   return rows.map(({key, at, action, original, cents}) => {
-    if (typeof key !== "string" || !/^(sample:1:[1-9]\d*|pdf:(?:(?:v[23456]|v6\.[123]):)?[a-f0-9]{64})$/.test(key)
+    if (typeof key !== "string" || !/^(sample:1:[1-9]\d*|pdf:(?:(?:v[23456]|v6\.[123]|v8\.1):)?[a-f0-9]{64})$/.test(key)
       || typeof at !== "string" || new Date(at).toISOString() !== at
       || !["approved","forwarded","undone"].includes(action)
       || !validMoney(original) || !validMoney(cents)) throw Error("Invalid entry")

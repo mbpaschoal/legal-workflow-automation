@@ -7,7 +7,7 @@ type Warning = {
 }
 
 type Field = {kind: FieldKind; raw: string; canonical: string | null}
-type Context = {line: number; raw: string; fields: Field[]; negations: number}
+type Context = {line: number; raw: string; fields: Field[]; negations: number; legal: boolean}
 
 const MAX_READING = 64_000
 const MAX_WARNINGS = 100
@@ -17,6 +17,14 @@ const MAX_RAW = 96
 const candidates = /(?<![\p{L}\p{N}])R[\t\p{Zs}]*\$(?:[\t\p{Zs}]*:)?[\t\p{Zs}]*(?<amount>[+-]?(?:[0-9o]{7}-[0-9o]{2}\.[0-9o]{4}\.[0-9o]\.[0-9o]{2}\.[0-9o]{4}|[0-9o.,]+))(?![\p{L}\p{N}])|(?<date>(?<![\p{L}\p{N}/])[0-9o]+\/[0-9o]+\/[0-9o]+)(?![\p{L}\p{N}/])/giu
 const cnj = /^[0-9o]{7}-[0-9o]{2}\.[0-9o]{4}\.[0-9o]\.[0-9o]{2}\.[0-9o]{4}$/i
 const negativeWord = /(?<![\p{L}\p{N}-])nao(?![\p{L}\p{N}-]|\s+(?:so|apenas|somente|obstante)(?![\p{L}\p{N}]))/gu
+
+// Only the clause with the changed negative can justify a legal polarity warning.
+const legalContext = /\b(?:juiz[oa]?|sentenca|acordao|tribunal|magistrad[oa]|tutela|liminar|cautelar|reconvencao|contestacao|juntada|deferiu|indeferiu|defiro|indefiro|condenacao|intimacao|citacao|requerente|requerid[oa]|reu|re|pedido judicial|provimento|recurso judicial|mandado|penhora|parte autora|parte requerida|processual)\b/u
+
+function legalNegation(shape: string) {
+  return shape.split(/[.;!?,:]|\b(?:mas|porem|contudo|e)\b/u)
+    .some(clause => legalContext.test(clause) && clause.search(negativeWord) >= 0)
+}
 
 function canonicalDate(value: string) {
   const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value)
@@ -76,7 +84,7 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
     const shape = fragments.join("").replace(/\p{M}/gu, "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
     const negations = Array.from(shape.matchAll(negativeWord)).length
     const words = shape.match(/\p{L}+/gu) ?? []
-    const context = {line: index + 1, raw: line.trim(), fields, negations}
+    const context = {line: index + 1, raw: line.trim(), fields, negations, legal: negations === 1 && legalNegation(shape)}
 
     if (fields.length && words.length) {
       const key = shape.replace(/\s+/gu, " ").trim()
@@ -120,6 +128,8 @@ export function checkReadings(first: string, second: string | null): Warning[] {
     if (warnings.length >= MAX_WARNINGS) return warnings
     const source = initial.withoutNegation.get(key)
     if (!source || !target || source.negations + target.negations !== 1) continue
+    const negative = source.negations ? source : target
+    if (!negative.legal) continue
     warnings.push({pass: 2, line: target.line, kind: "polarity", raw: excerpt(target.raw)})
   }
   return warnings

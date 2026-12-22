@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v8.0](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v8/README.md).
+**[Open LegalFlow AI v8.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v81/README.md).
 
 [Compare OCR readings](evaluation/ocr67/README.md) · Try the [tilted synthetic PDF](evaluation/ocr67/inclinada.pdf). Open it in the app and select **Check with OCR → Read image with OCR**. Both readings can be wrong. Check the original.
 

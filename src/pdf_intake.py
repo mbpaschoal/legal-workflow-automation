@@ -11,8 +11,10 @@ from .queue_index import build_index, index_case
 from .intake_types import Amount, Fact, SAFE_INTEGER
 
 # Oldest first, also used to select the latest stored reader for a PDF.
-ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3"]
-CURRENT_READER: ReaderVersion = "pdf:v6.3"
+ReaderVersion = Literal[
+    "pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3", "pdf:v8.1"
+]
+CURRENT_READER: ReaderVersion = "pdf:v8.1"
 MAX_PDF_PAGES = 250
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
 Page = Annotated[int, Field(ge=1, le=MAX_PDF_PAGES)]
@@ -88,7 +90,7 @@ class PdfSubmission(Strict):
 
     @model_validator(mode="after")
     def verify(self):
-        if self.reader != "pdf:v6.3" and self.source.pages > 50:
+        if self.reader not in ("pdf:v6.3", "pdf:v8.1") and self.source.pages > 50:
             raise ValueError("Page limit exceeded for legacy reader")
         unreadable = set(self.unreadable)
         if self.unreadable != sorted(unreadable) or any(
@@ -99,7 +101,7 @@ class PdfSubmission(Strict):
             if fact.page > self.source.pages or fact.page in unreadable or not fact.quote.strip():
                 raise ValueError("Invalid source reference")
             if (isinstance(fact, Reference) and fact.speaker is not None
-                    and self.reader not in ("pdf:v6.2", "pdf:v6.3")):
+                    and self.reader not in ("pdf:v6.2", "pdf:v6.3", "pdf:v8.1")):
                 raise ValueError("Unexpected attribution for legacy reader")
         amounts = {f.cents for f in self.evidence if isinstance(f, PdfAmount)}
         urgent = any(f.kind == "request" for f in self.evidence)
