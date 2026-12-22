@@ -2,7 +2,7 @@ import React from "react"
 import { ArrowDown, ArrowUpRight, FileUp } from "lucide-react"
 import "./introduction.css"
 
-const files = ["urgencia-demo.pdf","peticao-demo.pdf","contestacao-demo.pdf","blocos-demo.pdf","leitura-demo.pdf","conferencia-demo.pdf"] as const
+const files = ["inicial-demo.pdf","defesa-demo.pdf","apelacao-demo.pdf","sentenca-demo.pdf","urgencia-demo.pdf","peticao-demo.pdf","contestacao-demo.pdf","blocos-demo.pdf","leitura-demo.pdf","conferencia-demo.pdf"] as const
 export type Sample = typeof files[number]
 export type IntroProps = { heading: React.RefObject<HTMLHeadingElement | null>; enabled: boolean }
 type Translate = (pt:string,en:string)=>string
@@ -39,6 +39,10 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
 }) {
   const how = React.useRef<HTMLHeadingElement>(null)
   const examples = [
+    [t("Preparar contestação","Prepare an answer"),t("Pelo banco réu, confira a inicial, os descontos e os pedidos de indenização.","For the defendant bank, review the complaint, deductions and damages claims.")],
+    [t("Preparar réplica","Prepare a reply"),t("Pela parte autora, confronte a contestação com os fatos da inicial.","For the plaintiff, compare the defense with the allegations in the complaint.")],
+    [t("Preparar contrarrazões","Respond to an appeal"),t("Pela parte apelada, compare a apelação do banco com a sentença.","For the appellee, compare the bank’s appeal with the judgment.")],
+    [t("Consultar sentença","Read the judgment"),t("Confira o que o juízo decidiu no mesmo processo fictício.","Check the court’s ruling in the same synthetic case.")],
     [t("Pedido urgente","Urgent request"), t("Encontre na página 2 o pedido para impedir uma nova cobrança.","Find the request to stop another debit on page 2.")],
     [t("Valores divergentes","Conflicting amounts"),t("Compare os valores das páginas 1 e 3 antes de decidir.","Compare the amounts on pages 1 and 3 before deciding.")],
     [t("Quem fez o pedido?","Who made the request?"),t("Diferencie o pedido do autor daquele feito pela defesa.","Distinguish the plaintiff’s reported request from the defense’s own request.")],
@@ -47,7 +51,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     [t("Conferência completa","Full review"),t("Veja os pedidos das partes e confira a data e o valor do recibo na página 3.","Review the parties’ requests and check the receipt date and amount on page 3.")]
   ]
   const steps = [
-    [t("Receba","Receive"),t("Abra um PDF fictício ou escolha um exemplo abaixo.","Open a synthetic PDF or choose an example below.")],
+    [t("Abra","Open"),t("Abra um PDF fictício ou escolha um exemplo abaixo.","Open a synthetic PDF or choose an example below.")],
     [t("Identifique","Identify"),t("O leitor procura pedidos urgentes e o valor da causa.","The reader looks for urgent requests and the claim amount.")],
     [t("Organize","Prioritize"),t("Na Fila, veja quais casos merecem atenção primeiro.","Check the queue for cases that may need attention first.")],
     [t("Confira","Verify"),t("Use o botão do trecho para abrir a página original.","Use the excerpt’s button to open the original page.")],
@@ -56,10 +60,10 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
   return <>
     <section className="welcome">
       <div>
-        <h1 ref={heading} tabIndex={-1}>{t("Qual petição","Which case")}<br/>{t("ler primeiro","comes first")}<em>?</em></h1>
-        <p>{t("O LegalFlow AI ajuda escritórios e departamentos jurídicos a identificar pedidos urgentes, conferir valores e localizar cada trecho no PDF.","LegalFlow AI helps law firms and legal teams spot urgent requests, check amounts and find the supporting text in each PDF.")}</p>
+        <h1 ref={heading} tabIndex={-1}>{t("Por onde","Where do")}<br/>{t("começar","I start")}<em>?</em></h1>
+        <p>{t("Vai preparar uma contestação? Confira o que a parte autora alega, quanto pede e em que página está cada trecho. Explore também a réplica e as contrarrazões.","Preparing an answer? Check the plaintiff’s allegations, the amounts claimed and the source pages. Explore replies and appeal responses too.")}</p>
         <div className="welcome-actions">
-          <button className="primary" disabled={busy} onClick={()=>run(files[0])}>{t("Testar com um exemplo","Try an example")} <ArrowUpRight/></button>
+          <button className="primary" disabled={busy} onClick={()=>run(files[0])}>{t("Analisar a inicial","Review the complaint")} <ArrowUpRight/></button>
           <button onClick={()=>{ how.current?.focus({preventScroll:true}); how.current?.scrollIntoView() }}>{t("Como funciona","How it works")} <ArrowDown/></button>
         </div>
       </div>
@@ -70,8 +74,8 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
       <span>{t("Use apenas PDFs fictícios. Leitura no navegador, até 250 páginas e 10 MiB.","Use only synthetic PDFs. Processed in your browser, up to 250 pages and 10 MiB.")}</span>
     </div>
     <section className="story">
-      <h2 ref={how} tabIndex={-1}>{t("Dezenas de petições em uma manhã.","Dozens of filings in one morning.")}</h2>
-      <p>{t("Um banco recebe cem petições. Em uma delas, alguém pede uma medida urgente. Em outra, a defesa apenas menciona um pedido antigo. Como distinguir as duas? O LegalFlow destaca os trechos para a equipe conferir antes de agir.","A bank receives a hundred filings. One asks for urgent relief. Another simply mentions an earlier request. How do you tell them apart? LegalFlow highlights the passages so the team can check before acting.")}</p>
+      <h2 ref={how} tabIndex={-1}>{t("Da citação à defesa.","From service to defense.")}</h2>
+      <p>{t("Após a citação do banco, a equipe consulta os autos e separa a inicial, os anexos e eventuais decisões. O LegalFlow ajuda a conferir cada PDF. Um pedido de liminar já foi concedido? Só a leitura da decisão pode confirmar.","Once the bank is served, its legal team checks the court record and retrieves the complaint, exhibits and any rulings. LegalFlow helps review each PDF. Was emergency relief granted? Check the ruling to find out.")}</p>
     </section>
     <ol className="steps">{steps.map(([label,text])=><li key={label}><strong>{label}</strong>{text}</li>)}</ol>
     <section className="examples">

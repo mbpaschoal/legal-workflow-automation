@@ -10,6 +10,7 @@ export function ReviewGuide({profile,facts,t,open,jump}:{
 }) {
   const labels={
     initial:t("Petição inicial","Initial petition"), defense:t("Contestação","Defense"),
+    appeal:t("Apelação","Appeal"), judgment:t("Sentença","Judgment"),
     decision:t("Decisão judicial","Court ruling"), unknown:t("Tipo não identificado","Type undetermined")
   }
   return <section className="review-guide" aria-label={t("Leitura inicial","First look")}>

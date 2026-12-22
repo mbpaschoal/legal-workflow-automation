@@ -1,6 +1,14 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v8.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v82/README.md).
+**[Experimentar o LegalFlow AI v9](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+
+[Três fluxos e quatro PDFs do mesmo processo](evaluation/v9/README.md) · [Dez exemplos sintéticos](docs/first-use.md) · [Testes do leitor v8.2](evaluation/v82/README.md) · [English](README.md)
+
+## Por que o Direito?
+
+Escolhi o Direito pela minha formação e experiência profissional. Conhecer a rotina jurídica me ajuda a identificar onde uma leitura apressada pode confundir um pedido com uma ordem judicial e onde a decisão depende de uma pessoa.
+
+O projeto demonstra como transformar documentos em informações verificáveis. Leitura de PDFs, OCR, evidências por página, controle de duplicidades e revisão humana podem ser reaproveitados em outras áreas. Em operações financeiras, por exemplo, seria possível conferir valores e vencimentos de chamadas de capital. Isso exigiria adaptar campos, regras e prioridades e validar outra amostra de documentos. A versão atual foi desenvolvida para o contencioso cível brasileiro.
 
 [Abrir a demonstração local com Docker Compose](docs/docker.md)
 
@@ -10,13 +18,13 @@
 
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
-[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/v8.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
+[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo v8](docs/v8.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
 **Leitor v6.2** identifica quem pede a medida e separa relatos de pedidos próprios da defesa. [Experimente a contestação fictícia](ui/public/contestacao-demo.pdf) · [Resultados e limites](evaluation/defenses/V62.md). Confira toda contestação manualmente.
 
 ## Como funciona na prática
 
-Imagine que o jurídico de um banco ou o escritório que o representa recebeu uma petição. A equipe precisa saber **qual caso conferir primeiro, qual é o valor da causa e em que página está cada informação**. O LegalFlow AI ajuda nessa primeira leitura.
+Após a citação de um banco, a equipe autorizada consulta os autos e separa a inicial, os anexos e eventuais decisões. O LegalFlow ajuda a localizar o que conferir e quais subsídios solicitar ao cliente. Pela parte autora, a equipe pode analisar a contestação para avaliar uma réplica. Pela parte apelada, pode confrontar a apelação com a sentença para preparar contrarrazões. A equipe verifica as comunicações e os prazos nos canais oficiais.
 
 **Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Sim, se for a [pasta de entrada configurada](automation/README.md#automatic-inbox) na versão local. Use apenas PDFs fictícios. Com o monitoramento da pasta ativo, o Node-RED pede uma verificação a cada 15 segundos. O LegalFlow lê até dez PDFs por vez, registra os casos e destaca os pedidos urgentes. O navegador pode ficar fechado. Os originais permanecem na pasta.
 

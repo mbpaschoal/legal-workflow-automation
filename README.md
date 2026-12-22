@@ -1,6 +1,14 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v8.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v82/README.md).
+**[Open LegalFlow AI v9](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+
+[Three workflows and four PDFs from one case](evaluation/v9/README.md) · [Ten synthetic examples](docs/first-use.md) · [Reader v8.2 tests](evaluation/v82/README.md) · [Português](README.pt-BR.md)
+
+## Why legal operations?
+
+I chose law because of my education and professional experience. Knowing how legal teams work helps me spot where a rushed reading could mistake a request for a court order and where human judgment matters.
+
+This project shows how to turn documents into verifiable information. PDF processing, OCR, page references, duplicate checks and human review are reusable patterns. A financial operations team could adapt them to check amounts and due dates in capital calls. That would require new fields, rules, priorities and validation on a separate document sample. The current implementation targets Brazilian civil litigation.
 
 [Run the local demo with Docker Compose](docs/docker.md)
 
@@ -10,7 +18,7 @@
 
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
-[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/v8.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
+[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [v8 walkthrough](docs/v8.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
 **Reader v6.2** identifies who requests relief and separates reported claims from the defense’s own motions. [Try a synthetic defense](ui/public/contestacao-demo.pdf) · [Results and limitations](evaluation/defenses/V62.md). Review all defenses manually.
 
@@ -18,7 +26,7 @@
 
 [Como funciona na prática — explicação em português](README.pt-BR.md#como-funciona-na-prática)
 
-Imagine a bank’s legal department or its outside counsel receives a petition. The team needs to know **which case to check first, the amount claimed and where to verify each finding**. LegalFlow AI helps with that first review.
+After the bank is served, authorized staff retrieve the complaint, exhibits and any rulings from the court record. LegalFlow helps identify what to verify and which records to request from the client. Plaintiff’s counsel can examine the defense before a reply. Counsel for the appellee can compare a civil appeal against the judgment before responding. The team checks notices and deadlines through official channels.
 
 **Will ten PDFs placed in a company folder enter the queue?** Yes, when using the [configured local inbox](automation/README.md#automatic-inbox). Use synthetic PDFs only. With folder monitoring enabled, Node-RED requests a scan every 15 seconds. LegalFlow reads up to ten PDFs per batch, saves cases and flags urgent requests. The browser can stay closed. Original files remain in place.
 
@@ -37,7 +45,7 @@ The public demo supports reading and review in the browser. The persistent queue
 
 **Review every original.** The v6 reader matched both fields on 64 of 65 [known public filings](evaluation/HOLDOUT.md), including two urgent requests missed by v5. This is a regression check. Review the [synthetic stress test](evaluation/stress/README.md) for remaining limitations.
 
-![Petition review workspace](docs/desktop.png)
+![Litigation review workspace](docs/desktop.png)
 
 ## Verify source evidence
 

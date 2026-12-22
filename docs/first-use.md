@@ -2,9 +2,13 @@
 
 [Abrir LegalFlow AI](https://mbpaschoal.github.io/legal-workflow-automation/) · [Desktop](intro-desktop.png) · [Celular](intro-mobile.png)
 
-Em **Início**, selecione **Testar com um exemplo**. Na revisão, abra a página 2 para verificar o pedido urgente. A equipe precisa conferir o documento antes de decidir. Volte a **Início** para comparar outros casos em **Veja na prática**. Use **Visão geral** ou **Fila** para entrar direto na área de trabalho.
+Em **Início**, selecione **Analisar a inicial**. Na revisão, abra a página 2 para verificar o pedido urgente. A equipe precisa conferir o documento antes de decidir. Volte a **Início** para comparar outros casos em **Veja na prática**. Use **Visão geral** ou **Fila** para entrar direto na área de trabalho.
 
-On **Home**, select **Try an example**. Open page 2 to check the urgent request. Return to **Home** to explore the six examples under **See it in action**. **Overview** and **Queue** lead directly to the workspace. The sample PDFs are in Portuguese.
+On **Home**, select **Review the complaint**. Open page 2 to check the urgent request. Return to **Home** to explore the ten examples under **See it in action**. **Overview** and **Queue** lead directly to the workspace. The sample PDFs are in Portuguese.
+
+[Inicial, contestação, sentença e apelação · Complaint, defense, judgment and appeal](../evaluation/v9/README.md)
+
+### Outros exemplos · Other samples
 
 | Caso fictício · Sample | O que conferir · What to check |
 |---|---|
@@ -15,9 +19,9 @@ On **Home**, select **Try an example**. Open page 2 to check the urgent request.
 | [Leitura de imagem · Image reading](../ui/public/leitura-demo.pdf) | [Conferir transcrição da página 2 · Check page 2 transcript](ocr.md) |
 | [Conferência completa · Full review](../ui/public/conferencia-demo.pdf) | [Pedidos, recibo e histórico · Requests, receipt and history](../evaluation/v8/README.md) |
 
-O leitor v8.2 preserva o histórico anterior. Reabrir o PDF inicia uma revisão própria desta versão, sem herdar aprovações. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
+O leitor v8.2 preserva o histórico anterior. A interface v9 mantém as revisões v8.2 do mesmo arquivo. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
 
-Reader v8.2 preserves earlier history. Reopening a PDF starts a separate review for this version without carrying over approvals. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
+Reader v8.2 preserves earlier history. The v9 interface keeps v8.2 reviews for identical files. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
 
 Com Chrome e Playwright disponíveis, execute o [teste de primeiro uso](../evaluation/intro.cjs) na raiz do projeto. With Chrome and Playwright available, run the first-use check from the project root.
 

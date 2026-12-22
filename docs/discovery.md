@@ -2,7 +2,7 @@
 
 ## Decisão do analista
 
-Na operação hipotética, uma pessoa lê cada petição, identifica pedidos e valores e define a fila. Uma referência a outra decisão pode parecer urgente. Dois valores incompatíveis podem levar ao cadastro de uma quantia incorreta.
+Após a citação do banco, a equipe consulta os autos, separa a inicial e eventuais decisões e confere o que pedir ao cliente antes de preparar a defesa. [Compare as quatro peças fictícias na v9](../evaluation/v9/README.md). Uma referência a outra decisão pode parecer urgente. Dois valores incompatíveis podem levar ao cadastro de uma quantia incorreta.
 
 ## Primeira etapa com exemplos rotulados
 

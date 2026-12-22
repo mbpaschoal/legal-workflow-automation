@@ -2,6 +2,10 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const expectedFiles = [
+  'inicial-demo.pdf',
+  'defesa-demo.pdf',
+  'apelacao-demo.pdf',
+  'sentenca-demo.pdf',
   'urgencia-demo.pdf',
   'peticao-demo.pdf',
   'contestacao-demo.pdf',
@@ -91,6 +95,24 @@ async function run() {
           await source.waitFor({ state: 'visible' });
           await page.waitForLoadState('networkidle', { timeout: networkTimeout });
           assert.ok(await page.locator("main.review h1:focus").count(), "Review heading must receive focus");
+          if (index < 4) {
+            const brief = page.locator('.brief');
+            const fields = brief.locator('select');
+            assert.equal(await fields.first().inputValue(), ['initial', 'defense', 'appeal', 'judgment'][index]);
+            if (index < 3) await brief.locator('.outline').first().press('Enter');
+            else await fields.nth(2).selectOption('court');
+            await brief.locator('.primary').press('Enter');
+            assert.equal(await brief.locator('.task').count(), index === 3 ? 1 : 3);
+            if (index === 0) {
+              await brief.locator('summary').first().press('Enter');
+              assert.match(await brief.innerText(), /não reconhece a contratação/);
+              await brief.locator('.task input').first().press('Space');
+              await fields.nth(2).selectOption('own');
+              assert.equal(await brief.locator('.task').count(), 0);
+              await brief.locator('.primary').press('Enter');
+              assert.equal(await brief.locator('.task').count(), 0);
+            }
+          }
           assertNoAutomaticSend(stage);
           assert.deepEqual([...new Set(pdfRequests.slice(priorPdfCount))], [expectedUrl.pathname], `${language} ${stage}: caminho do PDF`);
 

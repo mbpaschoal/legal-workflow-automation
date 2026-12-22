@@ -1,0 +1,13 @@
+.brief {padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.brief h3 {font:800 1.32rem/1.2 var(--round);letter-spacing:-.035em;margin:14px 0}
+.brief p {font-size:14px;line-height:1.5;margin:12px 0;color:var(--muted)}
+.context-grid {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0}
+.context-grid label {min-width:0}
+.context-grid select {display:block;width:100%;margin-top:4px;background:var(--paper)}
+.brief .task,.citation {display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 0}
+.brief .task {cursor:pointer;font-weight:500}
+.brief input {flex:none;width:20px;height:20px;accent-color:var(--ink)}
+.brief .outline {white-space:normal;text-align:left;font-size:14px;max-width:100%}
+.brief summary {min-height:44px;padding:10px 0;border-top:1px solid var(--line)}
+.citation {font:1.08rem/1.45 Georgia,serif}
+.citation button {flex:none}

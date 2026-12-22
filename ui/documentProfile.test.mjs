@@ -8,8 +8,11 @@ test("recognizes explicit opening titles and preserves the source line", () => {
     ["Petição   inicial", "initial"],
     ["CONTESTAÇÃO E RECONVENÇÃO", "defense"],
     ["Decisão interlocutória:", "decision"],
-    ["SENTENÇA", "decision"],
+    ["SENTENÇA", "judgment"],
     ["ACÓRDÃO", "decision"],
+    ["APELAÇÃO", "appeal"],
+    ["Recurso de apelação cível:", "appeal"],
+    ["Razões do recurso de apelação", "appeal"],
   ]) {
     const firstPage = `Documento sintético\r\n\r\n  ${title}  \r\n\r\nSíntese dos fatos`
     assert.deepEqual(documentProfile(firstPage, []), { type, title, groups: [] })
@@ -22,10 +25,17 @@ test("abstains for missing, quoted, inline, late, and conflicting titles", () =>
     "A parte informa que houve contestação no prazo.",
     "Arquivo: Petição inicial",
     "Precedente citado:\nACÓRDÃO\nA decisão foi publicada.",
+    "Transcrição:\nRECURSO DE APELAÇÃO",
+    "Trecho da sentença:\nSENTENÇA",
+    "“\nSENTENÇA\n”",
+    "CONTRARRAZÕES À\nAPELAÇÃO CÍVEL",
+    "RAZÕES DE APELAÇÃO\nCONTRA-RAZÕES",
     "DOS FATOS\nSENTENÇA",
     "«CONTESTAÇÃO»",
     "PETIÇÃO INICIAL\nCONTESTAÇÃO",
+    "APELAÇÃO\nSENTENÇA",
     "Linha introdutória\n".repeat(16) + "CONTESTAÇÃO",
+    " ".repeat(15_992) + "APELAÇÃO E OUTRO RECURSO",
   ]) {
     assert.deepEqual(documentProfile(firstPage, []), { type: "unknown", title: "", groups: [] })
   }

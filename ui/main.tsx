@@ -1,3 +1,4 @@
+import { Brief, type ReviewState } from "./BriefPanel"
 import { reviewStats } from "./reviewStats"
 import { ReviewGuide } from "./ReviewGuide"
 import { attributionLabel } from "./attribution"
@@ -33,10 +34,11 @@ function App({ data }: { data: Data }) {
   const [resetting, reset] = useState(false)
   const [amount, edit] = useState("")
   const t = (pt: string, en: string) => english ? en : pt
+  const [contexts, updateContexts] = useState<Record<number,ReviewState>>({})
   const [imports, setImports] = useState<(Analysis & { id: number; file: File })[]>([])
   const [generation, restart] = useState(0)
   const [page, preview] = useState<number | null>(null)
-  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, ...item}) => item)]
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
   const current = cases.find(c => c.id === selected)!
   const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
@@ -54,7 +56,7 @@ function App({ data }: { data: Data }) {
   const status = (r: Review) => r.action === "approved" ? t("Aprovado","Approved") : t("Encaminhado","Referred")
   const corrected = pdf?.evidence.some(f => f.check === "correction")
   const hasRequest = current.evidence.some(f => f.kind === "request")
-  const narrated = pdf?.profile.type==="decision" && (hasRequest ||
+  const narrated = !!pdf && ["decision","judgment"].includes(pdf.profile.type) && (hasRequest ||
     current.evidence.some(f => f.kind === "mention" && f.speaker && f.speaker !== "court"))
   const kinds: Record<string, string> = {
     superseded: t("Valor anterior","Previous amount"),
@@ -98,6 +100,7 @@ function App({ data }: { data: Data }) {
   }
 
   function choose(id: number) {
+    preview(null)
     select(id)
     edit("")
     setSheet(0)
@@ -163,6 +166,7 @@ function App({ data }: { data: Data }) {
       if (next.error && next.error !== "unavailable") return
       restart(generation + 1)
       setImports([])
+      updateContexts({})
       select(data.cases[0].id)
       setSheet(0)
       navigate("home")
@@ -198,18 +202,18 @@ function App({ data }: { data: Data }) {
     <main className={view}>
       {view === "intro" ? null : view === "home" ? <div className="hero">
         <div className="copy">
-          <div className="kicker">{t("Triagem de petições","Petition review")}</div>
+          <div className="kicker">{t("Contencioso cível","Civil litigation")}</div>
           <h1 ref={heading} tabIndex={-1}>{t("Leia os","Read the")}<br/>{t("sinais","signs")}<em>.</em></h1>
-          <p>{t("Confira o pedido de tutela e compare os valores citados na petição.","Check the request for relief and compare the amounts in the petition.")}</p>
+          <p>{t("Confira o pedido de tutela e compare os valores citados no documento.","Check the request for relief and compare the amounts in the document.")}</p>
           <button className="primary" onClick={() => choose(pending[0]?.id ?? selected)}>
-            {t("Revisar petição","Review petition")}<ArrowUpRight/></button>
+            {t("Revisar documento","Review document")}<ArrowUpRight/></button>
         </div>
         <img className="art" src="./wave.svg" alt=""/>
       </div> : <div className="mast">
         <div>
-          <div className="kicker">{view === "history" ? t("Neste navegador","This browser") : view === "queue" ? t("Triagem de petições","Petition review") :
+          <div className="kicker">{view === "history" ? t("Neste navegador","This browser") : view === "queue" ? t("Contencioso cível","Civil litigation") :
             idLabel(selected) + " · " + (pdf ? t("PDF local","Local PDF") : mode)}</div>
-          <h1 ref={heading} tabIndex={-1}>{view === "history" ? t("Histórico","History") : view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão da petição","Petition review")}<em>.</em></h1>
+          <h1 ref={heading} tabIndex={-1}>{view === "history" ? t("Histórico","History") : view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão do documento","Document review")}<em>.</em></h1>
         </div>
         <img className="ribbon" src="./ribbon.svg" alt=""/>
       </div>}
@@ -279,7 +283,7 @@ function App({ data }: { data: Data }) {
         <div className="pager">{groups.map(({label,rows},i) =>
           <button key={i} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label} · {rows.length}</button>)}</div>
         <section className="list">
-          {!groups[filter].rows.length && <p>{t("Nenhuma petição neste filtro.","No petitions match this filter.")}</p>}
+          {!groups[filter].rows.length && <p>{t("Nenhum documento neste filtro.","No documents match this filter.")}</p>}
           {[...groups[filter].rows].sort((a,b) => Number(!!reviews[a.id]) - Number(!!reviews[b.id]) || (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id).map(c =>
             <button key={c.id} className="row" aria-pressed={selected === c.id} onClick={() => choose(c.id)}>
               <span className="id">{idLabel(c.id)}</span>
@@ -325,6 +329,8 @@ function App({ data }: { data: Data }) {
                 setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
                 requestAnimationFrame(()=>document.getElementById("fact-"+index)?.focus())
               }}/>}
+            {pdf && <Brief pdf={pdf} docs={imports} states={contexts} t={t} open={preview} choose={choose}
+              save={state=>updateContexts(prev=>({...prev,[selected]:state}))}/>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
               {pdf.source.pages > 25 ? <div className="pager">
                 <select aria-label={t("Abrir página por número","Open page by number")} value="" onChange={e => preview(Number(e.target.value))}>
@@ -351,7 +357,7 @@ function App({ data }: { data: Data }) {
               ? t("Confiança limitada", "Limited confidence")
               : t("Pedido e valor identificados", "Request and amount identified")}</strong></p>
             <p>{!hasRequest
-              ? t("Não localizar um pedido não exclui urgência. Confira os pedidos no original.", "A missed request may still be urgent. Check the original petition.")
+              ? t("Não localizar um pedido não exclui urgência. Confira os pedidos no original.", "A missed request may still be urgent. Check the original document.")
               : t("Confira o pedido e o valor nas páginas originais.", "Check the request and amount on the source pages.")}</p>
             {pdf.evidence.some(f => f.check === "written") && <p role="alert">{t("Valor lido por extenso. Confira a conversão no original.", "Amount read from words. Verify the conversion against the original.")}</p>}
             {corrected && <p role="alert">{t("Valor retificado. Compare o trecho anterior com a retificação antes de aprovar.", "Corrected amount. Compare the original passage and the correction before approval.")}</p>}

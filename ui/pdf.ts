@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { briefPage, type BriefExcerpt } from "./brief"
 import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
@@ -22,9 +23,14 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
   try {
     const pdf = await task.promise
     let firstPage=""
-    const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text })
+    const excerpts: BriefExcerpt[] = []
+    const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text }, (text,page)=>{
+      for (const item of briefPage(text,page)) {
+        if (excerpts.filter(e=>e.kind===item.kind).length<4) excerpts.push(item)
+      }
+    })
     const profile=documentProfile(firstPage,result.evidence)
-    return { ...result, profile, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    return { ...result, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()

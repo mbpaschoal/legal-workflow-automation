@@ -2,6 +2,16 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+## v9 · Referências de projeto / Design references
+
+[Exemplos autorais / Original synthetic filings](evaluation/v9/samples.py) · ReportLab 4.4.10, licença abaixo / license below. Beatriz definiu a prioridade da defesa. Codex implementou a interface, os testes e os exemplos. / Beatriz prioritized defense preparation. Codex implemented the UI, tests and samples.
+
+- [Brasil, CPC, Lei 13.105/2015](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm), arts. 319–320, 335–337, 350–351, 1.009–1.010. Referência processual / procedural reference.
+- [Paperless-ngx contributors, v3.6.3](https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/usage.md), GPL-3.0. Agrupamento lógico / logical grouping.
+- [Docling contributors, v2.159.1](https://github.com/docling-project/docling/releases/tag/v2.159.1), MIT. Proveniência por página / page provenance.
+
+Consulta conceitual, sem importar, modificar ou redistribuir conteúdo ou código dessas referências. / Conceptual references only. No third-party code or content from these references was incorporated, changed or redistributed.
+
 [v6.4](docs/first-use.md) · Ilustração Onda e textos originais. Os exemplos de urgência e página sem texto reutilizam os casos sintéticos LF-E01 e LF-E19 do próprio projeto. Referências de navegação, consultadas em 22/12/2026 — [Paperless-ngx v3.6.3, contributors, GPL-3.0](https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/usage.md#the-web-ui), [Apple Human Interface Guidelines, Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding) e [GOV.UK Design System, Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/). Conceptual references only. No third-party onboarding code, text, images or new runtime dependencies included.
 
 [v6.3](evaluation/defenses/V63.md) · [Original synthetic PDF / Exemplo fictício autoral](ui/public/blocos-demo.pdf), ReportLab 4.4.10. Referência técnica — [Mozilla PDF.js 6.5.438, API](https://github.com/mozilla/pdf.js/blob/v6.5.438/src/display/api.js). Unmodified upstream package, existing notices below. Consulta documental pública no SINTECT-MG, sem reprodução da peça.

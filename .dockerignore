@@ -57,3 +57,12 @@
 !ui/vendor/tesseract-wasm/lib.d.ts
 !ui/vendor/tesseract-wasm/lib.js
 !ui/vendor/tesseract-wasm/LICENSE.md
+
+!ui/BriefPanel.tsx
+!ui/brief.css
+!ui/brief.ts
+!ui/workflow.ts
+!ui/public/inicial-demo.pdf
+!ui/public/defesa-demo.pdf
+!ui/public/apelacao-demo.pdf
+!ui/public/sentenca-demo.pdf

@@ -1,4 +1,4 @@
-import { documentProfile } from "./documentProfile.ts"
+import { judicialV82 } from "./documentProfile.ts"
 
 export type Fact = { page: number; quote: string; kind: string; speaker?: Speaker; stance?: Stance; cents?: number; check?: "wording" | "written" | "correction" }
 
@@ -364,7 +364,7 @@ export function documentReader() {
   function consume(block: string[], lookahead?: string) {
     if (!block.length) return
     if (!processed) {
-      judicial = documentProfile(block[0], []).type === "decision"
+      judicial = judicialV82(block[0])
       defense = defenseHeader.test(block.slice(0,3).map(p=>p.slice(0,5000)).join("\n").toLowerCase())
       const opening = clean(block.slice(0,2).map(p=>p.slice(0,3000)).join(" ")).slice(0,3000)
       response = /\brequerente\s*:/.test(opening) && /\b(?:manifestação|parecer)\b/.test(opening)
