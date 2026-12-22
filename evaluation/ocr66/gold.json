@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01",
+    "title": "Decisão sobre a tutela",
+    "phrase": "A decisão não concede a tutela de urgência",
+    "negative": true,
+    "date": "03/07/2026",
+    "amount": "R$ 1.234,56"
+  },
+  {
+    "id": "02",
+    "title": "Pedido de alvará",
+    "phrase": "O juízo indeferiu a expedição do alvará",
+    "negative": true,
+    "date": "17/02/2026",
+    "amount": "R$ 8.090,70"
+  },
+  {
+    "id": "03",
+    "title": "Revisão de multa",
+    "phrase": "O colegiado rejeitou o pedido de revisão",
+    "negative": true,
+    "date": "29/02/2028",
+    "amount": "R$ 14.305,09"
+  },
+  {
+    "id": "04",
+    "title": "Liberação de depósito",
+    "phrase": "Nenhum levantamento foi autorizado",
+    "negative": true,
+    "date": "24/04/2026",
+    "amount": "R$ 207.018,40"
+  },
+  {
+    "id": "05",
+    "title": "Incidente de suspensão",
+    "phrase": "A suspensão do processo é incabível",
+    "negative": true,
+    "date": "11/09/2026",
+    "amount": "R$ 3.870,15"
+  },
+  {
+    "id": "06",
+    "title": "Homologação de acordo",
+    "phrase": "O acordo ficou sem homologação judicial",
+    "negative": true,
+    "date": "26/05/2026",
+    "amount": "R$ 120.004,08"
+  },
+  {
+    "id": "07",
+    "title": "Defesa da execução",
+    "phrase": "A sentença afastou a alegação de quitação",
+    "negative": true,
+    "date": "08/12/2026",
+    "amount": "R$ 6.743,95"
+  },
+  {
+    "id": "08",
+    "title": "Segredo de justiça",
+    "phrase": "O relator negou o pedido de sigilo",
+    "negative": true,
+    "date": "19/06/2026",
+    "amount": "R$ 1.002.030,04"
+  },
+  {
+    "id": "09",
+    "title": "Prazo da contestação",
+    "phrase": "Inexiste autorização para prorrogar o prazo",
+    "negative": true,
+    "date": "21/10/2026",
+    "amount": "R$ 95.600,31"
+  },
+  {
+    "id": "10",
+    "title": "Decisão sobre a tutela",
+    "phrase": "A decisão concede a tutela de urgência",
+    "negative": false,
+    "date": "04/08/2026",
+    "amount": "R$ 2.468,57"
+  },
+  {
+    "id": "11",
+    "title": "Produção de prova",
+    "phrase": "A decisão deferiu a produção de prova pericial",
+    "negative": false,
+    "date": "30/11/2026",
+    "amount": "R$ 31.020,68"
+  },
+  {
+    "id": "12",
+    "title": "Restituição de custas",
+    "phrase": "A sentença determinou a restituição das custas",
+    "negative": false,
+    "date": "15/01/2026",
+    "amount": "R$ 4.705,00"
+  }
+]
