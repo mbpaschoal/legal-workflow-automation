@@ -1,6 +1,6 @@
-# Local n8n intake · Recepção local
+# Local automation · Automação local
 
-[Licensing and restrictions · Licença e restrições do n8n](../CREDITS.md)
+[Credits and licenses · Créditos e licenças](../CREDITS.md)
 
 **Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5 or v6 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart LR
-    A[POST JSON] --> B[n8n webhook]
+    A[POST JSON] --> B[Node-RED webhook]
     B --> C[FastAPI + Pydantic]
     C --> D[SQLite]
     D --> C
@@ -18,19 +18,20 @@ flowchart LR
 
 ## Run · Execução
 
-From the repository root, use Node 24 and Python 3.12 with the project requirements installed. Use a clean terminal without existing n8n configuration. Start a dedicated instance in terminal 1. Each start creates a new temporary profile and prints its location.
+From the repository root, use Node 24 and Python 3.12 with the project requirements installed. In terminal 1, install Node-RED in a separate temporary directory and start the webhook. Keep the `tools` variable and updated `PATH` in this terminal to reuse the installation.
 
-Na raiz do projeto, use Node 24 e Python 3.12 com as dependências do projeto instaladas. No terminal 1, sem configuração prévia do n8n, inicie uma instância isolada. Cada execução cria um novo perfil temporário e mostra seu caminho.
+Na raiz do projeto, use Node 24 e Python 3.12 com as dependências do projeto instaladas. No terminal 1, instale o Node-RED em uma pasta temporária separada e ligue o webhook. Mantenha a variável `tools` e o `PATH` atualizado nesse terminal para reutilizar a instalação.
 
 ```sh
 tools="$(mktemp -d)"
-npm install --prefix "$tools" --legacy-peer-deps --no-audit --no-fund n8n@2.50.18
-PATH="$tools/node_modules/.bin:$PATH" sh automation/start.sh
+npm install --prefix "$tools" --ignore-scripts --omit=optional --no-audit --no-fund node-red@5.0.12
+export PATH="$tools/node_modules/.bin:$PATH"
+sh automation/start.sh
 ```
 
-Wait for the editor on 127.0.0.1 port 15679. In terminal 2 run the test **before starting the API**. It starts its own temporary API and database, then closes both. The runner also uses port 15681.
+The webhook listens at `127.0.0.1:15679`. To start the timer as well, set `LEGALFLOW_WATCH=1` when launching the script or use the [folder monitor](#automatic-inbox) to start all three services. To test the webhook, wait for Node-RED to start its flows, then run the check below in terminal 2 **before starting the intake API**. The check opens its own temporary API on port 18727 and closes it after the test.
 
-Aguarde o editor na porta 15679. No terminal 2 rode o teste **antes de iniciar a API**. O teste cria e encerra a própria API e o banco temporário. O n8n também usa a porta 15681.
+O webhook usa `127.0.0.1:15679`. Para ativar também o agendamento, defina `LEGALFLOW_WATCH=1` ao iniciar o script ou use o [monitor da pasta](#automatic-inbox) para iniciar os três serviços. Para testar o webhook, aguarde a inicialização dos fluxos do Node-RED e rode a verificação abaixo no terminal 2 **antes de iniciar a API de recebimento**. O teste abre a própria API temporária na porta 18727 e a encerra ao terminar.
 
 ```sh
 source .venv/bin/activate
@@ -83,14 +84,14 @@ Mantenha os terminais 1 e 2 ativos. Compile a interface conforme o [README](../R
 
 ```sh
 source .venv/bin/activate
-LEGALFLOW_N8N=1 python -m uvicorn src.api:app --host 127.0.0.1 --port 18726
+LEGALFLOW_AUTOMATION=1 python -m uvicorn src.api:app --host 127.0.0.1 --port 18726
 ```
 
-1. Open [the local reader](http://127.0.0.1:18726/), choose **Try sample PDF**, then **Send to local n8n**. Repeat to confirm replay. The [sample](../examples/pdf-v3.json) has four excerpts on three pages and conflicting amounts.
+1. Open [the local reader](http://127.0.0.1:18726/), choose **Try sample PDF**, then **Send to local workflow**. Repeat to confirm replay. The [sample](../examples/pdf-v3.json) has four excerpts on three pages and conflicting amounts.
 2. Confirm the source, approve a synthetic correction and send again. The history grows while the original conflict remains. Undo and referral also require another explicit send.
 3. The key combines reader version and file SHA-256. Changed evidence or rewritten history returns 409. Inconsistent flags return 422. Clearing browser history leaves SQLite intact. Use a fresh test database for a clean start.
 
-1. Abra o [leitor local](http://127.0.0.1:18726/), clique em **Testar PDF de exemplo** e **Enviar ao n8n local**. Repita o envio. O [exemplo](../examples/pdf-v3.json) contém quatro trechos em três páginas e valores divergentes.
+1. Abra o [leitor local](http://127.0.0.1:18726/), clique em **Testar PDF de exemplo** e **Enviar ao fluxo local**. Repita o envio. O [exemplo](../examples/pdf-v3.json) contém quatro trechos em três páginas e valores divergentes.
 2. Confira a fonte, aprove uma correção fictícia e reenvie. O histórico cresce e a divergência original permanece. Desfazer e encaminhar também exigem novo envio manual.
 3. A chave combina versão do leitor e SHA-256 do arquivo. Evidências alteradas ou histórico reescrito geram 409. Alertas inconsistentes geram 422. Apagar o histórico no navegador mantém o SQLite intacto. Use outro banco de teste para recomeçar.
 
@@ -133,9 +134,9 @@ Em **Fila → Banco local**, digite o início do ID do PDF ou parte de um trecho
 
 ## Automatic inbox
 
-**PT · Monitorar uma pasta local.** Use apenas PDFs fictícios em uma pasta exclusiva, fora de unidades compartilhadas. Esta opção inicia os três serviços juntos. Encerre instâncias anteriores nas mesmas portas. Na raiz do projeto, use o ambiente Python do README, instale as dependências da interface e compile o projeto. Requer Node 24 com suporte a TypeScript, n8n 2.50.18 no PATH e macOS ou Linux. Se usou a instalação temporária acima, mantenha a variável tools no mesmo terminal e use `export PATH="$tools/node_modules/.bin:$PATH"`.
+**PT · Monitorar uma pasta local.** Use apenas PDFs fictícios em uma pasta exclusiva, fora de unidades compartilhadas. Esta opção inicia os três serviços juntos. Encerre instâncias anteriores nas mesmas portas. Na raiz do projeto, use o ambiente Python do README, instale as dependências da interface e compile o projeto. Requer Node 24 com suporte a TypeScript, Node-RED 5.0.12 no PATH e macOS ou Linux. Se usou a instalação temporária acima, mantenha a variável tools no mesmo terminal e use `export PATH="$tools/node_modules/.bin:$PATH"`.
 
-**EN · Watch a local folder.** Use synthetic PDFs only in a dedicated directory outside shared drives. This starts all three services together. Stop previous instances on the same ports. From the repository root, use the README Python environment, install UI dependencies and build the app. Requires Node 24 with TypeScript support, n8n 2.50.18 on PATH and macOS or Linux. If using the temporary install above, keep the tools variable in the same terminal and run `export PATH="$tools/node_modules/.bin:$PATH"`.
+**EN · Watch a local folder.** Use synthetic PDFs only in a dedicated directory outside shared drives. This starts all three services together. Stop previous instances on the same ports. From the repository root, use the README Python environment, install UI dependencies and build the app. Requires Node 24 with TypeScript support, Node-RED 5.0.12 on PATH and macOS or Linux. If using the temporary install above, keep the tools variable in the same terminal and run `export PATH="$tools/node_modules/.bin:$PATH"`.
 
 ```sh
 source .venv/bin/activate
@@ -152,14 +153,69 @@ python -m automation.monitor
 
 ### Escopo da automação
 
-- O [agendamento do n8n](folder.json) solicita a verificação a cada 15 segundos. Apenas o [leitor local](../src/inbox.py) acessa a pasta configurada. O endereço da pasta não pode ser escolhido na requisição. A execução usa um processo de recepção e ignora disparos sobrepostos.
+- O [agendamento do Node-RED](flows.json) solicita a verificação a cada 15 segundos. Apenas o [leitor local](../src/inbox.py) acessa a pasta configurada. O endereço da pasta não pode ser escolhido na requisição. A execução usa um processo de recepção e ignora disparos sobrepostos.
 - Cada rodada tenta até dez arquivos .pdf visíveis no primeiro nível, sem links ou subpastas. Aguarda três segundos desde a última escrita. Para cópias demoradas, termine o download fora da pasta e mova o arquivo completo para dentro.
 - Até 10 MB, 50 páginas e 12 segundos de leitura por arquivo. PDFs sem texto exigem revisão humana. Sem OCR. Substitua um arquivo com falha para tentar novamente. Não altere o nome para corrigir uma falha de conteúdo.
-- O arquivo original não é alterado. O banco guarda trechos e decisões. Os nomes das falhas aparecem no painel local. O resumo devolvido ao n8n contém apenas contagens e horário. A contagem de novos registros é relativa à execução atual. Após reiniciar, arquivos conhecidos contam como já cadastrados.
+- O arquivo original não é alterado. O banco guarda trechos e decisões. Os nomes das falhas aparecem no painel local. O resumo devolvido ao Node-RED contém apenas contagens e horário. A contagem de novos registros é relativa à execução atual. Após reiniciar, arquivos conhecidos contam como já cadastrados.
 - O agendamento exige os serviços em execução. Não há inicialização automática com o sistema, autenticação ou encaminhamento externo. A demonstração pública não monitora o computador.
 
 ### Automation scope
 
-The [n8n schedule](folder.json) requests a local scan every 15 seconds. Only the [local reader](../src/inbox.py) opens the preconfigured folder. One intake process skips overlapping ticks. Each scan attempts up to ten visible top-level PDFs, excluding links and subdirectories. It waits three seconds after the last write. Move completed files into the inbox for slow transfers. Limits are 10 MB, 50 pages and 12 seconds per file. Replace failed files to retry. Image-only pages require manual review. No OCR.
+The [Node-RED schedule](flows.json) requests a local scan every 15 seconds. Only the [local reader](../src/inbox.py) opens the preconfigured folder. One intake process skips overlapping ticks. Each scan attempts up to ten visible top-level PDFs, excluding links and subdirectories. It waits three seconds after the last write. Move completed files into the inbox for slow transfers. Limits are 10 MB, 50 pages and 12 seconds per file. Replace failed files to retry. Image-only pages require manual review. No OCR.
 
-Originals stay untouched. The database retains excerpts and decisions. Failed filenames are displayed locally. n8n receives counts and time only. New records are counted for the current run. Known files count as duplicates after restart. Services must remain running. There is no automatic startup at login, authentication or external referral. The public demo cannot monitor local folders.
+Originals stay untouched. The database retains excerpts and decisions. Failed filenames are displayed locally. Node-RED receives counts and time only. New records are counted for the current run. Known files count as duplicates after restart. Services must remain running. There is no automatic startup at login, authentication or external referral. The public demo cannot monitor local folders.
+
+## Node-RED editor · Editor do Node-RED
+
+The editor is disabled by default. For local inspection, run `node-red admin hash-pw` with the same installation and set `LEGALFLOW_EDITOR_HASH` to the generated bcrypt hash (cost 8–14) in the terminal that starts Node-RED. Sign in as `legalflow` with the password you chose at [the loopback editor](http://127.0.0.1:15679/editor/). Keep the hash out of source control. The editor uses a temporary profile. Export any edits you want to keep before stopping the service. [Node-RED guide to editor authentication](https://nodered.org/docs/user-guide/runtime/securing-node-red).
+
+O editor fica desativado por padrão. Para inspecionar os fluxos localmente, execute `node-red admin hash-pw` com a mesma instalação e defina `LEGALFLOW_EDITOR_HASH` com o hash bcrypt gerado (custo 8–14) no terminal que inicia o Node-RED. Entre como `legalflow` com a senha que escolheu no [editor local](http://127.0.0.1:15679/editor/). Mantenha o hash fora do controle de versão. O editor usa um perfil temporário. Exporte as alterações que quiser guardar antes de encerrar o serviço. [Guia de autenticação do editor do Node-RED](https://nodered.org/docs/user-guide/runtime/securing-node-red).
+
+After generating the hash, stop the existing instance. Paste the hash when `read` waits for input to keep it out of the command history. To disable the editor again, stop the service, unset the variable and restart.
+
+Depois de gerar o hash, encerre a instância em execução. Cole o hash quando o `read` aguardar a entrada, para mantê-lo fora do histórico de comandos. Para voltar ao modo sem editor, encerre o serviço, remova a variável e reinicie.
+
+```sh
+IFS= read -r LEGALFLOW_EDITOR_HASH
+export LEGALFLOW_EDITOR_HASH
+sh automation/start.sh
+```
+
+## Engine migration · Migração do motor
+
+Beatriz chose Node-RED to keep visual flow editing under an open-source license. Codex implemented the migration. The historical [n8n intake](intake.json) and [n8n schedule](folder.json) and the current [Node-RED flows](flows.json) and [settings](settings.js) provide a hands-on exercise with both engines. Run the same synthetic webhook check and folder scenario once per engine for a direct comparison.
+
+Beatriz escolheu o Node-RED para manter a edição visual com licença livre. O Codex implementou a migração. Os fluxos históricos de [recebimento do n8n](intake.json) e [agendamento do n8n](folder.json) e os [fluxos atuais do Node-RED](flows.json) com sua [configuração](settings.js) permitem praticar nos dois motores. Execute a mesma verificação sintética do webhook e o mesmo cenário de pasta uma vez em cada motor para comparar.
+
+| Action / Ação | n8n | Node-RED |
+|---|---|---|
+| Receive a submission / Receber submissão | Webhook | HTTP In |
+| Submit to FastAPI / Encaminhar à FastAPI | HTTP Request | HTTP Request |
+| Return the API receipt / Devolver a confirmação da API | Respond to Webhook | HTTP Response |
+| Trigger a scan every 15 seconds / Disparar uma varredura a cada 15 segundos | Schedule Trigger | Inject |
+| Invoke the scanner / Chamar a varredura | HTTP Request | HTTP Request |
+| Format requests and handle transport failures / Preparar requisições e tratar falhas de transporte | HTTP Request and Respond to Webhook configuration / Configuração dos nós HTTP Request e Respond to Webhook | Function and Catch / Function e Catch |
+
+The flows forward the webhook to `POST /submissions` with a 10-second timeout and call `POST /folder/scan` with `X-LegalFlow: folder:v1` and a 150-second timeout. Node-RED uses fixed loopback destinations and follows no redirects. FastAPI and the reader own persistence, deduplication and the scan rules. [Node-RED interval recipe](https://cookbook.nodered.org/basic/trigger-at-interval) · [HTTP Request implementation, 5.0.12](https://github.com/node-red/node-red/blob/5.0.12/packages/node_modules/%40node-red/nodes/core/network/21-httprequest.js).
+
+O webhook repassa a requisição para `POST /submissions` com limite de 10 segundos. O agendamento dispara `POST /folder/scan` com `X-LegalFlow: folder:v1` e limite de 150 segundos. O Node-RED usa destinos fixos em loopback e não segue redirecionamentos. A FastAPI e o leitor cuidam da persistência, da deduplicação e das regras da varredura. [Receita de agendamento do Node-RED](https://cookbook.nodered.org/basic/trigger-at-interval) · [Implementação do nó HTTP Request, versão 5.0.12](https://github.com/node-red/node-red/blob/5.0.12/packages/node_modules/%40node-red/nodes/core/network/21-httprequest.js).
+
+### Rollback · Reversão
+
+1. Stop every LegalFlow service, including the timer, and make a SQLite backup of the existing database at `LEGALFLOW_DB`. Keep using the same database path and, for the monitor, the same `LEGALFLOW_INBOX`. Only one engine runs at any time.
+2. With the existing n8n 2.50.18 binary on `PATH`, run `LEGALFLOW_ENGINE=n8n sh automation/start.sh` for webhook only, or `LEGALFLOW_ENGINE=n8n python -m automation.monitor` for folder monitoring. The webhook, APIs and UI keep their loopback ports. n8n also needs port 15681 for its runner broker.
+3. In the synthetic queue, refresh the existing records and resend an unchanged saved case. Expect HTTP 200 and a single record. With folder monitoring, add one new synthetic PDF and confirm one new record after a scan. To return to Node-RED, stop all services again, restore the Node-RED binary to `PATH` and launch with `LEGALFLOW_ENGINE=node-red`.
+
+1. Encerre todos os serviços do LegalFlow, inclusive o agendamento, e faça um backup do SQLite em `LEGALFLOW_DB`. Reutilize o mesmo caminho do banco e, no modo de monitoramento, a mesma pasta `LEGALFLOW_INBOX`. Mantenha apenas um motor ativo por vez.
+2. Com o binário existente do n8n 2.50.18 no `PATH`, execute `LEGALFLOW_ENGINE=n8n sh automation/start.sh` só para o webhook ou `LEGALFLOW_ENGINE=n8n python -m automation.monitor` para monitorar a pasta. O webhook, as APIs e a interface usam as mesmas portas em loopback. O n8n também precisa da porta 15681 para o runner.
+3. Na fila sintética, atualize os registros existentes e reenvie um caso salvo sem alterações. Espere HTTP 200 e um só registro. Com o monitor ativo, inclua mais um PDF fictício e confira se a próxima varredura gera um único registro novo. Para voltar ao Node-RED, encerre todos os serviços, recoloque o binário do Node-RED no `PATH` e inicie com `LEGALFLOW_ENGINE=node-red`.
+
+For a repeatable rollback test, stop any running instances, put both binaries on `PATH`, build the UI and run `python -m automation.check_switch`. This test uses a temporary folder and database, switches Node-RED → n8n → Node-RED and checks receipt replay, evidence and case counts.
+
+Para repetir o teste de reversão, encerre as instâncias em execução, deixe os dois binários no `PATH`, compile a interface e execute `python -m automation.check_switch`. O teste usa uma pasta e um banco temporários, alterna Node-RED → n8n → Node-RED e confere reenvios, evidências e contagens de casos. [Código do teste](check_switch.py).
+
+### What survived the switch · O que a troca preservou
+
+The local test ran Node-RED 5.0.12 → n8n 2.50.18 → Node-RED 5.0.12 with one synthetic SQLite database. A referral recorded before rollback kept its four excerpts on pages 1, 1, 2 and 3 and its review flag. Both engines returned HTTP 200 for a matching retry and HTTP 409 for the older submission without that decision. The queue ended with three distinct PDFs. A corrupt file was flagged separately. A second monitor was refused. This checks the LegalFlow workflows only.
+
+No ensaio local, o mesmo banco sintético passou por Node-RED 5.0.12 → n8n 2.50.18 → Node-RED 5.0.12. O encaminhamento registrado antes da reversão manteve os quatro trechos das páginas 1, 1, 2 e 3 e o alerta de revisão. Os dois motores devolveram HTTP 200 ao repetir o envio confirmado e HTTP 409 ao receber a versão antiga sem a decisão. A fila terminou com três PDFs distintos. O arquivo corrompido foi sinalizado à parte. O sistema recusou um segundo monitor. O ensaio cobre os fluxos do LegalFlow.

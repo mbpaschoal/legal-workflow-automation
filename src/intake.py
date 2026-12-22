@@ -1,4 +1,4 @@
-"""Local-only, persistent intake for synthetic evidence via n8n."""
+"""Local-only, persistent intake for synthetic evidence via automation."""
 
 import os
 import sqlite3

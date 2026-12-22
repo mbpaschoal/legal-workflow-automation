@@ -37,11 +37,17 @@ Dependências diretas e ferramentas selecionadas, instaladas separadamente. A li
 - [TypeScript](https://github.com/microsoft/TypeScript) 5.9.3 (Apache-2.0) and [Vite](https://github.com/vitejs/vite) 7.3.8 (MIT) — UI build / compilação da interface.
 - [ReportLab](https://pypi.org/project/reportlab/4.4.10/) 4.4.10 (BSD, ReportLab Inc.) — [synthetic PDF generation / geração de PDFs sintéticos](evaluation/generate.py).
 
-### Existing restricted integration · Integração preexistente com restrições
+### Default local automation · Automação local padrão
 
-The optional local [automation](automation/README.md) was tested with n8n 2.50.18 by Jan Oberhauser and n8n contributors. Its [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) has use restrictions and separate enterprise terms apply to some files. This is not an open-source dependency. The public demo runs without n8n. This repository contains integration workflows, not the n8n runtime. Check the terms for the installed version before deploying or offering a service.
+[Node-RED 5.0.12](https://github.com/node-red/node-red/releases/tag/5.0.12), OpenJS Foundation and contributors, [Apache-2.0](https://github.com/node-red/node-red/blob/5.0.12/LICENSE). Beatriz selected the engine. Codex wrote the project's [flows](automation/flows.json) and [runtime settings](automation/settings.js) for the existing HTTP contract using built-in nodes. The runtime is installed separately and distributed upstream with its own license and notices. The project carries no patches to the runtime.
 
-A automação local opcional foi testada com n8n 2.50.18, de Jan Oberhauser e colaboradores do n8n. A licença restringe usos e há termos empresariais separados para certos arquivos. O n8n não atende ao critério de software livre. A demonstração pública funciona sem ele. O repositório inclui fluxos de integração e não redistribui o programa. Consulte os [termos de uso](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) antes de implantar ou oferecer um serviço.
+[Node-RED 5.0.12](https://github.com/node-red/node-red/releases/tag/5.0.12), OpenJS Foundation e colaboradores, [Apache-2.0](https://github.com/node-red/node-red/blob/5.0.12/LICENSE). Beatriz escolheu o motor. O Codex escreveu os [fluxos](automation/flows.json) e a [configuração](automation/settings.js) do projeto para o contrato HTTP existente, com nós nativos. O motor é instalado separadamente e distribuído na origem com licença e avisos próprios. O projeto mantém o código do motor intacto.
+
+### Legacy rollback · Reversão para a integração anterior
+
+n8n 2.50.18 by Jan Oberhauser and n8n contributors uses the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/n8n%402.50.18/LICENSE.md), with use restrictions and separate enterprise terms for certain files. The project's [intake](automation/intake.json) and [folder](automation/folder.json) workflows document the prior integration and support rollback with a preinstalled n8n runtime. The public demo runs independently of both engines. The n8n runtime is distributed by its publisher. Review the [usage terms](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) before deployment or offering a service.
+
+O n8n 2.50.18, de Jan Oberhauser e colaboradores do n8n, usa a [Sustainable Use License](https://github.com/n8n-io/n8n/blob/n8n%402.50.18/LICENSE.md), com restrições de uso e termos empresariais separados para certos arquivos. Os fluxos de [recebimento](automation/intake.json) e [pasta](automation/folder.json) do projeto registram a integração anterior e permitem reverter para uma instalação existente do n8n. A demonstração pública roda de forma independente dos dois motores. O motor do n8n é distribuído pelo fornecedor. Consulte os [termos de uso](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) antes de implantar ou oferecer um serviço.
 
 ## Evaluation and scope · Avaliação e escopo
 

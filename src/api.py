@@ -31,16 +31,24 @@ def triage(cases):
         return [dict(row, evidence=json.loads(row["evidence"])) for row in rows]
 
 
+def automation_enabled():
+    return os.getenv("LEGALFLOW_AUTOMATION", os.getenv("LEGALFLOW_N8N")) == "1"
+
+
 @app.get("/api/cases.json")
 def examples():
     data = {"mode": "api", "cases": triage(json.loads(EXAMPLE.read_text(encoding="utf-8")))}
-    if os.getenv("LEGALFLOW_N8N") == "1":
-        data["n8n"] = True
+    if automation_enabled():
+        data["automation"] = True
+        if os.getenv("LEGALFLOW_ENGINE") == "n8n" or (
+            "LEGALFLOW_AUTOMATION" not in os.environ and os.getenv("LEGALFLOW_N8N") == "1"
+        ):
+            data["n8n"] = True
     return data
 
 
 def require_reader(request: Request):
-    if os.getenv("LEGALFLOW_N8N") != "1" or request.headers.get("x-legalflow") != "pdf:v3":
+    if not automation_enabled() or request.headers.get("x-legalflow") != "pdf:v3":
         raise HTTPException(403, "Local delivery disabled")
 
 

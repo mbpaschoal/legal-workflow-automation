@@ -1,4 +1,4 @@
-"""End-to-end test. Start the isolated n8n workflow first, without the intake API."""
+"""End-to-end test. Start the isolated workflow first, without the intake API."""
 
 import hashlib
 import json

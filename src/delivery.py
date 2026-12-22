@@ -1,4 +1,4 @@
-"""Local reader -> n8n. Never forward browser filenames or sample IDs."""
+"""Local reader -> automation. Never forward browser filenames or sample IDs."""
 
 import argparse
 import json
@@ -48,6 +48,6 @@ if __name__ == "__main__":
     try:
         status, result = deliver(from_export(json.loads(args.export.read_text(encoding="utf-8")), args.id))
     except (KeyError, TypeError, ValueError, AttributeError, OSError, httpx.HTTPError):
-        raise SystemExit("Check the reader export, selected PDF ID and local n8n service.") from None
+        raise SystemExit("Check the reader export, selected PDF ID and local automation service.") from None
     print(status, json.dumps(result))
     raise SystemExit(int(status >= 400))

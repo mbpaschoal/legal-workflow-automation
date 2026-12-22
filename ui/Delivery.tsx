@@ -37,7 +37,7 @@ export function Delivery({ pdf, history, review, t, disabled }: Props) {
   }
   return <div className="delivery">
     <button className="outline" disabled={disabled || state === "sending"} onClick={send}>
-      <Send/>{state === "sending" ? t("Enviando…","Sending…") : t("Enviar ao n8n local","Send to local n8n")}
+      <Send/>{state === "sending" ? t("Enviando…","Sending…") : t("Enviar ao fluxo local","Send to local workflow")}
     </button>
     <small>{t("Somente dados fictícios. Envia trechos, alertas e histórico salvo. O PDF fica aqui.",
       "Synthetic data only. Sends excerpts, flags and saved history. The PDF stays here.")}</small>

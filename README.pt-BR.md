@@ -6,16 +6,16 @@
 
 Imagine que o jurídico de um banco ou o escritório que o representa recebeu uma petição. A equipe precisa saber **qual caso conferir primeiro, qual é o valor da causa e em que página está cada informação**. O LegalFlow AI ajuda nessa primeira leitura.
 
-**Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Sim, se for a [pasta de entrada configurada](automation/README.md#automatic-inbox) na versão local. Use apenas PDFs fictícios. Com os serviços ligados, o n8n pede uma verificação a cada 15 segundos. O LegalFlow lê até dez PDFs por vez, registra os casos e destaca os pedidos urgentes. O navegador pode ficar fechado. Os originais permanecem na pasta.
+**Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Sim, se for a [pasta de entrada configurada](automation/README.md#automatic-inbox) na versão local. Use apenas PDFs fictícios. Com o monitoramento da pasta ativo, o Node-RED pede uma verificação a cada 15 segundos. O LegalFlow lê até dez PDFs por vez, registra os casos e destaca os pedidos urgentes. O navegador pode ficar fechado. Os originais permanecem na pasta.
 
-**Exemplo de uso no escritório.** Uma assistente copia 25 PDFs para a pasta de entrada. O sistema distribui a leitura em pelo menos três lotes. Um arquivo corrompido aparece no aviso de falhas e os demais continuam. Uma cópia idêntica, mesmo com outro nome, não cria outro caso. Abra **Fila → Banco local → Atualizar** para conferir os registros. Use **Reabrir original** para revisar o documento e **Enviar ao n8n local** para salvar a decisão. A revisão continua com a equipe.
+**Exemplo de uso no escritório.** Uma assistente copia 25 PDFs para a pasta de entrada. O sistema distribui a leitura em pelo menos três lotes. Um arquivo corrompido aparece no aviso de falhas e os demais continuam. Uma cópia idêntica, mesmo com outro nome, não cria outro caso. Abra **Fila → Banco local → Atualizar** para conferir os registros. Use **Reabrir original** para revisar o documento e **Enviar ao fluxo local** para salvar a decisão. A revisão continua com a equipe.
 
 ### Como testar manualmente no navegador
 
 1. **Você escolhe o documento.** Na [demonstração pública](https://mbpaschoal.github.io/legal-workflow-automation/), clique em **Testar PDF de exemplo**. Use somente documentos fictícios.
 2. **O LegalFlow destaca o que conferir.** No exemplo, a página 1 cita uma decisão de outro processo. É na página 2 que a parte pede uma medida urgente. O sistema dá prioridade à conferência desse pedido. Cabe à equipe verificar se ele foi concedido.
 3. **Você resolve as dúvidas.** A página 1 indica R$ 8.000 e a página 3 indica R$ 9.000. O sistema mostra os dois trechos e deixa o valor em aberto. Você pode conferir o original, corrigir e aprovar o registro ou marcá-lo para análise. Essa marcação não envia mensagem a um advogado.
-4. **Na versão local, você escolhe quando registrar o caso.** Clique em **Enviar ao n8n local** antes ou depois da revisão. O n8n repassa os trechos, páginas, alertas e decisões ao serviço que grava o caso e devolve a confirmação. O arquivo e seu nome ficam no navegador. Em **Fila → Banco local**, você consulta os casos recebidos. Se mudar uma decisão depois, envie novamente para atualizar o mesmo registro.
+4. **Na versão local, você escolhe quando registrar o caso.** Clique em **Enviar ao fluxo local** antes ou depois da revisão. O fluxo local repassa os trechos, páginas, alertas e decisões ao serviço que grava o caso e devolve a confirmação. O arquivo e seu nome ficam no navegador. Em **Fila → Banco local**, você consulta os casos recebidos. Se mudar uma decisão depois, envie novamente para atualizar o mesmo registro.
 
 A demonstração pública permite testar a leitura e a revisão no navegador. A fila persistente exige a [instalação local](automation/README.md). O leitor usa regras para reconhecer expressões em português e pode deixar passar um pedido. Páginas que contêm apenas imagens precisam de leitura humana.
 
@@ -90,10 +90,16 @@ Reenviar o mesmo ID com evidências diferentes, inclusive em outra ordem, rejeit
 
 ## Automação local
 
-[Execute o fluxo do n8n](automation/README.md) com um caso sintético em JSON. A FastAPI valida as evidências e grava o resultado em SQLite. O teste de integração simula a perda da confirmação após a gravação e verifica que o reenvio não cria duplicatas. O serviço local é independente da demonstração pública.
+[Execute o fluxo do Node-RED](automation/README.md) com um caso sintético em JSON. A FastAPI valida as evidências e grava o resultado em SQLite. O teste de integração simula a perda da confirmação após a gravação e verifica que o reenvio não cria duplicatas. O serviço local é independente da demonstração pública.
 
-Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao n8n local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. Esse botão envia uma revisão manualmente. A pasta de entrada funciona separadamente.
+Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao fluxo local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. Esse botão envia uma revisão manualmente. A pasta de entrada funciona separadamente.
 
-**Fila → Banco local** reúne PDFs recebidos pelo n8n com filtros de pendentes, urgentes, encaminhados e aprovados. Consulte as evidências salvas ou reabra o PDF original para retomar uma revisão. [Configuração e uso](automation/README.md#stored-pdfs--fila-persistente).
+**Fila → Banco local** reúne PDFs recebidos pelo fluxo local com filtros de pendentes, urgentes, encaminhados e aprovados. Consulte as evidências salvas ou reabra o PDF original para retomar uma revisão. [Configuração e uso](automation/README.md#stored-pdfs--fila-persistente).
+
+**Por que migrei do n8n para o Node-RED**
+
+No n8n, o *Webhook* recebe o envio manual e o *Schedule Trigger* pede a leitura da pasta a cada 15 segundos. Escolhi o Node-RED porque consigo manter essas duas automações visuais com *HTTP In* e *Inject* sob a licença Apache-2.0. A [licença do n8n](CREDITS.md) restringe alguns usos. Mantive a validação e o histórico na FastAPI e no SQLite. Assim, se a confirmação se perder, posso reenviar o mesmo caso e conferir o recibo sem duplicar o registro.
+
+Minha decisão de arquitetura pode ser verificada nos [dois fluxos e no procedimento de reversão](automation/README.md#engine-migration--migração-do-motor). O Codex implementou a migração e executou os [testes de troca de motor](automation/check_switch.py).
 
 Busque PDFs confirmados pelo início do ID ou por um trecho da evidência. A fila mostra 25 registros por página por padrão. [Medições com 10 mil casos sintéticos](docs/queue-performance.md).

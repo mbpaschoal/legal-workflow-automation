@@ -1,0 +1,163 @@
+[
+  {
+    "type": "tab",
+    "label": "LegalFlow AI",
+    "id": "local"
+  },
+  {
+    "id": "receive",
+    "z": "local",
+    "type": "http in",
+    "x": 100,
+    "y": 80,
+    "wires": [
+      [
+        "prepare"
+      ]
+    ],
+    "method": "post",
+    "url": "/webhook/legalflow-intake",
+    "upload": false,
+    "name": "Intake"
+  },
+  {
+    "id": "prepare",
+    "z": "local",
+    "type": "function",
+    "x": 285,
+    "y": 80,
+    "wires": [
+      [
+        "relay"
+      ]
+    ],
+    "func": "msg.followRedirects = false;\nmsg.headers={'content-type':'application/json'};\nmsg.requestTimeout=10000;\nreturn msg;\n",
+    "outputs": 1,
+    "name": "Local JSON"
+  },
+  {
+    "id": "relay",
+    "z": "local",
+    "type": "http request",
+    "x": 480,
+    "y": 80,
+    "wires": [
+      [
+        "headers"
+      ]
+    ],
+    "method": "POST",
+    "url": "http://127.0.0.1:18727/submissions",
+    "ret": "obj",
+    "senderr": true,
+    "paytoqs": "ignore",
+    "name": "Submissions"
+  },
+  {
+    "id": "headers",
+    "z": "local",
+    "type": "function",
+    "x": 735,
+    "y": 80,
+    "wires": [
+      [
+        "respond"
+      ]
+    ],
+    "func": "if (![200, 201, 409, 422, 503].includes(msg.statusCode) || !msg.payload || typeof msg.payload !== 'object') {\n    msg.statusCode = 503;\n    msg.payload = {detail: 'Delivery not confirmed'};\n}\nmsg.headers = {'content-type': 'application/json', 'cache-control': 'no-store'};\nreturn msg;",
+    "outputs": 1,
+    "name": "Validate response"
+  },
+  {
+    "id": "catcher",
+    "z": "local",
+    "type": "catch",
+    "x": 460,
+    "y": 160,
+    "wires": [
+      [
+        "fail"
+      ]
+    ],
+    "scope": [
+      "relay"
+    ],
+    "uncaught": false,
+    "name": "Transport error"
+  },
+  {
+    "id": "fail",
+    "z": "local",
+    "type": "function",
+    "x": 700,
+    "y": 160,
+    "wires": [
+      [
+        "headers"
+      ]
+    ],
+    "func": "msg.statusCode=503;\nmsg.payload={detail:'Service unavailable, retry with the same ID'};\nreturn msg;\n",
+    "outputs": 1,
+    "name": "Unavailable"
+  },
+  {
+    "id": "respond",
+    "z": "local",
+    "type": "http response",
+    "x": 965,
+    "y": 80,
+    "wires": [],
+    "name": "Receipt"
+  },
+  {
+    "id": "tick",
+    "z": "local",
+    "type": "inject",
+    "x": 110,
+    "y": 280,
+    "wires": [
+      [
+        "scan"
+      ]
+    ],
+    "repeat": "15",
+    "once": false,
+    "props": [
+      {
+        "p": "payload",
+        "v": "",
+        "vt": "str"
+      }
+    ],
+    "name": "Every 15 s"
+  },
+  {
+    "id": "scan",
+    "z": "local",
+    "type": "function",
+    "x": 310,
+    "y": 280,
+    "wires": [
+      [
+        "check"
+      ]
+    ],
+    "func": "msg.followRedirects = false;\nmsg.headers={'X-LegalFlow':'folder:v1'};\nmsg.requestTimeout=150000;\nmsg.payload='';\nreturn msg;\n",
+    "outputs": 1,
+    "name": "Local scan"
+  },
+  {
+    "id": "check",
+    "z": "local",
+    "type": "http request",
+    "x": 515,
+    "y": 280,
+    "wires": [],
+    "method": "POST",
+    "url": "http://127.0.0.1:18727/folder/scan",
+    "ret": "obj",
+    "senderr": true,
+    "paytoqs": "ignore",
+    "name": "Check inbox"
+  }
+]

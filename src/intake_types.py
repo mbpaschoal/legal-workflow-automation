@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# n8n parses numbers in JavaScript before forwarding them.
+# Both workflow engines parse numbers in JavaScript before forwarding them.
 SAFE_INTEGER = 2**53 - 1
 
 

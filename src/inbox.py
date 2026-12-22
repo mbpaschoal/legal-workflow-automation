@@ -1,4 +1,4 @@
-"""Local, synthetic-only inbox. n8n supplies a clock tick, never a path."""
+"""Local, synthetic-only inbox. Automation supplies a clock tick, never a path."""
 import hashlib
 import json
 import os
@@ -113,7 +113,7 @@ class Inbox:
             self.report = dict(at=int(time.time()), error=True)
             raise
         else:
-            # Keep filenames out of n8n.
+            # Keep filenames out of automation.
             return {k: v for k, v in self.report.items() if k != "issues"}
         finally:
             self.lock.release()

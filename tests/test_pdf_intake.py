@@ -78,6 +78,20 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         export.write_text(json.dumps(rows))
         self.assertEqual(verify(export, self.path)["evidence"], 2)
 
+    async def test_automation_flag_and_legacy_fallback(self):
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+            for engine in ("node-red", "n8n"):
+                with patch.dict(os.environ, LEGALFLOW_AUTOMATION="1", LEGALFLOW_ENGINE=engine):
+                    data = (await client.get("/api/cases.json")).json()
+                    self.assertIs(data["automation"], True)
+                    self.assertEqual("n8n" in data, engine == "n8n")
+            with patch.dict(os.environ, LEGALFLOW_AUTOMATION="0", LEGALFLOW_N8N="1"):
+                data = (await client.get("/api/cases.json")).json()
+                self.assertNotIn("automation", data)
+                self.assertNotIn("n8n", data)
+                response = await client.get("/api/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})
+                self.assertEqual(response.status_code, 403)
+
     async def test_opt_in(self):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):

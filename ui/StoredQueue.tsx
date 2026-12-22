@@ -119,7 +119,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
   return <section className="stored">
     <div className="stored-tools" ref={top}>
       {hash ? <button className="outline" disabled={match==="reading"} onClick={() => select("")}>{t("Voltar aos registros","Back to records")}</button>
-        : <span>{t("PDFs recebidos pelo n8n · Somente envios confirmados","PDFs received via n8n · Confirmed submissions only")}</span>}
+        : <span>{t("PDFs recebidos pelo fluxo local · Somente envios confirmados","PDFs received via the local workflow · Confirmed submissions only")}</span>}
       <button disabled={phase==="loading" || match==="reading"} onClick={() => refresh(v => v+1)}><RefreshCw/>{t("Atualizar","Refresh")}</button>
     </div>
     {!hash && folder && phase==="ready" && <FolderReport folder={folder} t={t}/>}
@@ -151,7 +151,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
             {item.review?.action==="approved" && <><dt>{t("Aprovado","Approved")}</dt><dd>{amount(item.review.cents)}</dd></>}</dl>
           {item.history.map((e,i) => <p key={i}>{e.action==="undone" ? t("Decisão desfeita","Decision undone") : labels[e.action]}
             {e.action==="approved" && " · "+amount(e.cents)}<br/>{new Date(e.at).toLocaleString(t("pt-BR","en-US"))}</p>)}
-          <small>{item.reader!==readerVersion ? t("Leitor anterior. Reabrir inicia uma revisão separada.", "Previous reader. Reopening starts a separate review.") : t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao n8n.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to n8n.")}</small>
+          <small>{item.reader!==readerVersion ? t("Leitor anterior. Reabrir inicia uma revisão separada.", "Previous reader. Reopening starts a separate review.") : t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao fluxo local.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to the local workflow.")}</small>
           <input type="file" hidden accept="application/pdf,.pdf" ref={fileInput} onChange={e => {
             const file = e.currentTarget.files?.[0]
             e.currentTarget.value = ""
@@ -170,7 +170,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
           </select></label>
         </div>
         <div className="list">
-          {!counts.all && !query ? <p>{t("Nenhum PDF recebido. Abra um PDF fictício nesta sessão e envie ao n8n local.","No PDFs received. Open a synthetic PDF in this session and send it to local n8n.")}</p>
+          {!counts.all && !query ? <p>{t("Nenhum PDF recebido. Abra um PDF fictício nesta sessão e envie ao fluxo local.","No PDFs received. Open a synthetic PDF in this session and send it to the local workflow.")}</p>
             : !rows.length && <p>{query ? t("Nenhum PDF corresponde à busca e ao filtro.","No PDFs match the search and filter.")
               : t("Nenhum PDF neste filtro.","No PDFs match this filter.")}</p>}
           {rows.map(row => <button key={row.reader+row.sha256} className="row" onClick={() => {setReader(row.reader);select(row.sha256)}}>

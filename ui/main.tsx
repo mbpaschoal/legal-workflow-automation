@@ -9,7 +9,7 @@ import { Delivery } from "./Delivery"
 import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
 type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
-type Data = { n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
+type Data = { automation?: boolean; n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
 import { readerVersion, reconcile, append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
 function App({ data }: { data: Data }) {
@@ -19,7 +19,7 @@ function App({ data }: { data: Data }) {
   const [eraseKey, setEraseKey] = useState<string | null>(null)
   const blocked = log.error === "invalid" || log.error === "conflict"
   const [view, setView] = useState<"home" | "queue" | "review" | "history">("home")
-  const enabled = data.mode === "api" && !!data.n8n
+  const enabled = data.mode === "api" && !!(data.automation ?? data.n8n)
   const [bank, setBank] = useState(enabled)
   const stored = view === "queue" && bank
   const [filter, setFilter] = useState(0)
@@ -322,7 +322,7 @@ function App({ data }: { data: Data }) {
             <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
             <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
-          {pdf && data.mode === "api" && data.n8n && <Delivery
+          {pdf && enabled && <Delivery
             key={caseKey(current) + JSON.stringify(pdfHistory)}
             pdf={pdf} review={done} history={pdfHistory}
             disabled={!!amount || !!log.error} t={t}/>}
@@ -341,7 +341,7 @@ function App({ data }: { data: Data }) {
       <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :
         t("Excluir as decisões deste caso?","Delete this case’s decisions?")}</h2>
       <p>{t("A exclusão neste navegador não pode ser desfeita.","Deletion in this browser cannot be undone.")}</p>
-      {data.n8n && <p>{t("Os registros enviados ao n8n permanecem no banco local.","Records sent through n8n remain in the local database.")}</p>}
+      {enabled && <p>{t("Os registros enviados ao fluxo local permanecem no banco local.","Records sent through the local workflow remain in the local database.")}</p>}
       <button onClick={() => {reset(false); setEraseKey(null)}}>{t("Cancelar","Cancel")}</button>
       <button className="primary" onClick={erase}>{resetting ? t("Reiniciar","Reset") : t("Excluir","Delete")}</button>
     </dialog>}

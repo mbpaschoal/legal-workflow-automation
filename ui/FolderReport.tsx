@@ -19,7 +19,7 @@ export function FolderReport({folder,t}: {folder:FolderStatus; t:(pt:string,en:s
     <strong><FolderOpen/>{t("Pasta de entrada","Inbox")}</strong>
     <span>{running ? t("Processando lote…","Processing batch…") : report ?
       t("Última verificação","Last check")+" · "+new Date(report.at*1000).toLocaleTimeString(t("pt-BR","en-US")) :
-      t("Aguardando o n8n","Waiting for n8n")}</span>
+      t("Aguardando a automação","Waiting for automation")}</span>
     {report?.error ? <p role="alert">{t("Verifique a pasta, o leitor e o banco local.","Check the folder, reader and database.")}</p>
       : report && <>
         <p>{t("Na pasta","In folder")} · {report.created} {t("novos registros","new records")} · {report.duplicates} {t("já cadastrados","already saved")} · {report.pending} {t("aguardando leitura","waiting to be read")}</p>
@@ -30,6 +30,6 @@ export function FolderReport({folder,t}: {folder:FolderStatus; t:(pt:string,en:s
         </details>}
       </>}
     {report && !running && Date.now()/1000-report.at>60 &&
-      <p role="alert">{t("Verificação atrasada. Confira o n8n e atualize.","Overdue check. Verify n8n and refresh.")}</p>}
+      <p role="alert">{t("Verificação atrasada. Confira a automação e atualize.","Overdue check. Check automation and refresh.")}</p>}
   </aside>
 }
