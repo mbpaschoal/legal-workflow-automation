@@ -2,7 +2,18 @@
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md)
 
-Revise petições bancárias sintéticas em português ou inglês. Confira os trechos originais em português, a urgência e o valor. Consulte as decisões em **Histórico**.
+## Como funciona na prática
+
+Imagine que o jurídico de um banco ou o escritório que o representa recebeu uma petição. A equipe precisa saber **qual caso conferir primeiro, qual é o valor da causa e em que página está cada informação**. O LegalFlow AI ajuda nessa primeira leitura.
+
+**Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Não. Nesta versão, o n8n não monitora pastas. Se você abrir apenas um dos dez arquivos, o LegalFlow lê somente aquele PDF. Os outros nove continuam onde estão, sem processamento.
+
+1. **Você escolhe o documento.** Na [demonstração pública](https://mbpaschoal.github.io/legal-workflow-automation/), clique em **Testar PDF de exemplo**. Use somente documentos fictícios.
+2. **O LegalFlow destaca o que conferir.** No exemplo, a página 1 cita uma decisão de outro processo. É na página 2 que a parte pede uma medida urgente. O sistema dá prioridade à conferência desse pedido. Cabe à equipe verificar se ele foi concedido.
+3. **Você resolve as dúvidas.** A página 1 indica R$ 8.000 e a página 3 indica R$ 9.000. O sistema mostra os dois trechos e deixa o valor em aberto. Você pode conferir o original, corrigir e aprovar o registro ou marcá-lo para análise. Essa marcação não envia mensagem a um advogado.
+4. **Na versão local, você escolhe quando registrar o caso.** Clique em **Enviar ao n8n local** antes ou depois da revisão. O n8n repassa os trechos, páginas, alertas e decisões ao serviço que grava o caso e devolve a confirmação. O arquivo e seu nome ficam no navegador. Em **Fila → Banco local**, você consulta os casos recebidos. Se mudar uma decisão depois, envie novamente para atualizar o mesmo registro.
+
+A demonstração pública permite testar a leitura e a revisão no navegador. A fila persistente exige a [instalação local](automation/README.md). O leitor usa regras para reconhecer expressões em português e pode deixar passar um pedido. Páginas que contêm apenas imagens precisam de leitura humana.
 
 ![Área de triagem](docs/desktop.png)
 

@@ -2,7 +2,20 @@
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md)
 
-Review synthetic banking petitions in English or Portuguese. Compare the original Portuguese excerpts, inspect urgency, correct an amount or refer a case. View decisions in **History**.
+## How a legal team would use it
+
+[Como funciona na prática — explicação em português](README.pt-BR.md#como-funciona-na-prática)
+
+Imagine a bank’s legal department or its outside counsel receives a petition. The team needs to know **which case to check first, the amount claimed and where to verify each finding**. LegalFlow AI helps with that first review.
+
+**Will ten PDFs dropped into a company folder appear in the queue?** No. This n8n workflow does not monitor folders. If you open one PDF, LegalFlow reads that file alone. The other nine remain untouched.
+
+1. **Choose a document.** In the [public demo](https://mbpaschoal.github.io/legal-workflow-automation/), select **Try sample PDF**. Use synthetic documents only.
+2. **Check the urgency flag.** Page 1 cites a ruling in another case. The actual request for urgent relief appears on page 2. LegalFlow prioritizes the request for review. The team still needs to check whether a court granted it.
+3. **Resolve conflicting amounts.** Page 1 says BRL 8,000 and page 3 says BRL 9,000. LegalFlow shows both excerpts and leaves the amount open. Check the original, correct and approve the record, or flag it for review. Flagging it does not message a lawyer.
+4. **Choose when to save the case locally.** Select **Send to local n8n** before or after review. n8n passes excerpts, page references, warnings and saved decisions to the service that records the case, then returns confirmation. The PDF and filename stay in the browser. Check **Queue → Local database** for received cases. Send again after a decision changes to update the same record.
+
+The public demo supports reading and review in the browser. The persistent queue requires the [local setup](automation/README.md). The reader uses Portuguese phrase matching and can miss requests. Image-only pages require human review.
 
 ![Petition review workspace](docs/desktop.png)
 
