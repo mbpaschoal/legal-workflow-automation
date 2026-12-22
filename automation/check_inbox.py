@@ -12,6 +12,13 @@ from src.inbox import Inbox
 from src.pdf_intake import CURRENT_READER
 
 
+def expected_demo():
+    payload = json.loads((Path(__file__).resolve().parents[1] / "examples/pdf-v3.json").read_text(encoding="utf-8"))
+    payload["reader"] = CURRENT_READER
+    payload["evidence"][0].update(speaker="court", stance="reported")
+    return payload
+
+
 class ReaderTests(unittest.TestCase):
     def test_local_reader(self):
         base = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -29,8 +36,7 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(inbox.scan(folder,db)["processed"],0)
         with closing(sqlite3.connect(db)) as connection:
             cases = connection.execute("SELECT snapshot FROM pdf_cases").fetchall()
-        self.assertEqual([json.loads(row[0]) for row in cases],
-                         [dict(json.loads(Path("examples/pdf-v3.json").read_text(encoding="utf-8")), reader=CURRENT_READER)])
+        self.assertEqual([json.loads(row[0]) for row in cases], [expected_demo()])
 
 
 if __name__ == "__main__":

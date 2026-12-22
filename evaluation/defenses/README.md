@@ -1,5 +1,7 @@
 # Contestações • Defesa em foco | Statements of defense
 
+[Resultados da v6.2 e exemplo · Current results and sample](V62.md)
+
 **22/12/2026 · [v6.1 congelada](https://github.com/mbpaschoal/legal-workflow-automation/tree/01fec22)**
 
 Em 20 contestações, o leitor sinalizou urgência indevida em sete. Três dessas sete saíram sem indicação de revisão. **Encaminhe toda contestação para leitura humana**, inclusive quando `needsReview` for falso. O teste mede se a defesa formulou um novo pedido próprio de tutela provisória. A peça pode exigir atenção imediata por outros motivos, inclusive prazos ou uma liminar em vigor.
@@ -33,7 +35,7 @@ node evaluation/defenses/run.mjs
 node evaluation/defenses/run.mjs --check
 ```
 
-Os [dez pares](controls.json) isolam o texto em uma página simulada por variante. Cada par traz um negativo e um positivo com pedido urgente da defesa. O comando com `--check` verifica igualdade com a [linha de base](baseline.json), incluindo os erros conhecidos. Execute sem essa opção para comparar outra versão.
+Os [dez pares](controls.json) isolam o texto em uma página simulada por variante. Cada par traz um negativo e um positivo com pedido urgente da defesa. O comando com `--check` verifica igualdade com a [linha de base da v6.2](baseline-v62.json). A [linha de base anterior](baseline.json) preserva os erros conhecidos da v6.1. Execute sem essa opção para comparar outra versão.
 
 | Pares sintéticos | Negativos corretos | Positivos corretos |
 |---|---:|---:|

@@ -1,3 +1,4 @@
+import { attributionLabel } from "./attribution"
 import React, { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { RotateCcw, Download, Check, ArrowUpRight, FileText, ChevronRight, CircleCheck, Languages, ArrowLeft } from "lucide-react"
@@ -107,7 +108,7 @@ function App({ data }: { data: Data }) {
       openPdf(file, result)
       return true
     }
-    const factKey = (f: Fact) => [f.page, f.kind, f.quote, f.cents, f.check]
+    const factKey = (f: Fact) => [f.page, f.kind, f.quote, f.cents, f.check, f.speaker, f.stance]
     if (JSON.stringify(result.evidence.map(factKey)) !== JSON.stringify(saved.evidence.map(factKey)) ||
         result.source.pages !== saved.source.pages || result.cents !== saved.cents ||
         result.unreadable.join() !== saved.unreadable.join()) return false
@@ -282,7 +283,7 @@ function App({ data }: { data: Data }) {
             {current.evidence.filter(f => !sheet || sheet === f.page)
               .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
-                <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}
+                <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}{attributionLabel(fact,t)}
               </button> : <span>{t("Página","Page")} {fact.page}</span>}
               <p><mark>{fact.quote}</mark></p>
             </div>)}

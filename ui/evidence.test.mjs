@@ -316,7 +316,7 @@ test("a request for service does not turn the defense's next sentence into urgen
   const defense = "A defesa contesta os seguintes pontos: a) a concessão da tutela."
   const result = extract(["Requer o MP, com fundamento na lei, a intimação. " + defense])
   assert.equal(result.priority, 2)
-  assert.deepEqual(result.evidence, [{ page: 1, quote: defense, kind: "mention" }])
+  assert.deepEqual(result.evidence, [{ page: 1, quote: defense, kind: "mention", speaker:"defense", stance:"opposition" }])
 })
 
 test("urgent anticipation can wrap across lines within the same page", () => {
@@ -427,7 +427,7 @@ test("a precautionary opinion is preserved for human review with its actual page
   for (const text of ["Opina pelo deferimento da medida cautelar.", "Pede o indeferimento do pedido cautelar."]) {
     const result = extract(["Relatório.",text])
     assert.equal(result.needsReview,true)
-    assert.deepEqual(result.evidence,[{page:2,kind:"mention",quote:text}])
+    assert.deepEqual(result.evidence,[{page:2,kind:"mention",quote:text,...(text.startsWith("Opina") ? {speaker:"opinion",stance:"reported"} : {})}])
   }
 })
 
@@ -446,4 +446,56 @@ test("refusal scope follows the object and stops before the next item", () => {
   const item = "b) A concessão do efeito suspensivo ativo como tutela recursal."
   assert.equal(extract(["A recorrente requer: a) a não aplicação da multa; "+item]).priority,1)
   assert.equal(extract(["A recorrente não requer: a) a aplicação da multa; "+item]).priority,2)
+})
+
+test("a change of speaker preserves both original clauses, including an indirect refusal", () => {
+  const text = "O autor requer tutela, mas a ré pede sua revogação."
+  const result = extract([text])
+  assert.equal(result.priority,2)
+  assert.deepEqual(result.evidence.map(f=>[f.speaker,f.stance,f.quote]),[
+    ["author","reported","O autor requer tutela,"],["defense","opposition","mas a ré pede sua revogação."]
+  ])
+})
+
+test("a counterclaim triggers a priority flag and mandatory review even with a valid amount", () => {
+  const text = "A defesa relata que o autor pede liminar, mas a ré requer medida cautelar em nome próprio."
+  const r = extract(["CONTESTAÇÃO\nValor da causa: R$ 500,00.",text])
+  assert.deepEqual([r.priority,r.cents,r.needsReview,r.confidence],[1,50000,true,"limited"])
+  assert.deepEqual(r.evidence.slice(1).map(f=>[f.page,f.speaker,f.stance]),[[2,"author","reported"],[2,"defense","own"]])
+  for (const f of r.evidence.slice(1)) assert.ok(text.includes(f.quote))
+})
+
+test("the speaker can be cited by the other party in either direction", () => {
+  for (const [quote,speaker] of [["O autor informa que a defesa pede liminar.","defense"],
+    ["A defesa relata que o autor requer tutela.","author"]]) {
+    assert.deepEqual(extract([quote]).evidence,[{page:1,quote,speaker,stance:"reported",kind:"mention"}])
+  }
+  assert.equal(extract(["A autora requer tutela."]).evidence[0].speaker,"author")
+})
+
+test("defenses keep uncertainty visible and separate advice from affirmative relief", () => {
+  const r = extract(["CONTESTAÇÃO\nRequer tutela.\nOpina pelo deferimento da medida cautelar.",
+    "Subsidiariamente, a reconvinte requer liminar para preservar os documentos."])
+  assert.deepEqual(r.evidence.map(f=>[f.speaker,f.stance]),[
+    ["unknown","unclear"],["opinion","reported"],["defense","own"]
+  ])
+  assert.equal(extract(["CONTESTAÇÃO\nA defesa requer a manutenção da decisão que indeferiu a tutela."]).priority,2)
+})
+
+test("a caption can wrap on the same page, but a generic reference is not urgent relief", () => {
+  const caption = "Com pedido de tutela de urgência"
+  const r = extract(["Contestação e reconvenção\n"+caption])
+  assert.deepEqual(r.evidence,[{page:1,quote:caption,kind:"request",speaker:"defense",stance:"own"}])
+  assert.equal(extract(["CONTESTAÇÃO\nAssociações postulam a tutela jurisdicional em nome próprio."]).priority,2)
+  assert.equal(extract(["O deferimento da medida liminar em reconvenção."]).priority,1)
+  assert.equal(extract(["Foi negado o deferimento da medida liminar em reconvenção."]).priority,2)
+})
+
+test("opposition applies to the remedy, not the contract or a later request", () => {
+  const defense = text => extract(["CONTESTAÇÃO\n"+text])
+  assert.equal(defense("A defesa requer liminar para impedir a revogação do contrato.").priority,1)
+  const r = defense("A defesa requer o indeferimento da tutela e pede liminar própria.")
+  assert.deepEqual(r.evidence.map(f=>[f.speaker,f.stance]),[["defense","opposition"],["defense","own"]])
+  assert.equal(r.priority,1)
+  assert.equal(defense("A ré requer a tutela de urgência pleiteada pelo autor seja indeferida.").priority,2)
 })

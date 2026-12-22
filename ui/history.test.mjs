@@ -69,13 +69,13 @@ test("restore saved decisions without dropping unsent edits or other cases", () 
   assert.throws(()=>reconcile([],key,[other]))
 })
 
-test("v6.1 keeps previous reader approvals separate for the same PDF", () => {
+test("v6.2 keeps previous reader approvals separate for the same PDF", () => {
   const sha256 = "c".repeat(64)
-  const legacy = [3, 4, 5, 6].map(version => ({...event, key:`pdf:v${version}:${sha256}`}))
+  const legacy = [3, 4, 5, 6, 6.1].map(version => ({...event, key:`pdf:v${version}:${sha256}`}))
   const entries = parseLog(JSON.stringify(legacy))
   for (const row of legacy) assert.equal(latest(entries,row.key).action,"approved")
   const current = caseKey({id:4,source:{sha256}})
-  assert.equal(current,`pdf:v6.1:${sha256}`)
+  assert.equal(current,`pdf:v6.2:${sha256}`)
   assert.equal(latest(entries,current),null)
   assert.throws(()=>reconcile(entries,current,[legacy.at(-1)]))
   const updated = reconcile(entries,current,[{...event,key:current,cents:100}])

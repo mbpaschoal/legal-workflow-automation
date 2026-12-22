@@ -2,7 +2,7 @@
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
-**Revise toda contestação manualmente.** [O teste da v6.1](evaluation/defenses/) encontrou 7 alertas indevidos em 20 defesas, 3 deles sem aviso de revisão.
+**Leitor v6.2** identifica quem pede a medida e separa relatos de pedidos próprios da defesa. [Experimente a contestação fictícia](ui/public/contestacao-demo.pdf) · [Resultados e limites](evaluation/defenses/V62.md). Confira toda contestação manualmente.
 
 ## Como funciona na prática
 

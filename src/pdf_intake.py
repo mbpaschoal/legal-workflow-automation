@@ -11,8 +11,8 @@ from .queue_index import build_index, index_case
 from .intake_types import Amount, Fact, SAFE_INTEGER
 
 # Oldest first, also used to select the latest stored reader for a PDF.
-ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1"]
-CURRENT_READER: ReaderVersion = "pdf:v6.1"
+ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2"]
+CURRENT_READER: ReaderVersion = "pdf:v6.2"
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
 Page = Annotated[int, Field(ge=1, le=50)]
 
@@ -28,6 +28,17 @@ class Source(Strict):
 
 class Reference(Fact):
     kind: Literal["request", "precedent", "decision", "mention"]
+    speaker: Literal["author", "defense", "court", "opinion", "unknown"] | None = None
+    stance: Literal["own", "reported", "opposition", "unclear"] | None = None
+
+    @model_validator(mode="after")
+    def validate_attribution(self):
+        if {"speaker", "stance"} & self.model_fields_set and (self.speaker is None or self.stance is None):
+            raise ValueError("Incomplete attribution")
+        if self.speaker and ((self.kind == "request") != (self.stance == "own")
+                             or (self.stance == "own" and self.speaker not in {"author", "defense"})):
+            raise ValueError("Inconsistent request attribution")
+        return self
 
 
 class Uncertain(Fact):
@@ -75,11 +86,17 @@ class PdfSubmission(Strict):
         for fact in self.evidence:
             if fact.page > self.source.pages or fact.page in self.unreadable or not fact.quote.strip():
                 raise ValueError("Invalid source reference")
+            if isinstance(fact, Reference) and fact.speaker is not None and self.reader != "pdf:v6.2":
+                raise ValueError("Unexpected attribution for legacy reader")
         amounts = {f.cents for f in self.evidence if isinstance(f, Amount)}
         urgent = any(f.kind == "request" for f in self.evidence)
         uncertain = any(f.kind == "uncertain" for f in self.evidence)
         cents = next(iter(amounts)) if len(amounts) == 1 and not (uncertain or self.unreadable) else None
-        limited = cents is None or not urgent
+        review_attribution = any(
+            isinstance(f, Reference) and (f.speaker in {"defense", "unknown"} or f.stance == "unclear")
+            for f in self.evidence
+        )
+        limited = cents is None or not urgent or review_attribution
         reasons = ["Conferência de PDF"]
         if urgent:
             reasons.append("Pedido de tutela")

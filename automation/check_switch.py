@@ -17,6 +17,7 @@ from pathlib import Path
 
 import httpx
 
+from automation.check_inbox import expected_demo
 from src.pdf_intake import CURRENT_READER
 
 
@@ -117,8 +118,7 @@ class SwitchTest(unittest.TestCase):
         self.assert_broker(False)
 
         demo = ROOT / "ui/public/peticao-demo.pdf"
-        expected = json.loads((ROOT / "examples/pdf-v3.json").read_text(encoding="utf-8"))
-        expected["reader"] = READER
+        expected = expected_demo()
         self.assertIs(expected["needsReview"], True)
         digests = [hashlib.sha256(demo.read_bytes()).hexdigest()]
         self.assertEqual(digests[0], expected["source"]["sha256"])

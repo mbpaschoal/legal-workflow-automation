@@ -1,4 +1,4 @@
-export type Fact = { page: number; quote: string; kind: string; cents?: number; check?: "wording" }
+export type Fact = { page: number; quote: string; kind: string; speaker?: Speaker; stance?: Stance; cents?: number; check?: "wording" }
 
 const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").replace(/r\$ *:/g, "r$").trim()
 const amountCue = /(?:\bdá à causa (?=o valor\b)|\bvlr[.]? da causa|\bvalor (?:da|atribuído à) causa|\b(?:d[áa]\s*-\s*se|atribui(?:ndo)?(?:\s*-\s*se)?) (?:à|a esta|à presente|a presente|a) (?:causa|ação)|\b(?:dá-se|atribui-se) à presente(?= (?:o valor|a quantia|r\$))|(?:^| )à (?:presente )?causa (?:se atribui|atribui-se|dá-se))\b/
@@ -87,7 +87,7 @@ function requestText(line: string) {
 }
 
 const verb = /\b(?:requer(?:em)?|solicita[m]?|pede[m]?|pleiteia[m]?|postula[m]?)(?:-se)?\b/
-const relief = /\b(?:tutela|liminar(?:mente)?)\b/
+const relief = /\b(?:tutela|liminar(?:mente)?|medida cautelar)\b/
 const explicit = /\b(?:com|c\/c) (?:pedido|requerimento) (?:de )?(?:concessão de )?(?:medida )?(?:tutela|liminar)\b/
 const prosecutorRequest = /^(?:(?:isso|isto)\s+posto,\s*)?requer\s+o\s+(?:mp|ministério\s+público(?:\s+(?:do|da|de)\s+[^,:;.!?]{1,100})?)\s*,?\s+com\s+(?:fundamento|fulcro)\s+/iu
 const petitionList = /\brequer-se\s+(?:respeitosamente\s+)?a\s+apreciação\s+dos\s+pedidos\s+a\s+seguir\s*$/iu
@@ -114,7 +114,7 @@ function citedCaption(body: string, blocks: string[], index: number) {
 }
 
 const refusalBefore = /\b(?:indeferid|negad|rejeitad|revogad|cassad)[ao]s?\s+(?:(?:a|o|os|as|de|da|do|das|dos|pedido|pedidos|medida|concessão|presente|referida)\s+){0,6}$/
-const refusalAfter = /\b(?:tutela|liminar)(?: provisória| antecipada)?(?: de (?:urgência|evidência))? (?:seja|fosse) (?:indeferida|negada|rejeitada|revogada|cassada)\b/
+const refusalAfter = /\b(?:tutela|liminar)(?: provisória| antecipada)?(?: de (?:urgência|evidência))?(?: (?:pleiteada|solicitada|requerida) pel[ao] (?:autor[a]?|réu|ré|parte autora))? (?:seja|fosse) (?:indeferida|negada|rejeitada|revogada|cassada)\b/
 const reportedAction = /^trata-se de (?:uma )?(?:ação|demanda|recurso|agravo)\b/
 
 // A listed remedy inherits only an affirmative introduction on the same page.
@@ -214,16 +214,77 @@ function pageEdges(pages: string[]) {
   }))
 }
 
+type Speaker = "author" | "defense" | "court" | "opinion" | "unknown"
+type Stance = "own" | "reported" | "opposition" | "unclear"
+
+// Distinguish a defense filing from an initial petition mentioning a future defense.
+const defenseHeader = /(?:^|[\n])\s*contestaç[ãa]o(?:\s|$)|(?:apresenta(?:r)?|oferece(?:r)?|por meio de|em forma de|objeto:|tempestivamente,)\s+(?:a\s+)?(?:sua\s+)?contestaç[ãa]o\b|contestaç[ãa]o\s+(?:polo passivo|contestaç[ãa]o)/
+const defenseSubject = /\b(?:defesa|réus?|rés?|reconvintes?|requerid[oa]s?|contestantes?)\s+(?:ainda |também |agora |não |subsidiariamente,? )*(?:requer|pede|solicita|postula|pleiteia|se opõe|impugna|contesta|relata|transcreve|informa)/
+const authorSubject = /\b(?:autor(?:a|es|as)?|demandantes?|requerentes?|petição inicial)\s+(?:ainda |também |agora |não )*(?:requer|pede|pediu|pleiteia|postula|solicita|relata|informa)/
+const narrative = /\b(?:na (?:petição )?inicial|segundo|relata|alega|afirma|transcreve|narra|informou|informa|sustenta|requereu|pediu|pleiteou|já deferida|ambas requerem)\b/
+const counter = /\b(?:em (?:sede de )?reconvenção|pedido contraposto|em favor d[ao] (?:réu|ré|reconvinte|defesa)(?=\s|[.,;:]|$))/
+const refusal = /\b(?:não (?:requer|pede|solicita)|opõe|impugna|contesta|indeferimento|indeferiu|revogação|revogar|cassação|rejeição|indeferida|revogada|negada|rejeitada)\b/
+const switchVoice = /(?<=\S)\s+(?=(?:e|mas|porém|contudo) (?:não )?(?:requer|pede|solicita)\b)|(?<=,)\s+(?=(?:(?:mas|porém|contudo|enquanto|e)\s+)?(?:a|o) (?:defesa|réu|ré|autor|autora|reconvinte) (?:não |também )?(?:requer|pede|solicita|se opõe|impugna))|(?<=\S)\s+(?=(?:mas|enquanto|e) (?:a|o) (?:defesa|réu|ré|autor|autora|reconvinte) (?:não )?(?:pede|requer|solicita|impugna|se opõe))/iu
+
+function voiceBlocks(block: string) {
+  const clauses: string[] = []
+  let start = 0
+  for (const boundary of block.matchAll(new RegExp(switchVoice, "giu"))) {
+    const prev = block.slice(start, boundary.index)
+    if (!relief.test(clean(prev.slice(-600)))) continue
+    // Only split an implicit subject if both clauses concern relief.
+    if (/^(?:e|mas|porém|contudo) (?:não )?(?:pede|requer|solicita)\b/.test(clean(block.slice(boundary.index,boundary.index+55))) &&
+        !relief.test(clean(block.slice(boundary.index,boundary.index+220)))) continue
+    clauses.push(prev)
+    start = boundary.index + boundary[0].length
+  }
+  clauses.push(block.slice(start))
+  return clauses
+}
+
+function attribute(line: string, kind: string, defense: boolean, next: string): Pick<Fact,"kind"|"speaker"|"stance"> {
+  if (kind === "precedent" || kind === "decision" || /\bna origem, trata-se/.test(line))
+    return {kind:kind==="decision" ? kind : "precedent",speaker:"court",stance:"reported"}
+  if (/\b(?:opina|opinou|parecer favorável)\b/.test(line))
+    return {kind:"mention",speaker:"opinion",stance:"reported"}
+  const defendant = defenseSubject.test(line) || /\brequer (?:o réu|a ré|a defesa|[ao] reconvinte)(?=\s|[,:.])/.test(line)
+  const plaintiff = authorSubject.test(line)
+  const reported = narrative.test(line) || /\b(?:na origem|conforme a inicial|pedido do autor|da inicial)\b/.test(line)
+  const asks = kind === "request"
+  const ownCounter = counter.test(line) && !reported
+  const operative = defense && asks && (/\b(?:requer|pede|solicita)\b.{0,110}em nome próprio/.test(line) || /\b(?:requer(?:-se)? (?:seja concedida|a concessão)|requer [ao] [\p{L} -]{2,60}: [a-z]\) (?:a )?concessão|reconvenção com pedido de)\b/u.test(line))
+  const object = line.split(/\bpara (?:que |impedir |evitar |obstar |suspender )/,1)[0]
+  const rejects = refusal.test(object) && (!asks || /(?:manutenção .{0,55}indeferiu|(?:revogação|cassação) d[ao] (?:medida |decisão )?(?:tutela|liminar))/.test(object))
+    || /(?:tutela|liminar)[^.;!?]{0,100}$/.test(line) && /^(?:a sua |sua |a )?(?:revogação|cassação)\b/.test(next)
+  if (rejects && (defendant || defense) && !plaintiff && !/\b(?:transcreve|relata)\b/.test(line))
+    return {kind:"mention",speaker:"defense",stance:"opposition"}
+  if (reported && (plaintiff || defendant || defense)) {
+    const speaker = plaintiff && (!defendant || line.search(authorSubject)>line.search(defenseSubject)) ? "author"
+      : defendant ? "defense" : "unknown"
+    return {kind:"mention",speaker,stance:"reported"}
+  }
+  if (plaintiff && defense) return {kind:"mention",speaker:"author",stance:"reported"}
+  if (defendant || ownCounter || operative)
+    return {kind:rejects ? "mention" : kind,speaker:"defense",stance:rejects ? "opposition" : asks ? "own" : "unclear"}
+  if (plaintiff) return {kind,speaker:"author",stance:rejects ? "opposition" : asks ? "own" : "unclear"}
+  // An unattributed quotation of the initial petition can look like an operative request.
+  if (defense) return {kind:"mention",speaker:"unknown",stance:"unclear"}
+  return {kind}
+}
+
 export function extract(pages: string[]) {
   const evidence: Fact[] = []
   const unreadable: number[] = []
   // A bare number in a form field can corroborate a currency declaration, never replace it.
   const formValues = new Map<Fact, number>()
   const edges = pageEdges(pages)
+  const defense = defenseHeader.test(pages.slice(0,3).map(p=>p.slice(0,5000)).join("\n").toLowerCase())
+  const opening = clean(pages.slice(0,2).map(p=>p.slice(0,3000)).join(" ")).slice(0,3000)
+  const response = /\brequerente\s*:/.test(opening) && /\b(?:manifestação|parecer)\b/.test(opening)
   pages.forEach((text, index) => {
     const page = index + 1
     if (!text.trim()) unreadable.push(page)
-    const blocks = pageBlocks(text)
+    const blocks = pageBlocks(text).flatMap(block => relief.test(clean(block)) ? voiceBlocks(block) : [block])
     const before = clean(edges[index-1]?.at(-1) ?? "")
     const first = edges[index][0]
     const possibleHeader = first && first === first.toUpperCase() && /[-–|]/.test(first) && first.length <= 90
@@ -239,7 +300,9 @@ export function extract(pages: string[]) {
       const immediate = !/\b(?:não|revogação|cancelamento da tutela)\b/.test(body)
         && /^(?:peço|solicito|requeiro)\b.{0,100}\b(?:agora|imediatamente)\b/.test(body)
         && /\bantes (?:de ouvir|da defesa|da citação)\b/.test(body+(!/[.!?;]$/.test(body) ? " "+next : ""))
-      if (relief.test(body) || immediate || precautionaryContext.test(body)) {
+      const reply = defenseSubject.test(body) && refusal.test(body) && /\b(?:sua|seu|respectiva)\b/.test(body)
+        && relief.test(clean(blocks[i-1] ?? ""))
+      if (relief.test(body) || immediate || precautionaryContext.test(body) || reply) {
         let kind = immediate || appellateItem(body, blocks, i) ? "request" : reliefKind(body)
         if (previousRequest && /^(?:a )?(?:tutela|liminar)\b/.test(body) && reliefKind(requestText(before)+" "+body)==="request") {
           evidence.push({page:page-1,quote:edges[index-1].at(-1)!,kind:"mention"})
@@ -247,12 +310,28 @@ export function extract(pages: string[]) {
         }
         if (kind==="request" && citedCaption(body, blocks, i)) kind="precedent"
         if (kind==="request" && line.endsWith("?") && !/^(?:sim)\b/.test(next)) kind="mention"
-        evidence.push({page,quote,kind})
+        const lead = clean(blocks[i-1] ?? "")
+        const counterHeader = defense && /(?:contestaç[ãa]o (?:e|com) )?reconvenção$/.test(lead)
+          && /^com pedido de /.test(body)
+        const coordinated = /^(?:e|mas|porém|contudo) (?:não )?(?:pede|requer|solicita)\b/.test(body)
+          && !/[.;!?]$/.test(lead) && relief.test(lead)
+        const subject = coordinated && !narrative.test(lead)
+          ? defenseSubject.test(lead) ? "a defesa " : authorSubject.test(lead) ? "o autor " : "" : ""
+        const context = previousRequest ? before+" "+body : counterHeader ? lead+" "+body
+          : subject ? subject+body.replace(/^\S+ /,"") : body
+        if (kind==="mention" && !line.endsWith("?") && counter.test(body) && /\b(?:concessão|deferimento) (?:d[ae] )?(?:medida )?(?:liminar|tutela)\b/.test(body)
+            && !/\b(?:não|contra|sem|indeferimento|revogação|nega|impugna|indeferiu|negou|rejeitou|mantém|indeferido|negado)\b/.test(body)) kind="request"
+        const switchesToDefense = authorSubject.test(body) && defenseSubject.test(next) && /^(?:mas|porém|contudo|enquanto) /.test(next)
+        const attribution = attribute(context,kind,defense || switchesToDefense,next)
+        if (response && !attribution.speaker && kind==="request" && /medida cautelar/.test(body))
+          evidence.push({page,quote,kind:"mention",speaker:"unknown",stance:"unclear"})
+        else evidence.push({page,quote,...attribution})
       }
       if (/^(?:retificação[: ]+)?(?:retira-se|desiste-se|desiste|retira) (?:integralmente )?(?:o |do )?pedido (?:anterior|de (?:tutela|liminar))\b/.test(line)) {
         const last = [...evidence].reverse().find(f=>f.kind==="request")
         if (last && page-last.page<=1 && !/pedido anterior de /.test(line)) {
           last.kind="mention"
+          if (last.speaker) last.stance="opposition"
           evidence.push({page,quote,kind:"mention"})
         }
       }
@@ -316,7 +395,7 @@ export function extract(pages: string[]) {
   if (ambiguous) reasons.push("Quantia ambígua")
   if (conflict) reasons.push("Valores divergentes")
   if (!amounts.size) reasons.push("Valor não identificado")
-  const needsReview = cents === null || !urgent || evidence.some(f => f.kind === "uncertain")
+  const needsReview = cents === null || !urgent || ambiguous || evidence.some(f => f.speaker === "defense" || f.speaker === "unknown" || f.stance === "unclear")
   const confidence = needsReview ? "limited" : "direct"
   return { evidence, cents, unreadable, conflict, confidence, needsReview, priority: urgent ? 1 : 2, reason: reasons.join(" / ") }
 }

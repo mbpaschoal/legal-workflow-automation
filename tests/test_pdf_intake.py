@@ -58,6 +58,41 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
                        dict(source=dict(pages=2, sha256="b"*64, name="private.pdf"))):
             await self.send(dict(self.data, **change), 422)
 
+    async def test_attribution_contract(self):
+        ref = dict(page=1, kind="mention", quote="O autor requer tutela.")
+        data = dict(self.data, reader="pdf:v6.2")
+        for fields in (dict(speaker="author"), dict(stance="reported"),
+                       dict(speaker=None, stance=None), dict(speaker="other", stance="reported"),
+                       dict(speaker="author", stance="invalid")):
+            await self.send(dict(data, evidence=[dict(ref, **fields), self.fact]), 422)
+        labels = dict(speaker="author", stance="reported")
+        await self.send(dict(data, evidence=[ref, dict(self.fact, **labels)]), 422)
+        labeled = dict(data, evidence=[dict(ref, **labels), self.fact])
+        await self.send(dict(labeled, reader="pdf:v6.1"), 422)
+        await self.send(labeled, 201)
+        await self.send(labeled, 200)
+        detail = await self.client.get("/pdf-queue", headers={"X-LegalFlow": "pdf:v3"},
+                                       params={"sha256": "a"*64, "reader": "pdf:v6.2"})
+        self.assertEqual(detail.json(), labeled)
+        await self.send(dict(labeled, evidence=[dict(ref, speaker="defense", stance="opposition"), self.fact]), 409)
+
+    async def test_any_defense_or_unclear_voice_requires_review_even_with_amount(self):
+        amount = dict(page=1, kind="amount", quote="Valor da causa R$ 10,00.", cents=1000)
+        request = dict(page=1, kind="request", quote="O autor pede liminar.", speaker="author", stance="own")
+        data = dict(self.data, reader="pdf:v6.2", cents=1000, priority=1,
+                    reason="Conferência de PDF / Pedido de tutela", confidence="direct",
+                    needsReview=False, evidence=[request, amount])
+        await self.send(dict(data, evidence=[request, dict(amount, speaker="author", stance="own")]), 422)
+        for invalid in (dict(request, stance="reported"), dict(request, speaker="court")):
+            await self.send(dict(data, evidence=[invalid, amount]), 422)
+        await self.send(data, 201)
+        for i, (speaker, stance) in enumerate((("defense", "opposition"), ("unknown", "reported"),
+                                               ("author", "unclear")), 1):
+            ref = dict(page=2, kind="mention", quote="Contesta a tutela.", speaker=speaker, stance=stance)
+            case = dict(data, evidence=[request, amount, ref], source=dict(pages=2, sha256=str(i)*64))
+            await self.send(case, 422)
+            await self.send(dict(case, needsReview=True, confidence="limited"), 201)
+
     async def test_unreadable_requires_referral(self):
         blank = dict(self.data, evidence=[], unreadable=[1, 2],
                      reason="Conferência de PDF / Leitura incompleta / Valor não identificado")
@@ -151,12 +186,14 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         v6_event = dict(self.event, key="pdf:v6:" + "a"*64)
         v6 = dict(self.approved, reader="pdf:v6", history=[v6_event])
         await self.send(v6, 201)
-        current = dict(self.data, reader="pdf:v6.1")
+        prior = dict(self.data, reader="pdf:v6.1")
+        await self.send(prior, 201)
+        current = dict(self.data, reader="pdf:v6.2")
         await self.send(dict(current, review=v6["review"], history=[v6_event]), 422)
         created = await self.send(current, 201)
-        self.assertEqual(created["key"], "pdf:v6.1:" + "a"*64)
+        self.assertEqual(created["key"], "pdf:v6.2:" + "a"*64)
         await self.send(current, 200)
-        for expected in (self.approved, previous, v5, v6, current):
+        for expected in (self.approved, previous, v5, v6, prior, current):
             result = await self.client.get("/pdf-queue", headers={"X-LegalFlow":"pdf:v3"},
                                            params={"sha256":"a"*64,"reader":expected["reader"]})
             self.assertEqual(result.json(), expected)
@@ -167,6 +204,6 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
     async def test_queue_proxy_accepts_same_versions_as_intake(self):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
-                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "unknown"):
+                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})
                     self.assertEqual(response.status_code, 422 if version == "unknown" else 403)

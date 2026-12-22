@@ -1,3 +1,4 @@
+import { attributionLabel } from "./attribution"
 import { useEffect, useRef, useState } from "react"
 import { ChevronRight, RefreshCw, FileSearch, Search } from "lucide-react"
 import { FolderReport, type FolderStatus } from "./FolderReport"
@@ -137,7 +138,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
           <details><summary>SHA-256</summary><code>{item.source.sha256}</code></details>
           {!item.evidence.length && <p>{t("Nenhum trecho reconhecido.","No recognized excerpts.")}</p>}
           {item.evidence.map((f,i) => <div className="excerpt" key={i}>
-            <span>{t("Página","Page")} {f.page} · {kinds[f.kind]} {f.check === "wording" && t("· Divergência por extenso","· Written amount mismatch")}</span>
+            <span>{t("Página","Page")} {f.page} · {kinds[f.kind]}{attributionLabel(f,t)} {f.check === "wording" && t("· Divergência por extenso","· Written amount mismatch")}</span>
             <p><mark>{f.quote}</mark></p>
           </div>)}
         </article>

@@ -2,7 +2,7 @@
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
-**Review all statements of defense manually.** [The v6.1 evaluation](evaluation/defenses/) found 7 false urgency alerts in 20 defenses, including 3 without a review flag.
+**Reader v6.2** identifies who requests relief and separates reported claims from the defense’s own motions. [Try a synthetic defense](ui/public/contestacao-demo.pdf) · [Results and limitations](evaluation/defenses/V62.md). Review all defenses manually.
 
 ## How a legal team would use it
 
