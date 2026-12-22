@@ -251,3 +251,4 @@ dialog p {margin-bottom:16px}
 .scan-layout [data-comparison=different] strong {display:block;border-left:4px solid #ffe075;padding-left:12px}
 
 @media(min-width:761px){.scan-layout canvas {position:sticky;top:52px}}
+.scan-layout [role=region]:focus-visible {outline:3px solid #ffe075;outline-offset:4px}

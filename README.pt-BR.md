@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. Escolha **Leitura de imagem** para testar o [OCR local](docs/ocr.md) junto ao leitor de texto v6.3. [Guia de primeiro uso](docs/first-use.md).
+**[Experimentar o LegalFlow AI v6.7](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. Escolha **Leitura de imagem** para testar o [OCR local](docs/ocr.md) junto ao leitor de texto v6.3. [Guia de primeiro uso](docs/first-use.md).
+
+[Comparação de leituras](evaluation/ocr67/README.md) · Baixe o [PDF fictício inclinado](evaluation/ocr67/inclinada.pdf), importe no aplicativo e selecione **Conferir com OCR → Ler imagem com OCR**. Mesmo quando as leituras coincidem, confira o original.
 
 [Teste de OCR v6.6](evaluation/ocr66/README.md) · 21 das 60 páginas sintéticas degradadas preservaram as três linhas críticas. Confira datas, valores e negativas no original.
 

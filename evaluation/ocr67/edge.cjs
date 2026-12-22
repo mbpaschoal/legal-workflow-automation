@@ -15,7 +15,7 @@ const longOriginal = `${padding}5`;
 const longSecond = `${padding}9`;
 
 async function run() {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = process.argv[3]==='webkit' ? await require('playwright').webkit.launch() : await chromium.launch({ channel: 'chrome', headless: true });
   try {
     const context = await browser.newContext({ serviceWorkers: 'block' });
     const violations = [];
@@ -154,6 +154,16 @@ async function run() {
       await deliver(job, { text: firstText, partial: true });
       await deliver(job, final(firstText, secondText));
       await assertResult(state, firstText, state === 'different' ? secondText : undefined);
+      if (firstText === longOriginal) {
+        await dialog.locator('.close-preview').focus();
+        for (const region of [transcript, second]) {
+          await page.keyboard.press('Tab');
+          assert.ok(await region.evaluate(el => el === document.activeElement), 'Tab must reach both transcripts');
+          await page.keyboard.press('End');
+          await page.waitForFunction(el => el.scrollTop > 0 && el.scrollHeight - el.scrollTop - el.clientHeight <= 2,
+            await region.elementHandle(), {timeout:2500});
+        }
+      }
       await closeAndReopen();
       console.log(`OK ${label}, texto literal e descarte ao fechar`);
     }

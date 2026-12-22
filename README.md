@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Explore LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. Try **Image reading** for [local OCR](docs/ocr.md) alongside the v6.3 text reader. [First-use guide](docs/first-use.md).
+**[Explore LegalFlow AI v6.7](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. Try **Image reading** for [local OCR](docs/ocr.md) alongside the v6.3 text reader. [First-use guide](docs/first-use.md).
+
+[Compare OCR readings](evaluation/ocr67/README.md) · Try the [tilted synthetic PDF](evaluation/ocr67/inclinada.pdf). Open it in the app and select **Check with OCR → Read image with OCR**. Both readings can be wrong. Check the original.
 
 [v6.6 OCR stress test](evaluation/ocr66/README.md) · 21 of 60 degraded synthetic pages preserved all three critical lines. Check dates, amounts and negatives against the original.
 

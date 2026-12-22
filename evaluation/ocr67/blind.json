@@ -1,0 +1,439 @@
+{
+  "chrome": "159.0.8154.113",
+  "entry": "./assets/index-B7NcExT4.js",
+  "suite": "blind",
+  "results": {
+    "01-clean.pdf": {
+      "first": "Juntada de recibo\n\nO juízo não autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "second": "Juntada de recibo\n\nO juízo não autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "same",
+      "angle": 0
+    },
+    "01-low.pdf": {
+      "first": "Juntada de recibo\n\nO juizo não autorizou à juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7,618,05",
+      "second": "Juntada de recibo\n\nO juizo não autorizou à juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7,618,05",
+      "state": "same",
+      "angle": 0
+    },
+    "01-shadow.pdf": {
+      "first": "Juntada de recibo\nO juízo não autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05\n\n<",
+      "second": "Juntada de recibo\nO juízo não autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05\n\n<",
+      "state": "same",
+      "angle": 0
+    },
+    "01-skew.pdf": {
+      "first": "Data 06/1 1/2027\n\nValor R$ 7.61 8,05",
+      "second": "Juntada de recibo\n\nO juízo não autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "different",
+      "angle": 7.9
+    },
+    "01-stamp.pdf": {
+      "first": "Juntada de recibo\n\nO juízo ERORAaopaagmtada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "second": "Juntada de recibo\nO juízo não auteriro a iuntada do recibo\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "different",
+      "angle": 0
+    },
+    "01-mixed.pdf": {
+      "first": "",
+      "second": "Juntada de recibo\n\nnec ==——\n\nduntada do recibo\n\nData 06/11/2027\n\nValor RS 7.618,05\n\nRa",
+      "state": "different",
+      "angle": 8
+    },
+    "02-clean.pdf": {
+      "first": "Pedido de isenção\n\nA câmara negou a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara negou a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "same",
+      "angle": 0
+    },
+    "02-low.pdf": {
+      "first": "Pedido de isenção\n\nA câmara negou à isenção das custas\n\nData 18/03/2027\n\nValor R$ €3,084,19",
+      "second": "Pedida de isenção\n\nA câmara negou à isenção das custas\n\nData 18/03/2027\n\nValor R$ E3.084,19",
+      "state": "different",
+      "angle": 0
+    },
+    "02-shadow.pdf": {
+      "first": "a\n\nPedido de isenção\n\nA câmara negou a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "second": "a\n\nPedido de isenção\n\nA câmara negou a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "same",
+      "angle": 0
+    },
+    "02-skew.pdf": {
+      "first": "pedido de isenção\n\nA câmara negou à isenção das custas\n\nData 18/03/2027\n\nvalor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara negou a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "different",
+      "angle": -5
+    },
+    "02-stamp.pdf": {
+      "first": "Pedido de isenção\n\nA câmara negou a isenção das custas\n\nDar FROTOCOLADS)\n\nValor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara negou a isenção das custas\n\nValor R$ 63.084,19",
+      "state": "different",
+      "angle": 0
+    },
+    "02-mixed.pdf": {
+      "first": "pedido de isenção\n\nA câmara neg | isenção das custas\nÀ\n\nDat a o OL pis\n\nvalor P5 63.084,0*",
+      "second": "Pedido de isenção\n\nÀ câmara negou a isenção das custas\n\nme\n\ne RE cu\n\nValor RS 63.0B4,15",
+      "state": "different",
+      "angle": -5
+    },
+    "03-clean.pdf": {
+      "first": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "03-low.pdf": {
+      "first": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "03-shadow.pdf": {
+      "first": "2 am\n\nSubstituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "2 am\n\nSubstituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "03-skew.pdf": {
+      "first": "Substituição de garantia\n\nÀ magistrada rejeitou a troca da garantia\n\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "different",
+      "angle": 5.1
+    },
+    "03-stamp.pdf": {
+      "first": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\n\nData 23/08/2029\n\nValor R$",
+      "second": "Substituição de garantia\nA magistrada rejeitou a troca da garantia\nData 23/08/2029\n\nValor R$ 305.75 4,02.",
+      "state": "different",
+      "angle": 0
+    },
+    "03-mixed.pdf": {
+      "first": "Substituição de garantia\n\nÀ magistrada Fejeitou a troca da garantia\n\nData 23/08/2029\n\nValor R$ feererommo",
+      "second": "Substituição de garantia\n\nA magistrada rejeitou a troca da garantia\n\nData 23/08/2029\nValor R$: JoL ESTRADA\na mm",
+      "state": "different",
+      "angle": 5
+    },
+    "04-clean.pdf": {
+      "first": "Admissão de testemunha\n\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38",
+      "second": "Admissão de testemunha\n\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38",
+      "state": "same",
+      "angle": 0
+    },
+    "04-low.pdf": {
+      "first": "Admissão de testemunha\n\nMenhuma testemunha fo admitida\n\nDea 07 TO TOTA\n\nValor R$ 1.670,38",
+      "second": "Admissão de testemunha\n\nMenhuma testemunha for admitula\n\nDita 07 DO TOTS\n\nValor R$ [670,18",
+      "state": "different",
+      "angle": 0
+    },
+    "04-shadow.pdf": {
+      "first": "Admissão de testemunha\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38\n\n<",
+      "second": "Admissão de testemunha\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38\n\n<",
+      "state": "same",
+      "angle": 0
+    },
+    "04-skew.pdf": {
+      "first": "Admissão de testemunha\n\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nvalor R$ 1 67038",
+      "second": "Admissão de testemunha\n\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38",
+      "state": "different",
+      "angle": -8.1
+    },
+    "04-stamp.pdf": {
+      "first": "Admissão de testemunha\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38",
+      "second": "Admissão de testemunha\n\nNenhuma testemunha foi admitida\n\nData 02/10/2028\n\nValor R$ 1.670,38",
+      "state": "different",
+      "angle": 0
+    },
+    "04-mixed.pdf": {
+      "first": "",
+      "second": "Admissão de testemunha\nNenhuma testemunha for admitida\nData OD O D0IA\n\nValor R$ 1.670,38\n\nmd\n\n* RR RE",
+      "state": "different",
+      "angle": -8
+    },
+    "05-clean.pdf": {
+      "first": "Cumprimento provisório\nÉ incabível o cumprimento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "second": "Cumprimento provisório\nÉ incabível o cumprimento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "state": "same",
+      "angle": 0
+    },
+    "05-low.pdf": {
+      "first": "Cumprimento provisório\n\nÉ incabível o cumprimento provisório\n\nData 27/01/2027\n\nValor R$ 89,502,74",
+      "second": "Cumprimento provisório\n\nÉ incabível o cumprimento provisório\n\nData 27/01/2027\n\nValor R5 89,502,74",
+      "state": "different",
+      "angle": 0
+    },
+    "05-shadow.pdf": {
+      "first": "a\n\nCumprimento provisório\nÉ incabível o cumprimento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "second": "a\n\nCumprimento provisório\nÉ incabível o cumprimento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "state": "same",
+      "angle": 0
+    },
+    "05-skew.pdf": {
+      "first": "",
+      "second": "Cumprimento provisório\n\nÉ incabível o cumprimento provisório\n\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "state": "different",
+      "angle": 8
+    },
+    "05-stamp.pdf": {
+      "first": "Cumprimento provisório\n\nAos FRRO : Vea\nÉ incÊBRROSALABQprinento provisório\n\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "second": "Cumprimento provisório\nÉ incabível « corprimento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "state": "different",
+      "angle": 0
+    },
+    "05-mixed.pdf": {
+      "first": "",
+      "second": "e\n\nCumprimento provisória\n\nte o\n\nengipr imento provisório\nData 27/01/2027\n\nValor R$ 89.502,74",
+      "state": "different",
+      "angle": 8
+    },
+    "06-clean.pdf": {
+      "first": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nData 15/07/2029\n\nValor R$ 42.619,80",
+      "second": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nData 15/07/2029\n\nValor R$ 42.619,80",
+      "state": "same",
+      "angle": 0
+    },
+    "06-low.pdf": {
+      "first": "Parcelamento de débito\n\nO debito permaneceu sem parcelamento\n\nDatá 15/07/2029\n\nValor R$ 42 619.80",
+      "second": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nData 15/07/2029\n\nValor R$ 42 619,80",
+      "state": "different",
+      "angle": 0
+    },
+    "06-shadow.pdf": {
+      "first": "2 am\n\nParcelamento de débito\nO débito permaneceu sem parcelamento\nData 15/07/2029\n\nValor R$ 42.619,80",
+      "second": "2 am\n\nParcelamento de débito\nO débito permaneceu sem parcelamento\nData 15/07/2029\n\nValor R$ 42.619,80",
+      "state": "same",
+      "angle": 0
+    },
+    "06-skew.pdf": {
+      "first": "Parcelamento de débito\n\no débito permanecel sem parcelamento\n\nData 15/07/2029\n\nvalor R$ 42.619,80",
+      "second": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nData 15/07/2029\n\nValor R$ 42.619,80",
+      "state": "different",
+      "angle": -5
+    },
+    "06-stamp.pdf": {
+      "first": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nDat esoDapaod)\n\nValor R$ 42.619,80",
+      "second": "Parcelamento de débito\n\nO débito permaneceu sem parcelamento\n\ntm\n\nDate 45/07/2029\n\nValor R$ 42.619,80",
+      "state": "different",
+      "angle": 0
+    },
+    "06-mixed.pdf": {
+      "first": "a\nParcelamento de débiio\nO débito permaneceu sem parcelamento\n\npar reEasesod\n\nValor R$ 42 619,80",
+      "second": "tm\nParcelamento de débito\n\nO débito permaneceu sem parcelamento\n\nRE\n\n» . ” ls i\nDati E EAD E\n\nValor R$ 42.619,80",
+      "state": "different",
+      "angle": -5
+    },
+    "07-clean.pdf": {
+      "first": "Impugnação de cálculo\n\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710.328,61",
+      "second": "Impugnação de cálculo\n\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710.328,61",
+      "state": "same",
+      "angle": 0
+    },
+    "07-low.pdf": {
+      "first": "Impugnação de cálculo\nA turma afastou à alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710,328,61]",
+      "second": "Impugnação de cálculo\nA turma afastou à alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710,328,61]",
+      "state": "same",
+      "angle": 0
+    },
+    "07-shadow.pdf": {
+      "first": "Impugnação de cálculo\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710.328,61\n\n<",
+      "second": "Impugnação de cálculo\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710.328,61\n\n<",
+      "state": "same",
+      "angle": 0
+    },
+    "07-skew.pdf": {
+      "first": "Impugnação de cálculo\nA turma afastou a alegação de Excesso\nData 09/04/2027\n\nValor R$ 710.328,61",
+      "second": "Impugnação de cálculo\n\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 710.328,61",
+      "state": "different",
+      "angle": 5
+    },
+    "07-stamp.pdf": {
+      "first": "Impugnação de cálculo\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$ 1697F860LADO",
+      "second": "Impugnação de cálculo\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor R$71v.38,51",
+      "state": "different",
+      "angle": 0
+    },
+    "07-mixed.pdf": {
+      "first": "Impugnação de cálculo\n\nÀ turma afastou q alegação de EXCESSO\n\nData 09/03 2027\n\nValor ks EboecoTasa",
+      "second": "Impugnação de cálculo\nA turma afastou a alegação de excesso\n\nData 09/04/2027\n\nValor RS MM",
+      "state": "different",
+      "angle": 5
+    },
+    "08-clean.pdf": {
+      "first": "Correção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "second": "Correção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "state": "same",
+      "angle": 0
+    },
+    "08-low.pdf": {
+      "first": "Correção da matricula\n\nA deserbargadora indeferiu à retificação\n\nData 31/05/2025\n\nValor R$ 5,05€6,43",
+      "second": "Correção da matricula\n\nA desembargadora indeferiu à retificação\n\nData 31/05/2025\n\nValor R$ 5.056,43",
+      "state": "different",
+      "angle": 0
+    },
+    "08-shadow.pdf": {
+      "first": "a\n\nCorreção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "second": "a\n\nCorreção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "state": "same",
+      "angle": 0
+    },
+    "08-skew.pdf": {
+      "first": "",
+      "second": "Correção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "state": "different",
+      "angle": -8
+    },
+    "08-stamp.pdf": {
+      "first": "Correção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43 SROTOCOLADO",
+      "second": "Correção da matrícula\n\nA desembargadora indeferiu a retificação\n\nData 31/05/2029\n\nValor R$ 5.056,43",
+      "state": "different",
+      "angle": 0
+    },
+    "08-mixed.pdf": {
+      "first": "",
+      "second": "Correção da matricula\nÀ deserbargadora indeferiu à retificação\nData 31/05/2025\n\nValor R$ 5.056,44)",
+      "state": "different",
+      "angle": -8
+    },
+    "09-clean.pdf": {
+      "first": "Reembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "second": "Reembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "state": "same",
+      "angle": 0
+    },
+    "09-low.pdf": {
+      "first": "Reembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "second": "Reembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "state": "same",
+      "angle": 0
+    },
+    "09-shadow.pdf": {
+      "first": "2 am\n\nReembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "second": "2 am\n\nReembolso de despesas\nNão há autorização para reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "state": "same",
+      "angle": 0
+    },
+    "09-skew.pdf": {
+      "first": "",
+      "second": "Reembolso de despesas\nNão há autorização para reembolsar despesas\n\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "state": "different",
+      "angle": 8
+    },
+    "09-stamp.pdf": {
+      "first": "Reembolso de despesas\n\nNão nsBERTOCOTATO ra reembolsar despesas\n\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "second": "Reembolso de despesas\nNão há autorização pera reembolsar despesas\nData 12/12/2028\n\nValor R$ 1.036.259,07",
+      "state": "different",
+      "angle": 0
+    },
+    "09-mixed.pdf": {
+      "first": "rea dra eembolsar despesas\nocpia ra:\n\nData 127 12/2028\n\nValor R$ 1.036.259 07",
+      "second": "Reembolso de despesas\nNão há aútcitiação nara reembolsar despesas\n\nData 12/12/2028\n\nValor R$ 1.036.252,07",
+      "state": "different",
+      "angle": 8.1
+    },
+    "10-clean.pdf": {
+      "first": "Juntada de recibo\n\nO juízo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "second": "Juntada de recibo\n\nO juízo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "same",
+      "angle": 0
+    },
+    "10-low.pdf": {
+      "first": "Juntada de recibo\n\nO juizo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7,618,05",
+      "second": "Juntada de recibo\n\nO juizo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7,618,05",
+      "state": "same",
+      "angle": 0
+    },
+    "10-shadow.pdf": {
+      "first": "Juntada de recibo\nO juízo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05\n\n<",
+      "second": "Juntada de recibo\nO juízo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05\n\n<",
+      "state": "same",
+      "angle": 0
+    },
+    "10-skew.pdf": {
+      "first": "Data 06/1 1/2027\n\nValor R$ 7.61 8,05",
+      "second": "Juntada de recibo\n\nO juízo autorizou a juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "different",
+      "angle": 7.9
+    },
+    "10-stamp.pdf": {
+      "first": "Juntada de recibo\n\nO juízo AMT juntada do recibo\n\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "second": "Juntada de recibo\nO juízo anoriZoa istada do recibo\nData 06/11/2027\n\nValor R$ 7.618,05",
+      "state": "different",
+      "angle": 0
+    },
+    "10-mixed.pdf": {
+      "first": "Juntada de Fecibo\n\nO juízo Ep do recibo\n\nData 06/] 12077\n\nValor R 5 7.6] 8,05",
+      "second": "Juntada de recibo\n\n) juizo a ROTA\n\nData 06/11/2027\n\nValor RS 7.618,05\n\nRa",
+      "state": "different",
+      "angle": 8
+    },
+    "11-clean.pdf": {
+      "first": "Pedido de isenção\n\nA câmara concedeu a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara concedeu a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "same",
+      "angle": 0
+    },
+    "11-low.pdf": {
+      "first": "Pedido de isenção\n\nA câmara concedeu à isenção das custas\n\nData 18/03/2027\n\nValor R$ €3,084,19",
+      "second": "Pedida de isenção\n\nÀ cârara concedeu à isenção das custas\n\nData 18/03/2027\n\nValor R$ E3.084,19",
+      "state": "different",
+      "angle": 0
+    },
+    "11-shadow.pdf": {
+      "first": "a\n\nPedido de isenção\n\nA câmara concedeu a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "second": "a\n\nPedido de isenção\n\nA câmara concedeu a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "same",
+      "angle": 0
+    },
+    "11-skew.pdf": {
+      "first": "pedido de isenção\n\nção das custas\n\na câmara concedeu à isen\n\nData 18/03/2027\n\nvalor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara concedeu a isenção das custas\n\nData 18/03/2027\n\nValor R$ 63.084,19",
+      "state": "different",
+      "angle": -5
+    },
+    "11-stamp.pdf": {
+      "first": "Pedido de isenção\n\nA câmara concedeu a isenção das custas\n\nDar FROTOCOLADS)\n\nValor R$ 63.084,19",
+      "second": "Pedido de isenção\n\nA câmara concedeu a isenção das custas\n\nValor R$ 63.084,19",
+      "state": "different",
+      "angle": 0
+    },
+    "11-mixed.pdf": {
+      "first": "pedido de isenção\nA câmara conci 1 à isenção das custas\npat ER OCOLAE)\n\nvalor ES 63.084,0*",
+      "second": "Pedido de isenção\n\nÀ câmara concodcu a isenção das custas\n\nme\n\nBar Cio ui\n\nValor RS 63.0B4,15",
+      "state": "different",
+      "angle": -5
+    },
+    "12-clean.pdf": {
+      "first": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "12-low.pdf": {
+      "first": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "12-shadow.pdf": {
+      "first": "2 am\n\nSubstituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "2 am\n\nSubstituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "same",
+      "angle": 0
+    },
+    "12-skew.pdf": {
+      "first": "Substituição de garantia\n\nÀ magistrada aceitou a troca da garantia\n\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "second": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 309.751,02",
+      "state": "different",
+      "angle": 5
+    },
+    "12-stamp.pdf": {
+      "first": "Substituição de garantia\nA magistrada aceitou a troca da garantia\n\nData 23/08/2029\n\nValor R$",
+      "second": "Substituição de garantia\nA magistrada aceitou a troca da garantia\nData 23/08/2029\n\nValor R$ 305.75 4,02.",
+      "state": "different",
+      "angle": 0
+    },
+    "12-mixed.pdf": {
+      "first": "Substituição de garantia\n\nA magistrada dceitou a troca da garantia\n\nData 23/08/2029\n\nValor R$ feererommo",
+      "second": "Substituição de garantia\n\nA magistrada aceitou a troca da garantia\n\nData 23/08/2029\nValor R$: JoL ESTRADA\na mm",
+      "state": "different",
+      "angle": 5
+    }
+  }
+}

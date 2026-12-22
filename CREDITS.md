@@ -83,3 +83,11 @@ Os avisos de terceiros se aplicam aos componentes correspondentes. Este document
 [Corpus e scripts originais · Original fixtures and scripts](evaluation/ocr66/README.md). Referências de método, sem cópia de código ou dados · Method references only, no code or data reused. [JiWER v4.0.0](https://github.com/jitsi/jiwer/tree/v4.0.0), [Nik Vaessen](https://pypi.org/project/jiwer/4.0.0/), 8x8/Jitsi, Apache-2.0, e [ICDAR 2019 SROIE](https://arxiv.org/abs/2103.10213), Huang et al., sobre a distinção entre reconhecimento e acerto de campos.
 
 Ferramentas locais sem alterações ou redistribuição · Unmodified local tools, not redistributed. ReportLab 4.4.10 (above), [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/), Pillow contributors (MIT-CMU), [pypdfium2 5.13.0](https://pypi.org/project/pypdfium2/5.13.0/), pypdfium2 team (BSD-3-Clause, Apache-2.0 and PDFium component notices), [Playwright 1.62.1](https://github.com/microsoft/playwright/tree/v1.62.1), Microsoft (Apache-2.0). Chrome is the existing test environment. No browser binaries are included.
+
+## Leituras comparadas v6.7 · Paired readings
+
+[Implementação](ui/alternate.ts) e [novos dados sintéticos](evaluation/ocr67/README.md) próprios. Referências informativas, sem incorporação de código, modelos, dados ou ativos adicionais. Original implementation and synthetic fixtures. No additional third-party runtime, code or assets imported.
+
+- [Leptonica 1.87.0, skew detection](https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/skew.c), Dan Bloomberg, [BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/1.87.0/leptonica-license.txt). Projeção horizontal como conceito · Horizontal projection as a concept.
+- [OCRmyPDF cookbook](https://ocrmypdf.readthedocs.io/en/latest/cookbook.html#image-processing), OCRmyPDF contributors. Risco de remover conteúdo com filtros · Filtering risks.
+- [OCR-D evaluation](https://ocr-d.de/en/spec/ocrd_eval), OCR-D. Normalização e texto de referência · Normalization and ground truth. As ferramentas de teste e licenças do OCR permanecem as das seções v6.6 e v6.5. Same evaluation tools and OCR licenses as above.

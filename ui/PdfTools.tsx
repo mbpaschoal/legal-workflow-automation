@@ -160,10 +160,10 @@ export function PageViewer({ file, page, scan, close, t }: {
               <p>{t("Confira negativas, datas e valores na imagem. O filtro pode apagar texto. Ao fechar, as leituras são descartadas.",
                 "Check negatives, dates and amounts against the image. Filtering can remove text. Closing discards the readings.")}</p>
               <h3>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</h3>
-              {reading.text ? <p data-transcript lang="pt-BR">{reading.text}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
+              {reading.text ? <p data-transcript tabIndex={0} role="region" aria-label={t("Primeira leitura","First reading")} lang="pt-BR">{reading.text}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
               {comparison==="different" && <>
                 <h3>{t("Segunda leitura","Second reading")}</h3>
-                {reading.second ? <p data-second lang="pt-BR">{reading.second}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
+                {reading.second ? <p data-second tabIndex={0} role="region" aria-label={t("Segunda leitura","Second reading")} lang="pt-BR">{reading.second}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
               </>}
             </div>}
           </div>

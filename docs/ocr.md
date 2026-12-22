@@ -2,6 +2,12 @@
 
 [Desktop](ocr-desktop.png) · [Celular · Mobile](ocr-mobile.png) · [Créditos · Credits](../CREDITS.md)
 
+[v6.7 · Leituras comparadas / Paired readings](../evaluation/ocr67/README.md)
+
+A segunda leitura tenta alinhar o texto, ajustar o contraste e reduzir a interferência de carimbos coloridos. Se houver divergência, compare as duas versões com a imagem. O filtro pode remover letras. Se a segunda leitura falhar, confira a primeira manualmente. A coincidência das duas também exige conferência.
+
+The second pass attempts deskew, contrast adjustment and color suppression. Compare both versions against the image when they differ. Filtering can remove letters. Check the first reading manually if the second fails. Agreement also requires review.
+
 ## Português
 
 Em **Início → Leitura de imagem**, escolha **Conferir com OCR · Página 2** e **Ler imagem com OCR**. Compare a foto com a transcrição. O anexo fictício retifica R$ 4.740,00 para R$ 1.480,75 e diz que a defesa **não** requer tutela de urgência. Uma única palavra pode mudar a interpretação.

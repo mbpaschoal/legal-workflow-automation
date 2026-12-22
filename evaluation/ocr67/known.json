@@ -1,0 +1,439 @@
+{
+  "chrome": "159.0.8154.113",
+  "entry": "./assets/index-B7NcExT4.js",
+  "suite": "known",
+  "results": {
+    "01-clean.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "second": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "state": "same",
+      "angle": 0
+    },
+    "01-low.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "second": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "state": "same",
+      "angle": 0
+    },
+    "01-shadow.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "second": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "state": "same",
+      "angle": 0
+    },
+    "01-skew.pdf": {
+      "first": "Decisão Sobre a tutela\n\nÀ decisão não Concede a tutela de Urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "second": "Decisão sobre a tutela\n\nA decisão não concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "state": "different",
+      "angle": 7
+    },
+    "01-stamp.pdf": {
+      "first": "Decisão sobre a tutela\n\nade a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "second": "Decisão sobre a tutela\n\nA decisão n50 concede a tutela de urgência\n\nData 03/07/2026\n\nValor R$ 1.234,56",
+      "state": "different",
+      "angle": 0
+    },
+    "01-mixed.pdf": {
+      "first": "Decisão Sobre a tutela",
+      "second": "Decisão sobre a tutela\n\nip-coriugde a tutela de urgência\nE\n\nData 03/07/2026\n\nValor R$ 1.234,55",
+      "state": "different",
+      "angle": 7
+    },
+    "02-clean.pdf": {
+      "first": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "state": "same",
+      "angle": 0
+    },
+    "02-low.pdf": {
+      "first": "Pedido da alvará\n\nO juizo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "state": "different",
+      "angle": 0
+    },
+    "02-shadow.pdf": {
+      "first": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\n\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\n\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "state": "same",
+      "angle": 0
+    },
+    "02-skew.pdf": {
+      "first": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\nData 17/02/2026\n\nValor R$ 8.090,70",
+      "state": "same",
+      "angle": -4
+    },
+    "02-stamp.pdf": {
+      "first": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\n\ncd EEE\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\n\nDae TrJZ/acrs\n\nValor R$ 8.090,70",
+      "state": "different",
+      "angle": 0
+    },
+    "02-mixed.pdf": {
+      "first": "Pedido de alvará\n\nO juizo indeferiu 3 expedição do alvará\n\nValor R$ 8.090,70",
+      "second": "Pedido de alvará\n\nO juízo indeferiu a expedição do alvará\n\n(ni) 4 A Re ] Re\nDa:+ inadirê, q\nMR. MH!\n\n|\n\nValor R$ 8.090,70",
+      "state": "different",
+      "angle": -4
+    },
+    "03-clean.pdf": {
+      "first": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "second": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "state": "same",
+      "angle": 0
+    },
+    "03-low.pdf": {
+      "first": "Revisão da multa\n\nO colegiado rejeitou 0 pedido de revisão\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "second": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "state": "different",
+      "angle": 0
+    },
+    "03-shadow.pdf": {
+      "first": "am\n\nRevisão de multa\n\nO colegiado rejeitou o pedido de revisão\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "second": "am\n\nRevisão de multa\n\nO colegiado rejeitou o pedido de revisão\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "state": "same",
+      "angle": 0
+    },
+    "03-skew.pdf": {
+      "first": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "second": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValor R$ 14.305,09",
+      "state": "same",
+      "angle": 3.9
+    },
+    "03-stamp.pdf": {
+      "first": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028",
+      "second": "Revisão de multa\n\nO colegiado rejeitou o pedido de revisão\n\nData 29/02/2028\n\nValer R$ 14 325,04",
+      "state": "different",
+      "angle": 0
+    },
+    "03-mixed.pdf": {
+      "first": "am\n\nRevisão Ce multa\n\nO colegiado Fejeitou O pedido de revisão\n\nData 29/02/2028",
+      "second": "Revisão do multa\nO colegiado rejeitou 0 pedido de revisão\nData 29/02/2028\n\nValer Reg 14 Jane",
+      "state": "different",
+      "angle": 4
+    },
+    "04-clean.pdf": {
+      "first": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "same",
+      "angle": 0
+    },
+    "04-low.pdf": {
+      "first": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2076\n\nValor R$ 207.018,40",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "different",
+      "angle": 0
+    },
+    "04-shadow.pdf": {
+      "first": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "same",
+      "angle": 0
+    },
+    "04-skew.pdf": {
+      "first": "Liberação de depósito\n\nNenhum levantamento foi autorizado\n\nData 24/04/2026\n\nvalor R$ 207 018,40",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "different",
+      "angle": -6.9
+    },
+    "04-stamp.pdf": {
+      "first": "Liberação de depósito\n\nNenhum levantamento foi autorizado\n\nData 24/04/2026\n\nValor R$ 207.018,40 RECEBIDO",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "different",
+      "angle": 0
+    },
+    "04-mixed.pdf": {
+      "first": "| to\nperação de depôs\nLibe\n\narado\nà autoriza\nan mento fot &\njevanita\nuPTA\nNenh\n\nA RECEBIDO |\npata 24/04/20\n\n2,40\nvalor R$ 207.01",
+      "second": "Liberação de depósito\n\nNenhum levantamento foi autorizado\nData 24/04/2026\n\nValor R$ 207.018,40",
+      "state": "different",
+      "angle": -7
+    },
+    "05-clean.pdf": {
+      "first": "Incidente de suspensão\n\nA suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "second": "Incidente de suspensão\n\nA suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "same",
+      "angle": 0
+    },
+    "05-low.pdf": {
+      "first": "Incidente de suspensão\n\nÀ suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "second": "Incidente de suspensão\n\nA suspensão do processo é incabivel\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "different",
+      "angle": 0
+    },
+    "05-shadow.pdf": {
+      "first": "am\n\nIncidente de suspensão\n\nA suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "second": "am\n\nIncidente de suspensão\n\nA suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "same",
+      "angle": 0
+    },
+    "05-skew.pdf": {
+      "first": "Incidente de SUSpensão\n\nA Suspensão do Processo é incabível\n\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "second": "Incidente de suspensão\n\nA suspensão do processo é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "different",
+      "angle": 7
+    },
+    "05-stamp.pdf": {
+      "first": "Incidente de suspensão\n\nsesso é incabível\n\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "second": "Incidente de suspensão\n\nÀ suspensao do pivresso é incabível\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "different",
+      "angle": 0
+    },
+    "05-mixed.pdf": {
+      "first": "",
+      "second": "Incidente de suspensão\n\nido prapsso é incabível\nma\nData 11/09/2026\n\nValor R$ 3.870,15",
+      "state": "different",
+      "angle": 7
+    },
+    "06-clean.pdf": {
+      "first": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "second": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "state": "same",
+      "angle": 0
+    },
+    "06-low.pdf": {
+      "first": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "second": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 25/05/2026\n\nValor R$ 120.004,08",
+      "state": "different",
+      "angle": 0
+    },
+    "06-shadow.pdf": {
+      "first": "em\n\nHomologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "second": "em\n\nHomologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "state": "same",
+      "angle": 0
+    },
+    "06-skew.pdf": {
+      "first": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "second": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\nData 26/05/2026\n\nValor R$ 120.004,08",
+      "state": "same",
+      "angle": -4
+    },
+    "06-stamp.pdf": {
+      "first": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\n\nARE\n\nValor R$ 120.004,08",
+      "second": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\n26/UE/2708\n\nDae\n\nValor R$ 120.004,08",
+      "state": "different",
+      "angle": 0
+    },
+    "06-mixed.pdf": {
+      "first": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\n\nValor R$ 120.004,05",
+      "second": "Homologação de acordo\n\nO acordo ficou sem homologação judicial\n\nDas *tusidEna =;\n“MR—»\n\nValor R$ 120.004,05",
+      "state": "different",
+      "angle": -4
+    },
+    "07-clean.pdf": {
+      "first": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "second": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "state": "same",
+      "angle": 0
+    },
+    "07-low.pdf": {
+      "first": "Defesa da execução\n\nÀ sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "second": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "state": "different",
+      "angle": 0
+    },
+    "07-shadow.pdf": {
+      "first": "em\n\nDefesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "second": "em\n\nDefesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "state": "same",
+      "angle": 0
+    },
+    "07-skew.pdf": {
+      "first": "Defesa da execução\n\nA sentença afastou a alegação de quitação\n\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "second": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValor R$ 6.743,95",
+      "state": "different",
+      "angle": 3.9
+    },
+    "07-stamp.pdf": {
+      "first": "Defesa da execução\n\nA sentença afastou a alegação de quitação\n\nData 08/12/2026",
+      "second": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValer RS 3.732.05",
+      "state": "different",
+      "angle": 0
+    },
+    "07-mixed.pdf": {
+      "first": "Defesa Ca execução\n\nÀ sentença afastou à alegação de Quitação\n\nData 08/12/2026\n\nValk",
+      "second": "Defesa da execução\n\nA sentença afastou a alegação de quitação\nData 08/12/2026\n\nValir Fey sis opE",
+      "state": "different",
+      "angle": 4
+    },
+    "08-clean.pdf": {
+      "first": "Segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "second": "Segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "same",
+      "angle": 0
+    },
+    "08-low.pdf": {
+      "first": "segredo de justiça\n\nO relator negou o pedido de sígilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "second": "segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "different",
+      "angle": 0
+    },
+    "08-shadow.pdf": {
+      "first": "em\n\nSegredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "second": "em\n\nSegredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "same",
+      "angle": 0
+    },
+    "08-skew.pdf": {
+      "first": "Segredo de justiça\n\nQ relator negou O pedido de sigilo\n\nData 19/06/2026\n\nvalor R$ 1 002.030 ,04",
+      "second": "Segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "different",
+      "angle": -6.9
+    },
+    "08-stamp.pdf": {
+      "first": "Segredo de justiça\n\nO relator negou o pedido de sigilo\n\nData 19/06/2026\n\nValor R$ 1.002.030,04 RE, CEBIDO",
+      "second": "Segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "different",
+      "angle": 0
+    },
+    "08-mixed.pdf": {
+      "first": "| a justiça\n| do 08]\nSegre\n\ngo\nido de 519\nnegou Q pedid\npOr T\no relal\n\nData 19/06/2026\n\n0.04\n002.05\n\nfator R$ 1º\n\nwalol\n\nRECEBIDO |",
+      "second": "Segredo de justiça\n\nO relator negou o pedido de sigilo\nData 19/06/2026\n\nValor R$ 1.002.030,04",
+      "state": "different",
+      "angle": -7
+    },
+    "09-clean.pdf": {
+      "first": "Prazo da contestação\n\nInexiste autorização para prorrogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "second": "Prazo da contestação\n\nInexiste autorização para prorrogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "state": "same",
+      "angle": 0
+    },
+    "09-low.pdf": {
+      "first": "Prazo da contestação\n\nInexiste autorização para promogar 0 prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "second": "Prazo da contestação\n\nInexiste autorização para promogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "state": "different",
+      "angle": 0
+    },
+    "09-shadow.pdf": {
+      "first": "em\n\nPrazo da contestação\n\nInexiste autorização para prorrogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "second": "em\n\nPrazo da contestação\n\nInexiste autorização para prorrogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "state": "same",
+      "angle": 0
+    },
+    "09-skew.pdf": {
+      "first": "Prazo da Contestação\n\nInexiste autorização para Prorrogar o Prazo\n\nData 21/1 0/2026\n\nValor R$ 95.600,31",
+      "second": "Prazo da contestação\n\ninexiste autorização para prorrogar o prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "state": "different",
+      "angle": 7
+    },
+    "09-stamp.pdf": {
+      "first": "Prazo da contestação\n\no-para prorrogar o prazo\n\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "second": "Prazo da contestação\n\nIncrisis eur2T7açaos para prorrogar O prazo\nData 21/10/2026\n\nValor R$ 95.600,31",
+      "state": "different",
+      "angle": 0
+    },
+    "09-mixed.pdf": {
+      "first": "Prazo da contestação",
+      "second": "Prazo da contestação\n\nizacámipara promogar O prazo\nE e E;\n\nData 21/10/2026\n\nInomism 4\n\nValor R$ 95.600,31",
+      "state": "different",
+      "angle": 7
+    },
+    "10-clean.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "state": "same",
+      "angle": 0
+    },
+    "10-low.pdf": {
+      "first": "Decisão sobre a tutela\n\nÀ decisão concede a tutela de urgência\n\nData 04/08/2076\n\nValor R$ 2.458,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "state": "different",
+      "angle": 0
+    },
+    "10-shadow.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "state": "same",
+      "angle": 0
+    },
+    "10-skew.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nData 04/08/2026\n\nValor R$ 2.468,57",
+      "state": "same",
+      "angle": -4
+    },
+    "10-stamp.pdf": {
+      "first": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nValor R$ 2.468,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nDaia Na J8/77R\n\nValor R$ 2.468,57",
+      "state": "different",
+      "angle": 0
+    },
+    "10-mixed.pdf": {
+      "first": "Decisão sobre à tutela\n\nA decisão concede à tutela de urgência\n\nValor R$ 2.468,57",
+      "second": "Decisão sobre a tutela\n\nA decisão concede a tutela de urgência\n\nDai tm sSdina\nA ||\n\n|\n\nValor R$ 2.468,57",
+      "state": "different",
+      "angle": -4
+    },
+    "11-clean.pdf": {
+      "first": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "second": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "state": "same",
+      "angle": 0
+    },
+    "11-low.pdf": {
+      "first": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,58",
+      "second": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "state": "different",
+      "angle": 0
+    },
+    "11-shadow.pdf": {
+      "first": "em\n\nProdução de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "second": "em\n\nProdução de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "state": "same",
+      "angle": 0
+    },
+    "11-skew.pdf": {
+      "first": "Produção de prova\n\nA decisão deferiu a produção de Prova pericial\n\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "second": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValor R$ 31.020,68",
+      "state": "different",
+      "angle": 4
+    },
+    "11-stamp.pdf": {
+      "first": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\n\nData 30/11/2026",
+      "second": "Produção de prova\n\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValer R$ 31 920,54",
+      "state": "different",
+      "angle": 0
+    },
+    "11-mixed.pdf": {
+      "first": "Produção de prova\n\nA decisão dete, “a produção de Prova pericial\nData 30/1 1/2026\n\nValk",
+      "second": "Produção de prova\nA decisão deferiu a produção de prova pericial\nData 30/11/2026\n\nValer Rg dt on;",
+      "state": "different",
+      "angle": 4
+    },
+    "12-clean.pdf": {
+      "first": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "second": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "same",
+      "angle": 0
+    },
+    "12-low.pdf": {
+      "first": "Restituição da custas\n\nÀ sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "second": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "different",
+      "angle": 0
+    },
+    "12-shadow.pdf": {
+      "first": "em\n\nRestituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "second": "em\n\nRestituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "same",
+      "angle": 0
+    },
+    "12-skew.pdf": {
+      "first": "Restituição de custas\n\nrestituição das custas\n\nA sentença determinou a\n\nData 45/01/2026\n\nvalor R$ 4.705,00",
+      "second": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "different",
+      "angle": -6.9
+    },
+    "12-stamp.pdf": {
+      "first": "Restituição de custas\n\nA sentença determinou a restituição das custas\n\nData 15/01/2026\n\nValor R$ 4.705,00 RECEBIDO",
+      "second": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "different",
+      "angle": 0
+    },
+    "12-mixed.pdf": {
+      "first": "jo de custas\n\nnestituiçó\nA sentença 08 minou à restituição das custas\npata 45/04 2026\nValor R$ 4.705,00",
+      "second": "Restituição de custas\n\nA sentença determinou a restituição das custas\nData 15/01/2026\n\nValor R$ 4.705,00",
+      "state": "different",
+      "angle": -7
+    }
+  }
+}
