@@ -1,4 +1,4 @@
-"""Validate reader v3 snapshots and append-only human decisions."""
+"""Validate versioned reader snapshots and append-only human decisions."""
 
 import json
 import sqlite3
@@ -46,7 +46,7 @@ class Event(Strict):
 
 
 class PdfSubmission(Strict):
-    reader: Literal["pdf:v3"]
+    reader: Literal["pdf:v3", "pdf:v4"]
     source: Source
     evidence: list[Annotated[Amount | Reference | Uncertain, Field(discriminator="kind")]] = Field(max_length=500)
     unreadable: list[Page] = Field(max_length=50)

@@ -29,7 +29,7 @@ class ReaderTests(unittest.TestCase):
         with closing(sqlite3.connect(db)) as connection:
             cases = connection.execute("SELECT snapshot FROM pdf_cases").fetchall()
         self.assertEqual([json.loads(row[0]) for row in cases],
-                         [json.loads(Path("examples/pdf-v3.json").read_text(encoding="utf-8"))])
+                         [dict(json.loads(Path("examples/pdf-v3.json").read_text(encoding="utf-8")), reader="pdf:v4")])
 
 
 if __name__ == "__main__":

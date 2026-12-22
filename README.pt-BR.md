@@ -19,7 +19,7 @@ Imagine que o jurídico de um banco ou o escritório que o representa recebeu um
 
 A demonstração pública permite testar a leitura e a revisão no navegador. A fila persistente exige a [instalação local](automation/README.md). O leitor usa regras para reconhecer expressões em português e pode deixar passar um pedido. Páginas que contêm apenas imagens precisam de leitura humana.
 
-**Confira sempre o original.** No [teste de estresse](evaluation/stress/README.md), sete dos 30 casos fictícios difíceis tiveram erros sem aviso de confiança limitada.
+**Confira sempre o original.** No [teste de estresse](evaluation/stress/README.md), o leitor passou de 8 para 28 acertos completos em 30 casos fictícios difíceis. Dois valores ficaram em aberto para revisão. Esses exemplos orientaram os ajustes. O desempenho em novas petições ainda precisa ser medido.
 
 ![Área de triagem](docs/desktop.png)
 

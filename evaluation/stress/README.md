@@ -1,5 +1,24 @@
 # Stress test da leitura · 22/12/2026
 
+## Leitor v4
+
+[Resultados por PDF e evidências](observed-v4.json) · [Gabarito original](gold.json)
+
+| Casos difíceis | v3 | v4 |
+|---|---:|---:|
+| Prioridade correta | 15/30 | 30/30 |
+| Valor ou abstenção conforme gabarito | 23/30 | 28/30 |
+| Ambos corretos | 8/30 | 28/30 |
+| Erro sem aviso de confiança limitada | 7 | 0 |
+
+A v4 manteve os seis controles. O Chrome e a fila local coincidiram em prioridade, valor, alerta e evidências nos 36 PDFs. O leitor deixou em aberto o valor escrito apenas por extenso em [ST-27](pdfs/ST-27.pdf) e a retificação em [ST-33](pdfs/ST-33.pdf). Ambos exigem revisão. Uma abstenção só conta como acerto se o gabarito também exigir que o valor fique em branco.
+
+Os exemplos orientaram os ajustes. O teste mede regressão, sem estimar precisão em documentos inéditos. Compare a saída do comando abaixo com `observed-v4.json`. A tabela detalhada no fim desta página preserva a medição original.
+
+**English** · Both fields matched in 28 of 30 known difficult cases and all six controls. Two expected amounts were left blank and flagged. Browser and batch results agreed on all 36 PDFs. This is a regression test on development examples.
+
+## Histórico do leitor v3
+
 **O leitor acertou prioridade e valor em 8 de 30 casos difíceis e nos 6 controles.** Sete erros receberam a classificação de confiança direta. Confira o original mesmo quando o sistema identifica pedido e quantia.
 
 [PDFs fictícios](pdfs/) · [Gabarito](gold.json) · [Saída com evidências](observed.json) · [Leitor avaliado](https://github.com/mbpaschoal/legal-workflow-automation/tree/d64d374)

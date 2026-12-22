@@ -5,6 +5,7 @@ import type { Analysis } from "./PdfTools"
 import type { Entry, Review } from "./history"
 
 type Summary = {
+  reader: string
   sha256: string
   pages: number
   priority: number
@@ -14,6 +15,7 @@ type Summary = {
 }
 export type Saved = Omit<Analysis, "source"> & {
   source: {sha256: string; pages: number}
+  reader: string
   history: Entry[]
   review: Review | null
 }
@@ -46,8 +48,9 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
   const top = useRef<HTMLDivElement>(null)
   const [version, refresh] = useState(0)
   const [hash, select] = useState("")
+  const [reader, setReader] = useState("")
   const [item, show] = useState<Saved>()
-  const requestKey = JSON.stringify([hash,version,query,page,size,filter])
+  const requestKey = JSON.stringify([hash,reader,version,query,page,size,filter])
   const [loaded, setLoaded] = useState({key:"", ok:false})
   const phase = loaded.key !== requestKey ? "loading" : loaded.ok ? "ready" : "error"
   const [match, setMatch] = useState("")
@@ -58,7 +61,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
     const { signal } = controller
     show(undefined)
     setMatch("")
-    const params = hash ? new URLSearchParams({sha256:hash}) :
+    const params = hash ? new URLSearchParams({sha256:hash,reader}) :
       new URLSearchParams({q:query, state:filter, page:String(page), size:String(size)})
     readQueue(params, signal).then(data => {
       if (signal.aborted) return
@@ -148,7 +151,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
             {item.review?.action==="approved" && <><dt>{t("Aprovado","Approved")}</dt><dd>{amount(item.review.cents)}</dd></>}</dl>
           {item.history.map((e,i) => <p key={i}>{e.action==="undone" ? t("Decisão desfeita","Decision undone") : labels[e.action]}
             {e.action==="approved" && " · "+amount(e.cents)}<br/>{new Date(e.at).toLocaleString(t("pt-BR","en-US"))}</p>)}
-          <small>{t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao n8n.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to n8n.")}</small>
+          <small>{item.reader==="pdf:v3" ? t("Leitor anterior. Reabrir inicia uma revisão v4 separada.", "Previous reader. Reopening starts a separate v4 review.") : t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao n8n.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to n8n.")}</small>
           <input type="file" hidden accept="application/pdf,.pdf" ref={fileInput} onChange={e => {
             const file = e.currentTarget.files?.[0]
             e.currentTarget.value = ""
@@ -170,8 +173,8 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
           {!counts.all && !query ? <p>{t("Nenhum PDF recebido. Abra um PDF fictício nesta sessão e envie ao n8n local.","No PDFs received. Open a synthetic PDF in this session and send it to local n8n.")}</p>
             : !rows.length && <p>{query ? t("Nenhum PDF corresponde à busca e ao filtro.","No PDFs match the search and filter.")
               : t("Nenhum PDF neste filtro.","No PDFs match this filter.")}</p>}
-          {rows.map(row => <button key={row.sha256} className="row" onClick={() => select(row.sha256)}>
-            <span className="id">{row.sha256.slice(0,10)}</span>
+          {rows.map(row => <button key={row.reader+row.sha256} className="row" onClick={() => {setReader(row.reader);select(row.sha256)}}>
+            <span className="id">{row.reader.slice(4)} · {row.sha256.slice(0,10)}</span>
             <b>{amount(row.cents)}<small>{row.pages} {t("pág.","pp.")} {row.needsReview && t("· Confiança limitada","· Limited confidence")}</small></b>
             <span className={"tag "+(row.state==="approved" ? "green" : row.state==="pending" && row.priority===1 ? "red" : "gold")}>
               {labels[row.state]}{row.state==="pending" && row.priority===1 && t(" · Urgente"," · Urgent")}

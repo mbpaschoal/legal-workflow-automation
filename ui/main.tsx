@@ -103,12 +103,16 @@ function App({ data }: { data: Data }) {
 
   function resume(file: File, result: Analysis, saved: Saved) {
     if (log.error || result.source.sha256 !== saved.source.sha256) return false
+    if (saved.reader === "pdf:v3") {
+      openPdf(file, result)
+      return true
+    }
     const factKey = (f: Fact) => [f.page, f.kind, f.quote, f.cents, f.check]
     if (JSON.stringify(result.evidence.map(factKey)) !== JSON.stringify(saved.evidence.map(factKey)) ||
         result.source.pages !== saved.source.pages || result.cents !== saved.cents ||
         result.unreadable.join() !== saved.unreadable.join()) return false
     try {
-      const entries = reconcile(log.entries, "pdf:v3:" + result.source.sha256, saved.history)
+      const entries = reconcile(log.entries, "pdf:v4:" + result.source.sha256, saved.history)
       const next = persist(log, entries)
       setLog(next)
       if (next.error) return false
@@ -118,7 +122,7 @@ function App({ data }: { data: Data }) {
   }
 
   function exportResults() {
-    const rows = cases.map(c => ({ ...c, review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
+    const rows = cases.map(c => ({ ...c, ...(c.source ? {reader:"pdf:v4"} : {}), review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
     const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], {type:"application/json"}))
     const link = document.createElement("a")
     link.href = url
@@ -222,7 +226,7 @@ function App({ data }: { data: Data }) {
           return <section className="record" key={key}>
             <div>
               <h2>{label}</h2>
-              {key.startsWith("pdf:") && !key.startsWith("pdf:v3:") &&
+              {key.startsWith("pdf:") && !key.startsWith("pdf:v4:") &&
                 <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
               <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>

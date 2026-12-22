@@ -1,4 +1,4 @@
-"""Local reader v3 -> n8n. Never forward browser filenames or sample IDs."""
+"""Local reader -> n8n. Never forward browser filenames or sample IDs."""
 
 import argparse
 import json
@@ -36,7 +36,8 @@ def from_export(rows, case_id):
     data = dict(matches[0])
     del data["id"]
     data["source"] = {k: v for k, v in data["source"].items() if k != "name"}
-    return dict(data, reader="pdf:v3")
+    data.setdefault("reader", "pdf:v3")
+    return data
 
 
 if __name__ == "__main__":
@@ -47,6 +48,6 @@ if __name__ == "__main__":
     try:
         status, result = deliver(from_export(json.loads(args.export.read_text(encoding="utf-8")), args.id))
     except (KeyError, TypeError, ValueError, AttributeError, OSError, httpx.HTTPError):
-        raise SystemExit("Check the reader v3 export, selected PDF ID and local n8n service.") from None
+        raise SystemExit("Check the reader export, selected PDF ID and local n8n service.") from None
     print(status, json.dumps(result))
     raise SystemExit(int(status >= 400))

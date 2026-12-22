@@ -89,7 +89,7 @@ def queue_page(db: sqlite3.Connection, model, *, state, q, page, size):
             case = model.model_validate_json(raw)
             if key != case.key:
                 raise ValueError("Invalid document key")
-            cases.append(dict(sha256=case.source.sha256, pages=case.source.pages,
+            cases.append(dict(reader=case.reader, sha256=case.source.sha256, pages=case.source.pages,
                               priority=case.priority, needsReview=case.needsReview,
                               state=case.review.action if case.review else "pending",
                               cents=case.review.cents if case.review else case.cents))

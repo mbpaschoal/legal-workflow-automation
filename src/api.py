@@ -45,12 +45,13 @@ def require_reader(request: Request):
 
 @app.get("/api/pdf-queue")
 def stored_pdfs(request: Request, sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$"),
+                reader: str | None = Query(None, pattern=r"^pdf:v[34]$"),
                 params: dict = Depends(queue_params)):
     require_reader(request)
     try:
         with httpx.Client(trust_env=False, timeout=10) as client:
             result = client.get("http://127.0.0.1:18727/pdf-queue",
-                                params={"sha256": sha256} if sha256 else params,
+                                params=({"sha256": sha256, **({"reader":reader} if reader else {})} if sha256 else params),
                                 headers={"X-LegalFlow": "pdf:v3"})
         if result.status_code == 404:
             raise HTTPException(404, "PDF not found")

@@ -127,3 +127,13 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
                 self.assertEqual((await client.get("/api/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})).status_code, 403)
+
+    async def test_readers_do_not_inherit_approval(self):
+        await self.send(self.approved, 201)
+        current = dict(self.data, reader="pdf:v4")
+        await self.send(current, 201)
+        await self.send(current, 200)
+        for reader, expected in (("pdf:v3", self.approved), ("pdf:v4", current)):
+            result = await self.client.get("/pdf-queue", headers={"X-LegalFlow":"pdf:v3"},
+                                           params={"sha256":"a"*64,"reader":reader})
+            self.assertEqual(result.json(), expected)

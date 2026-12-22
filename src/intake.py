@@ -65,6 +65,7 @@ def submit(case: Submission | PdfSubmission, response: Response):
 @app.get("/pdf-queue")
 def pdf_queue(response: Response, request: Request,
               sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$"),
+              reader: Literal["pdf:v3", "pdf:v4"] | None = None,
               params: dict = Depends(queue_params)):
     """Return summaries by default. Load excerpts only for a selected document."""
     if request.headers.get("x-legalflow") != "pdf:v3":
@@ -81,11 +82,12 @@ def pdf_queue(response: Response, request: Request,
                     result["folder"] = inbox.status()
                 return result
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'").fetchone():
-                key = "pdf:v3:" + sha256
-                row = db.execute("SELECT snapshot FROM pdf_cases WHERE key=?", (key,)).fetchone()
+                keys = [v + ":" + sha256 for v in ([reader] if reader else ["pdf:v4", "pdf:v3"])]
+                row = db.execute("SELECT snapshot,key FROM pdf_cases WHERE key IN (?,?) ORDER BY key DESC LIMIT 1",
+                                 (keys[0], keys[-1])).fetchone()
                 if row:
                     case = PdfSubmission.model_validate_json(row[0])
-                    if key != case.key:
+                    if row[1] != case.key:
                         raise ValueError("Invalid document key")
                     return case.model_dump(exclude_unset=True)
     except (sqlite3.Error, ValueError) as error:

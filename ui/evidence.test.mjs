@@ -134,3 +134,57 @@ test("recognize injunctions in compound headings and numbered requests", () => {
   assert.equal(extract(["3 – A determinação liminar para que se cumpra o contrato."]).priority,1)
   assert.equal(extract(["A ementa citada menciona a determinação liminar."]).priority,2)
 })
+
+test("do not accept a valid prefix of a corrupted amount", () => {
+  for (const value of ["4.O50,00","12.0X0,00","700,5O","3 200,00","4. 300,00","4?000,00","90O","30 mil","25 .000,00"]) {
+    const result = extract(["Pede tutela. Valor da causa R$ "+value])
+    assert.equal(result.cents,null,value)
+    assert.equal(result.needsReview,true)
+  }
+})
+
+test("a revision retains the earlier evidence but blocks automatic acceptance", () => {
+  const first = "Valor da causa R$ 300,00."
+  const result = extract([first,"Retificação: valor correto da causa R$ 900,00."])
+  assert.equal(result.cents,null)
+  assert.equal(result.evidence[0].quote,first)
+  assert.equal(result.evidence[1].kind,"uncertain")
+})
+
+test("cross-page checks preserve independent references", () => {
+  const pages=["Valor da causa R$ 3.500,00","(trinta e cinco mil reais)."]
+  const result=extract(pages)
+  assert.equal(result.cents,null)
+  assert.deepEqual(result.evidence.map(f=>f.quote),pages)
+  assert.equal(result.evidence[1].check,"wording")
+  assert.equal(extract([pages[0],"(três mil e quinhentos reais)."]).cents,350000)
+  assert.equal(extract(["Valor da causa:","R$ 125,10"]).cents,12510)
+  assert.equal(extract(["Valor da causa a apurar.", "R$ 10,00"]).cents,null)
+})
+
+test("request fragments stay on their own pages and respect negation", () => {
+  const pages = ["Solicita a concessão de","tutela antecipada."]
+  const result=extract(pages)
+  assert.equal(result.priority,1)
+  assert.deepEqual(result.evidence.map(f=>f.quote),pages)
+  assert.equal(extract(["Não requer a concessão de",pages[1]]).priority,2)
+  assert.equal(extract(["Nao requer a concessão de",pages[1]]).priority,2)
+  assert.equal(extract(["Nao requer liminar."]).priority,2)
+  assert.equal(extract(["Pede liminar? Não."]).priority,2)
+  assert.equal(extract(["Não pede multa, mas requer liminar."]).priority,1)
+})
+
+test("distinguish an operative request from reported and withdrawn requests", () => {
+  assert.equal(extract(["2) Deferimento, desde logo, de antecipação\ndos efeitos da tutela jurisdicional."]).priority,1)
+  assert.equal(extract(["A parte informou que o autor requer liminar em outra ação."]).priority,2)
+  assert.equal(extract(["Requer liminar. Retira-se o pedido anterior."]).priority,2)
+  assert.equal(extract(["Requer liminar. Desiste da indenização."]).priority,1)
+})
+
+test("OCR repairs never replace the quotation", () => {
+  for (const line of ["Requer a tute1a.","Pede limi-\nnar.","Solicita a l i m i n a r."]) {
+    const result = extract([line])
+    assert.equal(result.priority,1)
+    assert.equal(result.evidence[0].quote,line)
+  }
+})

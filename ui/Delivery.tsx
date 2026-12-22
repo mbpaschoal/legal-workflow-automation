@@ -28,7 +28,7 @@ export function Delivery({ pdf, history, review, t, disabled }: Props) {
       const response = await fetch("./api/send-pdf", {
         method: "POST",
         headers: {"Content-Type":"application/json", "X-LegalFlow":"pdf:v3"},
-        body: JSON.stringify({ reader:"pdf:v3", source:{sha256:source.sha256, pages:source.pages},
+        body: JSON.stringify({ reader:"pdf:v4", source:{sha256:source.sha256, pages:source.pages},
           evidence, unreadable, conflict, confidence, needsReview, priority, reason, cents, review, history })
       })
       if (response.ok) set((await response.json()).status)
