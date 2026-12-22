@@ -1,8 +1,8 @@
 # Local n8n intake · Recepção local
 
-**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3 snapshot. The PDF stays in the browser. Use a dedicated database. Never expose these ports.
+**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
 
-**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3. O PDF permanece no navegador. Use um banco exclusivo.
+**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.
 
 ```mermaid
 flowchart LR
@@ -128,3 +128,36 @@ Em **Fila → Banco local**, digite o início do ID do PDF ou parte de um trecho
 `GET /api/pdf-queue?state=urgent&q=cartao&page=1&size=25` with header `X-LegalFlow: pdf:v3`. States are all, pending, urgent, forwarded and approved. The default size is 25. Query length is limited to 120 characters. Out-of-range pages above the last page return the last available page. Empty results return page 1 with zero cases.
 
 [Measurements and reproduction](../docs/queue-performance.md)
+
+## Automatic inbox
+
+**PT · Monitorar uma pasta local.** Use apenas PDFs fictícios em uma pasta exclusiva, fora de unidades compartilhadas. Esta opção inicia os três serviços juntos. Encerre instâncias anteriores nas mesmas portas. Na raiz do projeto, use o ambiente Python do README, instale as dependências da interface e compile o projeto. Requer Node 24 com suporte a TypeScript, n8n 2.50.18 no PATH e macOS ou Linux. Se usou a instalação temporária acima, mantenha a variável tools no mesmo terminal e use `export PATH="$tools/node_modules/.bin:$PATH"`.
+
+**EN · Watch a local folder.** Use synthetic PDFs only in a dedicated directory outside shared drives. This starts all three services together. Stop previous instances on the same ports. From the repository root, use the README Python environment, install UI dependencies and build the app. Requires Node 24 with TypeScript support, n8n 2.50.18 on PATH and macOS or Linux. If using the temporary install above, keep the tools variable in the same terminal and run `export PATH="$tools/node_modules/.bin:$PATH"`.
+
+```sh
+source .venv/bin/activate
+export LEGALFLOW_INBOX="$HOME/LegalFlow AI/Entrada"
+export LEGALFLOW_DB="$HOME/legalflow-synthetic.sqlite3"
+mkdir -p "$LEGALFLOW_INBOX"
+python -m automation.check_inbox
+python -m automation.monitor
+```
+
+**Teste.** Copie alguns dos [20 PDFs fictícios](../evaluation/pdfs) para Entrada. Em [LegalFlow local](http://127.0.0.1:18726/), clique em **Fila → Banco local → Atualizar**. O painel mostra a última verificação, pendências e até 20 arquivos com falha. Selecione um caso e reabra o PDF original para conferir as páginas. Envie decisões manualmente. Ctrl+C encerra os serviços. Após reiniciar, os arquivos que chegaram durante a pausa entram na próxima verificação.
+
+**Try it.** Copy some of the [20 synthetic PDFs](../evaluation/pdfs) into Entrada. In [local LegalFlow](http://127.0.0.1:18726/), select **Queue → Local database → Refresh**. The panel shows the latest check, remaining work and up to 20 failures. Select a record and reopen the original to inspect pages. Send review decisions manually. Ctrl+C stops the services. Files added while offline are picked up after restart.
+
+### Escopo da automação
+
+- O [agendamento do n8n](folder.json) solicita a verificação a cada 15 segundos. Apenas o [leitor local](../src/inbox.py) acessa a pasta configurada. O endereço da pasta não pode ser escolhido na requisição. A execução usa um processo de recepção e ignora disparos sobrepostos.
+- Cada rodada tenta até dez arquivos .pdf visíveis no primeiro nível, sem links ou subpastas. Aguarda três segundos desde a última escrita. Para cópias demoradas, termine o download fora da pasta e mova o arquivo completo para dentro.
+- Até 10 MB, 50 páginas e 12 segundos de leitura por arquivo. PDFs sem texto exigem revisão humana. Sem OCR. Substitua um arquivo com falha para tentar novamente. Não altere o nome para corrigir uma falha de conteúdo.
+- O arquivo original não é alterado. O banco guarda trechos e decisões. Os nomes das falhas aparecem no painel local. O resumo devolvido ao n8n contém apenas contagens e horário. A contagem de novos registros é relativa à execução atual. Após reiniciar, arquivos conhecidos contam como já cadastrados.
+- O agendamento exige os serviços em execução. Não há inicialização automática com o sistema, autenticação ou encaminhamento externo. A demonstração pública não monitora o computador.
+
+### Automation scope
+
+The [n8n schedule](folder.json) requests a local scan every 15 seconds. Only the [local reader](../src/inbox.py) opens the preconfigured folder. One intake process skips overlapping ticks. Each scan attempts up to ten visible top-level PDFs, excluding links and subdirectories. It waits three seconds after the last write. Move completed files into the inbox for slow transfers. Limits are 10 MB, 50 pages and 12 seconds per file. Replace failed files to retry. Image-only pages require manual review. No OCR.
+
+Originals stay untouched. The database retains excerpts and decisions. Failed filenames are displayed locally. n8n receives counts and time only. New records are counted for the current run. Known files count as duplicates after restart. Services must remain running. There is no automatic startup at login, authentication or external referral. The public demo cannot monitor local folders.

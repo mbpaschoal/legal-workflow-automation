@@ -10,4 +10,8 @@ export N8N_TEMPLATES_ENABLED=false N8N_PERSONALIZATION_ENABLED=false
 echo "Temporary profile: $N8N_USER_FOLDER"
 n8n import:workflow --input=automation/intake.json
 n8n publish:workflow --id=LegalFlowIntake1
+if [ "${LEGALFLOW_WATCH:-0}" = 1 ]; then
+  n8n import:workflow --input=automation/folder.json
+  n8n publish:workflow --id=LegalFlowFolder1
+fi
 exec n8n start

@@ -39,3 +39,7 @@ Na validação inicial, a fila tinha dois casos pendentes entre três exemplos, 
 PDF.js → texto separado por página → regras de identificação → trechos com página e tipo → conferência no PDF → exportação JSON. A amostra tem três páginas e quatro evidências esperadas. A execução no Chrome local e público encontrou as quatro. Essa conferência é um teste de regressão de uma amostra controlada. Os testes posteriores com documentos fictícios estão nos [resultados da avaliação](../evaluation/RESULTS.md).
 
 O navegador lê o PDF, inclusive no GitHub Pages. Na integração local, o usuário pode enviar os resultados da leitura pelo n8n para gravá-los no banco. O arquivo permanece em memória para abrir a fonte e sai da sessão ao reiniciar. Uma assinatura de conteúdo SHA-256 identifica reenvios idênticos. O sistema preserva cada ocorrência com a numeração física do PDF. Ele prioriza pedidos explícitos e mantém todos os PDFs na fila para conferência.
+
+## Entrada automática local
+
+Com a [pasta de entrada](../automation/README.md#automatic-inbox) configurada, o n8n solicita verificações periódicas. O leitor em Node usa as mesmas regras de página e extração do navegador. Os resultados passam pela validação e entram na fila local como pendentes. A revisão humana e o reenvio das decisões continuam manuais.

@@ -1,0 +1,38 @@
+{
+  "id": "LegalFlowFolder1",
+  "name": "LegalFlow - synthetic PDF inbox",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "nodes": [
+    {
+      "id": "a7252170-fd6f-4b90-89dd-366ee6b20aca",
+      "name": "Every 15 seconds",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {"rule": {"interval": [{"field": "seconds", "secondsInterval": 15}]}}
+    },
+    {
+      "id": "ded7c5b9-f857-4d3d-a169-6c9abcfef9d1",
+      "name": "Scan dedicated inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18727/folder/scan",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "X-LegalFlow", "value": "folder:v1"}]},
+        "options": {"timeout": 150000}
+      }
+    }
+  ],
+  "connections": {
+    "Every 15 seconds": {"main": [[{"node": "Scan dedicated inbox", "type": "main", "index": 0}]]}
+  }
+}

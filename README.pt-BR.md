@@ -6,7 +6,11 @@
 
 Imagine que o jurídico de um banco ou o escritório que o representa recebeu uma petição. A equipe precisa saber **qual caso conferir primeiro, qual é o valor da causa e em que página está cada informação**. O LegalFlow AI ajuda nessa primeira leitura.
 
-**Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Não. Nesta versão, o n8n não monitora pastas. Se você abrir apenas um dos dez arquivos, o LegalFlow lê somente aquele PDF. Os outros nove continuam onde estão, sem processamento.
+**Se eu colocar dez PDFs na pasta da empresa, eles entram na fila?** Sim, se for a [pasta de entrada configurada](automation/README.md#automatic-inbox) na versão local. Use apenas PDFs fictícios. Com os serviços ligados, o n8n pede uma verificação a cada 15 segundos. O LegalFlow lê até dez PDFs por vez, registra os casos e destaca os pedidos urgentes. O navegador pode ficar fechado. Os originais permanecem na pasta.
+
+**Exemplo de uso no escritório.** Uma assistente copia 25 PDFs para a pasta de entrada. O sistema distribui a leitura em pelo menos três lotes. Um arquivo corrompido aparece no aviso de falhas e os demais continuam. Uma cópia idêntica, mesmo com outro nome, não cria outro caso. Abra **Fila → Banco local → Atualizar** para conferir os registros. Use **Reabrir original** para revisar o documento e **Enviar ao n8n local** para salvar a decisão. A revisão continua com a equipe.
+
+### Como testar manualmente no navegador
 
 1. **Você escolhe o documento.** Na [demonstração pública](https://mbpaschoal.github.io/legal-workflow-automation/), clique em **Testar PDF de exemplo**. Use somente documentos fictícios.
 2. **O LegalFlow destaca o que conferir.** No exemplo, a página 1 cita uma decisão de outro processo. É na página 2 que a parte pede uma medida urgente. O sistema dá prioridade à conferência desse pedido. Cabe à equipe verificar se ele foi concedido.
@@ -86,7 +90,7 @@ Reenviar o mesmo ID com evidências diferentes, inclusive em outra ordem, rejeit
 
 [Execute o fluxo do n8n](automation/README.md) com um caso sintético em JSON. A FastAPI valida as evidências e grava o resultado em SQLite. O teste de integração simula a perda da confirmação após a gravação e verifica que o reenvio não cria duplicatas. O serviço local é independente da demonstração pública.
 
-Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao n8n local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. O envio é manual e exclusivo para documentos fictícios.
+Com a [integração local do leitor](automation/README.md#pdf-reader--leitor-de-pdfs) habilitada, **Enviar ao n8n local** grava as páginas de referência, trechos, alertas e histórico de decisões do PDF selecionado. O arquivo e seu nome ficam no navegador. Esse botão envia uma revisão manualmente. A pasta de entrada funciona separadamente.
 
 **Fila → Banco local** reúne PDFs recebidos pelo n8n com filtros de pendentes, urgentes, encaminhados e aprovados. Consulte as evidências salvas ou reabra o PDF original para retomar uma revisão. [Configuração e uso](automation/README.md#stored-pdfs--fila-persistente).
 

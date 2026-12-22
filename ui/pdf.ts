@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
+import { pageText } from "./pageText"
 import { extract } from "./evidence"
 
 GlobalWorkerOptions.workerSrc = worker
@@ -14,18 +15,7 @@ export async function readPdf(file: File) {
   const task = getDocument({ data: bytes })
   try {
     const pdf = await task.promise
-    if (pdf.numPages > 50) throw Error("pages")
-    const pages: string[] = []
-    for (let n = 1; n <= pdf.numPages; n++) {
-      const page = await pdf.getPage(n)
-      const text = await page.getTextContent()
-      let line = ""
-      for (const item of text.items) {
-        if ("str" in item) line += item.str + (item.hasEOL ? "\n" : "")
-      }
-      pages.push(line)
-      page.cleanup()
-    }
+    const pages = await pageText(pdf)
     return { ...extract(pages), source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     await task.destroy()

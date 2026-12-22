@@ -8,7 +8,11 @@
 
 Imagine a bank’s legal department or its outside counsel receives a petition. The team needs to know **which case to check first, the amount claimed and where to verify each finding**. LegalFlow AI helps with that first review.
 
-**Will ten PDFs dropped into a company folder appear in the queue?** No. This n8n workflow does not monitor folders. If you open one PDF, LegalFlow reads that file alone. The other nine remain untouched.
+**Will ten PDFs placed in a company folder enter the queue?** Yes, when using the [configured local inbox](automation/README.md#automatic-inbox). Use synthetic PDFs only. With the services running, n8n requests a scan every 15 seconds. LegalFlow reads up to ten PDFs per batch, saves cases and flags urgent requests. The browser can stay closed. Original files remain in place.
+
+**Office example.** An assistant copies 25 PDFs to the inbox. Processing takes at least three batches. A damaged file appears in the failure report while others continue. Identical copies, even under different names, do not create duplicate cases. Open **Queue → Local database → Refresh** to inspect records. Choose **Reopen original** to check the source and **Send to local n8n** to save a decision. The team remains responsible for review.
+
+### Try the manual browser workflow
 
 1. **Choose a document.** In the [public demo](https://mbpaschoal.github.io/legal-workflow-automation/), select **Try sample PDF**. Use synthetic documents only.
 2. **Check the urgency flag.** Page 1 cites a ruling in another case. The actual request for urgent relief appears on page 2. LegalFlow prioritizes the request for review. The team still needs to check whether a court granted it.
@@ -88,7 +92,7 @@ Each ID represents one immutable submission. A repeated ID with changed evidence
 
 [Run the n8n workflow](automation/README.md) with one synthetic JSON case. FastAPI validates the evidence and stores the result in SQLite. The integration test simulates a lost receipt after commit and verifies that retrying creates no duplicate. This local service is separate from the public demo.
 
-With the [local PDF integration](automation/README.md#pdf-reader--leitor-de-pdfs) enabled, **Send to local n8n** saves the selected PDF’s page references, excerpts, review flags and decision history. The file and filename stay in the browser. Sending is manual and only for synthetic documents.
+With the [local PDF integration](automation/README.md#pdf-reader--leitor-de-pdfs) enabled, **Send to local n8n** saves the selected PDF’s page references, excerpts, review flags and decision history. The file and filename stay in the browser. This button sends one review manually. Folder intake runs separately.
 
 **Queue → Local database** shows PDFs received via n8n, with pending, urgent, referred and approved filters. Inspect saved evidence or reopen the original PDF to resume a review. [Local setup and workflow](automation/README.md#stored-pdfs--fila-persistente).
 

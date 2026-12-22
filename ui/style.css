@@ -224,3 +224,8 @@ dialog p {margin-bottom:16px}
   .queue-pages {gap:8px}
   .queue-pages .outline {padding:0 12px;font-size:14px}
 }
+
+.folder-report {display:flex;flex-wrap:wrap;gap:5px 20px;align-items:center;border-left:4px solid var(--blue);padding:8px 14px;font-size:14px;margin-bottom:16px}
+.folder-report strong {display:flex;align-items:center;gap:7px}
+.folder-report p,.folder-report details {width:100%;overflow-wrap:anywhere}
+.folder-report summary,.folder-report [role=alert] {color:#991638}

@@ -10,6 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from .inbox import inbox
 from .intake_types import Amount, Fact, SAFE_INTEGER
 from .queue_index import queue_params, queue_page
 from .legalflow import ingest
@@ -75,7 +76,10 @@ def pdf_queue(response: Response, request: Request,
     try:
         with closing(sqlite3.connect(path)) as db:
             if not sha256:
-                return queue_page(db, PdfSubmission, **params)
+                result = queue_page(db, PdfSubmission, **params)
+                if os.getenv("LEGALFLOW_INBOX"):
+                    result["folder"] = inbox.status()
+                return result
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'").fetchone():
                 key = "pdf:v3:" + sha256
                 row = db.execute("SELECT snapshot FROM pdf_cases WHERE key=?", (key,)).fetchone()
@@ -87,3 +91,17 @@ def pdf_queue(response: Response, request: Request,
     except (sqlite3.Error, ValueError) as error:
         raise HTTPException(503, "Cannot read stored PDFs") from error
     raise HTTPException(404, "PDF not found")
+
+
+@app.post("/folder/scan")
+def scan_folder(request: Request):
+    path = os.getenv("LEGALFLOW_INBOX")
+    database = os.getenv("LEGALFLOW_DB")
+    if not path or request.headers.get("x-legalflow") != "folder:v1":
+        raise HTTPException(403, "Folder monitoring disabled")
+    if not database or database == ":memory:":
+        raise HTTPException(503, "Persistent storage required")
+    try:
+        return inbox.scan(path, database)
+    except (OSError, sqlite3.Error, RuntimeError, ValueError):
+        raise HTTPException(503, "Check inbox, reader and database") from None

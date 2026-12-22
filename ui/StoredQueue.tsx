@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { ChevronRight, RefreshCw, FileSearch, Search } from "lucide-react"
+import { FolderReport, type FolderStatus } from "./FolderReport"
 import type { Analysis } from "./PdfTools"
 import type { Entry, Review } from "./history"
 
@@ -32,6 +33,7 @@ async function readQueue(params: URLSearchParams, signal: AbortSignal) {
 }
 
 export function StoredQueue({ t, kinds, money, resume }: Props) {
+  const [folder, setFolder] = useState<FolderStatus>()
   const [rows, setRows] = useState<Summary[]>([])
   const [filter, setFilter] = useState("all")
   const [draft, setDraft] = useState("")
@@ -62,6 +64,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
       if (signal.aborted) return
       if (hash) show(data)
       else {
+        setFolder(data.folder)
         setRows(data.cases)
         setCounts(data.counts)
         setPages(data.pages)
@@ -116,6 +119,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
         : <span>{t("PDFs recebidos pelo n8n · Somente envios confirmados","PDFs received via n8n · Confirmed submissions only")}</span>}
       <button disabled={phase==="loading" || match==="reading"} onClick={() => refresh(v => v+1)}><RefreshCw/>{t("Atualizar","Refresh")}</button>
     </div>
+    {!hash && folder && phase==="ready" && <FolderReport folder={folder} t={t}/>}
     {!hash && <form className="queue-search" role="search" onSubmit={e => {e.preventDefault(); search(draft)}}>
       <input type="search" maxLength={120} value={draft} onChange={e => setDraft(e.target.value)}
         aria-label={t("Buscar na fila","Search queue")} placeholder={t("Início do ID ou trecho da evidência","ID prefix or evidence excerpt")}/>
