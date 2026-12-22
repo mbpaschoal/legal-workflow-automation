@@ -1,0 +1,65 @@
+.intro {font-size:clamp(16px,1.28vw,21px);letter-spacing:-.015em}
+.welcome {display:grid;grid-template-columns:51% 49%;align-items:center;padding:2.6vw 0 3.2vw}
+.welcome h1 {font-size:clamp(54px,6.95vw,120px);line-height:.98;margin:0 0 .3em}
+.welcome p {max-width:40ch;font-size:clamp(17px,1.52vw,26px);line-height:1.45}
+.welcome-actions,.start-file,.load-state {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.welcome-actions {margin-top:1.6em}
+.petition-art {width:113%;height:auto;display:block}
+.start-file {padding:20px 0;border-block:2px solid var(--ink);font-size:15px}
+.start-file span {flex:1 1 240px;color:var(--muted)}
+.intro h2 {font-size:clamp(34px,3.9vw,68px);text-wrap:balance}
+.story,.about {display:grid;grid-template-columns:45% 49%;gap:6%;padding:5vw 0 3vw}
+.story h2 {scroll-margin:36px}
+.steps,.office ol {display:flex;list-style:none;margin:0;padding:0}
+.steps {counter-reset:step;gap:2.4%;padding-bottom:5vw}
+.steps li {flex:1;min-width:0;counter-increment:step;border-top:7px solid var(--pink);padding-top:16px;font-size:.92em}
+.steps li:nth-child(2) {border-color:var(--orange)}
+.steps li:nth-child(3) {border-color:var(--yellow)}
+.steps li:nth-child(4) {border-color:var(--green)}
+.steps li:nth-child(5) {border-color:var(--blue)}
+.steps strong,.examples strong {font:800 clamp(19px,1.74vw,30px)/1.25 var(--round);letter-spacing:-.035em}
+.steps strong {display:block;margin-bottom:8px}
+.steps strong:before {content:counter(step) ". "}
+.examples {padding:4vw 0;border-top:2px solid}
+.examples p {margin:16px 0 28px;max-width:62ch}
+.examples button {width:100%;display:grid;text-align:left;grid-template-columns:34% 1fr auto;gap:14px;padding:22px 4px;border-top:1px solid var(--line);font-size:inherit}
+.examples button span {color:var(--muted);font-weight:400}
+.examples button svg {width:26px;height:26px}
+.office,.load-state:not(:empty) {background:var(--ink);color:var(--paper);border-radius:32px 32px 32px 4px}
+.office {padding:4vw}
+.office p {max-width:68ch;margin:20px 0 32px}
+.office ol {flex-wrap:wrap;gap:12px 1.2vw;font-weight:700}
+.office li:not(:last-child):after {content:"→";margin-left:1.2vw;color:#ffe075}
+.about {padding-bottom:5vw}
+.about h2 {font-size:clamp(28px,2.5vw,42px)}
+.about p {margin:16px 0}
+.about a {display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px;margin-right:18px;font-weight:700;font-size:.95em}
+.load-state:not(:empty) {position:fixed;bottom:18px;left:var(--edge);max-width:88%;padding:12px 22px;box-shadow:0 3px 12px #18203a33;border:1px solid var(--paper)}
+.load-state button {color:#ffe075}
+@media (min-width:761px) and (max-width:950px) {
+  header {gap:2vw}
+  nav {gap:1.6vw}
+  nav button {font-size:14px}
+  .steps strong {font-size:17px}
+}
+@media (max-width:760px) {
+  nav button {font-size:clamp(11px,3.4vw,15px)}
+  .welcome {display:flex;flex-direction:column-reverse;align-items:start;gap:18px;padding:18px 0 26px}
+  .petition-art {width:min(86%,340px);align-self:end;margin-right:-6.36%}
+  .welcome h1 {font-size:clamp(42px,12vw,70px)}
+  .welcome-actions {margin-top:20px;gap:6px 16px}
+  .welcome-actions button {font-size:14px}
+  .welcome-actions .primary {padding:0 14px}
+  .story,.about {display:block;padding:36px 0 20px}
+  .story h2 {margin-bottom:14px}
+  .steps {display:block;padding-bottom:30px}
+  .steps li {border-top:0;border-left:6px solid var(--pink);padding:10px 14px}
+  .steps strong {margin:0 0 3px}
+  .examples {padding:30px 0}
+  .examples button {grid-template-columns:1fr auto;gap:5px;padding:16px 0}
+  .examples button svg {grid-column:2;grid-row:1/3}
+  .office {padding:26px}
+  .office ol {flex-direction:column;gap:5px}
+  .office li:not(:last-child):after {content:"↓";margin-left:12px}
+  .about div+div {margin-top:24px}
+}

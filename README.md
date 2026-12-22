@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+**[Explore LegalFlow AI v6.4](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. The PDF reader remains v6.3. [First-use guide](docs/first-use.md).
+
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
@@ -18,7 +20,7 @@ Imagine a bank’s legal department or its outside counsel receives a petition. 
 
 ### Try the manual browser workflow
 
-1. **Choose a document.** In the [public demo](https://mbpaschoal.github.io/legal-workflow-automation/), select **Try sample PDF**. Use synthetic documents only.
+1. **Choose a document.** In the [public demo](https://mbpaschoal.github.io/legal-workflow-automation/), open **Overview** and select **Try sample PDF**. Use synthetic documents only.
 2. **Check the urgency flag.** Page 1 cites a ruling in another case. The actual request for urgent relief appears on page 2. LegalFlow prioritizes the request for review. The team still needs to check whether a court granted it.
 3. **Resolve conflicting amounts.** Page 1 says BRL 8,000 and page 3 says BRL 9,000. LegalFlow shows both excerpts and leaves the amount open. Check the original, correct and approve the record, or flag it for review. Flagging it does not message a lawyer.
 4. **Choose when to save the case locally.** Select **Send to local workflow** before or after review. The local flow passes excerpts, page references, warnings and saved decisions to the service that records the case, then returns confirmation. The PDF and filename stay in the browser. Check **Queue → Local database** for received cases. Send again after a decision changes to update the same record.
@@ -33,7 +35,7 @@ The public demo supports reading and review in the browser. The persistent queue
 
 ## Verify source evidence
 
-Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MiB and 250 pages). Use the page filters to narrow the evidence. Select an excerpt’s page button to see the original. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
+In **Overview**, select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MiB and 250 pages). Use the page filters to narrow the evidence. Select an excerpt’s page button to see the original. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
 
 ![Page review](docs/pdf-review.png)
 

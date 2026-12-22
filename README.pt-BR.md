@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+**[Experimentar o LegalFlow AI v6.4](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. O leitor continua na v6.3. [Guia de primeiro uso](docs/first-use.md).
+
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
@@ -16,7 +18,7 @@ Imagine que o jurídico de um banco ou o escritório que o representa recebeu um
 
 ### Como testar manualmente no navegador
 
-1. **Você escolhe o documento.** Na [demonstração pública](https://mbpaschoal.github.io/legal-workflow-automation/), clique em **Testar PDF de exemplo**. Use somente documentos fictícios.
+1. **Você escolhe o documento.** Na [demonstração pública](https://mbpaschoal.github.io/legal-workflow-automation/), abra **Visão geral** e clique em **Testar PDF de exemplo**. Use somente documentos fictícios.
 2. **O LegalFlow destaca o que conferir.** No exemplo, a página 1 cita uma decisão de outro processo. É na página 2 que a parte pede uma medida urgente. O sistema dá prioridade à conferência desse pedido. Cabe à equipe verificar se ele foi concedido.
 3. **Você resolve as dúvidas.** A página 1 indica R$ 8.000 e a página 3 indica R$ 9.000. O sistema mostra os dois trechos e deixa o valor em aberto. Você pode conferir o original, corrigir e aprovar o registro ou marcá-lo para análise. Essa marcação não envia mensagem a um advogado.
 4. **Na versão local, você escolhe quando registrar o caso.** Clique em **Enviar ao fluxo local** antes ou depois da revisão. O fluxo local repassa os trechos, páginas, alertas e decisões ao serviço que grava o caso e devolve a confirmação. O arquivo e seu nome ficam no navegador. Em **Fila → Banco local**, você consulta os casos recebidos. Se mudar uma decisão depois, envie novamente para atualizar o mesmo registro.
@@ -31,7 +33,7 @@ A demonstração pública permite testar a leitura e a revisão no navegador. A 
 
 ## Conferir a origem de um dado
 
-Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MiB e 250 páginas). Filtre as evidências por página. Use o botão de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
+Em **Visão geral**, clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MiB e 250 páginas). Filtre as evidências por página. Use o botão de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
 
 ![Revisão por página](docs/pdf-review.png)
 

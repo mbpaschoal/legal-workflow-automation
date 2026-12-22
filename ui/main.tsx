@@ -19,7 +19,7 @@ function App({ data }: { data: Data }) {
   const [log, setLog] = useState(loadLog)
   const [eraseKey, setEraseKey] = useState<string | null>(null)
   const blocked = log.error === "invalid" || log.error === "conflict"
-  const [view, setView] = useState<"home" | "queue" | "review" | "history">("home")
+  const [view, setView] = useState<"intro" | "home" | "queue" | "review" | "history">("intro")
   const enabled = data.mode === "api" && !!(data.automation ?? data.n8n)
   const [bank, setBank] = useState(enabled)
   const stored = view === "queue" && bank
@@ -76,14 +76,18 @@ function App({ data }: { data: Data }) {
     return () => window.removeEventListener("storage", refresh)
   }, [])
 
+  const [navigation, moved] = useState(0)
+  React.useLayoutEffect(() => {
+    if (!navigation) return
+    heading.current?.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }, [navigation])
+
   function navigate(next: typeof view) {
     verify(false)
     if (next === "home") setFilter(0)
     setView(next)
-    requestAnimationFrame(() => {
-      heading.current?.focus({ preventScroll: true })
-      window.scrollTo(0, 0)
-    })
+    moved(previous => previous+1)
   }
 
   function choose(id: number) {
@@ -166,11 +170,11 @@ function App({ data }: { data: Data }) {
   ]
   const pages = [...new Set(current.evidence.map(f => f.page))].sort((a,b) => a-b)
   const mode = data.mode === "api" ? "FastAPI" : t("Exemplos pré-processados","Precomputed examples")
-  const tabs = { home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review"), history:t("Histórico","History") }
+  const tabs = { intro: t("Início","Home"), home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review"), history:t("Histórico","History") }
 
   return <>
     <header>
-      <button className="brand" onClick={() => navigate("home")}><img src="./mark.svg" alt=""/>LegalFlow AI</button>
+      <button className="brand" onClick={() => navigate("intro")}><img src="./mark.svg" alt=""/>LegalFlow AI</button>
       <nav aria-label={t("Navegação principal","Main navigation")}>
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map(key =>
           <button key={key} aria-current={view === key ? "page" : undefined}
@@ -185,7 +189,7 @@ function App({ data }: { data: Data }) {
       {log.error === "conflict" && <button onClick={() => location.reload()}>{t("Recarregar","Reload")}</button>}
     </div>}
     <main className={view}>
-      {view === "home" ? <div className="hero">
+      {view === "intro" ? null : view === "home" ? <div className="hero">
         <div className="copy">
           <div className="kicker">{t("Triagem de petições","Petition review")}</div>
           <h1 ref={heading} tabIndex={-1}>{t("Leia os","Read the")}<br/>{t("sinais","signs")}<em>.</em></h1>
@@ -212,7 +216,7 @@ function App({ data }: { data: Data }) {
         <button aria-pressed={!bank} onClick={() => setBank(false)}>{t("Nesta sessão","This session")}</button>
       </div>}
       {stored ? <StoredQueue t={t} money={money} kinds={kinds} resume={resume}/>
-        : <PdfTools key={generation} t={t} add={openPdf}/>}
+        : <PdfTools key={generation} t={t} add={openPdf} intro={view === "intro" ? {heading, enabled} : undefined}/>}
       {view === "history" && <section className="journal">
         <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O histórico do navegador não guarda arquivos ou trechos.",
           "Decisions and amounts. Reopen the same PDF in Queue to view its pages. Browser history excludes files and excerpts.")}</p>
@@ -335,7 +339,7 @@ function App({ data }: { data: Data }) {
           {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}
         </section>
       </div>}
-      {!stored && <div className="actions">
+      {view !== "intro" && !stored && <div className="actions">
         {view === "review" && <button onClick={() => navigate("queue")}><ArrowLeft/>{t("Voltar à fila","Back to queue")}</button>}
         <button onClick={exportResults}><Download/>{t("Exportar JSON","Export JSON")}</button>
         <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>
