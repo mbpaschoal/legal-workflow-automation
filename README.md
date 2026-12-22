@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v8.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v81/README.md).
+**[Open LegalFlow AI v8.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v82/README.md).
 
 [Run the local demo with Docker Compose](docs/docker.md)
 

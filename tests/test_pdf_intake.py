@@ -134,9 +134,10 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2"):
             await self.send(with_pages(version, 50), 201)
             await self.send(with_pages(version, 51), 422)
-        current = with_pages("pdf:v8.1", 250)
-        await self.send(current, 201)
-        for version in ("pdf:v6.3", "pdf:v8.1"):
+        for version in ("pdf:v8.1", "pdf:v8.2"):
+            await self.send(with_pages(version, 250), 201)
+        current = with_pages("pdf:v8.2", 250)
+        for version in ("pdf:v6.3", "pdf:v8.1", "pdf:v8.2"):
             await self.send(with_pages(version, 251), 422)
         for change in (dict(unreadable=[251]), dict(unreadable=[50, 50]),
                        dict(evidence=[dict(self.fact, page=251)]),
@@ -252,7 +253,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
                 for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1",
-                                "pdf:v6.2", "pdf:v6.3", "pdf:v8.1", "unknown"):
+                                "pdf:v6.2", "pdf:v6.3", "pdf:v8.1", "pdf:v8.2", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})
                     self.assertEqual(response.status_code, 422 if version == "unknown" else 403)
 
@@ -299,3 +300,86 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         with closing(sqlite3.connect(self.path)) as db:
             rows = db.execute("SELECT key, snapshot FROM pdf_cases").fetchall()
         self.assertEqual({key: json.loads(raw) for key, raw in rows}, {old_key: legacy, current_key: current})
+
+    def v82_with_amount(self, *facts, cents):
+        request = dict(page=1, kind="request", quote="O autor pede tutela.", speaker="author", stance="own")
+        return dict(self.data, reader="pdf:v8.2", priority=1, cents=cents,
+                    reason="Conferência de PDF / Pedido de tutela", evidence=[request, *facts])
+
+    async def test_written_amount_requires_review_and_is_versioned(self):
+        amount = dict(page=1, kind="amount", quote="Valor da causa de oito mil reais.",
+                      cents=800000, check="written")
+        pending = self.v82_with_amount(amount, cents=800000)
+        self.assertTrue((await self.send(pending, 201))["needsReview"])
+        await self.send(dict(pending, confidence="direct", needsReview=False), 422)
+        for check in (None, "wording", "invalid"):
+            changed = [pending["evidence"][0], dict(amount, check=check)]
+            await self.send(dict(pending, evidence=changed), 422)
+        # A legacy request lacking check still reads as direct and round-trips without the field.
+        legacy = dict(pending, reader="pdf:v8.1", confidence="direct", needsReview=False)
+        await self.send(dict(pending, reader="pdf:v8.1"), 422)
+        unstamped = {k: v for k, v in amount.items() if k != "check"}
+        legacy["evidence"] = [pending["evidence"][0], unstamped]
+        await self.send(legacy, 201)
+        response = await self.client.get("/pdf-queue", params={"sha256": "a"*64, "reader": "pdf:v8.1"},
+                                         headers={"X-LegalFlow": "pdf:v3"})
+        self.assertEqual(response.json(), legacy)
+
+    async def test_correction_persists_both_versions_and_starts_a_separate_history(self):
+        original = dict(page=2, kind="superseded", cents=800023, quote="Valor da causa: R$ 8.000,23.")
+        correct = dict(page=2, kind="amount", cents=1800025, check="correction",
+                       quote="RETIFICAÇÃO:\tonde se lê R$8000,23,  o valor correto\nda causa é R$ 18000,25")
+        pending = self.v82_with_amount(original, correct, cents=1800025)
+        previous_key = "pdf:v8.1:" + "a"*64
+        approval = dict(action="approved", cents=800023)
+        previous_event = dict(self.event, key=previous_key, original=800023, **approval)
+        legacy = dict(pending, reader="pdf:v8.1", cents=800023, confidence="direct", needsReview=False,
+                      evidence=[pending["evidence"][0], dict(original, kind="amount")],
+                      history=[previous_event], review=approval)
+        await self.send(legacy, 201)
+        await self.send(dict(pending, review=approval, history=[previous_event]), 422)
+        receipt = await self.send(pending, 201)
+        self.assertEqual(receipt["key"], "pdf:v8.2:" + "a"*64)
+        self.assertEqual(receipt["historyCount"], 0)
+        self.assertTrue(receipt["needsReview"])
+        current_event = dict(previous_event, key=receipt["key"], original=1800025, cents=1800025)
+        approved = dict(pending, history=[current_event], review=dict(approval, cents=1800025))
+        self.assertEqual((await self.send(approved, 200))["status"], "updated")
+        self.assertEqual((await self.send(approved, 200))["status"], "replayed")
+        await self.send(pending, 409)
+        await self.send(dict(pending, evidence=[pending["evidence"][0], dict(original, page=1), correct]), 409)
+        for reader_version, expected in ((None, approved), ("pdf:v8.1", legacy)):
+            params = {"sha256": "a"*64}
+            if reader_version:
+                params["reader"] = reader_version
+            response = await self.client.get("/pdf-queue", params=params, headers={"X-LegalFlow": "pdf:v3"})
+            self.assertEqual(response.json(), expected)
+
+    async def test_inconsistent_corrections_are_rejected(self):
+        original = dict(page=1, kind="superseded", cents=800000, quote="Valor da causa: R$ 8.000,00.")
+        correct = dict(page=2, kind="amount", cents=1800000, check="correction",
+                       quote="Retificação: onde consta R$ 8.000,00, o valor correto da causa é R$ 18.000,00.")
+        pending = self.v82_with_amount(original, correct, cents=1800000)
+        await self.send(dict(pending, reader="pdf:v8.1"), 422)
+        await self.send(dict(pending, confidence="direct", needsReview=False), 422)
+        await self.send(dict(pending, cents=800000), 422)
+        await self.send(dict(pending, source=dict(pages=3, sha256="a"*64), unreadable=[3]), 422)
+        for invalid_facts in (
+            [correct], [original], [original, original, correct], [original, correct, correct],
+            [original, correct, dict(self.fact, page=1)],
+            [original, dict(correct, check="written")],
+            [correct, original],
+            [dict(correct, page=1), original],
+            [original, dict(correct, page=1), dict(original, page=2)],
+            [dict(original, page=2), dict(correct, page=1)],
+            [dict(original, quote="Valor da causa: R$ 7.000,00."), correct],
+            [original, dict(correct, quote=correct["quote"].replace("8.000,00", "7.000,00", 1))],
+            [original, dict(correct, quote=correct["quote"].replace("18.000,00", "19.000,00"))],
+            [original, dict(correct, cents=800000, quote=correct["quote"].replace("18.000,00", "8.000,00"))],
+            [original, dict(correct, quote=correct["quote"].replace("18.000,00", "18.000,0"))],
+            [original, dict(correct, quote=correct["quote"].replace("18.000,00", "18.00,00"))],
+            [original, dict(correct, quote="O réu transcreve: " + correct["quote"])],
+            [original, dict(correct, quote=correct["quote"] + " Ou R$ 19.000,00.")],
+        ):
+            await self.send(dict(pending, evidence=[pending["evidence"][0], *invalid_facts]), 422)
+        await self.send(pending, 201)

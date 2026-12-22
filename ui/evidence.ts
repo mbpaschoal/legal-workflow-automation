@@ -1,6 +1,6 @@
 import { documentProfile } from "./documentProfile.ts"
 
-export type Fact = { page: number; quote: string; kind: string; speaker?: Speaker; stance?: Stance; cents?: number; check?: "wording" }
+export type Fact = { page: number; quote: string; kind: string; speaker?: Speaker; stance?: Stance; cents?: number; check?: "wording" | "written" | "correction" }
 
 const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").replace(/r\$ *:/g, "r$").trim()
 const amountCue = /(?:\bdá à causa (?=o valor\b)|\bvlr[.]? da causa|\bvalor (?:da|atribuído à) causa|\b(?:d[áa]\s*-\s*se|atribui(?:ndo)?(?:\s*-\s*se)?) (?:à|a esta|à presente|a presente|a) (?:causa|ação)|\b(?:dá-se|atribui-se) à presente(?= (?:o valor|a quantia|r\$))|(?:^| )à (?:presente )?causa (?:se atribui|atribui-se|dá-se))\b/
@@ -41,6 +41,70 @@ function numberWords(n: number): string {
   const scale = n >= 100 ? 100 : 10
   const word = (n >= 100 ? hundreds : tens)[Math.floor(n / scale)]
   return word + (n % scale ? " " + numberWords(n % scale) : "")
+}
+
+// Invert a bounded vocabulary, not arbitrary token sums ("dois três" is invalid).
+function tripletWords(n: number): string {
+  if (n <= 20 || n === 100 || n % 100 === 0) return numberWords(n)
+  const base = n < 100 ? 10 : 100
+  const remainder = n % base
+  const head = n < 100 ? tens[Math.floor(n / base)] : hundreds[Math.floor(n / base)]
+  return remainder ? head + " e " + tripletWords(remainder) : head
+}
+const triplets = new Map(Array.from({length:999}, (_,i) => [tripletWords(i+1), i+1] as const))
+
+function writtenReais(words: string) {
+  const parts = words.split(/\bmil\b/)
+  if (parts.length === 1) return triplets.get(words)
+  if (parts.length !== 2) return
+  const thousands = parts[0] ? triplets.get(parts[0].trim()) : 1
+  if (!thousands) return
+  if (!parts[1]) return thousands * 1000
+  const remainder = triplets.get(parts[1].trim().replace(/^e /,""))
+  if (!remainder || parts[1].startsWith(" e ") !== (remainder < 100 || remainder % 100 === 0)) return
+  return thousands * 1000 + remainder
+}
+
+// Limit new inferences to a direct declaration, never a quotation or attribution.
+const directClaim = /^(?:valor da causa|(?:atribui(?:-se)?|dá-se) à causa(?: (?:o valor|a quantia))?)(?:\s*[:=]\s*| (?:de |é (?:de )?)?)(.+?)\.?$/u
+function writtenAmount(line: string) {
+  if (line.length > 260) return
+  const text = directClaim.exec(line)?.[1].replace(/\bcatorze\b/g,"quatorze")
+  if (!text) return
+  const match = /^([\p{L} ]+) (real|reais)(?: e ([\p{L} ]+) (centavo|centavos))?$/u.exec(text)
+  if (!match) return
+  const whole = writtenReais(match[1])
+  const fraction = match[3] ? triplets.get(match[3]) : 0
+  if (!whole || (whole === 1) !== (match[2] === "real") || fraction === undefined || fraction > 99
+      || (fraction === 1) !== (match[4] === "centavo")) return
+  return whole * 100 + fraction
+}
+
+// A running heading must not detach a quoted declaration from its introduction.
+function reportedAmount(context: string) {
+  return /(?:[:“"]|\b(?:transcreve|alega|afirma|sustenta|relata|declara) que)$/.test(context)
+    || /^(?:declaração|alegações|manifestação|transcrição|pedido|impugnação) (?:d[ao]|pel[ao]) /.test(context)
+    || /\bretificação\b.*(?:não |indeferida|rejeitada|negada|impugnada|recusada)/.test(context)
+}
+
+const exactPrice = /^r\$\s*(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}$/
+function applyCorrection(facts: Fact[]) {
+  const monetary = facts.filter(f => f.kind === "amount" || f.kind === "uncertain")
+  if (monetary.length !== 2) return
+  const [original, amendment] = monetary
+  if (original.kind !== "amount" || original.check || amendment.kind !== "uncertain" || amendment.check) return
+  // clean() tolerates OCR punctuation in legacy numbers. Do not relax corrections.
+  if (/r\$\s*:/i.test(original.quote) || /r\$\s*:/i.test(amendment.quote)) return
+  const declared = directClaim.exec(clean(original.quote))?.[1]
+  if (!declared || !exactPrice.test(declared)) return
+  const pair = /^retificação: onde (?:consta|se lê) (.+?), o valor correto da causa é (.+?)\.?$/.exec(clean(amendment.quote))
+  if (!pair || !exactPrice.test(pair[1]) || !exactPrice.test(pair[2])) return
+  const previous = claimAmount(pair[1]), replacement = claimAmount(pair[2])
+  if (previous !== original.cents || replacement === null || replacement === previous) return
+  original.kind = "superseded"
+  amendment.kind = "amount"
+  amendment.cents = replacement
+  amendment.check = "correction"
 }
 
 function wordingMismatch(tail: string, cents: number) {
@@ -283,6 +347,7 @@ export function documentReader() {
   const formValues = new Map<Fact, number>()
   let processed = 0
   let priorPage = ""
+  let quotedAmount = false
   let judicial = false
   let defense = false
   let response = false
@@ -319,6 +384,9 @@ export function documentReader() {
         const quote = sentence.trim()
         const line = clean(quote)
         const next = clean(blocks[i+1] ?? "")
+        const quoted = reportedAmount(clean(blocks[i-1] ?? before))
+          || (i > 0 && i <= 3 && possibleHeader && reportedAmount(before))
+        if (quoted && (amountCue.test(line) || line.startsWith("retificação"))) quotedAmount = true
         const body = requestText(line.replace(/(?:promotoria de justiça de |de )tutela coletiva\b/g, ""))
         const startsPage = !!first && quote.startsWith(first)
         const atBoundary = startsPage || (possibleHeader && quote===edges[index][1])
@@ -404,7 +472,9 @@ export function documentReader() {
         if (tail === null) continue
         const splitDigits = splitAmount(tail, next, edges[index+1])
         const cents = splitDigits ? null : claimAmount(tail)
-        if (cents === null) evidence.push({page,quote,kind:"uncertain"})
+        const written = cents === null && !quoted && !judicial && !defense && !response ? writtenAmount(line) : undefined
+        if (written !== undefined) evidence.push({page,quote,kind:"amount",cents:written,check:"written"})
+        else if (cents === null) evidence.push({page,quote,kind:"uncertain"})
         else if (wordingMismatch(tail,cents)) evidence.push({page,quote,kind:"uncertain",check:"wording"})
         else evidence.push({page,quote,kind:"amount",cents})
       }
@@ -416,7 +486,9 @@ export function documentReader() {
 
   function finish() {
     if (evidence.some(f => f.quote.length > 4000)) throw Error("text")
-    const amounts = new Set(evidence.flatMap(f => f.cents === undefined ? [] : [f.cents]))
+    // Wait for the whole document so later conflicts cannot be silently replaced.
+    if (!quotedAmount && !judicial && !defense && !response && !unreadable.length) applyCorrection(evidence)
+    const amounts = new Set(evidence.flatMap(f => f.kind === "amount" && f.cents !== undefined ? [f.cents] : []))
     for (const [fact, value] of formValues) {
       if (amounts.size === 1 && amounts.has(value)) fact.kind = "mention"
     }
@@ -430,7 +502,7 @@ export function documentReader() {
     if (ambiguous) reasons.push("Quantia ambígua")
     if (conflict) reasons.push("Valores divergentes")
     if (!amounts.size) reasons.push("Valor não identificado")
-    const needsReview = cents === null || !urgent || ambiguous || evidence.some(f => f.speaker === "defense" || f.speaker === "unknown" || f.stance === "unclear")
+    const needsReview = cents === null || !urgent || ambiguous || evidence.some(f => f.check || f.speaker === "defense" || f.speaker === "unknown" || f.stance === "unclear")
     const confidence = needsReview ? "limited" : "direct"
     return { evidence, cents, unreadable, conflict, confidence, needsReview, priority: urgent ? 1 : 2, reason: reasons.join(" / ") }
   }

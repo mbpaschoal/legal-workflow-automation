@@ -2,9 +2,9 @@
 
 [Credits and licenses · Créditos e licenças](../CREDITS.md)
 
-**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5, v6, v6.1, v6.2, v6.3 or v8.1 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
+**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5, v6, v6.1, v6.2, v6.3, v8.1 or v8.2 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
 
-**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3, v4, v5, v6, v6.1, v6.2, v6.3 ou v8.1. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.
+**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3, v4, v5, v6, v6.1, v6.2, v6.3, v8.1 ou v8.2. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.
 
 ```mermaid
 flowchart LR
@@ -97,9 +97,9 @@ LEGALFLOW_AUTOMATION=1 python -m uvicorn src.api:app --host 127.0.0.1 --port 187
 
 **Optional export check** · **Conferência opcional da exportação**
 
-Use the current v8.1 export. The API header stays at pdf:v3 for compatibility. Each reader version has separate decisions for the same file. Files left in the monitored folder can create a new v8.1 entry without inheriting approval. Exports without a reader version default to v3. Replace 4 with the PDF row ID. The first command sends one row. The second checks all exported PDFs against the same database in read-only mode.
+Use the current v8.2 export. The API header stays at pdf:v3 for compatibility. Each reader version has separate decisions for the same file. Files left in the monitored folder can create a new v8.2 entry without inheriting approval. Exports without a reader version default to v3. Replace 4 with the PDF row ID. The first command sends one row. The second checks all exported PDFs against the same database in read-only mode.
 
-Use a exportação do leitor v8.1. O cabeçalho da API permanece em pdf:v3 por compatibilidade. Cada versão mantém decisões separadas para o mesmo arquivo. PDFs mantidos na pasta podem gerar uma nova entrada v8.1 sem herdar aprovação. Exportações sem versão são tratadas como v3. Substitua 4 pelo ID do PDF. O primeiro comando envia uma linha. O segundo compara todos os PDFs exportados com o mesmo banco em modo de leitura.
+Use a exportação do leitor v8.2. O cabeçalho da API permanece em pdf:v3 por compatibilidade. Cada versão mantém decisões separadas para o mesmo arquivo. PDFs mantidos na pasta podem gerar uma nova entrada v8.2 sem herdar aprovação. Exportações sem versão são tratadas como v3. Substitua 4 pelo ID do PDF. O primeiro comando envia uma linha. O segundo compara todos os PDFs exportados com o mesmo banco em modo de leitura.
 
 ```sh
 python -m src.delivery legalflow.json --id 4
@@ -223,6 +223,6 @@ No ensaio local, o mesmo banco sintético passou por Node-RED 5.0.12 → n8n 2.5
 
 ## Reader rollback / Reversão do leitor
 
-Stop the monitor before upgrading. Keep a private copy of the previous build, a consistent SQLite backup and a backup of the closed browser profile. On rollback keep new records separately, restore matching code and database and use a separate browser profile or the earlier backup. The old parser rejects v8.1 entries. Do not reset history or overwrite newer records. Exported JSON covers loaded cases only.
+Stop the monitor before upgrading. Keep a private copy of the previous build, a consistent SQLite backup and a backup of the closed browser profile. On rollback keep new records separately, restore matching code and database and use a separate browser profile or the earlier backup. The old parser rejects v8.2 entries. Do not reset history or overwrite newer records. Exported JSON covers loaded cases only.
 
-Pare o monitor antes de atualizar. Preserve em local privado a instalação anterior, uma cópia consistente do SQLite e o perfil do navegador fechado. Para reverter, guarde separadamente os registros novos, restaure o código e o banco correspondentes e abra um perfil separado ou a cópia anterior. O leitor antigo rejeita entradas v8.1. Evite reiniciar o histórico ou sobrescrever os registros novos. O JSON exportado cobre apenas os casos carregados.
+Pare o monitor antes de atualizar. Preserve em local privado a instalação anterior, uma cópia consistente do SQLite e o perfil do navegador fechado. Para reverter, guarde separadamente os registros novos, restaure o código e o banco correspondentes e abra um perfil separado ou a cópia anterior. O leitor antigo rejeita entradas v8.2. Evite reiniciar o histórico ou sobrescrever os registros novos. O JSON exportado cobre apenas os casos carregados.

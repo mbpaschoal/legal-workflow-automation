@@ -15,9 +15,9 @@ On **Home**, select **Try an example**. Open page 2 to check the urgent request.
 | [Leitura de imagem · Image reading](../ui/public/leitura-demo.pdf) | [Conferir transcrição da página 2 · Check page 2 transcript](ocr.md) |
 | [Conferência completa · Full review](../ui/public/conferencia-demo.pdf) | [Pedidos, recibo e histórico · Requests, receipt and history](../evaluation/v8/README.md) |
 
-O leitor v8.1 preserva o histórico anterior. Reabrir o PDF inicia uma revisão própria desta versão, sem herdar aprovações. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
+O leitor v8.2 preserva o histórico anterior. Reabrir o PDF inicia uma revisão própria desta versão, sem herdar aprovações. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
 
-Reader v8.1 preserves earlier history. Reopening a PDF starts a separate review for this version without carrying over approvals. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
+Reader v8.2 preserves earlier history. Reopening a PDF starts a separate review for this version without carrying over approvals. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
 
 Com Chrome e Playwright disponíveis, execute o [teste de primeiro uso](../evaluation/intro.cjs) na raiz do projeto. With Chrome and Playwright available, run the first-use check from the project root.
 

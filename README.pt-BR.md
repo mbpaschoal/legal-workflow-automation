@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v8.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v81/README.md).
+**[Experimentar o LegalFlow AI v8.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v82/README.md).
 
 [Abrir a demonstração local com Docker Compose](docs/docker.md)
 

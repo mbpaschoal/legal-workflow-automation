@@ -112,3 +112,11 @@ References only. No code, weights, corpus, text or assets imported or modified. 
 ## Local container / Contêiner local
 
 [BuildKit v0.30.0](https://github.com/moby/buildkit/blob/v0.30.0/docs/build-repro.md), Moby contributors, Apache-2.0, and [Docker Compose build](https://docs.docker.com/reference/cli/docker/compose/build/), Docker, were consulted for build isolation. The [Dockerfile](Dockerfile) pins upstream [Node](https://hub.docker.com/_/node) and [Python](https://hub.docker.com/_/python) base images by digest. Images and their distribution packages retain their upstream licenses. This repository publishes an original recipe and no container image. Nenhuma imagem é redistribuída pelo projeto.
+
+## v8.2 · Monetary evidence / Evidências monetárias
+
+- [text2num v3.0.2](https://github.com/allo-media/text2num/releases/tag/v3.0.2), Groupe Allo-Media, [MIT](https://github.com/allo-media/text2num/blob/v3.0.2/LICENSE). Number expressions in natural language.
+- [spaCy rule-based matching](https://spacy.io/usage/rule-based-matching), Explosion, [MIT, v3.8.16](https://github.com/explosion/spaCy/blob/release-v3.8.16/LICENSE). Context and span boundaries.
+- [Lei 9.069/1995, art. 1](https://www.planalto.gov.br/ccivil_03/leis/l9069.htm), Brasil, [CPC, arts. 292, 293 e 343](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm) and [Manual de Padronização, p. 66](https://www.imasul.ms.gov.br/wp-content/uploads/2025/02/Manual-de-Padronizacao_ALTA-RESOLUCAO_compressed.pdf#page=66), Governo de Mato Grosso do Sul. Terminology and editorial conventions.
+
+Informational references only. No code, legal filings, models or external assets incorporated or modified. Regras e testes próprios. As capturas mostram os PDFs sintéticos do projeto.

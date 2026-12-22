@@ -1,5 +1,7 @@
 # Stress test da leitura · 22/12/2026
 
+[v8.2 · 36/36 na regressão conhecida / 36 of 36 known cases](../v82/README.md) · ST-27 e ST-33 agora exigem confirmação dos valores identificados.
+
 A v6 manteve 34/36 acertos conjuntos. O lote e o Chrome coincidiram em prioridade, valor, alerta e evidências. A [saída v6](observed-v6.json) conserva os separadores originais das citações. ST-27 e ST-33 ainda exigem leitura humana.
 
 A v5 reproduziu a saída v4 nos 36 exemplos, inclusive os dois valores em aberto. Chrome e lote coincidiram em prioridade, valor, alerta e evidências. [Avaliação complementar](../HOLDOUT.md).

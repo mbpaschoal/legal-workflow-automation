@@ -13,6 +13,7 @@ on:
       - examples/cases.json
       - tests/**
       - evaluation/v81/**
+      - evaluation/v82/**
 permissions:
   contents: read
 jobs:
@@ -52,7 +53,7 @@ jobs:
               return urllib.request.urlopen('http://127.0.0.1:8726/' + path, timeout=10).read()
           html = get('').decode()
           js = re.search(r'src="./(assets/index-[^"]+.js)"', html)[1]
-          assert b'pdf:v8.1' in get(js)
+          assert b'pdf:v8.2' in get(js)
           assert get('conferencia-demo.pdf').startswith(b'%PDF-')
           cases = json.loads(get('api/cases.json'))
           assert cases['mode'] == 'api' and not cases.get('automation')

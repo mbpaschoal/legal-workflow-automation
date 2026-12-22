@@ -1,9 +1,11 @@
 """Validate versioned reader snapshots and append-only human decisions."""
 
 import json
+import re
 import sqlite3
 from datetime import datetime
 from typing import Annotated, Literal
+from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -12,12 +14,29 @@ from .intake_types import Amount, Fact, SAFE_INTEGER
 
 # Oldest first, also used to select the latest stored reader for a PDF.
 ReaderVersion = Literal[
-    "pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3", "pdf:v8.1"
+    "pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3", "pdf:v8.1", "pdf:v8.2"
 ]
-CURRENT_READER: ReaderVersion = "pdf:v8.1"
+CURRENT_READER: ReaderVersion = "pdf:v8.2"
 MAX_PDF_PAGES = 250
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
 Page = Annotated[int, Field(ge=1, le=MAX_PDF_PAGES)]
+
+_BRL = r"r\$ ?([0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+),([0-9]{2})"
+_ORIGINAL_AMOUNT = re.compile(
+    r"(?:valor da causa|(?:atribui(?:-se)?|dá-se) à causa(?: (?:o valor|a quantia))?)"
+    rf"(?: ?[:=] ?| (?:de |é (?:de )?)?){_BRL} ?\.?"
+)
+_CORRECTION = re.compile(
+    rf"retificação ?: ?onde (?:consta|se lê) {_BRL} ?, ?o valor correto da causa é {_BRL} ?\.?"
+)
+
+
+def _money_text(quote: str) -> str:
+    return " ".join(normalize("NFC", quote).casefold().split())
+
+
+def _to_cents(reais: str, cents: str) -> int:
+    return int(reais.replace(".", "") + cents)
 
 
 class Strict(BaseModel):
@@ -35,6 +54,25 @@ class PdfFact(Fact):
 
 class PdfAmount(Amount):
     page: Page
+    check: Literal["written", "correction"] | None = None
+
+
+class Superseded(PdfFact):
+    kind: Literal["superseded"]
+    cents: Money
+
+
+def _valid_correction(original: Superseded, corrected: PdfAmount) -> bool:
+    if (corrected.check != "correction" or original.page > corrected.page
+            or original.cents == corrected.cents):
+        return False
+    declaration = _ORIGINAL_AMOUNT.fullmatch(_money_text(original.quote))
+    amendment = _CORRECTION.fullmatch(_money_text(corrected.quote))
+    if declaration is None or amendment is None:
+        return False
+    old_reais, old_cents, new_reais, new_cents = amendment.groups()
+    return (_to_cents(*declaration.groups()) == _to_cents(old_reais, old_cents) == original.cents
+            and _to_cents(new_reais, new_cents) == corrected.cents)
 
 
 class Reference(PdfFact):
@@ -73,7 +111,9 @@ class Event(Strict):
 class PdfSubmission(Strict):
     reader: ReaderVersion
     source: Source
-    evidence: list[Annotated[PdfAmount | Reference | Uncertain, Field(discriminator="kind")]] = Field(max_length=500)
+    evidence: list[Annotated[PdfAmount | Reference | Uncertain | Superseded, Field(discriminator="kind")]] = Field(
+        max_length=500
+    )
     unreadable: list[Page] = Field(max_length=MAX_PDF_PAGES)
     conflict: bool
     confidence: Literal["limited", "direct"]
@@ -90,7 +130,7 @@ class PdfSubmission(Strict):
 
     @model_validator(mode="after")
     def verify(self):
-        if self.reader not in ("pdf:v6.3", "pdf:v8.1") and self.source.pages > 50:
+        if self.reader not in ("pdf:v6.3", "pdf:v8.1", "pdf:v8.2") and self.source.pages > 50:
             raise ValueError("Page limit exceeded for legacy reader")
         unreadable = set(self.unreadable)
         if self.unreadable != sorted(unreadable) or any(
@@ -101,17 +141,34 @@ class PdfSubmission(Strict):
             if fact.page > self.source.pages or fact.page in unreadable or not fact.quote.strip():
                 raise ValueError("Invalid source reference")
             if (isinstance(fact, Reference) and fact.speaker is not None
-                    and self.reader not in ("pdf:v6.2", "pdf:v6.3", "pdf:v8.1")):
+                    and self.reader not in ("pdf:v6.2", "pdf:v6.3", "pdf:v8.1", "pdf:v8.2")):
                 raise ValueError("Unexpected attribution for legacy reader")
-        amounts = {f.cents for f in self.evidence if isinstance(f, PdfAmount)}
+        amount_facts = [f for f in self.evidence if isinstance(f, PdfAmount)]
+        superseded = [f for f in self.evidence if isinstance(f, Superseded)]
+        for fact in amount_facts:
+            if "check" in fact.model_fields_set and (self.reader != "pdf:v8.2" or fact.check is None):
+                raise ValueError("Unexpected amount check")
+        if superseded and self.reader != "pdf:v8.2":
+            raise ValueError("Unexpected original amount for legacy reader")
+
+        amounts = {f.cents for f in amount_facts}
+        amount_checks = {f.check for f in amount_facts if f.check is not None}
         urgent = any(f.kind == "request" for f in self.evidence)
         uncertain = any(f.kind == "uncertain" for f in self.evidence)
+        if superseded or "correction" in amount_checks:
+            if len(superseded) != 1 or len(amount_facts) != 1 or uncertain or unreadable:
+                raise ValueError("Ambiguous amount correction")
+            original, corrected = superseded[0], amount_facts[0]
+            if (self.evidence.index(original) >= self.evidence.index(corrected)
+                    or not _valid_correction(original, corrected)):
+                raise ValueError("Invalid amount correction")
+
         cents = next(iter(amounts)) if len(amounts) == 1 and not (uncertain or self.unreadable) else None
         review_attribution = any(
             isinstance(f, Reference) and (f.speaker in {"defense", "unknown"} or f.stance == "unclear")
             for f in self.evidence
         )
-        limited = cents is None or not urgent or review_attribution
+        limited = cents is None or not urgent or review_attribution or bool(amount_checks)
         reasons = ["Conferência de PDF"]
         if urgent:
             reasons.append("Pedido de tutela")

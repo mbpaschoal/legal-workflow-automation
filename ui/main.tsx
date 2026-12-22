@@ -52,10 +52,12 @@ function App({ data }: { data: Data }) {
   const title = (c: Case) => c.source?.name || (c.priority === 1 ? t("Tutela de urgência","Urgent relief")
     : c.priority ? t("Valores divergentes","Conflicting amounts") : t("Citação de precedente","Cited precedent"))
   const status = (r: Review) => r.action === "approved" ? t("Aprovado","Approved") : t("Encaminhado","Referred")
+  const corrected = pdf?.evidence.some(f => f.check === "correction")
   const hasRequest = current.evidence.some(f => f.kind === "request")
   const narrated = pdf?.profile.type==="decision" && (hasRequest ||
     current.evidence.some(f => f.kind === "mention" && f.speaker && f.speaker !== "court"))
   const kinds: Record<string, string> = {
+    superseded: t("Valor anterior","Previous amount"),
     amount: t("Valor da causa","Claim amount"), request: t("Pedido","Request"),
     decision: t("Decisão","Ruling"), precedent: t("Precedente","Precedent"),
     uncertain: t("Valor a conferir","Check amount"), mention: t("Menção","Mention")
@@ -256,7 +258,7 @@ function App({ data }: { data: Data }) {
               <h2>{label}</h2>
               {key.startsWith("pdf:") && !key.startsWith(readerVersion + ":") &&
                 <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
-              <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
+              <p>{corrected ? t("Valor retificado","Corrected amount") : t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
                 : <button className="outline" onClick={() => navigate("queue")}>{t("Ir à fila","Go to queue")}<ArrowUpRight/></button>}
               <button className="erase" onClick={() => setEraseKey(key)}>{t("Excluir histórico","Delete history")}</button>
@@ -350,6 +352,8 @@ function App({ data }: { data: Data }) {
             <p>{!hasRequest
               ? t("Não localizar um pedido não exclui urgência. Confira os pedidos no original.", "A missed request may still be urgent. Check the original petition.")
               : t("Confira o pedido e o valor nas páginas originais.", "Check the request and amount on the source pages.")}</p>
+            {pdf.evidence.some(f => f.check === "written") && <p role="alert">{t("Valor lido por extenso. Confira a conversão no original.", "Amount read from words. Verify the conversion against the original.")}</p>}
+            {corrected && <p role="alert">{t("Valor retificado. Compare o trecho anterior com a retificação antes de aprovar.", "Corrected amount. Compare the original passage and the correction before approval.")}</p>}
             {pdf.evidence.some(f => f.check === "wording") && <p role="alert">{t("Não foi possível conciliar os algarismos com o valor por extenso. Confira ambos no original.", "Could not reconcile the digits with the written amount. Check both in the original.")}</p>}
             {pdf.evidence.some(f => f.kind === "uncertain" && !f.check) && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
@@ -361,14 +365,14 @@ function App({ data }: { data: Data }) {
             : current.priority ? t("Os valores das páginas 1 e 2 divergem. Confira a fonte ou encaminhe o caso.","The amounts on pages 1 and 2 disagree. Verify the source or refer the case.")
             : t("A tutela aparece apenas em um precedente. A regra dispensa revisão.","Relief is mentioned only in a precedent. The rule skips review.")}</p>}
           <dl><dt>{t("Pedido de tutela","Relief requested")}</dt><dd>{narrated ? t("Conferir contexto","Check context") : hasRequest ? t("Sim","Yes") : t("Não identificado","Not identified")}</dd>
-          <dt>{t("Valor original","Original amount")}</dt><dd>{current.cents === null ? t("Indeterminado","Unconfirmed") : money(current.cents)}</dd></dl>
+          <dt>{corrected ? t("Valor retificado","Corrected amount") : t("Valor original","Original amount")}</dt><dd>{current.cents === null ? t("Indeterminado","Unconfirmed") : money(current.cents)}</dd></dl>
           {done ? <div role="status"><strong><CircleCheck/> {status(done)}</strong>
             {done.action === "approved" && done.cents !== null && <p>{money(done.cents)}</p>}
             {pending.length > 0 && <button className="primary" onClick={() => choose(pending[0].id)}>{t("Próximo caso","Next case")}<ChevronRight/></button>}
             <button disabled={blocked} onClick={() => decide("undone")}>{t("Desfazer decisão","Undo decision")}</button>
           </div> : current.priority && <>
             <label>{t("Corrigir valor (R$)","Correct amount (BRL)")}
-              <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : t("Manter original","Keep original")} value={amount} onChange={e => {edit(e.target.value); verify(false)}}/>
+              <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : corrected ? t("Manter retificado","Keep corrected amount") : t("Manter original","Keep original")} value={amount} onChange={e => {edit(e.target.value); verify(false)}}/>
             </label>
             {amount && cents === null && <p role="alert">{t("Use até 10 dígitos e 2 casas decimais, sem milhar.","Use up to 10 digits and 2 decimals, without grouping.")}</p>}
             {requiresCheck && !pdf?.unreadable.length && !!current.evidence.length &&
