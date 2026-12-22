@@ -76,21 +76,87 @@ export function PdfTools({ t, add, intro }: { intro?: IntroProps; t: Translate; 
     {busy && <button className="outline" onClick={() => pending.current?.abort()}>{t("Cancelar leitura","Cancel reading")}</button>}
     {input}
     <span className={busy || message ? "notice" : ""} role="status">{busy ? t("Lendo páginas… ","Reading pages… ")+progress : message ||
-      t("Use PDFs fictícios com texto. Leitura no navegador.", "Use synthetic text PDFs. Processed in your browser.")}</span>
+      t("Use apenas PDFs fictícios. Leitura no navegador.", "Use synthetic PDFs only. Processed in your browser.")}</span>
   </div>
 }
 
-export function PageViewer({ file, page, close, t }: {
-  file: File; page: number; close: () => void; t: Translate
+export function PageViewer({ file, page, scan, close, t }: {
+  file: File; page: number; scan:boolean; close: () => void; t: Translate
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const pending = useRef<AbortController | null>(null)
+  const [ready, setReady] = useState(false)
   const [error, fail] = useState(false)
+  const [state, setState] = useState<"idle"|"reading"|"failed"|"empty"|"done">("idle")
+  const [text, setText] = useState("")
   useEffect(() => {
+    const controller = new AbortController()
     const target = canvas.current!
-    import("./pdf").then(pdf => pdf.showPage(file, page, target)).catch(() => fail(true))
-  }, [file, page])
-  return <dialog aria-label={t("Página original", "Original page")} className="preview" ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
-    <button className="outline" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
-    {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> : <canvas ref={canvas}/>}
+    const timer = setTimeout(()=>controller.abort(),30_000)
+    import("./pdf").then(pdf => pdf.showPage(file,page,target,scan,controller.signal))
+      .then(()=>{ controller.signal.throwIfAborted(); setReady(true) })
+      .catch(()=>fail(true)).finally(()=>clearTimeout(timer))
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+      pending.current?.abort()
+      pending.current = null
+      target.width = target.height = 0
+    }
+  }, [file,page,scan])
+
+  async function read() {
+    if (!ready || !scan || pending.current) return
+    const controller = new AbortController()
+    pending.current = controller
+    setState("reading")
+    const timer = setTimeout(()=>controller.abort(),30_000)
+    try {
+      const {recognize} = await import("./ocr")
+      controller.signal.throwIfAborted()
+      const result = await recognize(canvas.current!,controller.signal)
+      controller.signal.throwIfAborted()
+      setText(result)
+      setState(result ? "done":"empty")
+    } catch {
+      controller.abort()
+      if (pending.current===controller) setState("failed")
+    } finally {
+      clearTimeout(timer)
+      if (pending.current===controller) pending.current = null
+    }
+  }
+  function cancel() {
+    pending.current?.abort()
+    pending.current = null
+    setState("idle")
+  }
+  return <dialog aria-label={t("Página original", "Original page")} className={scan?"preview scan":"preview"}
+    ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
+    <button className="outline close-preview" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
+    {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> :
+      <div className={scan?"scan-layout":undefined}>
+        <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
+        {scan && <section>
+          <h2>{t("Leitura da imagem","Image text")}</h2>
+          <p>{t("O OCR tenta reconhecer texto em português neste navegador. Pode errar nomes, negativas e valores.",
+            "OCR tries to read Portuguese text in this browser. Names, negatives and amounts may be incorrect.")}</p>
+          <p>{t("Confira o original. A transcrição é descartada ao fechar e não altera a análise nem a fila.",
+            "Check the original. The transcript is discarded on close and does not change the analysis or queue.")}</p>
+          <div role="status">
+            {!ready && t("Abrindo página…","Opening page…")}
+            {state==="reading" && t("Lendo imagem…","Reading image…")}
+            {state==="failed" && t("Falha ao ler a imagem. Verifique a conexão para carregar o leitor ou confira manualmente.",
+              "Reading failed. Check your connection to load the reader or review manually.")}
+            {state==="empty" && t("Nenhum texto reconhecido. Confira a imagem manualmente.","No text recognized. Check the image manually.")}
+            {state==="done" && <><strong>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</strong>
+              <p data-transcript lang="pt-BR">{text}</p></>}
+          </div>
+          {state==="reading" ? <button className="outline" onClick={cancel}>{t("Cancelar","Cancel")}</button> :
+           state!=="done" && <button className="outline" data-ocr-run disabled={!ready} onClick={read}>
+             {t("Ler imagem com OCR","Read image with OCR")}
+           </button>}
+        </section>}
+      </div>}
   </dialog>
 }

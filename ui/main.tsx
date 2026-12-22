@@ -279,6 +279,21 @@ function App({ data }: { data: Data }) {
           </div>
           <article key={selected}>
             {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {pdf.source.pages === 1 ? t("página","page") : t("páginas","pages")}</p>}
+            {pdf && pdf.unreadable.length > 0 && <div className="scan-entry">
+              <h3>{t("Conferir páginas sem texto","Check pages without text")}</h3>
+              <p>{t("Compare a imagem com uma leitura automática em português. A revisão manual continua obrigatória.",
+                "Compare the image with a Portuguese transcript. Manual review is still required.")}</p>
+              <div className="pages">
+                {pdf.unreadable.length > 5 ?
+                  <select data-ocr-open aria-label={t("Página para OCR","Page for OCR")} value="" onChange={e=>preview(Number(e.target.value))}>
+                    <option disabled value="">{t("Escolher página para OCR","Choose page for OCR")}</option>
+                    {pdf.unreadable.map(n=><option key={n} value={n}>{t("Página","Page")} {n}</option>)}
+                  </select> :
+                  pdf.unreadable.map(n=><button key={n} data-ocr-open className="outline" onClick={()=>preview(n)}>
+                    {t("Conferir com OCR","Check with OCR")} · {t("Página","Page")} {n}
+                  </button>)}
+              </div>
+            </div>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
               {pdf.source.pages > 25 ? <div className="pager">
                 <select aria-label={t("Abrir página por número","Open page by number")} value="" onChange={e => preview(Number(e.target.value))}>
@@ -346,7 +361,7 @@ function App({ data }: { data: Data }) {
       </div>}
     </main>
     <footer><strong>Maria Beatriz Paschoal</strong><span>{stored ? t("Banco local · PDFs sintéticos","Local database · Synthetic PDFs") : imports.length ? t("PDFs locais · Arquivos temporários","Local PDFs · Temporary files") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
-    {pdf && page && <PageViewer file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
+    {pdf && page && <PageViewer key={selected+"-"+page} scan={pdf.unreadable.includes(page)} file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
     {(resetting || eraseKey) && <dialog aria-labelledby="confirm" ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => {reset(false); setEraseKey(null)}}>
       <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :
         t("Excluir as decisões deste caso?","Delete this case’s decisions?")}</h2>

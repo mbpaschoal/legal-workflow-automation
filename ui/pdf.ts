@@ -28,16 +28,28 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
   }
 }
 
-export async function showPage(file: File, number: number, canvas: HTMLCanvasElement) {
-  const task = getDocument({ data: await file.arrayBuffer() })
+export async function showPage(file: File, number: number, canvas: HTMLCanvasElement, scan: boolean, signal:AbortSignal) {
+  const data = await file.arrayBuffer()
+  signal.throwIfAborted()
+  const task = getDocument({ data })
+  let disposal: Promise<void> | undefined
+  const dispose = () => disposal ??= task.destroy()
+  const abort = () => { void dispose().catch(() => {}) }
+  signal.addEventListener("abort",abort,{once:true})
   try {
     const page = await (await task.promise).getPage(number)
-    const size = page.getViewport({ scale: 1 })
-    const viewport = page.getViewport({ scale: Math.min(1100 / size.width, 1800 / size.height) })
-    canvas.width = viewport.width
-    canvas.height = viewport.height
+    const {width,height} = page.getViewport({ scale: 1 })
+    if (!(width>0 && height>0 && Number.isFinite(width*height))) throw Error("dimensions")
+    const scale = Math.min(scan ? 300/72 : 1800/height, (scan ? 3400 : 1100)/width,
+      3400/height, Math.sqrt(5_000_000/(width*height)))
+    const viewport = page.getViewport({ scale })
+    canvas.width = Math.floor(viewport.width)
+    canvas.height = Math.floor(viewport.height)
+    if (!canvas.width || !canvas.height || canvas.width*canvas.height>5_000_000) throw Error("dimensions")
+    signal.throwIfAborted()
     await page.render({ canvas, viewport }).promise
   } finally {
-    await task.destroy()
+    signal.removeEventListener("abort",abort)
+    await dispose()
   }
 }

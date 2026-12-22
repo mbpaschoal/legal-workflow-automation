@@ -12,11 +12,11 @@ On **Home**, select **Try an example**. Open page 2 to check the urgent request.
 | [Valores · Amounts](../ui/public/peticao-demo.pdf) | Divergência entre 1 e 3 · Conflict between pages 1 and 3 |
 | [Contestação · Defense](../ui/public/contestacao-demo.pdf) | Relato e pedido próprio · Reported and direct requests |
 | [Documento longo · Long document](../ui/public/blocos-demo.pdf) | Páginas 25, 26 e 244 · Pages 25, 26 and 244 |
-| [Sem texto · Missing text](../ui/public/leitura-demo.pdf) | Revisão manual da página 2 · Manual review of page 2 |
+| [Leitura de imagem · Image reading](../ui/public/leitura-demo.pdf) | [Conferir transcrição da página 2 · Check page 2 transcript](ocr.md) |
 
-A interface v6.4 usa o mesmo leitor v6.3 e preserva o histórico. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
+A interface v6.5 usa o mesmo leitor v6.3 e preserva o histórico. Arquivos fictícios são carregados sob demanda. O monitoramento de pasta depende da instalação local. Não use documentos confidenciais.
 
-The v6.4 interface retains the v6.3 reader and review history. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
+The v6.5 interface retains the v6.3 reader and review history. The app fetches sample PDFs on demand. Folder monitoring requires local setup. Use synthetic documents only.
 
 Com Chrome e Playwright disponíveis, execute o [teste de primeiro uso](../evaluation/intro.cjs) na raiz do projeto. With Chrome and Playwright available, run the first-use check from the project root.
 

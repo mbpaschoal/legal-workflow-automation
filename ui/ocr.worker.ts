@@ -1,0 +1,46 @@
+import { createOCREngine } from "./vendor/tesseract-wasm/lib.js"
+
+// Normalize uneven lighting only for the OCR copy. Integral sums keep work linear.
+function enhance({data,width,height}:ImageData) {
+  const stride = width+1
+  const sums = new Uint32Array(stride*(height+1))
+  for (let y=0; y<height; y++) {
+    let row = 0
+    for (let x=0; x<width; x++) {
+      const i = 4*(y*width+x)
+      row += data[i] = Math.round(.299*data[i]+.587*data[i+1]+.114*data[i+2])
+      sums[(y+1)*stride+x+1] = row+sums[y*stride+x+1]
+    }
+  }
+  const radius = Math.max(8,Math.round(width/70))
+  for (let y=0; y<height; y++) {
+    const top = Math.max(0,y-radius), bottom = Math.min(height,y+radius+1)
+    for (let x=0; x<width; x++) {
+      const left = Math.max(0,x-radius), right = Math.min(width,x+radius+1)
+      const total = sums[bottom*stride+right]-sums[bottom*stride+left]
+        -sums[top*stride+right]+sums[top*stride+left]
+      const i = 4*(y*width+x)
+      const mean = total/((bottom-top)*(right-left))
+      data[i] = data[i+1] = data[i+2] = 255+5*(data[i]-mean)
+    }
+  }
+}
+
+// Receive only the selected raster, never the PDF or a document URL.
+self.onmessage = async ({data}) => {
+  try {
+    const engine = await createOCREngine({wasmBinary:data.wasm})
+    try {
+      engine.loadModel(data.model)
+      enhance(data.pixels)
+      engine.loadImage(data.pixels)
+      const text = engine.getText().trim()
+      if (text.length > 64_000) throw Error("size")
+      self.postMessage({text})
+    } finally {
+      engine.destroy()
+    }
+  } catch {
+    self.postMessage({failed:true})
+  }
+}

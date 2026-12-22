@@ -71,3 +71,9 @@ Os exemplos distribuídos são sintéticos. A avaliação agregada também usou 
 Third-party notices apply to their respective components. This document does not grant a license for the project as a whole.
 
 Os avisos de terceiros se aplicam aos componentes correspondentes. Este documento não concede uma licença para o projeto como um todo.
+
+## OCR local · Local OCR
+
+- [tesseract-wasm 0.11.0](https://github.com/robertknight/tesseract-wasm/tree/9aab28490d27a424019187e8169a62a64a50a028), Robert Knight and contributors, BSD-2-Clause. WASM original. Adaptamos o carregador JS para receber os bytes no worker e evitar a resolução de uma URL não usada pelo Vite. Original WASM, JS loader adapted for supplied bytes and Vite URL handling.
+- [Português · Portuguese, tessdata_fast 4.1.0](https://github.com/tesseract-ocr/tessdata_fast/blob/4.1.0/por.traineddata), Tesseract OCR project, Apache-2.0. Modelo original · Unmodified model.
+- [Avisos, componentes incorporados, fontes e hashes · Notices, bundled dependencies, sources and hashes](ui/public/ocr-v1/NOTICES.txt). [Referência técnica sobre qualidade de imagem · Image quality reference](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html). O ajuste de contraste e a interface são próprios · Original contrast adjustment and UI.

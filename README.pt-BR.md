@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v6.4](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. O leitor continua na v6.3. [Guia de primeiro uso](docs/first-use.md).
+**[Experimentar o LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. Escolha **Leitura de imagem** para testar o [OCR local](docs/ocr.md) junto ao leitor de texto v6.3. [Guia de primeiro uso](docs/first-use.md).
 
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
@@ -37,7 +37,7 @@ Em **Visão geral**, clique em **Testar PDF de exemplo** ou abra um PDF sintéti
 
 ![Revisão por página](docs/pdf-review.png)
 
-PDF.js lê o documento no navegador. A exportação inclui nome, SHA-256, páginas, trechos, valores e decisão. Reabrir os mesmos bytes seleciona o caso existente na sessão. A extração usa padrões em português e pode errar com outras redações ou colunas. Páginas sem texto exigem revisão manual. A versão atual não faz OCR.
+PDF.js lê o documento no navegador. A exportação inclui nome, SHA-256, páginas, trechos, valores e decisão. Reabrir os mesmos bytes seleciona o caso existente na sessão. A extração usa padrões em português e pode errar com outras redações ou colunas. Páginas sem texto exigem revisão manual. O OCR opcional em português auxilia a conferência. O monitor de pasta continua sem OCR.
 
 ## Experimentar uma divergência
 

@@ -43,7 +43,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     [t("Valores divergentes","Conflicting amounts"),t("Compare os valores das páginas 1 e 3 antes de decidir.","Compare the amounts on pages 1 and 3 before deciding.")],
     [t("Quem fez o pedido?","Who made the request?"),t("Diferencie o pedido do autor daquele feito pela defesa.","Distinguish the plaintiff’s reported request from the defense’s own request.")],
     [t("244 páginas","244 pages"),t("Siga o pedido da página 25 à 26 e confira a última página.","Follow a request across pages 25 and 26, then check the last page.")],
-    [t("Página sem texto","Page without text"),t("Veja por que a página 2 exige conferência manual.","See why page 2 needs manual review.")]
+    [t("Leitura de imagem","Image reading"),t("Compare a transcrição com a imagem da página 2.","Compare the transcript with the image on page 2.")]
   ]
   const steps = [
     [t("Receba","Receive"),t("Abra um PDF fictício ou escolha um exemplo abaixo.","Open a synthetic PDF or choose an example below.")],
@@ -93,7 +93,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
         <a href={repo+"/blob/main/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
       </div>
       <div><h2>{t("Antes de decidir","Before you decide")}</h2>
-        <p>{t("O leitor usa regras de texto. Pode errar, não lê imagens e não determina prazos. Um pedido urgente não significa que o juiz o concedeu. Confira sempre o original.","The reader uses text rules. It can make mistakes, cannot read images and does not determine deadlines. A request for urgent relief is not a ruling. Always check the original.")}</p>
+        <p>{t("O leitor usa regras de texto e não determina prazos. Em páginas sem texto, você pode pedir uma transcrição da imagem. Ela pode conter erros. Um pedido urgente não significa que o juiz o concedeu. Confira sempre o original.","The reader uses text rules and does not determine deadlines. You can request a transcript for image-only pages. It may contain errors. A request for urgent relief is not a ruling. Always check the original.")}</p>
         <p>{t("Decisões e valores ficam no histórico do navegador. Não use dados pessoais ou sigilosos.","Decisions and amounts stay in browser history. Never use personal or confidential data.")}</p>
         <a href={repo}>{t("Código e tecnologias","Code and technology")}</a>
         <a href={repo+"/blob/main/SECURITY.md"}>{t("Segurança","Security")}</a>

@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Explore LegalFlow AI v6.4](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. The PDF reader remains v6.3. [First-use guide](docs/first-use.md).
+**[Explore LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. Try **Image reading** for [local OCR](docs/ocr.md) alongside the v6.3 text reader. [First-use guide](docs/first-use.md).
 
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
@@ -39,7 +39,7 @@ In **Overview**, select **Try sample PDF** or open a synthetic Portuguese text P
 
 ![Page review](docs/pdf-review.png)
 
-PDF.js reads the document in the browser. Export includes filename, SHA-256, pages, quotes, amounts and review. Identical bytes reopen the same case during a session. Portuguese phrase matching can miss alternative wording or complex layouts. Pages without text require manual review. OCR is outside this version.
+PDF.js reads the document in the browser. Export includes filename, SHA-256, pages, quotes, amounts and review. Identical bytes reopen the same case during a session. Portuguese phrase matching can miss alternative wording or complex layouts. Pages without text require manual review. Optional Portuguese OCR assists human review only. The folder monitor runs without OCR.
 
 ## Try a disputed amount
 
