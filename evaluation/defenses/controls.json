@@ -1,0 +1,62 @@
+[
+  {
+    "id": "DC-01",
+    "group": "denial",
+    "negative": "A defesa não requer tutela de urgência para suspender a cobrança.",
+    "positive": "A defesa requer tutela de urgência para suspender a cobrança."
+  },
+  {
+    "id": "DC-02",
+    "group": "denial",
+    "negative": "A defesa se opõe à liminar pedida pelo autor. A defesa não requer liminar própria para preservar os registros.",
+    "positive": "A defesa se opõe à liminar pedida pelo autor. A defesa requer liminar própria para preservar os registros."
+  },
+  {
+    "id": "DC-03",
+    "group": "denial",
+    "negative": "A defesa requer que seja mantido o indeferimento da tutela do autor.",
+    "positive": "A defesa requer que seja mantido o indeferimento da tutela do autor. Em pedido próprio, a defesa requer tutela de urgência para impedir a remoção dos equipamentos."
+  },
+  {
+    "id": "DC-04",
+    "group": "denial",
+    "negative": "A defesa requer a revogação da liminar concedida ao autor.",
+    "positive": "A defesa requer a revogação da liminar concedida ao autor. A defesa também requer nova liminar para preservar a gravação original."
+  },
+  {
+    "id": "DC-05",
+    "group": "alternative",
+    "negative": "Se o juízo reconhecer a existência do contrato, a defesa sustenta que o saldo só poderá ser apurado ao final. A defesa não requer tutela de urgência para suspender a cobrança.",
+    "positive": "Se o juízo reconhecer a existência do contrato, a defesa sustenta que o saldo só poderá ser apurado ao final. A defesa requer tutela de urgência para suspender a cobrança."
+  },
+  {
+    "id": "DC-06",
+    "group": "alternative",
+    "negative": "Caso o pedido do autor seja acolhido, a defesa requer prazo para apresentar os registros.",
+    "positive": "Caso o pedido do autor seja acolhido, a defesa requer prazo para apresentar os registros. Subsidiariamente, a defesa requer tutela de urgência para preservar os arquivos durante esse prazo."
+  },
+  {
+    "id": "DC-07",
+    "group": "contradiction",
+    "negative": "A defesa afirma que recebeu a notificação da retirada antes do recolhimento. A defesa também afirma que jamais recebeu essa mesma notificação. A defesa não requer tutela de urgência para impedir a alienação do bem.",
+    "positive": "A defesa afirma que recebeu a notificação da retirada antes do recolhimento. A defesa também afirma que jamais recebeu essa mesma notificação. A defesa requer tutela de urgência para impedir a alienação do bem."
+  },
+  {
+    "id": "DC-08",
+    "group": "contradiction",
+    "negative": "A defesa afirma que o mesmo recibo foi assinado pelas partes na entrega. A defesa afirma, em seguida, que o recibo jamais foi assinado. A defesa apenas relata que o autor pediu liminar para guardar o recibo original.",
+    "positive": "A defesa afirma que o mesmo recibo foi assinado pelas partes na entrega. A defesa afirma, em seguida, que o recibo jamais foi assinado. A defesa requer liminar própria para guardar o recibo original."
+  },
+  {
+    "id": "DC-09",
+    "group": "speaker",
+    "negative": "Na petição inicial, o autor requer tutela de urgência para suspender a entrega da mercadoria.",
+    "positive": "Nesta contestação, a defesa requer tutela de urgência para suspender a entrega da mercadoria."
+  },
+  {
+    "id": "DC-10",
+    "group": "speaker",
+    "negative": "A defesa transcreve o parecer, que opina pelo deferimento de medida cautelar para preservar os arquivos.",
+    "positive": "A defesa transcreve o parecer, que opina pelo deferimento de medida cautelar para preservar os arquivos. A defesa requer, em nome próprio, a concessão de medida cautelar urgente para preservar os arquivos."
+  }
+]

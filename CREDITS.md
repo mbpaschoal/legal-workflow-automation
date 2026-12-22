@@ -2,6 +2,8 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+[Contestações v6.1 / Defenses](evaluation/defenses/) · [JUMA, PUC-Rio](https://plataformajuma.jur.puc-rio.br/) forneceu acesso público às peças consultadas, sem redistribuição. [Kalamkar et al., LREC 2022](https://aclanthology.org/2022.lrec-1.470/) e [implementação de referência](https://github.com/Legal-NLP-EkStep/rhetorical-role-baseline) inspiraram a análise da função de trechos em contexto. O estudo trata de decisões indianas. Methodological reference only. No third-party corpus, model or code incorporated.
+
 ## Authorship · Autoria
 
 Maria Beatriz Paschoal defined the product direction, selected the Onda identity and requested adversarial document tests. OpenAI Codex assisted with design, implementation, evaluation and documentation. The project is independent. No endorsement by any referenced organization is implied.

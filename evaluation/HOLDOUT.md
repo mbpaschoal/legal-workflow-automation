@@ -1,5 +1,7 @@
 # Petições inéditas · Unseen petitions
 
+[Contestações reais na v6.1 · Unseen defenses](defenses/) — 20 PDFs, 356 páginas, 7 falsos alertas de urgência.
+
 ## Negativas e oposição · Denials and opposition
 
 **Teste inicial.** Congelamos a [v6](https://github.com/mbpaschoal/legal-workflow-automation/tree/9d9a1e0) e registramos as referências antes de executar o leitor em 13 PDFs públicos, 342 páginas. Conferimos os hashes contra 65 documentos anteriores. Duas manifestações pertencem ao mesmo processo. Os textos foram conferidos com um segundo leitor de PDF e inspeção visual de trechos selecionados. São rótulos de trabalho do projeto, sem arbitragem jurídica independente.

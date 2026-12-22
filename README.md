@@ -2,6 +2,8 @@
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
+**Review all statements of defense manually.** [The v6.1 evaluation](evaluation/defenses/) found 7 false urgency alerts in 20 defenses, including 3 without a review flag.
+
 ## How a legal team would use it
 
 [Como funciona na prática — explicação em português](README.pt-BR.md#como-funciona-na-prática)

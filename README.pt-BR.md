@@ -2,6 +2,8 @@
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
+**Revise toda contestação manualmente.** [O teste da v6.1](evaluation/defenses/) encontrou 7 alertas indevidos em 20 defesas, 3 deles sem aviso de revisão.
+
 ## Como funciona na prática
 
 Imagine que o jurídico de um banco ou o escritório que o representa recebeu uma petição. A equipe precisa saber **qual caso conferir primeiro, qual é o valor da causa e em que página está cada informação**. O LegalFlow AI ajuda nessa primeira leitura.
