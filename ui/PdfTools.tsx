@@ -1,3 +1,4 @@
+import { OcrWarnings } from "./OcrWarnings"
 import { Introduction, type IntroProps, type Sample } from "./Introduction"
 import { useEffect, useRef, useState } from "react"
 import { FileUp, FileSearch } from "lucide-react"
@@ -159,6 +160,7 @@ export function PageViewer({ file, page, scan, close, t }: {
                 t("Segunda leitura indisponível","Second reading unavailable")}</strong>
               <p>{t("Confira negativas, datas e valores na imagem. O filtro pode apagar texto. Ao fechar, as leituras são descartadas.",
                 "Check negatives, dates and amounts against the image. Filtering can remove text. Closing discards the readings.")}</p>
+              <OcrWarnings reading={reading} t={t}/>
               <h3>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</h3>
               {reading.text ? <p data-transcript tabIndex={0} role="region" aria-label={t("Primeira leitura","First reading")} lang="pt-BR">{reading.text}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
               {comparison==="different" && <>

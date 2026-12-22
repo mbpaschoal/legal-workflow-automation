@@ -7,6 +7,7 @@ const expectedFiles = [
   'contestacao-demo.pdf',
   'blocos-demo.pdf',
   'leitura-demo.pdf',
+  'conferencia-demo.pdf',
 ];
 
 const networkTimeout = 15_000;

@@ -2,7 +2,7 @@ import React from "react"
 import { ArrowDown, ArrowUpRight, FileUp } from "lucide-react"
 import "./introduction.css"
 
-const files = ["urgencia-demo.pdf","peticao-demo.pdf","contestacao-demo.pdf","blocos-demo.pdf","leitura-demo.pdf"] as const
+const files = ["urgencia-demo.pdf","peticao-demo.pdf","contestacao-demo.pdf","blocos-demo.pdf","leitura-demo.pdf","conferencia-demo.pdf"] as const
 export type Sample = typeof files[number]
 export type IntroProps = { heading: React.RefObject<HTMLHeadingElement | null>; enabled: boolean }
 type Translate = (pt:string,en:string)=>string
@@ -43,7 +43,8 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     [t("Valores divergentes","Conflicting amounts"),t("Compare os valores das páginas 1 e 3 antes de decidir.","Compare the amounts on pages 1 and 3 before deciding.")],
     [t("Quem fez o pedido?","Who made the request?"),t("Diferencie o pedido do autor daquele feito pela defesa.","Distinguish the plaintiff’s reported request from the defense’s own request.")],
     [t("244 páginas","244 pages"),t("Siga o pedido da página 25 à 26 e confira a última página.","Follow a request across pages 25 and 26, then check the last page.")],
-    [t("Leitura de imagem","Image reading"),t("Compare a transcrição com a imagem da página 2.","Compare the transcript with the image on page 2.")]
+    [t("Leitura de imagem","Image reading"),t("Compare a transcrição com a imagem da página 2.","Compare the transcript with the image on page 2.")],
+    [t("Conferência completa","Full review"),t("Veja os pedidos das partes e confira a data e o valor do recibo na página 3.","Review the parties’ requests and check the receipt date and amount on page 3.")]
   ]
   const steps = [
     [t("Receba","Receive"),t("Abra um PDF fictício ou escolha um exemplo abaixo.","Open a synthetic PDF or choose an example below.")],

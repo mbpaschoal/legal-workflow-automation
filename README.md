@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Explore LegalFlow AI v6.7](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. Try **Image reading** for [local OCR](docs/ocr.md) alongside the v6.3 text reader. [First-use guide](docs/first-use.md).
+**[Open LegalFlow AI v8.0](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v8/README.md).
 
 [Compare OCR readings](evaluation/ocr67/README.md) · Try the [tilted synthetic PDF](evaluation/ocr67/inclinada.pdf). Open it in the app and select **Check with OCR → Read image with OCR**. Both readings can be wrong. Check the original.
 
@@ -8,7 +8,7 @@
 
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
-[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
+[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/v8.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
 **Reader v6.2** identifies who requests relief and separates reported claims from the defense’s own motions. [Try a synthetic defense](ui/public/contestacao-demo.pdf) · [Results and limitations](evaluation/defenses/V62.md). Review all defenses manually.
 

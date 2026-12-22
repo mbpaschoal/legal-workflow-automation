@@ -145,6 +145,9 @@ async function run() {
     await open();
 
     for (const [label, firstText, secondText, state] of [
+      ['anomalias idênticas', 'Data 31/02/2026\nValor R$ 7,618,05', 'Data 31/02/2026\nValor R$ 7,618,05', 'same'],
+      ['mudança de sentido', 'O autor não pede a tutela.', 'O autor pede a tutela.', 'different'],
+      ['datas diferentes', 'Data 01/12/2026', 'Data 12/01/2026', 'different'],
       ['acento', original, accent, 'different'],
       ['dígito', original, digit, 'different'],
       ['leituras iguais', original, original, 'same'],
@@ -154,6 +157,10 @@ async function run() {
       await deliver(job, { text: firstText, partial: true });
       await deliver(job, final(firstText, secondText));
       await assertResult(state, firstText, state === 'different' ? secondText : undefined);
+      const expected = {'anomalias idênticas':['date','amount'], 'mudança de sentido':['polarity'],
+        'datas diferentes':['dateMismatch'], 'dígito':['amountMismatch']};
+      if (expected[label]) assert.deepEqual(await dialog.locator('[data-check]').evaluateAll(
+        els=>els.map(el=>el.dataset.check)), expected[label]);
       if (firstText === longOriginal) {
         await dialog.locator('.close-preview').focus();
         for (const region of [transcript, second]) {

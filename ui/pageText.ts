@@ -7,7 +7,7 @@ const MAX_PAGE_TEXT = 64_000
 const MAX_TEXT = 4_000_000
 
 // Count UTF-16 units, including inserted line breaks. Never return a truncated page.
-export async function readBlocks(pdf: PDFDocumentProxy, progress?: (done:number,total:number)=>void, signal?: AbortSignal) {
+export async function readBlocks(pdf: PDFDocumentProxy, progress?: (done:number,total:number)=>void, signal?: AbortSignal, onFirstPage?: (text:string)=>void) {
   const total = pdf.numPages
   if (!Number.isInteger(total) || total < 1 || total > MAX_PAGES) throw Error("pages")
   const reader = documentReader()
@@ -31,6 +31,7 @@ export async function readBlocks(pdf: PDFDocumentProxy, progress?: (done:number,
     } finally {
       page.cleanup()
     }
+    if (n===1) onFirstPage?.(line)
     if (block.length === BLOCK) {
       reader.consume(block, line)
       progress?.(n-1,total)

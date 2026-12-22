@@ -91,3 +91,11 @@ Ferramentas locais sem alterações ou redistribuição · Unmodified local tool
 - [Leptonica 1.87.0, skew detection](https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/skew.c), Dan Bloomberg, [BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/1.87.0/leptonica-license.txt). Projeção horizontal como conceito · Horizontal projection as a concept.
 - [OCRmyPDF cookbook](https://ocrmypdf.readthedocs.io/en/latest/cookbook.html#image-processing), OCRmyPDF contributors. Risco de remover conteúdo com filtros · Filtering risks.
 - [OCR-D evaluation](https://ocr-d.de/en/spec/ocrd_eval), OCR-D. Normalização e texto de referência · Normalization and ground truth. As ferramentas de teste e licenças do OCR permanecem as das seções v6.6 e v6.5. Same evaluation tools and OCR licenses as above.
+
+## LegalFlow AI 6.8–8.0
+
+[Implementação e avaliação](evaluation/v8/README.md) e [PDF de conferência](evaluation/v8/sample.py) originais. Ferramentas locais da v6.6. Fontes consultadas para decisões de projeto, sem incorporação de código ou corpus. Original scripts and synthetic sample, using the local v6.6 evaluation tools. Method references only. No new third-party assets or packages.
+
+- Formatos e validação · Formats and validation. [Unicode Consortium CLDR 49](https://www.unicode.org/cldr/charts/49/summary/pt.html), [Babel Team 2.17.0, BSD-3-Clause](https://github.com/python-babel/babel/tree/v2.17.0), [Great Expectations 1.23.1, Apache-2.0](https://github.com/fivetran/great_expectations/releases/tag/1.23.1), [Ribeiro et al., CheckList, 2020](https://aclanthology.org/2020.acl-main.442/).
+- Títulos e vozes · Headings and attribution. [Explosion spaCy 3.8.18, MIT](https://github.com/explosion/spaCy/blob/release-v3.8.18/spacy/pipeline/entityruler.py), [Kalamkar et al., 2022](https://aclanthology.org/2022.lrec-1.470/), [Pareti, 2016](https://aclanthology.org/L16-1619/).
+- Interação e medição · Interaction and measurement. [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog), [scikit-learn 1.7.2, BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/tree/1.7.2), [W3C PROV-DM](https://www.w3.org/TR/prov-dm/), [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).

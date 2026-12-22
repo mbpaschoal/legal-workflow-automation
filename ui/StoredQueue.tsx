@@ -14,7 +14,7 @@ type Summary = {
   needsReview: boolean
   state: "pending" | "approved" | "forwarded"
 }
-export type Saved = Omit<Analysis, "source"> & {
+export type Saved = Omit<Analysis, "source" | "profile"> & {
   source: {sha256: string; pages: number}
   reader: string
   history: Entry[]

@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
 import { readBlocks } from "./pageText"
@@ -20,8 +21,10 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
   signal.addEventListener("abort", abort, { once:true })
   try {
     const pdf = await task.promise
-    const result = await readBlocks(pdf, progress, signal)
-    return { ...result, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    let firstPage=""
+    const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text })
+    const profile=documentProfile(firstPage,result.evidence)
+    return { ...result, profile, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()

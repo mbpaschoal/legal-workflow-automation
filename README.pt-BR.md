@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v6.7](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. Escolha **Leitura de imagem** para testar o [OCR local](docs/ocr.md) junto ao leitor de texto v6.3. [Guia de primeiro uso](docs/first-use.md).
+**[Experimentar o LegalFlow AI v8.0](https://mbpaschoal.github.io/legal-workflow-automation/)** · Escolha **Início → Conferência completa**. Localize os pedidos de cada parte, confira o recibo digitalizado da página 3 e encaminhe o caso. Acompanhe o resultado em **Visão geral** e **Histórico**. Há seis exemplos fictícios. [Primeiro uso](docs/first-use.md) · [Avaliação e limites](evaluation/v8/README.md).
 
 [Comparação de leituras](evaluation/ocr67/README.md) · Baixe o [PDF fictício inclinado](evaluation/ocr67/inclinada.pdf), importe no aplicativo e selecione **Conferir com OCR → Ler imagem com OCR**. Mesmo quando as leituras coincidem, confira o original.
 
@@ -8,7 +8,7 @@
 
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
-[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
+[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/v8.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
 **Leitor v6.2** identifica quem pede a medida e separa relatos de pedidos próprios da defesa. [Experimente a contestação fictícia](ui/public/contestacao-demo.pdf) · [Resultados e limites](evaluation/defenses/V62.md). Confira toda contestação manualmente.
 

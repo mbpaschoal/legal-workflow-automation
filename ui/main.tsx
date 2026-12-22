@@ -1,3 +1,5 @@
+import { reviewStats } from "./reviewStats"
+import { ReviewGuide } from "./ReviewGuide"
 import { attributionLabel } from "./attribution"
 import React, { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
@@ -34,10 +36,11 @@ function App({ data }: { data: Data }) {
   const [imports, setImports] = useState<(Analysis & { id: number; file: File })[]>([])
   const [generation, restart] = useState(0)
   const [page, preview] = useState<number | null>(null)
-  const cases: Case[] = [...data.cases, ...imports.map(({file, ...item}) => item)]
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
   const current = cases.find(c => c.id === selected)!
   const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
+  const stats=reviewStats(cases,log.entries)
   const historyKeys = [...new Set(log.entries.map(e => e.key).reverse())]
   const done = reviews[selected]
   const pdfHistory = pdf ? log.entries.filter(e => e.key === caseKey(current)) : []
@@ -50,6 +53,7 @@ function App({ data }: { data: Data }) {
     : c.priority ? t("Valores divergentes","Conflicting amounts") : t("Citação de precedente","Cited precedent"))
   const status = (r: Review) => r.action === "approved" ? t("Aprovado","Approved") : t("Encaminhado","Referred")
   const hasRequest = current.evidence.some(f => f.kind === "request")
+  const narrated = pdf?.profile.type==="decision" && hasRequest
   const kinds: Record<string, string> = {
     amount: t("Valor da causa","Claim amount"), request: t("Pedido","Request"),
     decision: t("Decisão","Ruling"), precedent: t("Precedente","Precedent"),
@@ -136,7 +140,7 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const requiresCheck = !!pdf && (pdf.needsReview || amount !== "")
+  const requiresCheck = !!pdf && (pdf.needsReview || narrated || amount !== "")
   function decide(action: Entry["action"]) {
     if (blocked || (action === "approved" && requiresCheck && !verified)) return
     verify(false)
@@ -211,6 +215,18 @@ function App({ data }: { data: Data }) {
           <span>{label}</span><strong>{rows.length}<ArrowUpRight/></strong>
         </button>)}
       </div>}
+      {view==="home" && !blocked && <section className="coverage" data-coverage>
+        <div>
+          <h2>{t("Revisão nesta sessão","Session review")}</h2>
+          <p>{t("Casos que exigem revisão, incluindo exemplos. A fila persistente fica separada.",
+            "Cases requiring review, including examples. The stored queue is separate.")}</p>
+        </div>
+        <div>
+          <strong>{stats.reviewed} / {stats.total} {t("revisados","reviewed")}{stats.percent!==null && " · "+stats.percent+"%"}</strong>
+          {stats.total>0 && <progress aria-label={t("Cobertura da revisão","Review coverage")} value={stats.reviewed} max={stats.total}/>}
+          <p>{stats.approved} {t("aprovados","approved")} · {stats.forwarded} {t("encaminhados","referred")} · {stats.pending} {t("pendentes","pending")}</p>
+        </div>
+      </section>}
       {view === "queue" && enabled && <div className="pager sources">
         <button aria-pressed={bank} onClick={() => setBank(true)}>{t("Banco local","Local database")}</button>
         <button aria-pressed={!bank} onClick={() => setBank(false)}>{t("Nesta sessão","This session")}</button>
@@ -220,6 +236,12 @@ function App({ data }: { data: Data }) {
       {view === "history" && <section className="journal">
         <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O histórico do navegador não guarda arquivos ou trechos.",
           "Decisions and amounts. Reopen the same PDF in Queue to view its pages. Browser history excludes files and excerpts.")}</p>
+        {!blocked && <div className="audit-line" data-audit>
+          <strong>{t("Histórico disponível neste navegador","Available history in this browser")}</strong>
+          <p>{stats.events} {t("eventos","events")} · {stats.distinct} {t("casos","cases")} · {stats.active} {t("decisões em vigor","current decisions")} · {stats.undone} {t("desfazimentos","undos")}</p>
+          <small>{t("Inclui casos fechados. A última ação de cada caso define a decisão atual.",
+            "Includes closed cases. Each case’s last action determines its current decision.")}</small>
+        </div>}
         {!historyKeys.length && !blocked && <div className="empty">
           <h2>{t("Nenhuma decisão ainda.","No decisions yet.")}</h2>
           <button className="primary" onClick={() => navigate("queue")}>{tabs.queue}<ChevronRight/></button>
@@ -294,6 +316,11 @@ function App({ data }: { data: Data }) {
                   </button>)}
               </div>
             </div>}
+            {pdf && !pdf.unreadable.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
+              t={t} open={()=>preview(1)} jump={index=>{
+                setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
+                requestAnimationFrame(()=>document.getElementById("fact-"+index)?.focus())
+              }}/>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
               {pdf.source.pages > 25 ? <div className="pager">
                 <select aria-label={t("Abrir página por número","Open page by number")} value="" onChange={e => preview(Number(e.target.value))}>
@@ -305,7 +332,7 @@ function App({ data }: { data: Data }) {
             </details>}
             {!current.evidence.length && <p>{t("Nenhum trecho reconhecido. Confira o original.", "No recognized excerpts. Check the original.")}</p>}
             {current.evidence.filter(f => !sheet || sheet === f.page)
-              .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" key={i}>
+              .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" id={"fact-"+current.evidence.indexOf(fact)} tabIndex={-1} key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
                 <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}{attributionLabel(fact,t)}
               </button> : <span>{t("Página","Page")} {fact.page}</span>}
@@ -316,7 +343,7 @@ function App({ data }: { data: Data }) {
         <section className="decision">
           <h2>{t("Análise do caso","Case analysis")}</h2>
           {pdf && <>
-            <p className="certainty"><strong>{pdf.confidence === "limited"
+            <p className="certainty"><strong>{narrated || pdf.confidence === "limited"
               ? t("Confiança limitada", "Limited confidence")
               : t("Pedido e valor identificados", "Request and amount identified")}</strong></p>
             <p>{!hasRequest
@@ -327,10 +354,12 @@ function App({ data }: { data: Data }) {
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
             {pdf.unreadable.length > 0 && <p role="alert">{t("Páginas sem texto legível", "Pages without readable text")} · {pdf.unreadable.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
           </>}
-          {(!pdf || hasRequest) && <p>{hasRequest ? t("O pedido expresso exige conferência prioritária.","The explicit request requires priority review.")
+          {narrated && <p role="alert" data-decision-warning>{t("O título indica uma decisão. O pedido pode ser apenas um relato. Confira o que o juízo decidiu antes de tratar o caso como urgente.",
+            "The heading suggests a ruling. The request may be reported speech. Check the court’s decision before treating this as urgent.")}</p>}
+          {!narrated && (!pdf || hasRequest) && <p>{hasRequest ? t("O pedido expresso exige conferência prioritária.","The explicit request requires priority review.")
             : current.priority ? t("Os valores das páginas 1 e 2 divergem. Confira a fonte ou encaminhe o caso.","The amounts on pages 1 and 2 disagree. Verify the source or refer the case.")
             : t("A tutela aparece apenas em um precedente. A regra dispensa revisão.","Relief is mentioned only in a precedent. The rule skips review.")}</p>}
-          <dl><dt>{t("Pedido de tutela","Relief requested")}</dt><dd>{hasRequest ? t("Sim","Yes") : t("Não identificado","Not identified")}</dd>
+          <dl><dt>{t("Pedido de tutela","Relief requested")}</dt><dd>{narrated ? t("Conferir contexto","Check context") : hasRequest ? t("Sim","Yes") : t("Não identificado","Not identified")}</dd>
           <dt>{t("Valor original","Original amount")}</dt><dd>{current.cents === null ? t("Indeterminado","Unconfirmed") : money(current.cents)}</dd></dl>
           {done ? <div role="status"><strong><CircleCheck/> {status(done)}</strong>
             {done.action === "approved" && done.cents !== null && <p>{money(done.cents)}</p>}
