@@ -42,7 +42,7 @@ def extract_pdf(data, digest):
     if run.returncode:
         return result["error"]
     source = dict(sha256=digest, pages=result.pop("pages"))
-    return PdfSubmission.model_validate(dict(result, source=source, reader="pdf:v4",
+    return PdfSubmission.model_validate(dict(result, source=source, reader="pdf:v5",
                                               review=None, history=[]))
 
 
@@ -58,7 +58,7 @@ def ingest_file(db, directory, name, stamp):
         if len(data) != info.st_size or fingerprint(os.fstat(fd)) != stamp:
             return "pending"
     digest = hashlib.sha256(data).hexdigest()
-    key = "pdf:v4:" + digest
+    key = "pdf:v5:" + digest
 
     def known():
         table = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'")

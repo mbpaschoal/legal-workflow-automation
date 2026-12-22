@@ -3,7 +3,7 @@
 import os
 import sqlite3
 from contextlib import closing
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -14,7 +14,7 @@ from .inbox import inbox
 from .intake_types import Amount, Fact, SAFE_INTEGER
 from .queue_index import queue_params, queue_page
 from .legalflow import ingest
-from .pdf_intake import PdfSubmission, save_pdf
+from .pdf_intake import PdfSubmission, ReaderVersion, save_pdf
 
 
 class Mention(Fact):
@@ -65,7 +65,7 @@ def submit(case: Submission | PdfSubmission, response: Response):
 @app.get("/pdf-queue")
 def pdf_queue(response: Response, request: Request,
               sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$"),
-              reader: Literal["pdf:v3", "pdf:v4"] | None = None,
+              reader: ReaderVersion | None = None,
               params: dict = Depends(queue_params)):
     """Return summaries by default. Load excerpts only for a selected document."""
     if request.headers.get("x-legalflow") != "pdf:v3":
@@ -82,9 +82,13 @@ def pdf_queue(response: Response, request: Request,
                     result["folder"] = inbox.status()
                 return result
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pdf_cases'").fetchone():
-                keys = [v + ":" + sha256 for v in ([reader] if reader else ["pdf:v4", "pdf:v3"])]
-                row = db.execute("SELECT snapshot,key FROM pdf_cases WHERE key IN (?,?) ORDER BY key DESC LIMIT 1",
-                                 (keys[0], keys[-1])).fetchone()
+                versions = (reader,) if reader else get_args(ReaderVersion)
+                keys = [v + ":" + sha256 for v in versions]
+                placeholders = ",".join("?" for _ in keys)
+                row = db.execute(
+                    f"SELECT snapshot,key FROM pdf_cases WHERE key IN ({placeholders}) ORDER BY key DESC LIMIT 1",
+                    keys,
+                ).fetchone()
                 if row:
                     case = PdfSubmission.model_validate_json(row[0])
                     if row[1] != case.key:

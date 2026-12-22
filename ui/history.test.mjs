@@ -69,9 +69,9 @@ test("restore saved decisions without dropping unsent edits or other cases", () 
   assert.throws(()=>reconcile([],key,[other]))
 })
 
-test("v4 does not inherit a v3 approval", () => {
+test("v5 does not inherit a v4 approval", () => {
   const sha256 = "c".repeat(64)
-  const key = "pdf:v3:"+sha256
+  const key = "pdf:v4:"+sha256
   const entries = parseLog(JSON.stringify([{...event,key}]))
   assert.equal(latest(entries,key).action,"approved")
   assert.equal(latest(entries,caseKey({id:4,source:{sha256}})),null)

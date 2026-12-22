@@ -11,7 +11,7 @@ export const storageKey = "legalflow:reviews:v1"
 
 // Bump the sample version when replacing fixtures or changing extraction semantics.
 export function caseKey(item: {id: number; source?: {sha256: string}}) {
-  return item.source ? "pdf:v4:" + item.source.sha256 : "sample:1:" + item.id
+  return item.source ? "pdf:v5:" + item.source.sha256 : "sample:1:" + item.id
 }
 
 export function latest(entries: Entry[], key: string): Review | null {
@@ -40,7 +40,7 @@ export function parseLog(raw: string | null): Entry[] {
   if (!Array.isArray(rows)) throw Error("Invalid history")
   const state = new Map<string, Entry>()
   return rows.map(({key, at, action, original, cents}) => {
-    if (typeof key !== "string" || !/^(sample:1:[1-9]\d*|pdf:(?:v[234]:)?[a-f0-9]{64})$/.test(key)
+    if (typeof key !== "string" || !/^(sample:1:[1-9]\d*|pdf:(?:v[2345]:)?[a-f0-9]{64})$/.test(key)
       || typeof at !== "string" || new Date(at).toISOString() !== at
       || !["approved","forwarded","undone"].includes(action)
       || !validMoney(original) || !validMoney(cents)) throw Error("Invalid entry")

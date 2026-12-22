@@ -1,7 +1,7 @@
 export type Fact = { page: number; quote: string; kind: string; cents?: number; check?: "wording" }
 
 const clean = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim()
-const amountCue = /(?:\bvlr[.]? da causa|\bvalor (?:da|atribuído à) causa|\b(?:d[áa]\s*-\s*se|atribui(?:ndo)?(?:\s*-\s*se)?) (?:à|a esta|à presente|a presente|a) (?:causa|ação)|\b(?:dá-se|atribui-se) à presente(?= (?:o valor|a quantia|r\$))|(?:^| )à (?:presente )?causa (?:se atribui|atribui-se|dá-se))\b/
+const amountCue = /(?:\bdá à causa (?=o valor\b)|\bvlr[.]? da causa|\bvalor (?:da|atribuído à) causa|\b(?:d[áa]\s*-\s*se|atribui(?:ndo)?(?:\s*-\s*se)?) (?:à|a esta|à presente|a presente|a) (?:causa|ação)|\b(?:dá-se|atribui-se) à presente(?= (?:o valor|a quantia|r\$))|(?:^| )à (?:presente )?causa (?:se atribui|atribui-se|dá-se))\b/
 const otherAmount = /\b(?:multas?|astreintes|honorários?|parcelas?|indenizaç(?:ão|ões)|danos (?:morais|materiais)|custas|juros|saldo devedor)\b/
 
 // A fee calculation refers to the claim but does not declare its amount.
@@ -100,6 +100,8 @@ function reliefKind(line: string) {
   if (/\b(defiro|indefiro|concedo|nego)\b/.test(claim)) return "decision"
   if (/^(?:da )?tutela (?:provisória |de )*urgência \d+[.)] que .{0,80}\bimediatamente\b/.test(claim)
       && !/\b(?:não|sem efeito|revogue)\b/.test(claim)) return "request"
+  // Accept a standalone caption, never a narrative about an earlier petition.
+  if (/^(?:\(?com pedido de|(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*do pedido de) antecipaç[ãa]o (?:dos efeitos )?da tutela\)?[.:]?$/.test(claim)) return "request"
   const start = claim.search(verb)
   const tail = start >= 0 ? claim.slice(start) : claim
   const end = tail.search(relief)
@@ -112,6 +114,8 @@ function reliefKind(line: string) {
   return "mention"
 }
 
+const numericField = /^valor da causa\s*:\s*(\d{1,3}(?:\.\d{3})+|\d+),(\d{2})$/
+
 function pageBlocks(text: string) {
   const blocks: string[] = []
   // Keep the original text and never cross a page boundary.
@@ -119,14 +123,15 @@ function pageBlocks(text: string) {
     if (!part.trim()) continue
     const prev = clean(blocks.at(-1) ?? "")
     const tail = declaration(prev)
-    const pendingValue = tail !== null && !/r\$\s*\d/.test(tail)
+    const pendingValue = tail !== null && !numericField.test(prev) && !/r\$\s*\d/.test(tail)
     const wrappedWords = tail !== null && /r\$\s*[\d.,]+\s*\([^)]*$/.test(tail)
     const pendingRequest = (/^\d+[.)-] deferimento\b/.test(prev) || verb.test(prev) || /(?:com|c\/c) (pedido|requerimento)( de)?$/.test(prev)) && !relief.test(prev)
+    const splitVerb = /\bd[áa]\s*-$/.test(prev) && /^se (?:à|a) causa\b/.test(clean(part))
     const continuation = /(?:\bvalor(?: da)?|à causa|dá-se à(?: presente)?|atribui-se à(?: presente)?)$/.test(prev)
     const heading = /^(?:da )?tutela (?:provisória |de )*urgência$/.test(prev) && /^\d+[.)]$/.test(part.trim())
     const numbered = /\btutela .*\d+[.)]$/.test(prev) && /^que /i.test(part.trim())
     const broken = /(?:\btu-|\blimi-|\breq\.|\bvalor correto)$/.test(prev)
-    if (prev.length < 265 && (heading || numbered || broken || pendingValue || wrappedWords || pendingRequest || continuation || (tail !== null && /^\s*\(/.test(part)))
+    if (prev.length < 265 && (heading || numbered || splitVerb || broken || pendingValue || wrappedWords || pendingRequest || continuation || (tail !== null && /^\s*\(/.test(part)))
         && (numbered || !/[.!?;]$/.test(prev) || /\b(?:art|req)\.$/.test(prev)) && !amountCue.test(clean(part))) {
       blocks[blocks.length - 1] += "\n" + part
     } else blocks.push(part)
@@ -153,6 +158,8 @@ function pageEdges(pages: string[]) {
 export function extract(pages: string[]) {
   const evidence: Fact[] = []
   const unreadable: number[] = []
+  // A bare number in a form field can corroborate a currency declaration, never replace it.
+  const formValues = new Map<Fact, number>()
   const edges = pageEdges(pages)
   pages.forEach((text, index) => {
     const page = index + 1
@@ -210,6 +217,20 @@ export function extract(pages: string[]) {
         evidence.push({page,quote,kind:"uncertain"})
         continue
       }
+      const sectionTitle = /^(?:(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*)?(?:do )?valor da causa\s*:?$/.test(line)
+      // A heading or procedural comment is not a competing amount.
+      if (sectionTitle && declaration(next) !== null) continue
+      if (/\b(?:identificação|indicação|fixação) do valor da causa,/.test(line)
+          && /\b(?:objeto|direitos?) de valor inestimável\b/.test(line)
+          && !/r\$|\d|reais|retifica|a apurar|por extenso/.test(line)
+          && [...line.matchAll(new RegExp(amountCue, "g"))].length === 1) continue
+      const field = line.match(numericField)
+      if (field) {
+        const fact = {page, quote, kind:"uncertain"}
+        formValues.set(fact, Number(field[1].replaceAll(".", "") + field[2]))
+        evidence.push(fact)
+        continue
+      }
       const tail = declaration(line)
       if (tail === null) continue
       const splitDigits = /r\$\s*\d{1,3}\.$/.test(tail) && /^\d{3}(?:[.,]|$)/.test(next)
@@ -220,6 +241,9 @@ export function extract(pages: string[]) {
     }
   })
   const amounts = new Set(evidence.flatMap(f => f.cents === undefined ? [] : [f.cents]))
+  for (const [fact, value] of formValues) {
+    if (amounts.size === 1 && amounts.has(value)) fact.kind = "mention"
+  }
   const urgent = evidence.some(f => f.kind === "request")
   const conflict = amounts.size > 1
   const ambiguous = evidence.some(f => f.kind === "uncertain")

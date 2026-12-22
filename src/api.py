@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from fastapi.staticfiles import StaticFiles
 
 from .delivery import deliver
+from .pdf_intake import ReaderVersion
 from .queue_index import queue_params
 from .legalflow import EXAMPLE, ingest
 
@@ -45,7 +46,7 @@ def require_reader(request: Request):
 
 @app.get("/api/pdf-queue")
 def stored_pdfs(request: Request, sha256: str | None = Query(None, pattern=r"^[a-f0-9]{64}$"),
-                reader: str | None = Query(None, pattern=r"^pdf:v[34]$"),
+                reader: ReaderVersion | None = None,
                 params: dict = Depends(queue_params)):
     require_reader(request)
     try:

@@ -188,3 +188,38 @@ test("OCR repairs never replace the quotation", () => {
     assert.equal(result.evidence[0].quote,line)
   }
 })
+
+test("an anticipation caption is distinct from a past or opposed request", () => {
+  for (const caption of ["(Com pedido de antecipação dos efeitos da tutela)", "IV - DO PEDIDO DE ANTECIPAÇÃO DA TUTELA"]) {
+    assert.equal(extract([caption]).priority, 1)
+    for (const prefix of ["Em outra ação: ", "Precedente: ", "Não concorda com ", "Relata ação anterior "]) {
+      assert.equal(extract([prefix + caption]).priority, 2)
+    }
+  }
+  assert.equal(extract(["(Com pedido de antecipação dos efeitos da tutela)\nRetira-se o pedido anterior."]).priority,2)
+})
+
+test("a section title or procedural explanation is not a second price", () => {
+  const amount = "Dá à causa o valor R$ 75.000,00 (setenta e cinco mil reais)."
+  assert.equal(extract(["IV-VALOR DA CAUSA:\n"+amount]).cents,7500000)
+  assert.equal(extract(["Para identificação do valor da causa, trata-se de direitos de valor inestimável.\nPortanto, para\nfins fiscais, "+amount]).cents,7500000)
+  assert.equal(extract([amount, "Valor da causa: R$ 100,00."]).cents,null)
+  assert.equal(extract([amount, ""]).cents,null)
+  assert.equal(extract(["Dá à causa o valor R$ 1.000,00 (dois mil reais)."]).cents,null)
+})
+
+test("a numeric cover field requires a matching currency declaration", () => {
+  const cover = "Valor da Causa : 2.500,00\nParte fictícia, art. 1º"
+  assert.equal(extract([cover]).cents,null)
+  assert.equal(extract([cover,"Dá-se à causa o valor de R$ 2.500,00."]).cents,250000)
+  assert.equal(extract([cover,"Dá-se à causa o valor de R$ 2.501,00."]).cents,null)
+})
+
+test("hyphenated declarations keep the line break in their evidence", () => {
+  const text = "Para fins fiscais, dá-\nse à causa o valor de R$32.000,00."
+  const r = extract([text])
+  assert.equal(r.cents,3200000)
+  assert.equal(r.evidence[0].quote,text)
+  assert.equal(extract(["Dá-\nse à causa o valor R$32.000,00 (três mil reais)."]).cents,null)
+  assert.equal(extract(["Dá-se à causa o valor fiscal de R$.2.000.000,00 (dois mil reais)."]).cents,null)
+})

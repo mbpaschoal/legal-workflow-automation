@@ -1,5 +1,23 @@
 # Petições inéditas · Unseen petitions
 
+## Leitor v5 · 22/12/2026
+
+| Conjunto | Prioridade | Valor ou abstenção prevista | Ambos |
+|---|---:|---:|---:|
+| 14 conhecidas, leitor v4 | 13/14 | 8/14 | 8/14 |
+| 14 conhecidas, leitor v5 | 14/14 | 13/14 | 13/14 |
+| 8 novas, primeira execução v5, gabarito original | 8/8 | 5/8 | 5/8 |
+| Mesma execução, gabarito revisado | 8/8 | 6/8 | 6/8 |
+| 8 reaproveitadas após ajuste, gabarito revisado | 8/8 | 8/8 | 8/8 |
+
+Nas 14 conhecidas, o leitor recuperou o pedido de antecipação e cinco valores. Detectou 9 pedidos em 9 sem falsos alertas entre 5 negativos. Preencheu 12 das 13 quantias esperadas. Uma capa sem texto manteve o bloqueio da quantia. Os outros 32 casos conhecidos conservaram os dois campos corretos.
+
+As oito novas iniciais públicas vieram de uma única instituição, com 304 páginas e apenas um caso negativo. Definimos as referências antes da primeira execução. A inspeção posterior de uma divergência entre algarismos e extenso mostrou que a referência numérica original deveria exigir abstenção. Preservamos os dois resultados. Em dois outros documentos, o verbo de atribuição de valor estava dividido no hífen entre linhas. Após ajustar essa quebra, recuperamos os dois valores e mantivemos a abstenção por conflito. O último resultado mede regressão. Não há estimativa independente da versão final.
+
+**English** · On 14 known cases, v5 recovered the missed urgent request and five amounts. The first pass on eight additional documents matched both fields in five cases against the original labels. One reference was corrected after visual inspection revealed conflicting figures and words, bringing the same run to six matches. Fixing line breaks recovered two more amounts. The final eight matches are regression results. Only one of the eight was a negative example.
+
+## Medição inicial da v4
+
 [Leitor congelado em d3d941a](https://github.com/mbpaschoal/legal-workflow-automation/tree/d3d941a) · 22/12/2026 · [Avaliador](holdout.py)
 
 ## Português

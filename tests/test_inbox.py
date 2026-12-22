@@ -33,7 +33,7 @@ class InboxTests(unittest.TestCase):
         if data == b"broken":
             return "invalid"
         example = json.loads(Path("examples/pdf-v3.json").read_text())
-        example["reader"] = "pdf:v4"
+        example["reader"] = "pdf:v5"
         example["source"]["sha256"] = digest
         return PdfSubmission.model_validate(example)
 

@@ -1,5 +1,7 @@
 # Stress test da leitura · 22/12/2026
 
+A v5 reproduziu a saída v4 nos 36 exemplos, inclusive os dois valores em aberto. Chrome e lote coincidiram em prioridade, valor, alerta e evidências. [Avaliação complementar](../HOLDOUT.md).
+
 ## Leitor v4
 
 [Resultados por PDF e evidências](observed-v4.json) · [Gabarito original](gold.json)

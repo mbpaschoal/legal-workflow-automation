@@ -151,7 +151,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
             {item.review?.action==="approved" && <><dt>{t("Aprovado","Approved")}</dt><dd>{amount(item.review.cents)}</dd></>}</dl>
           {item.history.map((e,i) => <p key={i}>{e.action==="undone" ? t("Decisão desfeita","Decision undone") : labels[e.action]}
             {e.action==="approved" && " · "+amount(e.cents)}<br/>{new Date(e.at).toLocaleString(t("pt-BR","en-US"))}</p>)}
-          <small>{item.reader==="pdf:v3" ? t("Leitor anterior. Reabrir inicia uma revisão v4 separada.", "Previous reader. Reopening starts a separate v4 review.") : t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao n8n.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to n8n.")}</small>
+          <small>{item.reader!=="pdf:v5" ? t("Leitor anterior. Reabrir inicia uma revisão v5 separada.", "Previous reader. Reopening starts a separate v5 review.") : t("Para revisar, reabra o mesmo PDF. O histórico compatível será recuperado neste navegador. Reenvie as alterações ao n8n.","Reopen the same PDF to review. Matching history will be restored in this browser. Resend changes to n8n.")}</small>
           <input type="file" hidden accept="application/pdf,.pdf" ref={fileInput} onChange={e => {
             const file = e.currentTarget.files?.[0]
             e.currentTarget.value = ""
