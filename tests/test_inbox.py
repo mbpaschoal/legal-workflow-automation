@@ -11,7 +11,7 @@ from httpx import ASGITransport, AsyncClient
 
 from src.inbox import Inbox, MAX_BYTES
 from src.intake import app
-from src.pdf_intake import PdfSubmission, save_pdf
+from src.pdf_intake import CURRENT_READER, PdfSubmission, save_pdf
 
 
 class InboxTests(unittest.TestCase):
@@ -33,7 +33,7 @@ class InboxTests(unittest.TestCase):
         if data == b"broken":
             return "invalid"
         example = json.loads(Path("examples/pdf-v3.json").read_text())
-        example["reader"] = "pdf:v6"
+        example["reader"] = CURRENT_READER
         example["source"]["sha256"] = digest
         return PdfSubmission.model_validate(example)
 

@@ -21,6 +21,8 @@ Imagine a bank’s legal department or its outside counsel receives a petition. 
 
 The public demo supports reading and review in the browser. The persistent queue requires the [local setup](automation/README.md). The reader uses Portuguese phrase matching and can miss requests. Image-only pages require human review.
 
+**Reader v6.1** · An appeal may contain both a prior denial and a new request. The update distinguishes the current request from procedural history and cited rulings while preserving page references. [Evaluation on 13 public documents and limitations](evaluation/HOLDOUT.md). Reopening a PDF starts a separate review for the new version. Earlier decisions remain available in history.
+
 **Review every original.** The v6 reader matched both fields on 64 of 65 [known public filings](evaluation/HOLDOUT.md), including two urgent requests missed by v5. This is a regression check. Review the [synthetic stress test](evaluation/stress/README.md) for remaining limitations.
 
 ![Petition review workspace](docs/desktop.png)

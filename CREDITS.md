@@ -50,6 +50,10 @@ n8n 2.50.18 by Jan Oberhauser and n8n contributors uses the [Sustainable Use Lic
 
 O n8n 2.50.18, de Jan Oberhauser e colaboradores do n8n, usa a [Sustainable Use License](https://github.com/n8n-io/n8n/blob/n8n%402.50.18/LICENSE.md), com restrições de uso e termos empresariais separados para certos arquivos. Os fluxos de [recebimento](automation/intake.json) e [pasta](automation/folder.json) do projeto registram a integração anterior e permitem reverter para uma instalação existente do n8n. A demonstração pública roda de forma independente dos dois motores. O motor do n8n é distribuído pelo fornecedor. Consulte os [termos de uso](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) antes de implantar ou oferecer um serviço.
 
+## Context and negation · Contexto e negação
+
+Method references only / Referências metodológicas · [CheckList, Ribeiro et al.](https://aclanthology.org/2020.acl-main.442/) for contrast tests and [negspaCy 1.1.0, Jeno Pizarro and contributors](https://github.com/jenojp/negspacy/tree/v1.1.0) for the scope of negation. The Portuguese legal rules and synthetic examples were written for this project. Nenhum código, léxico ou conjunto de dados dessas referências foi incorporado.
+
 ## Evaluation and scope · Avaliação e escopo
 
 The public fixtures are synthetic. [Aggregate evaluation](evaluation/HOLDOUT.md) also used public filings from Brazilian prosecution services. The public test bundle excludes those filings and their individual labels.

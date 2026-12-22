@@ -333,6 +333,55 @@ test("asking the court to reject an injunction does not seek urgent relief", () 
   assert.deepEqual(result.evidence, [{ page: 1, quote: opposition, kind: "mention" }])
 })
 
+for (const opposition of [
+  "Requer que seja indeferida a tutela.",
+  "Requer seja negada a liminar.",
+  "Requer o não deferimento da liminar.",
+  "A defesa se opõe ao pedido de tutela."
+]) {
+  test(`opposition is not a current request: ${opposition}`, () => {
+    const result = extract([opposition])
+    assert.equal(result.priority, 2)
+    assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [])
+  })
+}
+
+test("a procedural history describes an earlier case without requesting relief", () => {
+  const result = extract([
+    "A parte descreve a tramitação do processo anterior.",
+    "HISTÓRICO PROCESSUAL\nTrata-se de ação civil pública, com pedido de tutela de urgência."
+  ])
+  assert.equal(result.priority, 2)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [])
+})
+
+test("a wrapped cited syllabus does not become an operative request", () => {
+  const citation = "Nesse sentido, a jurisprudência:\nAGRAVO DE INSTRUMENTO. AÇÃO CIVIL PÚBLICA COM PEDIDO DE\nLIMINAR."
+  const result = extract(["A parte revisa o entendimento do tribunal.", citation])
+  assert.equal(result.priority, 2)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [])
+})
+
+test("later negation and a new list item preserve affirmative requests on their pages", () => {
+  const first = "a) Requer a concessão da tutela de urgência, sem ouvir a parte contrária."
+  const next = "c) Requer liminar para preservar os documentos."
+  const result = extract([
+    first + "\nb) Não requer outra liminar.",
+    next
+  ])
+  assert.equal(result.priority, 1)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [
+    { page: 1, quote: first, kind: "request" },
+    { page: 2, quote: next, kind: "request" }
+  ])
+})
+
+test("an isolated opinion favoring temporary relief is not a party request", () => {
+  const result = extract(["PARECER\nOpina pelo deferimento da medida cautelar."])
+  assert.equal(result.priority, 2)
+  assert.deepEqual(result.evidence.filter(fact => fact.kind === "request"), [])
+})
+
 test("a line break within the digits requires a manual amount check", () => {
   const result = extract(["Pede tutela. Valor da causa: R$: 1\n000,00 (mil reais)."])
   assert.equal(result.priority, 1)
@@ -365,4 +414,36 @@ test("a dash or decimal fragment after a line break cannot conceal uncertainty",
   }
   assert.equal(extract(["Valor da causa: R$: 1.000,00", "– (dois mil reais)."]).cents,null)
   assert.equal(extract(["Valor da causa: R$: 1.000,00\n– (mil reais)."]).cents,100000)
+})
+
+test("a refusal after the remedy and a prior refusal before a new request differ", () => {
+  assert.equal(extract(["Requer que a tutela seja indeferida."]).priority, 2)
+  assert.equal(extract(["Indeferida a tutela antes, requer nova liminar."]).priority, 1)
+  assert.equal(extract(["Requer que seja revogada a liminar."]).priority, 2)
+  assert.equal(extract(["Requer liminar para que o banco não cobre a parcela."]).priority, 1)
+})
+
+test("a precautionary opinion is preserved for human review with its actual page", () => {
+  for (const text of ["Opina pelo deferimento da medida cautelar.", "Pede o indeferimento do pedido cautelar."]) {
+    const result = extract(["Relatório.",text])
+    assert.equal(result.needsReview,true)
+    assert.deepEqual(result.evidence,[{page:2,kind:"mention",quote:text}])
+  }
+})
+
+test("appellate relief needs an affirmative lead on its own page", () => {
+  const item = "b) A concessão do efeito suspensivo ativo como tutela recursal."
+  const lead = "A recorrente requer:\na) o conhecimento do recurso;"
+  assert.equal(extract([lead+"\n"+item]).priority,1)
+  assert.equal(extract([lead,item]).priority,2)
+  assert.equal(extract(["A recorrente não requer:\na) o conhecimento do recurso;\n"+item]).priority,2)
+})
+
+test("refusal scope follows the object and stops before the next item", () => {
+  assert.equal(extract(["Requer, em razão da cobertura negada, tutela de urgência."]).priority,1)
+  assert.equal(extract(["Requer que a tutela provisória seja indeferida."]).priority,2)
+  assert.equal(extract(["Requer que a tutela provisória de urgência seja negada."]).priority,2)
+  const item = "b) A concessão do efeito suspensivo ativo como tutela recursal."
+  assert.equal(extract(["A recorrente requer: a) a não aplicação da multa; "+item]).priority,1)
+  assert.equal(extract(["A recorrente não requer: a) a aplicação da multa; "+item]).priority,2)
 })

@@ -148,12 +148,17 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         await self.send(previous, 201)
         v5 = dict(self.data, reader="pdf:v5")
         await self.send(v5, 201)
-        current = dict(self.data, reader="pdf:v6")
-        await self.send(current, 201)
+        v6_event = dict(self.event, key="pdf:v6:" + "a"*64)
+        v6 = dict(self.approved, reader="pdf:v6", history=[v6_event])
+        await self.send(v6, 201)
+        current = dict(self.data, reader="pdf:v6.1")
+        await self.send(dict(current, review=v6["review"], history=[v6_event]), 422)
+        created = await self.send(current, 201)
+        self.assertEqual(created["key"], "pdf:v6.1:" + "a"*64)
         await self.send(current, 200)
-        for reader, expected in (("pdf:v3", self.approved), ("pdf:v4", previous), ("pdf:v5", v5), ("pdf:v6", current)):
+        for expected in (self.approved, previous, v5, v6, current):
             result = await self.client.get("/pdf-queue", headers={"X-LegalFlow":"pdf:v3"},
-                                           params={"sha256":"a"*64,"reader":reader})
+                                           params={"sha256":"a"*64,"reader":expected["reader"]})
             self.assertEqual(result.json(), expected)
         latest = await self.client.get("/pdf-queue", headers={"X-LegalFlow":"pdf:v3"},
                                        params={"sha256":"a"*64})
@@ -162,6 +167,6 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
     async def test_queue_proxy_accepts_same_versions_as_intake(self):
         async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
-                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "unknown"):
+                for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})
                     self.assertEqual(response.status_code, 422 if version == "unknown" else 403)

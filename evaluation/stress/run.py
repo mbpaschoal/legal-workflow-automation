@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 from src.inbox import Inbox
+from src.pdf_intake import CURRENT_READER
 
 ROOT = Path(__file__).resolve().parent
 
@@ -37,7 +38,7 @@ def run():
         with closing(sqlite3.connect(db)) as conn:
             for row in gold:
                 digest = hashlib.sha256((source/(row["id"]+".pdf")).read_bytes()).hexdigest()
-                raw = conn.execute("SELECT snapshot FROM pdf_cases WHERE key=?",("pdf:v6:"+digest,)).fetchone()
+                raw = conn.execute("SELECT snapshot FROM pdf_cases WHERE key=?", (f"{CURRENT_READER}:{digest}",)).fetchone()
                 case = json.loads(raw[0])
                 if case["source"]["pages"] != row["pages"]:
                     raise RuntimeError(row["id"])

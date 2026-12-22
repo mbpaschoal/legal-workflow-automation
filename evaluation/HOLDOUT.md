@@ -1,5 +1,24 @@
 # Petições inéditas · Unseen petitions
 
+## Negativas e oposição · Denials and opposition
+
+**Teste inicial.** Congelamos a [v6](https://github.com/mbpaschoal/legal-workflow-automation/tree/9d9a1e0) e registramos as referências antes de executar o leitor em 13 PDFs públicos, 342 páginas. Conferimos os hashes contra 65 documentos anteriores. Duas manifestações pertencem ao mesmo processo. Os textos foram conferidos com um segundo leitor de PDF e inspeção visual de trechos selecionados. São rótulos de trabalho do projeto, sem arbitragem jurídica independente.
+
+| Grupo / Group | Páginas / Pages | Prioridade na v6 / v6 priority | Repetição v6.1 / v6.1 replay |
+|---|---:|---:|---:|
+| Iniciais, duas com liminar e quatro sem pedido / Initial filings | 132 | 6/6 | 6/6 |
+| Oposição ou indeferimento / Opposing submissions | 169 | 5/5 | 5/5 |
+| Agravo com pedido renovado / Appeal | 18 | 1/1 | 1/1 |
+| Parecer favorável, avaliação exploratória / Favorable opinion, exploratory | 23 | 0/1 | 0/1 |
+
+Na classificação principal, os três documentos com pedido atual e os nove negativos foram distinguidos. Nas três peças positivas, a cobertura das páginas de referência passou de 4/6 para 5/6. Em uma inicial, uma página com título e fundamentação continuou como menção. Outra página da mesma inicial foi reconhecida como pedido. A ausência de pedido e a oposição explícita foram avaliadas separadamente. A v6 marcou três páginas do agravo como pedido, mas duas descreviam o histórico e um precedente. A v6.1 encontrou as duas páginas de referência e eliminou as duas atribuições indevidas. Nas cinco oposições, preservou a referência à cautelar como contexto na página da conclusão ou da fundamentação pertinente.
+
+O gabarito exploratório esperava alerta para uma recomendação institucional favorável. O leitor a manteve sem prioridade máxima e a v6.1 registrou o trecho como menção. Uma recomendação não equivale a pedido da parte. Mantivemos a divergência original. Os 13 casos exigiram revisão humana e nenhum tinha valor da causa declarado para testar extração numérica.
+
+**Alcance.** A repetição após ajuste é regressão. A amostra é dirigida, pequena e inclui peças fora do escopo usual. Os 65 documentos anteriores mantiveram 65 prioridades e 64 resultados conjuntos corretos. Em dados sintéticos, 20/20 originais e 34/36 no estresse. Os [testes de contraste](../ui/evidence.test.mjs) incluem negações explícitas. Regras locais ainda podem perder mudanças de interlocutor, negativas distantes e citações sem marcadores. Nenhum PDF real foi enviado ao serviço ativo ou incluído no repositório.
+
+**English.** The frozen v6 run used 13 previously unseen public PDFs, with two submissions from one proceeding. The targeted sample is not representative. For three positive filings, request-page coverage rose from 4/6 to 5/6. One heading and its supporting argument were still labeled as mentions. On appeal, v6 identified the correct priority but incorrectly attributed two passages to the current request. The v6.1 replay recovered both reference pages and removed both incorrect attributions. An institutional opinion favoring interim relief remained below the exploratory alert target. All 13 required review and none supplied a numeric claim value. The replay measures regression, not independent performance. Only aggregate findings are published.
+
 ## Regressão da v6 · 22/12/2026
 
 O teste reutilizou quatro conjuntos conhecidos, com 65 arquivos distintos e 1.798 páginas. Em cada grupo mantivemos o gabarito de referência vigente antes da v6, incluindo a correção documentada para o grupo de oito. Os dados reais e os gabaritos individuais permanecem privados.

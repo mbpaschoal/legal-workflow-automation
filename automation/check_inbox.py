@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 from src.inbox import Inbox
+from src.pdf_intake import CURRENT_READER
 
 
 class ReaderTests(unittest.TestCase):
@@ -29,7 +30,7 @@ class ReaderTests(unittest.TestCase):
         with closing(sqlite3.connect(db)) as connection:
             cases = connection.execute("SELECT snapshot FROM pdf_cases").fetchall()
         self.assertEqual([json.loads(row[0]) for row in cases],
-                         [dict(json.loads(Path("examples/pdf-v3.json").read_text(encoding="utf-8")), reader="pdf:v6")])
+                         [dict(json.loads(Path("examples/pdf-v3.json").read_text(encoding="utf-8")), reader=CURRENT_READER)])
 
 
 if __name__ == "__main__":

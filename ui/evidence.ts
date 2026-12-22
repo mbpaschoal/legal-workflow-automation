@@ -104,6 +104,30 @@ function requestListEnd(text: string) {
   return introduction.length + item[0].length
 }
 
+// Keep contextual evidence, but do not attribute a reported claim to this filing.
+function citedCaption(body: string, blocks: string[], index: number) {
+  if (!explicit.test(body) || verb.test(body)) return false
+  const heading = clean(blocks[index-1] ?? "")
+  if (!/^(?:agravo de instrumento|apelação cível|recurso especial)\.$/.test(heading)) return false
+  const lead = clean(blocks.slice(Math.max(0,index-4),index-1).join(" "))
+  return /(?:jurisprud[eê]nci(?:a|al)|ementa|precedente)\b[^.!?;]{0,160}:$/.test(lead)
+}
+
+const refusalBefore = /\b(?:indeferid|negad|rejeitad|revogad|cassad)[ao]s?\s+(?:(?:a|o|os|as|de|da|do|das|dos|pedido|pedidos|medida|concessão|presente|referida)\s+){0,6}$/
+const refusalAfter = /\b(?:tutela|liminar)(?: provisória| antecipada)?(?: de (?:urgência|evidência))? (?:seja|fosse) (?:indeferida|negada|rejeitada|revogada|cassada)\b/
+const reportedAction = /^trata-se de (?:uma )?(?:ação|demanda|recurso|agravo)\b/
+
+// A listed remedy inherits only an affirmative introduction on the same page.
+function appellateItem(body: string, blocks: string[], index: number) {
+  if (!/^[a-z]\)\s+(?:a )?concessão (?:de|do) efeito suspensivo ativo\b[^.;!?]{0,75}\btutela (?:antecipada )?recursal\b/.test(body)) return false
+  const lead = clean(blocks.slice(Math.max(0,index-5),index).join(" "))
+  const introduction = lead.match(/(?:^|[.!?] )([^.!?]{0,120}\brequer(?:-se)?):(?: [a-z]\) [^.!?]{1,300};)?$/)
+  return !!introduction && !/\b(?:não|contra|contesta|impugna|opõe|negue|rejeite|indeferimento)\b/.test(introduction[1])
+}
+
+// An opinion or denial about a precautionary measure is context, not a new request.
+const precautionaryContext = /\b(?:(?:in)?deferimento (?:da medida|do pedido(?: de concessão de medida)?) cautelar|pedido de medida cautelar\b.{0,100}\bindeferimento)\b/
+
 function reliefKind(line: string) {
   const claim = line
     .replace(/^.*\b(?:mas|porém|contudo),? (?=(?:não )?(?:requer|pede|solicita)\b)/, "")
@@ -116,6 +140,7 @@ function reliefKind(line: string) {
       && !/\b(?:não|sem efeito|revogue)\b/.test(claim)) return "request"
   // Accept a standalone caption, never a narrative about an earlier petition.
   if (/^(?:\(?com pedido de|(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*do pedido de) antecipaç[ãa]o (?:dos efeitos )?da tutela\)?[.:]?$/.test(claim)) return "request"
+  if (reportedAction.test(claim) && !verb.test(claim)) return "mention"
   const start = claim.search(verb)
   const tail = start >= 0 ? claim.slice(start) : claim
   const listEnd = requestListEnd(claim)
@@ -123,6 +148,7 @@ function reliefKind(line: string) {
   if (!listEnd && (end < 0 || end > 170)) return "mention"
   // Negation or opposition before relief matters. "Sem ouvir a ré" after it does not.
   const prefix = claim.slice(0, listEnd ? listEnd - "tutela".length : Math.max(0, start) + end)
+  if (refusalBefore.test(prefix.slice(Math.max(0,start))) || refusalAfter.test(tail)) return "mention"
   if (/\b(?:não|dispensa|desiste|afaste|afastamento|revogue|revogação|indeferimento|indefira|rejeição|rejeite|negue|cassação|casse)\b|sem (?:pedido|requerer)/.test(prefix)) return "mention"
   if (/^\d+[.)-] deferimento\b.{0,100}\bantecipaç[ãa]o dos efeitos da tutela\b/.test(claim)) return "request"
   if (start >= 0 || explicit.test(claim) || /^(?:\d+\s*[-–)]\s*)?a determinação liminar para que\b/.test(claim)) return "request"
@@ -213,12 +239,13 @@ export function extract(pages: string[]) {
       const immediate = !/\b(?:não|revogação|cancelamento da tutela)\b/.test(body)
         && /^(?:peço|solicito|requeiro)\b.{0,100}\b(?:agora|imediatamente)\b/.test(body)
         && /\bantes (?:de ouvir|da defesa|da citação)\b/.test(body+(!/[.!?;]$/.test(body) ? " "+next : ""))
-      if (relief.test(body) || immediate) {
-        let kind = immediate ? "request" : reliefKind(body)
+      if (relief.test(body) || immediate || precautionaryContext.test(body)) {
+        let kind = immediate || appellateItem(body, blocks, i) ? "request" : reliefKind(body)
         if (previousRequest && /^(?:a )?(?:tutela|liminar)\b/.test(body) && reliefKind(requestText(before)+" "+body)==="request") {
           evidence.push({page:page-1,quote:edges[index-1].at(-1)!,kind:"mention"})
           kind = "request"
         }
+        if (kind==="request" && citedCaption(body, blocks, i)) kind="precedent"
         if (kind==="request" && line.endsWith("?") && !/^(?:sim)\b/.test(next)) kind="mention"
         evidence.push({page,quote,kind})
       }

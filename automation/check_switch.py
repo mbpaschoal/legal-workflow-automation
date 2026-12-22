@@ -17,12 +17,14 @@ from pathlib import Path
 
 import httpx
 
+from src.pdf_intake import CURRENT_READER
+
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "http://127.0.0.1:18726"
 N8N_BROKER_PORT = 15681
 HEADERS = {"X-LegalFlow": "pdf:v3"}
-READER = "pdf:v6"
+READER = CURRENT_READER
 COMMAND = [sys.executable, "-B", "-m", "automation.monitor"]
 
 

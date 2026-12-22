@@ -69,10 +69,19 @@ test("restore saved decisions without dropping unsent edits or other cases", () 
   assert.throws(()=>reconcile([],key,[other]))
 })
 
-test("v6 does not inherit a v5 approval", () => {
+test("v6.1 keeps previous reader approvals separate for the same PDF", () => {
   const sha256 = "c".repeat(64)
-  const key = "pdf:v5:"+sha256
-  const entries = parseLog(JSON.stringify([{...event,key}]))
-  assert.equal(latest(entries,key).action,"approved")
-  assert.equal(latest(entries,caseKey({id:4,source:{sha256}})),null)
+  const legacy = [3, 4, 5, 6].map(version => ({...event, key:`pdf:v${version}:${sha256}`}))
+  const entries = parseLog(JSON.stringify(legacy))
+  for (const row of legacy) assert.equal(latest(entries,row.key).action,"approved")
+  const current = caseKey({id:4,source:{sha256}})
+  assert.equal(current,`pdf:v6.1:${sha256}`)
+  assert.equal(latest(entries,current),null)
+  assert.throws(()=>reconcile(entries,current,[legacy.at(-1)]))
+  const updated = reconcile(entries,current,[{...event,key:current,cents:100}])
+  assert.deepEqual(parseLog(JSON.stringify(updated)),updated)
+  assert.equal(latest(updated,current).cents,100)
+  assert.equal(latest(updated,legacy.at(-1).key).cents,900000)
+  const invalid = {...event,key:`pdf:v6x1:${sha256}`}
+  assert.throws(()=>parseLog(JSON.stringify([invalid])))
 })

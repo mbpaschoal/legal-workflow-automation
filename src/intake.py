@@ -87,13 +87,15 @@ def pdf_queue(response: Response, request: Request,
                 versions = (reader,) if reader else get_args(ReaderVersion)
                 keys = [v + ":" + sha256 for v in versions]
                 placeholders = ",".join("?" for _ in keys)
-                row = db.execute(
-                    f"SELECT snapshot,key FROM pdf_cases WHERE key IN ({placeholders}) ORDER BY key DESC LIMIT 1",
+                snapshots = dict(db.execute(
+                    f"SELECT key,snapshot FROM pdf_cases WHERE key IN ({placeholders})",
                     keys,
-                ).fetchone()
-                if row:
-                    case = PdfSubmission.model_validate_json(row[0])
-                    if row[1] != case.key:
+                ))
+                for key in reversed(keys):
+                    if key not in snapshots:
+                        continue
+                    case = PdfSubmission.model_validate_json(snapshots[key])
+                    if key != case.key:
                         raise ValueError("Invalid document key")
                     return case.model_dump(exclude_unset=True)
     except (sqlite3.Error, ValueError) as error:
