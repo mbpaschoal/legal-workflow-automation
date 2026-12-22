@@ -183,6 +183,22 @@ test("abstenção na retificação nova: atribuição atravessa o cabeçalho da 
     fact.page === 2 && fact.quote.includes(rectification)))
 })
 
+test("abstenção na retificação nova: título de indeferimento antes da fórmula", () => {
+  const result = extract([petition(caseAmount), `INDEFERIDA A RETIFICAÇÃO\n${rectification}`])
+
+  assertAbstention(result)
+  assert.ok(result.evidence.some(fact =>
+    fact.page === 2 && fact.quote.includes(rectification)))
+})
+
+test("abstenção na retificação nova: rejeição declarada depois da fórmula", () => {
+  const result = extract([petition(caseAmount), `${rectification}\nRetificação rejeitada.`])
+
+  assertAbstention(result)
+  assert.ok(result.evidence.some(fact =>
+    fact.page === 2 && fact.quote.includes(rectification)))
+})
+
 test("abstenção na retificação nova: duas declarações incompatíveis preexistentes", () => {
   const result = extract([petition(caseAmount), "Valor da causa: R$ 4.321,00.", rectification])
 

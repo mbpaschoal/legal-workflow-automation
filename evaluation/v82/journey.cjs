@@ -61,6 +61,31 @@ async function run() {
           : [[1,800000,"superseded",undefined],[2,1800000,"amount","correction"]])
       }
     }
+    // An open correction must not relabel an unrelated record or a closed PDF.
+    const history = async () => page.locator("nav button").nth(4).press("Enter")
+    const label = en ? "Corrected amount" : "Valor retificado"
+    const neutral = en ? "Analyzed amount" : "Valor da análise"
+    for (const id of ["ST-27","ST-33"]) {
+      if (id === "ST-33") await input.setInputFiles(path.join(__dirname,"../stress/pdfs",id+".pdf"))
+      await page.locator(".source").filter({hasText:id+".pdf"}).waitFor()
+      await button(en?"Refer for review":"Encaminhar para análise").press("Enter")
+    }
+    await history()
+    const records = page.locator(".record p")
+    for (let i=0;i<2;i++) {
+      const labels = await records.allTextContents()
+      assert.equal(labels.length,2)
+      assert.ok(labels.some(t=>t.startsWith(label) && /18[.,]000/.test(t)))
+      assert.ok(labels.some(t=>t.startsWith(neutral) && !/18[.,]000/.test(t)))
+      await page.locator(".record").filter({hasText:neutral}).getByRole("button").first().press("Enter")
+      await history()
+    }
+    await page.reload()
+    await page.locator(".language").waitFor()
+    if ((await page.locator(".language").innerText()).trim() === (en?"EN":"PT"))
+      await page.locator(".language").press("Enter")
+    await history()
+    assert.deepEqual((await records.allTextContents()).map(t=>t.split(" · ")[0]),[neutral,neutral])
     assert.deepEqual(issues,[])
     console.log(en?"WebKit EN 320":"Chrome PT 1380","36/36 + duplicate, review, export and network OK")
   } finally { await browser.close() }

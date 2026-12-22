@@ -258,7 +258,8 @@ function App({ data }: { data: Data }) {
               <h2>{label}</h2>
               {key.startsWith("pdf:") && !key.startsWith(readerVersion + ":") &&
                 <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
-              <p>{corrected ? t("Valor retificado","Corrected amount") : t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
+              <p>{item?.evidence.some(f => f.check === "correction")
+                ? t("Valor retificado","Corrected amount") : t("Valor da análise","Analyzed amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
                 : <button className="outline" onClick={() => navigate("queue")}>{t("Ir à fila","Go to queue")}<ArrowUpRight/></button>}
               <button className="erase" onClick={() => setEraseKey(key)}>{t("Excluir histórico","Delete history")}</button>

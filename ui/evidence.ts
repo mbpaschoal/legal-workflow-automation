@@ -449,6 +449,13 @@ export function documentReader() {
             evidence.push({page,quote,kind:"amount",cents:value})
           }
         }
+        // A refusal may precede or follow the proposed correction, even on another page.
+        if (/\bretificação\b/.test(line)
+            && /\b(?:não|indeferid[ao]|indefiro|indeferiu|rejeitad[ao]|rejeito|rejeitou|negad[ao]|negou|impugnad[ao]|recusad[ao]|revogad[ao]|cancelad[ao]|sem efeito|desconsiderar|desconsidere)\b/.test(line)) {
+          evidence.push({page,quote,kind:"uncertain"})
+          quotedAmount = true
+          continue
+        }
         if (/\b(?:retificaç[ãa]o|retific[ao]|onde (?:consta|se lê)|leia-se)\b/.test(line)
             && /\b(?:valor (?:correto )?da causa|causa (?:é|passa))\b/.test(line)) {
           evidence.push({page,quote,kind:"uncertain"})
