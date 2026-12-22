@@ -46,7 +46,7 @@ def seed(path, count):
 async def measure(path, count, runs):
     seed(path, count)
     with patch.dict(os.environ, LEGALFLOW_DB=str(path)):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test",
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1",
                                      headers={"X-LegalFlow": "pdf:v3"}) as client:
             async def request(params):
                 start = time.perf_counter()

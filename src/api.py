@@ -15,9 +15,11 @@ from fastapi.staticfiles import StaticFiles
 from .delivery import deliver
 from .pdf_intake import ReaderVersion
 from .queue_index import queue_params
+from .local_policy import configure_local_http
 from .legalflow import EXAMPLE, ingest
 
 app = FastAPI(title="LegalFlow AI")
+configure_local_http(app)
 DIST = Path(__file__).resolve().parents[1] / "ui" / "dist"
 
 

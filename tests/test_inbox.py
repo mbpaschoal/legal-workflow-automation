@@ -108,7 +108,7 @@ class InboxTests(unittest.TestCase):
 
 class FolderApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_disabled_or_missing_header(self):
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_INBOX=""):
                 r = await client.post("/folder/scan", headers={"X-LegalFlow":"folder:v1"})
                 self.assertEqual(r.status_code,403)

@@ -33,6 +33,7 @@ Selected direct dependencies and tools, installed separately. This list is not a
 
 Dependências diretas e ferramentas selecionadas, instaladas separadamente. A lista não cobre todos os ambientes de desenvolvimento ou dependências transitivas.
 
+- [Starlette 1.11.2](https://github.com/Kludex/starlette/tree/1.11.2), Encode OSS Ltd and contributors, [BSD-3-Clause](https://github.com/Kludex/starlette/blob/1.11.2/LICENSE.md) — unmodified local dependency for HTTP middleware / dependência local sem alterações para a [política HTTP](src/local_policy.py). Retain license, disclaimer and attribution on redistribution / preservar licença, isenção e atribuição em redistribuições.
 - [FastAPI](https://github.com/fastapi/fastapi) 0.168.4 (MIT), [Uvicorn](https://github.com/Kludex/uvicorn) 0.58.0 (BSD-3-Clause), [HTTPX](https://github.com/encode/httpx) 0.28.1 (BSD-3-Clause) — [local API / API local](requirements.txt).
 - [TypeScript](https://github.com/microsoft/TypeScript) 5.9.3 (Apache-2.0) and [Vite](https://github.com/vitejs/vite) 7.3.8 (MIT) — UI build / compilação da interface.
 - [ReportLab](https://pypi.org/project/reportlab/4.4.10/) 4.4.10 (BSD, ReportLab Inc.) — [synthetic PDF generation / geração de PDFs sintéticos](evaluation/generate.py).

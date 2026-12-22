@@ -22,7 +22,7 @@ class IntakeTests(unittest.IsolatedAsyncioTestCase):
         config.start()
         self.addCleanup(config.stop)
         self.case = json.loads(EXAMPLE.read_text())[0]
-        self.client = AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
+        self.client = AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1")
         self.addAsyncCleanup(self.client.aclose)
 
     def send(self, case):

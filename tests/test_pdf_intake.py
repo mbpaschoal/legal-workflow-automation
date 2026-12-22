@@ -21,7 +21,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         self.path = Path(folder) / "intake.sqlite3"
         self.enterContext(patch.dict(os.environ, LEGALFLOW_DB=str(self.path)))
         self.client = await self.enterAsyncContext(
-            AsyncClient(transport=ASGITransport(app=app), base_url="http://test"))
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1"))
         self.fact = dict(page=2, kind="uncertain", quote="Valor da causa R$ 10 (cem reais).", check="wording")
         self.data = dict(reader="pdf:v3", source=dict(pages=2, sha256="a"*64),
                          evidence=[dict(page=1, kind="mention", quote="Tutela"), self.fact],
@@ -79,7 +79,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(verify(export, self.path)["evidence"], 2)
 
     async def test_automation_flag_and_legacy_fallback(self):
-        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             for engine in ("node-red", "n8n"):
                 with patch.dict(os.environ, LEGALFLOW_AUTOMATION="1", LEGALFLOW_ENGINE=engine):
                     data = (await client.get("/api/cases.json")).json()
@@ -93,7 +93,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status_code, 403)
 
     async def test_opt_in(self):
-        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
                 self.assertNotIn("n8n", (await client.get("/api/cases.json")).json())
                 self.assertEqual((await client.post("/api/send-pdf", json=self.data)).status_code, 403)
@@ -138,7 +138,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
                 db.execute("INSERT INTO pdf_cases VALUES ('wrong','{}')")
         result = await self.client.get("/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})
         self.assertEqual(result.status_code, 503)
-        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
                 self.assertEqual((await client.get("/api/pdf-queue", headers={"X-LegalFlow": "pdf:v3"})).status_code, 403)
 
@@ -160,7 +160,7 @@ class PDFTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(latest.json(), current)
 
     async def test_queue_proxy_accepts_same_versions_as_intake(self):
-        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://127.0.0.1") as client:
             with patch.dict(os.environ, LEGALFLOW_N8N="0"):
                 for version in ("pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "unknown"):
                     response = await client.get("/api/pdf-queue", params={"reader":version, "sha256":"a"*64})

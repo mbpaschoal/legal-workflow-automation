@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .inbox import inbox
 from .intake_types import Amount, Fact, SAFE_INTEGER
 from .queue_index import queue_params, queue_page
+from .local_policy import configure_local_http
 from .legalflow import ingest
 from .pdf_intake import PdfSubmission, ReaderVersion, save_pdf
 
@@ -30,6 +31,7 @@ class Submission(BaseModel):
 
 
 app = FastAPI(title="LegalFlow synthetic intake")
+configure_local_http(app)
 
 
 @app.exception_handler(RequestValidationError)

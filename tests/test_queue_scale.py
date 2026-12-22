@@ -19,7 +19,7 @@ class ScaleTests(unittest.IsolatedAsyncioTestCase):
         self.enterContext(patch.dict(os.environ, LEGALFLOW_DB=str(path)))
         self.path = path
         self.client = await self.enterAsyncContext(
-            AsyncClient(transport=ASGITransport(app=app), base_url="http://test",
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1",
                         headers={"X-LegalFlow": "pdf:v3"}))
 
     async def read(self, **params):

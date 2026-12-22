@@ -7,7 +7,7 @@ from src.api import app
 
 class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.client = AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
+        self.client = AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1")
         self.addAsyncCleanup(self.client.aclose)
 
     async def test_examples(self):
