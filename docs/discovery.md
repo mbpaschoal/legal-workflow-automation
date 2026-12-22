@@ -16,3 +16,20 @@ A persistência em um arquivo facilita a reprodução local. O modelo atual priv
 ## Critério de sucesso
 
 Nos três exemplos, o pedido atual vem primeiro, o precedente isolado com valor conhecido sai da fila e os dois valores incompatíveis permanecem auditáveis. O teste mede o comportamento da regra. Qualidade de extração, tempo poupado e economia financeira seguem sem medição.
+
+## Primeira experiência navegável
+
+```mermaid
+flowchart LR
+  A[Exemplos rotulados] --> B[Regras Python e SQLite]
+  B --> C[FastAPI local]
+  B --> D[JSON do GitHub Pages]
+  C --> E[React e TypeScript]
+  D --> E
+  E --> F[Revisão na sessão]
+  F --> G[Exportação JSON]
+```
+
+A API local valida cada lote em memória. O endpoint POST permite testar entradas sintéticas pela documentação interativa. O programa de terminal mantém o banco em disco. No site, cada visitante altera apenas sua própria sessão. O JSON exportado guarda o valor original, as evidências e a decisão. Para operar com usuários reais ainda faltam autenticação, armazenamento de decisões, encaminhamento externo e auditoria.
+
+Na validação inicial, a fila tinha dois casos pendentes entre três exemplos, um deles prioritário. Onze testes automatizados passaram. O fluxo de navegação foi verificado em Chrome de 320 a 1440 pixels de largura. A aplicação usa regras sobre rótulos fornecidos. Esses testes não estimam acurácia de leitura de documentos.

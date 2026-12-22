@@ -1,19 +1,36 @@
 # LegalFlow AI
 
-[Português](README.pt-BR.md) · [Design](docs/discovery.md)
+[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [15-second walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md)
 
-Local prototype for a bank's petition review queue. It accepts **pre-labelled synthetic evidence**. PDF parsing and model evaluation are future work.
+Review synthetic banking petitions in English or Portuguese. Compare the original Portuguese excerpts, inspect urgency, correct an amount or refer a case. Export JSON before reloading to keep a record. Reset starts a new session.
 
-## Run from the repository root
+![Petition review workspace](docs/desktop.png)
 
-Use Python 3.9+ with SQLite 3.24+ and the standard library.
+## Try a disputed amount
+
+Select LF-003. Two pages give different amounts. Approval requires a value. Use 9000 as a simulated correction or refer the case for verification. Export JSON to inspect the original evidence alongside the decision. Referrals are simulated.
+
+The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. PDF parsing and model evaluation are future work.
+
+## Run the local API and UI
+
+Use Python 3.12, Node 24 and pnpm 11 from the repository root on macOS or Linux.
 
 ```sh
-python3 -B src/legalflow.py
-python3 -B -m unittest discover -s tests -v
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+cd ui
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+cd ..
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8726
 ```
 
-The first command imports [three examples](examples/cases.json) into legalflow.sqlite3 and prints all pending rows as [case ID, priority, reason in Portuguese, amount in cents]. Expect IDs 1 and 3 in that order. Run again to verify replay. Use --db :memory: for an isolated run or --input PATH for another JSON array using the example format.
+Open [the local app](http://127.0.0.1:8726/) or [API documentation](http://127.0.0.1:8726/docs). GET /api/cases.json runs the rules on each request. POST /api/triage accepts an array in the [sample format](examples/cases.json). Each request uses an isolated SQLite database. For persistent CLI ingestion run `python src/legalflow.py`.
+
+After building the UI, run `python -m src.api` to generate the static fixture in ui/dist. The gh-pages branch serves the contents of that directory. See [architecture](docs/discovery.md).
 
 ## Contract
 

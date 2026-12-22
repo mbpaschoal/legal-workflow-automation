@@ -1,19 +1,36 @@
 # LegalFlow AI
 
-[English](README.md) · [Fluxo e arquitetura](docs/discovery.md)
+[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo de 15 segundos](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md)
 
-Protótipo local para priorizar a conferência de petições bancárias. A entrada contém **evidências sintéticas já rotuladas**. Leitura de PDFs e avaliação de modelos são etapas futuras.
+Revise petições bancárias sintéticas em português ou inglês. Confira os trechos originais em português, a urgência e o valor. Exporte o JSON antes de recarregar para guardar as decisões. Reiniciar limpa a sessão.
 
-## Execução na raiz do repositório
+![Área de triagem](docs/desktop.png)
 
-Python 3.9+ com SQLite 3.24+ e biblioteca padrão.
+## Experimentar uma divergência
+
+Selecione LF-003. Duas páginas apresentam valores diferentes. A aprovação exige um valor. Use 9000 para simular uma correção ou encaminhe para conferência. Exporte o JSON e compare a evidência original com a decisão. O encaminhamento é simulado.
+
+O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs e a avaliação de modelos são etapas futuras.
+
+## Executar a API e a interface localmente
+
+Use Python 3.12, Node 24 e pnpm 11 a partir da raiz do repositório no macOS ou Linux.
 
 ```sh
-python3 -B src/legalflow.py
-python3 -B -m unittest discover -s tests -v
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+cd ui
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+cd ..
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8726
 ```
 
-O primeiro comando importa [três casos](examples/cases.json) em legalflow.sqlite3. Cada linha exibe ID, prioridade, motivo e valor em centavos. A fila retorna 1 e 3 nessa ordem. Repita para conferir o reenvio. Use --db :memory: para uma execução isolada ou --input CAMINHO para outro arquivo no formato do exemplo.
+Abra [a versão local](http://127.0.0.1:8726/) ou [a documentação da API](http://127.0.0.1:8726/docs). GET /api/cases.json executa as regras a cada consulta. POST /api/triage aceita uma lista no [formato dos exemplos](examples/cases.json). Cada requisição usa seu próprio banco SQLite em memória. Para gravar os casos em disco, use `python src/legalflow.py`.
+
+Após compilar a interface, execute `python -m src.api` para gerar os dados estáticos em ui/dist. A branch gh-pages serve o conteúdo desse diretório. Veja a [arquitetura](docs/discovery.md).
 
 ## Regras
 
