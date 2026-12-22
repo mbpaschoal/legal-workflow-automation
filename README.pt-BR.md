@@ -2,6 +2,8 @@
 
 **[Experimentar o LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Em Início, escolha **Testar com um exemplo** e confira o pedido urgente na página 2. Os cinco PDFs fictícios demonstram urgência, valores divergentes, interlocutores, documentos longos e uma página sem texto. **Visão geral** abre a área de trabalho. Escolha **Leitura de imagem** para testar o [OCR local](docs/ocr.md) junto ao leitor de texto v6.3. [Guia de primeiro uso](docs/first-use.md).
 
+[Teste de OCR v6.6](evaluation/ocr66/README.md) · 21 das 60 páginas sintéticas degradadas preservaram as três linhas críticas. Confira datas, valores e negativas no original.
+
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)

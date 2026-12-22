@@ -2,6 +2,8 @@
 
 **[Explore LegalFlow AI v6.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Try an example** on Home to see a request for urgent relief on page 2. Five synthetic PDFs demonstrate priority, conflicting amounts, speakers, long documents and a page without text. **Overview** takes you straight to work. Try **Image reading** for [local OCR](docs/ocr.md) alongside the v6.3 text reader. [First-use guide](docs/first-use.md).
 
+[v6.6 OCR stress test](evaluation/ocr66/README.md) · 21 of 60 degraded synthetic pages preserved all three critical lines. Check dates, amounts and negatives against the original.
+
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
