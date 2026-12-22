@@ -92,3 +92,46 @@ test("does not group legacy mentions that carry only a numeric field", () => {
     { speaker: "unknown", stance: "unclear", indexes: [1] },
   ])
 })
+
+test("filing cues use literal physical pages and exclude quoted or hypothetical acts",()=>{
+  const line="A associação vem propor a presente...\n...AÇÃO CIVIL PÚBLICA2"
+  const {type,title,cuePage}=documentProfile(line,[])
+  assert.equal(type,"initial")
+  assert.ok(line.includes(title))
+  assert.equal(cuePage,1)
+  const appeal="A parte vem interpor recurso de apelação."
+  assert.equal(documentProfile("Processo Judicial Eletrônico",[],appeal).cuePage,2)
+  for(const text of ["A parte vem comunicar que poderá apresentar contestação.",
+    "A defesa vem informar que não vai interpor recurso de apelação.",
+    "Ementa\nA empresa vem apresentar contestação.",
+    "CONTRARRAZÕES\nA parte vem interpor recurso de apelação."]) {
+    assert.equal(documentProfile(text,[]).type,"unknown")
+  }
+  assert.equal(documentProfile("Sem capa processual.",[],appeal).type,"unknown")
+})
+
+test("a long court address can precede the act on the next physical page",()=>{
+  const address="Excelentíssimo Senhor Doutor Juiz da Vara Cível"
+  const second="O órgão vem propor a presente ação civil pública."
+  assert.equal(documentProfile(address,[],second).cuePage,2)
+  assert.equal(documentProfile("PJe\nClasse: Ação Civil Pública\nContestação Contestação",[],"").type,"unknown")
+})
+
+test("keeps a misspelled filing cue literal and a wrapped heading on its physical page",()=>{
+  const typo="O órgão vem ajuizar a presente AÇÃO CIVIL PÚBICA."
+  const result=documentProfile(typo,[])
+  assert.equal(result.type,"initial")
+  assert.equal(result.title,"ajuizar a presente AÇÃO CIVIL PÚBICA")
+  assert.equal(documentProfile("Classe: ação civil púbica",[]).type,"unknown")
+  const wrapped="Endereço\n".repeat(18)+"A parte vem apresentar\nCONTESTAÇÃO"
+  const cover="PJe\nClasse: ação civil pública"
+  assert.equal(documentProfile(cover,[],wrapped).type,"defense")
+  assert.equal(documentProfile(cover,[],wrapped).cuePage,2)
+  assert.equal(documentProfile(cover,[],wrapped+"\nSENTENÇA").type,"unknown")
+})
+
+test("a quoted legal term does not suppress the subsequent act, unlike a quoted filing",()=>{
+  const act="a parte vem apresentar contestação"
+  assert.equal(documentProfile("Com base no “caput”, "+act,[]).type,"defense")
+  assert.equal(documentProfile("Transcrevo a manifestação “"+act+"”.",[]).type,"unknown")
+})

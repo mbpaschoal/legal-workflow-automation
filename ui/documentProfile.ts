@@ -37,10 +37,81 @@ function findTitle(firstPage: string): { type: DocumentType; title: string } {
   return profile
 }
 
-// The title comes from page one. Every group points into the original evidence array.
-export function documentProfile(firstPage: string, facts: Fact[]): {
-  type: DocumentType
-  title: string
+type Opening = { type: DocumentType; title:string; cuePage?:number }
+const actions: [DocumentType,RegExp][] = [
+  ["initial", /\b(?:ajuizar|propor|intentar)\s+(?:(?:a|esta)\s+)?(?:(?:presente|competente)(?:\s+|[.…]{1,3}\s+[.…]{0,3}))?ação\s+civil\s+públ?ica(?=\d|\s|[.,:;]|$)/iu],
+  ["defense", /\b(?:(?:apresentar|oferecer)\s+(?:(?:a|sua|presente)\s+){0,2}contestação|conte\s?star\s+a\s+ação)\b/iu],
+  ["appeal", /\binterpor\s+(?:(?:o|a|presente|seu|sua)\s+){0,3}(?:recurso\s+de\s+)?apelação\b/iu]
+]
+
+// A reference to a waived, hypothetical or third-party act is not a filing.
+// Check before accepting a standalone line too, since the verb may wrap.
+function indirectAct(prefix:string) {
+  const clause=prefix.slice(-240).replace(/\s+/g," ").trim()
+  return /(?:^|\s)(?:não|poder[áa]|deve|pretende|deverá|irá|prazo para|para|deixou de|pode|sem|vedado|vai|deveria|que iria|autorizado a|intimad[ao] a|possa[m]?|querendo,?|desistiu de|renunciou a|absteve-se de)\s*$/iu.test(clause)
+    || /\b(?:desist\w*|renunci\w*|dispens\w*|absteve|abstém|deix\w* de|prazo para|para que|requerer a intimação|solicitar a citação)\b[^.!?;]{0,100}$/iu.test(clause)
+}
+
+function safeTitle(page:string):Opening {
+  const title=findTitle(page)
+  if (title.type==="decision" || title.type==="judgment" || !title.title) return title
+  const before=page.slice(0,page.indexOf(title.title))
+  if (indirectAct(before.replace(/(?:interpor(?: o presente)?(?: recurso de)?|apresentar|oferecer)\s*$/iu,""))) {
+    return {type:"unknown",title:""}
+  }
+  return title
+}
+
+// Look for the filing act, never just the case class on a docket cover.
+function opening(first:string,second:string):Opening {
+  const unknown:Opening={type:"unknown",title:""}
+  const cover=/\b(?:pje|processo judicial eletr[oô]nico|classe judicial)\b/iu.test(first.slice(0,2000))
+  const address=/\bexcelentíssim[oa]\b.{0,70}\bju[ií]z/iu.test(first.slice(0,1500))
+  // PJe may print the case class on its own line. It is not a filing title.
+  const docket=cover && /(?:^|\n)\s*classe(?: judicial)?\s*:/iu.test(first)
+  if(!docket){
+    const explicit=safeTitle(first)
+    if(explicit.type!=="unknown") return explicit
+  }
+  const pages=cover || address ? [first,second] : [first]
+  for(const [index,page] of pages.entries()){
+    const start=page.slice(0,4000)
+    if(index===0 && docket) continue
+    const lines=start.split(/\r?\n/).map(l=>l.trim())
+    if(lines.some(l=>responseHeading.test(l))) return unknown
+    if(index===1 && docket){
+      const next=safeTitle(start)
+      if(next.type!=="unknown")return {...next,cuePage:2}
+    }
+    const titles=headings.filter(([,re])=>lines.some(l=>re.test(l)))
+    if(titles.length>1 || titles.some(([type])=>type==="judgment" || type==="decision"))return unknown
+    const found:Opening[]=[]
+    for(const [type,pattern] of actions){
+      const match=pattern.exec(start)
+      if(!match)continue
+      const prefix=start.slice(0,match.index)
+      if(/(?:^|\n)\s*(?:precedente|ementa|jurisprudência|transcrição|relatório|dos fatos|fundamentação|dispositivo)\b/imu.test(prefix))continue
+      if(indirectAct(prefix))continue
+      const near=prefix.slice(-900).replace(/\s+/g," ").trim()
+      if(!/\bv[eê]m\b/iu.test(near)) continue
+      if(/\b(?:certifico|certidão|relata|noticia|informou|alegou|transcreve|intime-se)\b/iu.test(near.slice(-200))) continue
+      // A closed quotation in a legal reference does not quote the filing act.
+      const lead=near.slice(-200)
+      if(lead.lastIndexOf("“")>lead.lastIndexOf("”") || lead.lastIndexOf("«")>lead.lastIndexOf("»") ||
+        (lead.match(/"/g)?.length ?? 0)%2) continue
+      found.push({type,title:match[0],cuePage:index+1})
+    }
+    if(found.length>1)return unknown
+    if(found.length===1){
+      if(titles.length && titles[0][0]!==found[0].type)return unknown
+      return found[0]
+    }
+    if(titles.length)return unknown
+  }
+  return unknown
+}
+
+export function documentProfile(firstPage: string, facts: Fact[], secondPage=""): Opening & {
   groups: ReliefGroup[]
 } {
   const groups = new Map<string, ReliefGroup>()
@@ -54,7 +125,7 @@ export function documentProfile(firstPage: string, facts: Fact[]): {
     if (group) group.indexes.push(index)
     else groups.set(key, { speaker, stance, indexes: [index] })
   })
-  return { ...findTitle(firstPage), groups: [...groups.values()] }
+  return { ...opening(firstPage,secondPage), groups: [...groups.values()] }
 }
 
 // Keep persisted pdf:v8.2 triage stable. UI-only headings must not change old approvals.

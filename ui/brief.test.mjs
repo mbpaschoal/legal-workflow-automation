@@ -74,3 +74,13 @@ test("bounds repeated topics, large pages and literal snippets", () => {
   assert.ok(text.includes(item.quote))
   assert.doesNotMatch(item.quote, /[\uD800-\uDFFF]/u)
 })
+
+test("preserves two early and two closing request cues without a courtesy closing", async ()=>{
+  const {addBriefPage}=await import("./brief.ts")
+  const excerpts=[]
+  for(let n=1;n<=50;n++) addBriefPage(excerpts,"A parte requer a medida "+n,n)
+  addBriefPage(excerpts,"Pugna pela improcedência.\nPede deferimento.",51)
+  addBriefPage(excerpts,"Requer o provimento do presente recurso.",52)
+  assert.deepEqual(excerpts.map(x=>x.page),[1,2,51,52])
+  assert.ok(excerpts.every(x=>x.kind==="request"))
+})

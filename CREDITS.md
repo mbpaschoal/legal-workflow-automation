@@ -2,6 +2,10 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+## v9.1 · Avaliação / Evaluation
+
+[Estudo agregado / Aggregate study](evaluation/v91/README.md). Referência conceitual para precisão e cobertura / Conceptual metric reference — [scikit-learn developers, 1.9.1](https://github.com/scikit-learn/scikit-learn/releases/tag/1.9.1), [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/COPYING). Sem código importado. Leitura local independente / Separate local text reading — [pypdf contributors, 6.21.4](https://pypi.org/project/pypdf/6.21.4/), BSD-3-Clause. Neither tool was modified or redistributed. No real filings or extracts included.
+
 ## v9 · Referências de projeto / Design references
 
 [Exemplos autorais / Original synthetic filings](evaluation/v9/samples.py) · ReportLab 4.4.10, licença abaixo / license below. Beatriz definiu a prioridade da defesa. Codex implementou a interface, os testes e os exemplos. / Beatriz prioritized defense preparation. Codex implemented the UI, tests and samples.

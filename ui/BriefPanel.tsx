@@ -67,7 +67,7 @@ export function Brief({pdf,docs,states,t,open,choose,save}:{
     <div role="status">{s.confirmed && <><h3>{guides[task][0]}</h3>
       {task==="check" && <p>{t("Dados insuficientes ou incompatíveis com os três fluxos. Verifique a peça, a parte e a origem nos autos.","Insufficient or incompatible context. Check the filing, client and source in the court record.")}</p>}
       {s.event==="unknown" && <p>{t("Evento pendente de conferência.","Event still to verify.")}</p>}
-      {s.type!==pdf.profile.type && <p>{t("Tipo manual diferente da leitura inicial. Confira a primeira página.","Manual type differs from the initial reading. Check page one.")}</p>}
+      {s.type!==pdf.profile.type && <p>{t("Tipo manual diferente da leitura inicial. Confira a abertura do documento.","Manual type differs from the initial reading. Check the opening pages.")}</p>}
       {task!=="check" && <p>{s.checked.length} / {guides[task].length-1} · {t("Conferência humana. Verifique ciência, prazos e peças faltantes nos autos.","Human review. Verify service, deadlines and missing documents in the court record.")}</p>}</>}</div>
     {s.confirmed && guides[task].slice(1).map((text,i)=><label className="task" key={i}>
       <input type="checkbox" checked={s.checked.includes(i)} onChange={e=>save({...s,checked:e.target.checked?[...s.checked,i]:s.checked.filter(k=>k!==i)})}/>{text}</label>)}

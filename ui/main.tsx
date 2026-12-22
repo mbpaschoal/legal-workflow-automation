@@ -325,7 +325,7 @@ function App({ data }: { data: Data }) {
               </div>
             </div>}
             {pdf && !pdf.unreadable.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
-              t={t} open={()=>preview(1)} jump={index=>{
+              t={t} open={()=>preview(pdf.profile.cuePage ?? 1)} jump={index=>{
                 setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
                 requestAnimationFrame(()=>document.getElementById("fact-"+index)?.focus())
               }}/>}
@@ -340,7 +340,7 @@ function App({ data }: { data: Data }) {
               </div> : <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
                 <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>}
             </details>}
-            {!current.evidence.length && <p>{t("Nenhum trecho reconhecido. Confira o original.", "No recognized excerpts. Check the original.")}</p>}
+            {!current.evidence.length && <p>{t("Nenhum trecho de tutela ou valor da causa na triagem. Confira o original.", "No relief or claim amount excerpts in triage. Check the original.")}</p>}
             {current.evidence.filter(f => !sheet || sheet === f.page)
               .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" id={"fact-"+current.evidence.indexOf(fact)} tabIndex={-1} key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>

@@ -16,7 +16,7 @@ export function ReviewGuide({profile,facts,t,open,jump}:{
   return <section className="review-guide" aria-label={t("Leitura inicial","First look")}>
     <strong data-type={profile.type}>{labels[profile.type]}</strong>
     {profile.title && <button className="outline" onClick={open}>
-      {t("Título na página 1","Heading on page 1")} · {profile.title}
+      {profile.cuePage ? t("Indício na página ","Cue on page ")+profile.cuePage : t("Título na página 1","Heading on page 1")} · {profile.title}
     </button>}
     {profile.groups.length>0 && <details>
       <summary>{t("Quem pede ou menciona a tutela?","Who requests or mentions relief?")}</summary>
