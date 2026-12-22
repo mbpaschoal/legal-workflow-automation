@@ -196,3 +196,6 @@ dialog p {margin-bottom:16px}
 .decision .certainty {color:#ffe075}
 .verification {display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px;margin:8px 0}
 .verification input {flex:none;width:21px;height:21px;accent-color:var(--green)}
+.delivery {display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #faf6e94f}
+.delivery [role=status] {font-size:14px;font-weight:700;color:#ffe075}
+.delivery [role=status]:empty {display:none}

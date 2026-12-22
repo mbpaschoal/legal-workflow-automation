@@ -10,21 +10,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from .intake_types import Amount, Fact, SAFE_INTEGER
 from .legalflow import ingest
-
-# n8n parses numbers in JavaScript before forwarding them.
-SAFE_INTEGER = 2**53 - 1
-
-
-class Fact(BaseModel):
-    model_config = ConfigDict(strict=True, extra="forbid")
-    page: int = Field(ge=1, le=50)
-    quote: str = Field(min_length=1, max_length=4000)
-
-
-class Amount(Fact):
-    kind: Literal["amount"]
-    cents: int = Field(ge=0, le=SAFE_INTEGER)
+from .pdf_intake import PdfSubmission, save_pdf
 
 
 class Mention(Fact):
@@ -48,12 +36,16 @@ async def invalid_input(request, exc):
 
 
 @app.post("/submissions")
-def submit(case: Submission, response: Response):
+def submit(case: Submission | PdfSubmission, response: Response):
     path = os.environ.get("LEGALFLOW_DB")
     if not path or path == ":memory:":
         raise HTTPException(503, "Persistent storage not configured")
     try:
         with closing(sqlite3.connect(path)) as db:
+            if isinstance(case, PdfSubmission):
+                receipt = save_pdf(db, case)
+                response.status_code = 201 if receipt["status"] == "created" else 200
+                return receipt
             ingest(db, [case.model_dump()])
             created = db.total_changes == 1
             priority, reason, cents = db.execute(

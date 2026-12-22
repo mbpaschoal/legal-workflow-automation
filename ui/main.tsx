@@ -4,10 +4,11 @@ import { RotateCcw, Download, Check, ArrowUpRight, FileText, ChevronRight, Circl
 import "@fontsource-variable/public-sans"
 import "./style.css"
 
+import { Delivery } from "./Delivery"
 import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
 type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
-type Data = { mode: "snapshot" | "api"; cases: Case[] }
+type Data = { n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
 import { append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
 function App({ data }: { data: Data }) {
@@ -34,6 +35,7 @@ function App({ data }: { data: Data }) {
   const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
   const historyKeys = [...new Set(log.entries.map(e => e.key).reverse())]
   const done = reviews[selected]
+  const pdfHistory = pdf ? log.entries.filter(e => e.key === caseKey(current)) : []
   const pending = cases.filter(c => c.priority && !reviews[c.id])
     .sort((a,b) => (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id)
   const money = (value: number) => new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
@@ -289,6 +291,10 @@ function App({ data }: { data: Data }) {
             <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
             <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
+          {pdf && data.mode === "api" && data.n8n && <Delivery
+            key={caseKey(current) + JSON.stringify(pdfHistory)}
+            pdf={pdf} review={done} history={pdfHistory}
+            disabled={!!amount || !!log.error} t={t}/>}
           {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}
         </section>
       </div>}
@@ -304,6 +310,7 @@ function App({ data }: { data: Data }) {
       <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :
         t("Excluir as decisões deste caso?","Delete this case’s decisions?")}</h2>
       <p>{t("A exclusão neste navegador não pode ser desfeita.","Deletion in this browser cannot be undone.")}</p>
+      {data.n8n && <p>{t("Os registros enviados ao n8n permanecem no banco local.","Records sent through n8n remain in the local database.")}</p>}
       <button onClick={() => {reset(false); setEraseKey(null)}}>{t("Cancelar","Cancel")}</button>
       <button className="primary" onClick={erase}>{resetting ? t("Reiniciar","Reset") : t("Excluir","Delete")}</button>
     </dialog>}

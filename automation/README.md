@@ -1,8 +1,8 @@
 # Local n8n intake · Recepção local
 
-**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts one pre-labelled JSON case, not a PDF or a browser export. Use a dedicated database. Never expose these ports.
+**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3 snapshot. The PDF stays in the browser. Use a dedicated database. Never expose these ports.
 
-**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON com evidências já classificadas. O webhook não recebe PDFs nem a exportação do navegador. Use um banco exclusivo.
+**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3. O PDF permanece no navegador. Use um banco exclusivo.
 
 ```mermaid
 flowchart LR
@@ -46,6 +46,9 @@ Expected codes in order · Códigos esperados em ordem
 | 422 | Missing evidence | Faltam evidências |
 | 201 | Second case created | Segundo caso cadastrado |
 | 200 | Second case replayed | Segundo caso reenviado |
+| 201 | PDF with conflicting values saved | PDF com divergência salvo |
+| 200 | PDF replay | PDF reenviado |
+| 422 | Inconsistent review flag | Alerta inconsistente |
 
 ## Manual replay · Reenvio manual
 
@@ -69,3 +72,37 @@ curl -i http://127.0.0.1:15679/webhook/legalflow-intake \
 Expect 201 then 200 on an empty database. After a timeout or 503, resend the same ID and ordered evidence. Stop on 409 or 422 and inspect the input. There is no automatic retry queue. A different ID creates a separate record.
 
 Em banco vazio, espere 201 e depois 200. Após timeout ou 503, reenvie o mesmo ID com as evidências na mesma ordem. Em 409 ou 422, revise a entrada antes de tentar novamente. O reenvio é manual. Outro ID cria outro registro.
+
+## PDF reader · Leitor de PDFs
+
+Keep terminals 1 and 2 running. Build the UI as described in the [README](../README.md). From the project root start the reader in terminal 3.
+
+Mantenha os terminais 1 e 2 ativos. Compile a interface conforme o [README](../README.pt-BR.md). Na raiz, inicie o leitor no terminal 3.
+
+```sh
+source .venv/bin/activate
+LEGALFLOW_N8N=1 python -m uvicorn src.api:app --host 127.0.0.1 --port 18726
+```
+
+1. Open [the local reader](http://127.0.0.1:18726/), choose **Try sample PDF**, then **Send to local n8n**. Repeat to confirm replay. The [sample](../examples/pdf-v3.json) has four excerpts on three pages and conflicting amounts.
+2. Confirm the source, approve a synthetic correction and send again. The history grows while the original conflict remains. Undo and referral also require another explicit send.
+3. The key combines reader version and file SHA-256. Changed evidence or rewritten history returns 409. Inconsistent flags return 422. Clearing browser history leaves SQLite intact. Use a fresh test database for a clean start.
+
+1. Abra o [leitor local](http://127.0.0.1:18726/), clique em **Testar PDF de exemplo** e **Enviar ao n8n local**. Repita o envio. O [exemplo](../examples/pdf-v3.json) contém quatro trechos em três páginas e valores divergentes.
+2. Confira a fonte, aprove uma correção fictícia e reenvie. O histórico cresce e a divergência original permanece. Desfazer e encaminhar também exigem novo envio manual.
+3. A chave combina versão do leitor e SHA-256 do arquivo. Evidências alteradas ou histórico reescrito geram 409. Alertas inconsistentes geram 422. Apagar o histórico no navegador mantém o SQLite intacto. Use outro banco de teste para recomeçar.
+
+**Optional export check** · **Conferência opcional da exportação**
+
+Use the current reader v3 export. Replace 4 with the PDF row ID. The first command sends one row. The second checks all exported PDFs against the same database in read-only mode.
+
+Use a exportação do leitor v3. Substitua 4 pelo ID do PDF. O primeiro comando envia uma linha. O segundo compara todos os PDFs exportados com o mesmo banco em modo de leitura.
+
+```sh
+python -m src.delivery legalflow.json --id 4
+python -m automation.verify_export legalflow.json "$HOME/legalflow-synthetic.sqlite3"
+```
+
+Only the selected PDF's SHA-256, page count, findings, review and history travel through the local workflow. The filename, browser ID and file bytes are excluded. The API checks consistency, not source authenticity. Limits per case are 50 pages, 500 facts, 4,000 characters per quote and 500 events. Oversized submissions are rejected without truncation.
+
+O fluxo local envia apenas o SHA-256, total de páginas, achados, revisão e histórico do PDF escolhido. O nome, ID do navegador e arquivo ficam de fora. A API confere a consistência dos dados. A autenticidade da fonte depende de conferência humana. Limites por caso de 50 páginas, 500 evidências, 4.000 caracteres por trecho e 500 eventos. Excedentes são recusados sem corte.

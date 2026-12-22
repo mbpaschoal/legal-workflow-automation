@@ -1,0 +1,89 @@
+import json
+import os
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+from unittest.mock import patch
+
+from httpx import ASGITransport, AsyncClient
+
+from automation.verify_export import verify
+from src.api import app as reader
+from src.delivery import from_export
+from src.intake import app
+
+
+class PDFTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.path = Path(folder) / "intake.sqlite3"
+        self.enterContext(patch.dict(os.environ, LEGALFLOW_DB=str(self.path)))
+        self.client = await self.enterAsyncContext(
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://test"))
+        self.fact = dict(page=2, kind="uncertain", quote="Valor da causa R$ 10 (cem reais).", check="wording")
+        self.data = dict(reader="pdf:v3", source=dict(pages=2, sha256="a"*64),
+                         evidence=[dict(page=1, kind="mention", quote="Tutela"), self.fact],
+                         unreadable=[], conflict=False, confidence="limited", needsReview=True,
+                         priority=2, reason="Conferência de PDF / Quantia ambígua / Valor não identificado",
+                         cents=None, review=None, history=[])
+        self.event = dict(key="pdf:v3:"+"a"*64, at="2026-12-22T12:00:00.000Z",
+                          original=None, action="approved", cents=1000)
+        self.approved = dict(self.data, history=[self.event], review=dict(action="approved", cents=1000))
+
+    async def send(self, data, expected):
+        response = await self.client.post("/submissions", json=data)
+        self.assertEqual(response.status_code, expected, response.text)
+        return response.json()
+
+    async def test_alert_and_history(self):
+        await self.send(self.data, 201)
+        result = await self.send(self.approved, 200)
+        self.assertEqual(result["status"], "updated")
+        self.assertTrue(result["needsReview"])
+        self.assertEqual((await self.send(self.approved, 200))["status"], "replayed")
+        await self.send(self.data, 409)
+        await self.send(dict(self.approved, history=[dict(self.event, at="2026-12-23T12:00:00.000Z")]), 409)
+        await self.send(dict(self.approved, evidence=[dict(self.fact, quote="Changed")]), 409)
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute("SELECT snapshot FROM pdf_cases").fetchall()
+            self.assertEqual([json.loads(s) for s, in rows], [self.approved])
+
+    async def test_invalid_reader_fields(self):
+        for change in (dict(needsReview=False), dict(conflict=True), dict(priority=1),
+                       dict(unreadable=[2]), dict(unreadable=[3]), dict(confidence="direct"),
+                       dict(cents=1000), dict(reason=""), dict(evidence=[dict(self.fact, page=3)]),
+                       dict(review=self.approved["review"]), dict(history=[self.event]),
+                       dict(source=dict(pages=2, sha256="b"*64, name="private.pdf"))):
+            await self.send(dict(self.data, **change), 422)
+
+    async def test_unreadable_requires_referral(self):
+        blank = dict(self.data, evidence=[], unreadable=[1, 2],
+                     reason="Conferência de PDF / Leitura incompleta / Valor não identificado")
+        await self.send(blank, 201)
+        await self.send(dict(blank, history=[self.event], review=self.approved["review"]), 422)
+        referral = dict(action="forwarded", cents=None)
+        await self.send(dict(blank, history=[dict(self.event, **referral)], review=referral), 200)
+
+    async def test_export_round_trip(self):
+        pdf = dict(self.data, id=4, source=dict(self.data["source"], name="example.pdf"))
+        del pdf["reader"]
+        rows = [{"id": 1}, pdf]
+        with self.assertRaises(ValueError):
+            from_export(rows, 1)
+        self.assertEqual(from_export(rows, 4), self.data)
+        await self.send(self.data, 201)
+        export = self.path.with_suffix(".json")
+        export.write_text(json.dumps(rows))
+        self.assertEqual(verify(export, self.path)["evidence"], 2)
+
+    async def test_opt_in(self):
+        async with AsyncClient(transport=ASGITransport(app=reader), base_url="http://test") as client:
+            with patch.dict(os.environ, LEGALFLOW_N8N="0"):
+                self.assertNotIn("n8n", (await client.get("/api/cases.json")).json())
+                self.assertEqual((await client.post("/api/send-pdf", json=self.data)).status_code, 403)
+            with patch.dict(os.environ, LEGALFLOW_N8N="1"):
+                self.assertEqual((await client.post("/api/send-pdf", json=self.data)).status_code, 403)
+                response = await client.post("/api/send-pdf", json={"id": 1}, headers={"X-LegalFlow": "pdf:v3"})
+                self.assertEqual(response.status_code, 422)

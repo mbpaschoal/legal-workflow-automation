@@ -1,13 +1,18 @@
 """Serve the browser demo and generate the equivalent offline fixture."""
 
 import json
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+import httpx
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 from fastapi.staticfiles import StaticFiles
 
+from .delivery import deliver
 from .legalflow import EXAMPLE, ingest
 
 app = FastAPI(title="LegalFlow AI")
@@ -26,7 +31,23 @@ def triage(cases):
 
 @app.get("/api/cases.json")
 def examples():
-    return {"mode": "api", "cases": triage(json.loads(EXAMPLE.read_text(encoding="utf-8")))}
+    data = {"mode": "api", "cases": triage(json.loads(EXAMPLE.read_text(encoding="utf-8")))}
+    if os.getenv("LEGALFLOW_N8N") == "1":
+        data["n8n"] = True
+    return data
+
+
+@app.post("/api/send-pdf")
+def forward_pdf(data: dict, request: Request):
+    if os.getenv("LEGALFLOW_N8N") != "1" or request.headers.get("x-legalflow") != "pdf:v3":
+        raise HTTPException(403, "Local delivery disabled")
+    try:
+        code, result = deliver(data)
+    except ValidationError:
+        raise HTTPException(422, "Invalid reader data") from None
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(503, "Delivery not confirmed") from None
+    return JSONResponse(result, status_code=code)
 
 
 @app.post("/api/triage")
@@ -47,5 +68,5 @@ if __name__ == "__main__":
         raise SystemExit("Build ui first")
     target = DIST / "api" / "cases.json"
     target.parent.mkdir(exist_ok=True)
-    payload = dict(examples(), mode="snapshot")
+    payload = dict(cases=examples()["cases"], mode="snapshot")
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

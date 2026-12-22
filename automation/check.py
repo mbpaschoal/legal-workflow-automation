@@ -1,5 +1,6 @@
 """End-to-end test. Start the isolated n8n workflow first, without the intake API."""
 
+import hashlib
 import json
 import os
 import socket
@@ -17,9 +18,8 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 from src.intake import app
+from src.delivery import HOOK
 from src.legalflow import EXAMPLE
-
-HOOK = "http://127.0.0.1:15679/webhook/legalflow-intake"
 
 
 class WebhookTest(unittest.TestCase):
@@ -75,6 +75,14 @@ class WebhookTest(unittest.TestCase):
                 self.assertFalse(send(second, 200)["created"])
                 self.assertEqual(db.execute("SELECT id, cents FROM cases ORDER BY id").fetchall(),
                                  [(1, 2500000), (2, 1200000)])
+                pdf = json.loads(EXAMPLE.with_name("pdf-v3.json").read_text(encoding="utf-8"))
+                original = EXAMPLE.parents[1] / "ui/public/peticao-demo.pdf"
+                self.assertEqual(pdf["source"]["sha256"], hashlib.sha256(original.read_bytes()).hexdigest())
+                self.assertTrue(send(pdf, 201)["needsReview"])
+                self.assertEqual(send(pdf, 200)["status"], "replayed")
+                send(dict(pdf, needsReview=False), 422)
+                self.assertEqual([json.loads(r[0]) for r in db.execute("SELECT snapshot FROM pdf_cases")],
+                                 [pdf])
         finally:
             server.should_exit = True
             worker.join(5)

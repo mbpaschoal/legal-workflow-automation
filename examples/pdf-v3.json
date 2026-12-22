@@ -1,0 +1,40 @@
+{
+  "evidence": [
+    {
+      "page": 1,
+      "quote": "Precedente citado: a tutela foi deferida em outro processo.",
+      "kind": "precedent"
+    },
+    {
+      "page": 1,
+      "quote": "Valor da causa: R$ 8.000,00.",
+      "kind": "amount",
+      "cents": 800000
+    },
+    {
+      "page": 2,
+      "quote": "Requer a concessão de tutela de urgência.",
+      "kind": "request"
+    },
+    {
+      "page": 3,
+      "quote": "Dá-se à causa o valor de R$ 9.000,00.",
+      "kind": "amount",
+      "cents": 900000
+    }
+  ],
+  "cents": null,
+  "unreadable": [],
+  "conflict": true,
+  "confidence": "limited",
+  "needsReview": true,
+  "priority": 1,
+  "reason": "Conferência de PDF / Pedido de tutela / Valores divergentes",
+  "source": {
+    "pages": 3,
+    "sha256": "ab5dabadf41a20e385ea57d738424d4c2173a6d091fb6d37df50395f21cbed51"
+  },
+  "review": null,
+  "history": [],
+  "reader": "pdf:v3"
+}
