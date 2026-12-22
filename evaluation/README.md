@@ -2,6 +2,8 @@
 
 [Resultados por arquivo](RESULTS.md) · [20 PDFs](pdfs/) · [Gabarito](gold.json) · [Medição inicial](baseline.json) · [Regressão](observed.json)
 
+[Stress test de 36 PDFs](stress/README.md) · truncamentos, contexto, valores ambíguos e falhas sem alerta.
+
 A base contém 38 páginas e 39 evidências em português. São quatro cobranças indevidas, quatro fraudes, três negativações, três revisões contratuais, três empréstimos não contratados e três casos ambíguos. Os textos são excertos fictícios curtos, escritos para sondar o comportamento das regras. Não há petições reais ou reaproveitamento do PDF de demonstração.
 
 ## Como interpretar

@@ -21,6 +21,8 @@ Imagine a bank’s legal department or its outside counsel receives a petition. 
 
 The public demo supports reading and review in the browser. The persistent queue requires the [local setup](automation/README.md). The reader uses Portuguese phrase matching and can miss requests. Image-only pages require human review.
 
+**Review every original.** The [stress test](evaluation/stress/README.md) found seven errors without a limited-confidence flag among 30 deliberately difficult synthetic cases.
+
 ![Petition review workspace](docs/desktop.png)
 
 ## Verify source evidence

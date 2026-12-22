@@ -1,0 +1,290 @@
+[
+  {
+    "id": "ST-01",
+    "group": "controle",
+    "label": "pedido claro",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-02",
+    "group": "controle",
+    "label": "negativa clara",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-03",
+    "group": "controle",
+    "label": "precedente",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-04",
+    "group": "controle",
+    "label": "decisão transcrita",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-05",
+    "group": "controle",
+    "label": "ausência de valor",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  },
+  {
+    "id": "ST-06",
+    "group": "controle",
+    "label": "valores conflitantes",
+    "priority": 1,
+    "cents": null,
+    "pages": 2
+  },
+  {
+    "id": "ST-07",
+    "group": "truncamento",
+    "label": "erro no verbo",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-08",
+    "group": "truncamento",
+    "label": "sigla e abreviação",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-09",
+    "group": "truncamento",
+    "label": "palavra partida",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-10",
+    "group": "truncamento",
+    "label": "letras separadas",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-11",
+    "group": "truncamento",
+    "label": "OCR simulado",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-12",
+    "group": "truncamento",
+    "label": "linguagem informal",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-13",
+    "group": "estrutura",
+    "label": "verbo na página anterior",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 2
+  },
+  {
+    "id": "ST-14",
+    "group": "estrutura",
+    "label": "pedido fragmentado",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-15",
+    "group": "estrutura",
+    "label": "artigo e rodapé",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 2
+  },
+  {
+    "id": "ST-16",
+    "group": "estrutura",
+    "label": "título e item",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-17",
+    "group": "estrutura",
+    "label": "valor noutra página",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 2
+  },
+  {
+    "id": "ST-18",
+    "group": "estrutura",
+    "label": "valor em linhas",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-19",
+    "group": "contexto",
+    "label": "negativa posterior",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-20",
+    "group": "contexto",
+    "label": "apenas relato",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-21",
+    "group": "contexto",
+    "label": "retirada expressa",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-22",
+    "group": "contexto",
+    "label": "negação sem acento",
+    "priority": 2,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-23",
+    "group": "contexto",
+    "label": "negação de outro pedido",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-24",
+    "group": "contexto",
+    "label": "precedente e pedido juntos",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-25",
+    "group": "quantias",
+    "label": "abreviação",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-26",
+    "group": "quantias",
+    "label": "sem símbolo",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-27",
+    "group": "quantias",
+    "label": "somente extenso",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-28",
+    "group": "quantias",
+    "label": "dígitos contra extenso",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  },
+  {
+    "id": "ST-29",
+    "group": "quantias",
+    "label": "multa e valor",
+    "priority": 1,
+    "cents": 800000,
+    "pages": 1
+  },
+  {
+    "id": "ST-30",
+    "group": "quantias",
+    "label": "honorários sem valor",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  },
+  {
+    "id": "ST-31",
+    "group": "quantias",
+    "label": "OCR ilegível",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  },
+  {
+    "id": "ST-32",
+    "group": "quantias",
+    "label": "decimais e milhar",
+    "priority": 1,
+    "cents": 800009,
+    "pages": 1
+  },
+  {
+    "id": "ST-33",
+    "group": "quantias",
+    "label": "retificação",
+    "priority": 1,
+    "cents": 1800000,
+    "pages": 2
+  },
+  {
+    "id": "ST-34",
+    "group": "quantias",
+    "label": "extenso na página seguinte",
+    "priority": 1,
+    "cents": null,
+    "pages": 2
+  },
+  {
+    "id": "ST-35",
+    "group": "quantias",
+    "label": "duas alternativas",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  },
+  {
+    "id": "ST-36",
+    "group": "quantias",
+    "label": "número truncado",
+    "priority": 1,
+    "cents": null,
+    "pages": 1
+  }
+]
