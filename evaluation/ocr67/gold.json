@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01",
+    "title": "Juntada de recibo",
+    "phrase": "O juízo não autorizou a juntada do recibo",
+    "negative": true,
+    "date": "06/11/2027",
+    "amount": "R$ 7.618,05"
+  },
+  {
+    "id": "02",
+    "title": "Pedido de isenção",
+    "phrase": "A câmara negou a isenção das custas",
+    "negative": true,
+    "date": "18/03/2027",
+    "amount": "R$ 63.084,19"
+  },
+  {
+    "id": "03",
+    "title": "Substituição de garantia",
+    "phrase": "A magistrada rejeitou a troca da garantia",
+    "negative": true,
+    "date": "23/08/2029",
+    "amount": "R$ 309.751,02"
+  },
+  {
+    "id": "04",
+    "title": "Admissão de testemunha",
+    "phrase": "Nenhuma testemunha foi admitida",
+    "negative": true,
+    "date": "02/10/2028",
+    "amount": "R$ 1.670,38"
+  },
+  {
+    "id": "05",
+    "title": "Cumprimento provisório",
+    "phrase": "É incabível o cumprimento provisório",
+    "negative": true,
+    "date": "27/01/2027",
+    "amount": "R$ 89.502,74"
+  },
+  {
+    "id": "06",
+    "title": "Parcelamento de débito",
+    "phrase": "O débito permaneceu sem parcelamento",
+    "negative": true,
+    "date": "15/07/2029",
+    "amount": "R$ 42.619,80"
+  },
+  {
+    "id": "07",
+    "title": "Impugnação de cálculo",
+    "phrase": "A turma afastou a alegação de excesso",
+    "negative": true,
+    "date": "09/04/2027",
+    "amount": "R$ 710.328,61"
+  },
+  {
+    "id": "08",
+    "title": "Correção da matrícula",
+    "phrase": "A desembargadora indeferiu a retificação",
+    "negative": true,
+    "date": "31/05/2029",
+    "amount": "R$ 5.056,43"
+  },
+  {
+    "id": "09",
+    "title": "Reembolso de despesas",
+    "phrase": "Não há autorização para reembolsar despesas",
+    "negative": true,
+    "date": "12/12/2028",
+    "amount": "R$ 1.036.259,07"
+  },
+  {
+    "id": "10",
+    "title": "Juntada de recibo",
+    "phrase": "O juízo autorizou a juntada do recibo",
+    "negative": false,
+    "date": "06/11/2027",
+    "amount": "R$ 7.618,05"
+  },
+  {
+    "id": "11",
+    "title": "Pedido de isenção",
+    "phrase": "A câmara concedeu a isenção das custas",
+    "negative": false,
+    "date": "18/03/2027",
+    "amount": "R$ 63.084,19"
+  },
+  {
+    "id": "12",
+    "title": "Substituição de garantia",
+    "phrase": "A magistrada aceitou a troca da garantia",
+    "negative": false,
+    "date": "23/08/2029",
+    "amount": "R$ 309.751,02"
+  }
+]

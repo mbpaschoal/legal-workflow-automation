@@ -88,7 +88,9 @@ export function PageViewer({ file, page, scan, close, t }: {
   const [ready, setReady] = useState(false)
   const [error, fail] = useState(false)
   const [state, setState] = useState<"idle"|"reading"|"failed"|"empty"|"done">("idle")
-  const [text, setText] = useState("")
+  const [reading, setReading] = useState<import("./ocr").Reading>()
+  const comparison = !reading || reading.second===null ? "unavailable" :
+    reading.text.normalize("NFC")===reading.second.normalize("NFC") ? "same" : "different"
   useEffect(() => {
     const controller = new AbortController()
     const target = canvas.current!
@@ -109,15 +111,17 @@ export function PageViewer({ file, page, scan, close, t }: {
     if (!ready || !scan || pending.current) return
     const controller = new AbortController()
     pending.current = controller
+    setReading(undefined)
     setState("reading")
-    const timer = setTimeout(()=>controller.abort(),30_000)
+    const timer = setTimeout(()=>controller.abort(new DOMException("OCR","TimeoutError")),30_000)
     try {
       const {recognize} = await import("./ocr")
       controller.signal.throwIfAborted()
       const result = await recognize(canvas.current!,controller.signal)
-      controller.signal.throwIfAborted()
-      setText(result)
-      setState(result ? "done":"empty")
+      if (pending.current!==controller) return
+      if (result.second!==null) controller.signal.throwIfAborted()
+      setReading(result)
+      setState(result.text || result.second || result.second===null ? "done":"empty")
     } catch {
       controller.abort()
       if (pending.current===controller) setState("failed")
@@ -139,18 +143,29 @@ export function PageViewer({ file, page, scan, close, t }: {
         <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
         {scan && <section>
           <h2>{t("Leitura da imagem","Image text")}</h2>
-          <p>{t("O OCR tenta reconhecer texto em português neste navegador. Pode errar nomes, negativas e valores.",
-            "OCR tries to read Portuguese text in this browser. Names, negatives and amounts may be incorrect.")}</p>
-          <p>{t("Confira o original. A transcrição é descartada ao fechar e não altera a análise nem a fila.",
-            "Check the original. The transcript is discarded on close and does not change the analysis or queue.")}</p>
+          {state!=="done" && <><p>{t("O navegador compara duas leituras em português. A segunda ajusta o contraste e tenta corrigir inclinação e carimbos coloridos.",
+            "Your browser compares two Portuguese readings. The second adjusts contrast and tries to correct skew and reduce colored stamps.")}</p>
+          <p>{t("Confira a imagem. Ao fechar, as leituras são descartadas sem alterar a análise ou a fila.",
+            "Check the image. Closing discards both readings without changing the analysis or queue.")}</p></>}
           <div role="status">
             {!ready && t("Abrindo página…","Opening page…")}
-            {state==="reading" && t("Lendo imagem…","Reading image…")}
+            {state==="reading" && t("Comparando leituras…","Comparing readings…")}
             {state==="failed" && t("Falha ao ler a imagem. Verifique a conexão para carregar o leitor ou confira manualmente.",
               "Reading failed. Check your connection to load the reader or review manually.")}
             {state==="empty" && t("Nenhum texto reconhecido. Confira a imagem manualmente.","No text recognized. Check the image manually.")}
-            {state==="done" && <><strong>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</strong>
-              <p data-transcript lang="pt-BR">{text}</p></>}
+            {state==="done" && reading && <div data-comparison={comparison} data-angle={reading.angle}>
+              <strong>{comparison==="different" ? t("As leituras divergem","The readings differ") :
+                comparison==="same" ? t("As leituras coincidem, mas podem conter erros","Both readings match but may contain errors") :
+                t("Segunda leitura indisponível","Second reading unavailable")}</strong>
+              <p>{t("Confira negativas, datas e valores na imagem. O filtro pode apagar texto. Ao fechar, as leituras são descartadas.",
+                "Check negatives, dates and amounts against the image. Filtering can remove text. Closing discards the readings.")}</p>
+              <h3>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</h3>
+              {reading.text ? <p data-transcript lang="pt-BR">{reading.text}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
+              {comparison==="different" && <>
+                <h3>{t("Segunda leitura","Second reading")}</h3>
+                {reading.second ? <p data-second lang="pt-BR">{reading.second}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
+              </>}
+            </div>}
           </div>
           {state==="reading" ? <button className="outline" onClick={cancel}>{t("Cancelar","Cancel")}</button> :
            state!=="done" && <button className="outline" data-ocr-run disabled={!ready} onClick={read}>

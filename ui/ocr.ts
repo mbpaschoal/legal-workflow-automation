@@ -11,7 +11,9 @@ async function resource(name:string, digest:string, signal:AbortSignal) {
   return bytes
 }
 
-export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal):Promise<string> {
+export type Reading = {text:string; second:string|null; angle:number; color:boolean}
+
+export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal):Promise<Reading> {
   signal.throwIfAborted()
   if (!resources) resources = await Promise.all([
     resource("tesseract-core-fallback.wasm","94d9ce820d31a75814d0b4e5d099405b8738b11633bcef8c0d078a53b2b1ded2",signal),
@@ -21,15 +23,24 @@ export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal):Pr
   const [wasm,model] = resources
   const pixels = canvas.getContext("2d")!.getImageData(0,0,canvas.width,canvas.height)
   const worker = new OCRWorker()
+  let first:string|undefined
   let abort:()=>void = () => {}
   try {
-    return await new Promise<string>((resolve,reject)=>{
+    return await new Promise<Reading>((resolve,reject)=>{
       abort = () => reject(signal.reason)
       signal.addEventListener("abort",abort,{once:true})
-      worker.onmessage = ({data}) => typeof data?.text==="string" ? resolve(data.text) : reject(Error("recognition"))
+      worker.onmessage = ({data}) => {
+        if (typeof data?.text!=="string") return reject(Error("recognition"))
+        if (data.partial) first=data.text
+        else resolve(data)
+      }
       worker.onerror = worker.onmessageerror = () => reject(Error("worker"))
       worker.postMessage({pixels,wasm,model},[pixels.data.buffer])
     })
+  } catch (error) {
+    if (first!==undefined && (!signal.aborted || signal.reason?.name==="TimeoutError"))
+      return {text:first,second:null,angle:0,color:false}
+    throw error
   } finally {
     signal.removeEventListener("abort",abort)
     worker.terminate()

@@ -1,3 +1,4 @@
+import { alternate } from "./alternate"
 import { createOCREngine } from "./vendor/tesseract-wasm/lib.js"
 
 // Normalize uneven lighting only for the OCR copy. Integral sums keep work linear.
@@ -32,11 +33,17 @@ self.onmessage = async ({data}) => {
     const engine = await createOCREngine({wasmBinary:data.wasm})
     try {
       engine.loadModel(data.model)
+      const original = new ImageData(data.pixels.data.slice(),data.pixels.width,data.pixels.height)
       enhance(data.pixels)
       engine.loadImage(data.pixels)
       const text = engine.getText().trim()
       if (text.length > 64_000) throw Error("size")
-      self.postMessage({text})
+      self.postMessage({text,partial:true})
+      const {image,angle,color}=alternate(original)
+      engine.loadImage(image)
+      const second=engine.getText().trim()
+      if (second.length>64_000) throw Error("size")
+      self.postMessage({text,second,angle,color})
     } finally {
       engine.destroy()
     }
