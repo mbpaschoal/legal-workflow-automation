@@ -108,3 +108,7 @@ Ferramentas locais sem alterações ou redistribuição · Unmodified local tool
 - [Código de Processo Civil, art. 489](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm), Brasil, Lei 13.105/2015. Distinction between a summary of a request and a ruling.
 
 References only. No code, weights, corpus, text or assets imported or modified. Implementação e casos sintéticos próprios, sem incorporação de material dessas fontes.
+
+## Local container / Contêiner local
+
+[BuildKit v0.30.0](https://github.com/moby/buildkit/blob/v0.30.0/docs/build-repro.md), Moby contributors, Apache-2.0, and [Docker Compose build](https://docs.docker.com/reference/cli/docker/compose/build/), Docker, were consulted for build isolation. The [Dockerfile](Dockerfile) pins upstream [Node](https://hub.docker.com/_/node) and [Python](https://hub.docker.com/_/python) base images by digest. Images and their distribution packages retain their upstream licenses. This repository publishes an original recipe and no container image. Nenhuma imagem é redistribuída pelo projeto.

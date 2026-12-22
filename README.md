@@ -2,6 +2,8 @@
 
 **[Open LegalFlow AI v8.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Choose **Home → Full review**. Follow the parties’ requests, check the scanned receipt on page 3 and refer the case. Review the outcome in **Overview** and **History**. Six synthetic examples are available. [First use](docs/first-use.md) · [Evaluation and limitations](evaluation/v81/README.md).
 
+[Run the local demo with Docker Compose](docs/docker.md)
+
 [Compare OCR readings](evaluation/ocr67/README.md) · Try the [tilted synthetic PDF](evaluation/ocr67/inclinada.pdf). Open it in the app and select **Check with OCR → Read image with OCR**. Both readings can be wrong. Check the original.
 
 [v6.6 OCR stress test](evaluation/ocr66/README.md) · 21 of 60 degraded synthetic pages preserved all three critical lines. Check dates, amounts and negatives against the original.
