@@ -56,6 +56,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
   const phase = loaded.key !== requestKey ? "loading" : loaded.ok ? "ready" : "error"
   const [match, setMatch] = useState("")
   const fileInput = useRef<HTMLInputElement>(null)
+  const attachment = useRef<AbortController | null>(null)
   const detail = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     const controller = new AbortController()
@@ -77,20 +78,30 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
       }
       setLoaded({key:requestKey, ok:true})
     }).catch(() => { if (!signal.aborted) setLoaded({key:requestKey, ok:false}) })
-    return () => controller.abort()
+    return () => { controller.abort(); attachment.current?.abort() }
   }, [requestKey])
   useEffect(() => { if (item) detail.current?.focus() }, [item])
 
   async function attach(file: File) {
     if (!item) return
+    attachment.current?.abort()
+    const controller = new AbortController()
+    attachment.current = controller
+    const timeout = setTimeout(() => controller.abort(),45_000)
     setMatch("reading")
     try {
       const {readPdf} = await import("./pdf")
-      const data = await readPdf(file)
+      const data = await readPdf(file, controller.signal)
+      controller.signal.throwIfAborted()
       if (!fileInput.current) return
       if (data.source.sha256 !== item.source.sha256) setMatch("wrong")
       else if (!resume(file, data, item)) setMatch("conflict")
-    } catch { setMatch("invalid") }
+    } catch {
+      if (attachment.current === controller && fileInput.current) setMatch("invalid")
+    } finally {
+      clearTimeout(timeout)
+      if (attachment.current === controller) attachment.current = null
+    }
   }
 
   const labels = {

@@ -201,15 +201,16 @@ function pageBlocks(text: string) {
 // Only use the edges of adjacent pages. Never combine two pages in one quote.
 function pageEdges(pages: string[]) {
   const lines = pages.map(text => text.split(/\n+/).map(s=>s.trim()).filter(Boolean))
+  const headingKey = (line:string) => line.replace(/\bp[áa]g(?:ina)?\.?\s*\d+\s*(?:de|\/)\s*\d+$/iu, "#")
   const headings = new Map<string, number>()
   for (const page of lines) {
-    for (const line of new Set(page.slice(0,3))) headings.set(line,(headings.get(line) ?? 0)+1)
+    for (const line of new Set(page.slice(0,3).map(headingKey))) headings.set(line,(headings.get(line) ?? 0)+1)
   }
   return lines.map(page => page.filter((line,i) => {
     const normalized = clean(line)
     if (i >= page.length-2 && /(?:p[áa]g(?:ina)?\.?\s*)?\d+\s*(?:de|\/)\s*\d+$/i.test(normalized)
         && !/r\$|tutela|liminar/.test(normalized)) return false
-    if (i < 3 && (headings.get(line) ?? 0)>1 && !/r\$|tutela|liminar|causa|requer/.test(normalized)) return false
+    if (i < 3 && (headings.get(headingKey(line)) ?? 0)>1 && !/r\$|tutela|liminar|causa|requer|solicita|pede|não|nega|revoga|indefer|cautelar/.test(normalized)) return false
     return true
   }))
 }
@@ -272,130 +273,164 @@ function attribute(line: string, kind: string, defense: boolean, next: string): 
   return {kind}
 }
 
-export function extract(pages: string[]) {
+// Only data needed for the final decision survives a block, plus one boundary page.
+export function documentReader() {
   const evidence: Fact[] = []
   const unreadable: number[] = []
   // A bare number in a form field can corroborate a currency declaration, never replace it.
   const formValues = new Map<Fact, number>()
-  const edges = pageEdges(pages)
-  const defense = defenseHeader.test(pages.slice(0,3).map(p=>p.slice(0,5000)).join("\n").toLowerCase())
-  const opening = clean(pages.slice(0,2).map(p=>p.slice(0,3000)).join(" ")).slice(0,3000)
-  const response = /\brequerente\s*:/.test(opening) && /\b(?:manifestação|parecer)\b/.test(opening)
-  pages.forEach((text, index) => {
-    const page = index + 1
-    if (!text.trim()) unreadable.push(page)
-    const blocks = pageBlocks(text).flatMap(block => relief.test(clean(block)) ? voiceBlocks(block) : [block])
-    const before = clean(edges[index-1]?.at(-1) ?? "")
-    const first = edges[index][0]
-    const possibleHeader = first && first === first.toUpperCase() && /[-–|]/.test(first) && first.length <= 90
-      && !/tutela|liminar|n[aã]o|valor|r\$/i.test(first)
-    for (const [i,sentence] of blocks.entries()) {
-      const quote = sentence.trim()
-      const line = clean(quote)
-      const next = clean(blocks[i+1] ?? "")
-      const body = requestText(line.replace(/(?:promotoria de justiça de |de )tutela coletiva\b/g, ""))
-      const startsPage = !!first && quote.startsWith(first)
-      const atBoundary = startsPage || (possibleHeader && quote===edges[index][1])
-      const previousRequest = atBoundary && /\b(?:requer|pede|solicita)(?: a concessão d[ae]|, nos termos do art\. \d+,)$/.test(before)
-      const immediate = !/\b(?:não|revogação|cancelamento da tutela)\b/.test(body)
-        && /^(?:peço|solicito|requeiro)\b.{0,100}\b(?:agora|imediatamente)\b/.test(body)
-        && /\bantes (?:de ouvir|da defesa|da citação)\b/.test(body+(!/[.!?;]$/.test(body) ? " "+next : ""))
-      const reply = defenseSubject.test(body) && refusal.test(body) && /\b(?:sua|seu|respectiva)\b/.test(body)
-        && relief.test(clean(blocks[i-1] ?? ""))
-      if (relief.test(body) || immediate || precautionaryContext.test(body) || reply) {
-        let kind = immediate || appellateItem(body, blocks, i) ? "request" : reliefKind(body)
-        if (previousRequest && /^(?:a )?(?:tutela|liminar)\b/.test(body) && reliefKind(requestText(before)+" "+body)==="request") {
-          evidence.push({page:page-1,quote:edges[index-1].at(-1)!,kind:"mention"})
-          kind = "request"
-        }
-        if (kind==="request" && citedCaption(body, blocks, i)) kind="precedent"
-        if (kind==="request" && line.endsWith("?") && !/^(?:sim)\b/.test(next)) kind="mention"
-        const lead = clean(blocks[i-1] ?? "")
-        const counterHeader = defense && /(?:contestaç[ãa]o (?:e|com) )?reconvenção$/.test(lead)
-          && /^com pedido de /.test(body)
-        const coordinated = /^(?:e|mas|porém|contudo) (?:não )?(?:pede|requer|solicita)\b/.test(body)
-          && !/[.;!?]$/.test(lead) && relief.test(lead)
-        const subject = coordinated && !narrative.test(lead)
-          ? defenseSubject.test(lead) ? "a defesa " : authorSubject.test(lead) ? "o autor " : "" : ""
-        const context = previousRequest ? before+" "+body : counterHeader ? lead+" "+body
-          : subject ? subject+body.replace(/^\S+ /,"") : body
-        if (kind==="mention" && !line.endsWith("?") && counter.test(body) && /\b(?:concessão|deferimento) (?:d[ae] )?(?:medida )?(?:liminar|tutela)\b/.test(body)
-            && !/\b(?:não|contra|sem|indeferimento|revogação|nega|impugna|indeferiu|negou|rejeitou|mantém|indeferido|negado)\b/.test(body)) kind="request"
-        const switchesToDefense = authorSubject.test(body) && defenseSubject.test(next) && /^(?:mas|porém|contudo|enquanto) /.test(next)
-        const attribution = attribute(context,kind,defense || switchesToDefense,next)
-        if (response && !attribution.speaker && kind==="request" && /medida cautelar/.test(body))
-          evidence.push({page,quote,kind:"mention",speaker:"unknown",stance:"unclear"})
-        else evidence.push({page,quote,...attribution})
-      }
-      if (/^(?:retificação[: ]+)?(?:retira-se|desiste-se|desiste|retira) (?:integralmente )?(?:o |do )?pedido (?:anterior|de (?:tutela|liminar))\b/.test(line)) {
-        const last = [...evidence].reverse().find(f=>f.kind==="request")
-        if (last && page-last.page<=1 && !/pedido anterior de /.test(line)) {
-          last.kind="mention"
-          if (last.speaker) last.stance="opposition"
-          evidence.push({page,quote,kind:"mention"})
-        }
-      }
-      if (startsPage && /^(?:[-–—]\s*)?\([^)]{1,260}\b(?:real|reais|centavos?)\b/.test(line) && /r\$\s*[\d.,]+$/.test(before)) {
-        const prior = [...evidence].reverse().find(f=>f.page===page-1 && f.kind==="amount")
-        if (prior && prior.cents !== undefined && clean(prior.quote).endsWith(before)
-            && wordingMismatch(before+" "+line,prior.cents)) {
-          evidence.push({page,quote,kind:"uncertain",check:"wording"})
-        }
-      }
-      if (startsPage && /^r\$/.test(line) && /\bvalor (?:da causa:?|de)$/.test(before)
-          && declaration(before)!==null && evidence.at(-1)?.kind==="uncertain"
-          && evidence.at(-1)?.page===page-1) {
-        const value = claimAmount(line)
-        if (value!==null && !wordingMismatch(line,value) && !otherAmount.test(before) && !/a apurar|superior|inferior/.test(before)) {
-          evidence.at(-1)!.kind="mention"
-          evidence.push({page,quote,kind:"amount",cents:value})
-        }
-      }
-      if (/\b(?:retificaç[ãa]o|retific[ao]|onde (?:consta|se lê)|leia-se)\b/.test(line)
-          && /\b(?:valor (?:correto )?da causa|causa (?:é|passa))\b/.test(line)) {
-        evidence.push({page,quote,kind:"uncertain"})
-        continue
-      }
-      const sectionTitle = /^(?:(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*)?(?:do )?valor da causa\s*:?$/.test(line)
-      // A heading or procedural comment is not a competing amount.
-      if (sectionTitle && declaration(next) !== null) continue
-      if (/\b(?:identificação|indicação|fixação) do valor da causa,/.test(line)
-          && /\b(?:objeto|direitos?) de valor inestimável\b/.test(line)
-          && !/r\$|\d|reais|retifica|a apurar|por extenso/.test(line)
-          && [...line.matchAll(new RegExp(amountCue, "g"))].length === 1) continue
-      const field = line.match(numericField)
-      if (field) {
-        const fact = {page, quote, kind:"uncertain"}
-        formValues.set(fact, Number(field[1].replaceAll(".", "") + field[2]))
-        evidence.push(fact)
-        continue
-      }
-      const tail = declaration(line)
-      if (tail === null) continue
-      const continuation = next || clean(edges[index+1]?.[0] ?? "")
-      const splitDigits = /r\$\s*[\d.]*\d[.,]?$/.test(tail)
-        && /^(?:[.,]\s*\d|\d{3}(?:[.,]|\s|$))/.test(continuation)
-      const cents = splitDigits ? null : claimAmount(tail)
-      if (cents === null) evidence.push({page,quote,kind:"uncertain"})
-      else if (wordingMismatch(tail,cents)) evidence.push({page,quote,kind:"uncertain",check:"wording"})
-      else evidence.push({page,quote,kind:"amount",cents})
-    }
-  })
-  const amounts = new Set(evidence.flatMap(f => f.cents === undefined ? [] : [f.cents]))
-  for (const [fact, value] of formValues) {
-    if (amounts.size === 1 && amounts.has(value)) fact.kind = "mention"
+  let processed = 0
+  let priorPage = ""
+  let defense = false
+  let response = false
+
+  // Up to three leading lines can become running headers in a later block.
+  // A possible numeric continuation underneath them invalidates a partial amount
+  // even before the next occurrence of that header has been read.
+  const fragment = /^(?:[.,]\s*\d|\d{3}(?:[.,]|\s|$))/
+  function splitAmount(tail: string, next: string, following: string[] = []) {
+    if (!/r\$\s*[\d.]*\d[.,]?$/.test(tail)) return false
+    return next ? fragment.test(next) : following.slice(0,4).some(line => fragment.test(clean(line)))
   }
-  const urgent = evidence.some(f => f.kind === "request")
-  const conflict = amounts.size > 1
-  const ambiguous = evidence.some(f => f.kind === "uncertain")
-  const cents = amounts.size === 1 && !unreadable.length && !ambiguous ? [...amounts][0] : null
-  const reasons = ["Conferência de PDF"]
-  if (urgent) reasons.push("Pedido de tutela")
-  if (unreadable.length) reasons.push("Leitura incompleta")
-  if (ambiguous) reasons.push("Quantia ambígua")
-  if (conflict) reasons.push("Valores divergentes")
-  if (!amounts.size) reasons.push("Valor não identificado")
-  const needsReview = cents === null || !urgent || ambiguous || evidence.some(f => f.speaker === "defense" || f.speaker === "unknown" || f.stance === "unclear")
-  const confidence = needsReview ? "limited" : "direct"
-  return { evidence, cents, unreadable, conflict, confidence, needsReview, priority: urgent ? 1 : 2, reason: reasons.join(" / ") }
+
+  function consume(block: string[], lookahead?: string) {
+    if (!block.length) return
+    if (!processed) {
+      defense = defenseHeader.test(block.slice(0,3).map(p=>p.slice(0,5000)).join("\n").toLowerCase())
+      const opening = clean(block.slice(0,2).map(p=>p.slice(0,3000)).join(" ")).slice(0,3000)
+      response = /\brequerente\s*:/.test(opening) && /\b(?:manifestação|parecer)\b/.test(opening)
+    }
+    // Neighbors participate only in boundary matching, never in the extraction loop.
+    const edges = pageEdges([priorPage, ...block, lookahead ?? ""])
+    block.forEach((text, offset) => {
+      const index = offset + 1
+      const page = processed + index
+      if (!text.trim()) unreadable.push(page)
+      const blocks = pageBlocks(text).flatMap(block => relief.test(clean(block)) ? voiceBlocks(block) : [block])
+      const before = clean(edges[index-1]?.at(-1) ?? "")
+      const first = edges[index][0]
+      const possibleHeader = first && first === first.toUpperCase() && /[-–|]/.test(first) && first.length <= 90
+        && !/tutela|liminar|n[aã]o|valor|r\$/i.test(first)
+      for (const [i,sentence] of blocks.entries()) {
+        const quote = sentence.trim()
+        const line = clean(quote)
+        const next = clean(blocks[i+1] ?? "")
+        const body = requestText(line.replace(/(?:promotoria de justiça de |de )tutela coletiva\b/g, ""))
+        const startsPage = !!first && quote.startsWith(first)
+        const atBoundary = startsPage || (possibleHeader && quote===edges[index][1])
+        const previousRequest = atBoundary && /\b(?:requer|pede|solicita)(?: a concessão d[ae]|, nos termos do art\. \d+,)$/.test(before)
+        const immediate = !/\b(?:não|revogação|cancelamento da tutela)\b/.test(body)
+          && /^(?:peço|solicito|requeiro)\b.{0,100}\b(?:agora|imediatamente)\b/.test(body)
+          && /\bantes (?:de ouvir|da defesa|da citação)\b/.test(body+(!/[.!?;]$/.test(body) ? " "+next : ""))
+        const reply = defenseSubject.test(body) && refusal.test(body) && /\b(?:sua|seu|respectiva)\b/.test(body)
+          && relief.test(clean(blocks[i-1] ?? ""))
+        if (relief.test(body) || immediate || precautionaryContext.test(body) || reply) {
+          let kind = immediate || appellateItem(body, blocks, i) ? "request" : reliefKind(body)
+          if (previousRequest && /^(?:a )?(?:tutela|liminar)\b/.test(body) && reliefKind(requestText(before)+" "+body)==="request") {
+            evidence.push({page:page-1,quote:edges[index-1].at(-1)!,kind:"mention"})
+            kind = "request"
+          }
+          if (kind==="request" && citedCaption(body, blocks, i)) kind="precedent"
+          if (kind==="request" && line.endsWith("?") && !/^(?:sim)\b/.test(next)) kind="mention"
+          const lead = clean(blocks[i-1] ?? "")
+          const counterHeader = defense && /(?:contestaç[ãa]o (?:e|com) )?reconvenção$/.test(lead)
+            && /^com pedido de /.test(body)
+          const coordinated = /^(?:e|mas|porém|contudo) (?:não )?(?:pede|requer|solicita)\b/.test(body)
+            && !/[.;!?]$/.test(lead) && relief.test(lead)
+          const subject = coordinated && !narrative.test(lead)
+            ? defenseSubject.test(lead) ? "a defesa " : authorSubject.test(lead) ? "o autor " : "" : ""
+          const context = previousRequest ? before+" "+body : counterHeader ? lead+" "+body
+            : subject ? subject+body.replace(/^\S+ /,"") : body
+          if (kind==="mention" && !line.endsWith("?") && counter.test(body) && /\b(?:concessão|deferimento) (?:d[ae] )?(?:medida )?(?:liminar|tutela)\b/.test(body)
+              && !/\b(?:não|contra|sem|indeferimento|revogação|nega|impugna|indeferiu|negou|rejeitou|mantém|indeferido|negado)\b/.test(body)) kind="request"
+          const switchesToDefense = authorSubject.test(body) && defenseSubject.test(next) && /^(?:mas|porém|contudo|enquanto) /.test(next)
+          const attribution = attribute(context,kind,defense || switchesToDefense,next)
+          if (response && !attribution.speaker && kind==="request" && /medida cautelar/.test(body))
+            evidence.push({page,quote,kind:"mention",speaker:"unknown",stance:"unclear"})
+          else evidence.push({page,quote,...attribution})
+        }
+        if (/^(?:retificação[: ]+)?(?:retira-se|desiste-se|desiste|retira) (?:integralmente )?(?:o |do )?pedido (?:anterior|de (?:tutela|liminar))\b/.test(line)) {
+          const last = [...evidence].reverse().find(f=>f.kind==="request")
+          if (last && page-last.page<=1 && !/pedido anterior de /.test(line)) {
+            last.kind="mention"
+            if (last.speaker) last.stance="opposition"
+            evidence.push({page,quote,kind:"mention"})
+          }
+        }
+        if (startsPage && /^(?:[-–—]\s*)?\([^)]{1,260}\b(?:real|reais|centavos?)\b/.test(line) && /r\$\s*[\d.,]+$/.test(before)) {
+          const prior = [...evidence].reverse().find(f=>f.page===page-1 && f.kind==="amount")
+          if (prior && prior.cents !== undefined && clean(prior.quote).endsWith(before)
+              && wordingMismatch(before+" "+line,prior.cents)) {
+            evidence.push({page,quote,kind:"uncertain",check:"wording"})
+          }
+        }
+        if (startsPage && /^r\$/.test(line) && /\bvalor (?:da causa:?|de)$/.test(before)
+            && declaration(before)!==null && evidence.at(-1)?.kind==="uncertain"
+            && evidence.at(-1)?.page===page-1) {
+          const value = claimAmount(line)
+          if (value!==null && !splitAmount(line,next,edges[index+1]) && !wordingMismatch(line,value) && !otherAmount.test(before) && !/a apurar|superior|inferior/.test(before)) {
+            evidence.at(-1)!.kind="mention"
+            evidence.push({page,quote,kind:"amount",cents:value})
+          }
+        }
+        if (/\b(?:retificaç[ãa]o|retific[ao]|onde (?:consta|se lê)|leia-se)\b/.test(line)
+            && /\b(?:valor (?:correto )?da causa|causa (?:é|passa))\b/.test(line)) {
+          evidence.push({page,quote,kind:"uncertain"})
+          continue
+        }
+        const sectionTitle = /^(?:(?:[ivxlcdm]+|\d+)\s*[-–.)]\s*)?(?:do )?valor da causa\s*:?$/.test(line)
+        // A heading or procedural comment is not a competing amount.
+        if (sectionTitle && declaration(next) !== null) continue
+        if (/\b(?:identificação|indicação|fixação) do valor da causa,/.test(line)
+            && /\b(?:objeto|direitos?) de valor inestimável\b/.test(line)
+            && !/r\$|\d|reais|retifica|a apurar|por extenso/.test(line)
+            && [...line.matchAll(new RegExp(amountCue, "g"))].length === 1) continue
+        const field = line.match(numericField)
+        if (field) {
+          const fact = {page, quote, kind:"uncertain"}
+          formValues.set(fact, Number(field[1].replaceAll(".", "") + field[2]))
+          evidence.push(fact)
+          continue
+        }
+        const tail = declaration(line)
+        if (tail === null) continue
+        const splitDigits = splitAmount(tail, next, edges[index+1])
+        const cents = splitDigits ? null : claimAmount(tail)
+        if (cents === null) evidence.push({page,quote,kind:"uncertain"})
+        else if (wordingMismatch(tail,cents)) evidence.push({page,quote,kind:"uncertain",check:"wording"})
+        else evidence.push({page,quote,kind:"amount",cents})
+      }
+      if (evidence.length > 500) throw Error("text")
+    })
+    priorPage = block[block.length-1]
+    processed += block.length
+  }
+
+  function finish() {
+    if (evidence.some(f => f.quote.length > 4000)) throw Error("text")
+    const amounts = new Set(evidence.flatMap(f => f.cents === undefined ? [] : [f.cents]))
+    for (const [fact, value] of formValues) {
+      if (amounts.size === 1 && amounts.has(value)) fact.kind = "mention"
+    }
+    const urgent = evidence.some(f => f.kind === "request")
+    const conflict = amounts.size > 1
+    const ambiguous = evidence.some(f => f.kind === "uncertain")
+    const cents = amounts.size === 1 && !unreadable.length && !ambiguous ? [...amounts][0] : null
+    const reasons = ["Conferência de PDF"]
+    if (urgent) reasons.push("Pedido de tutela")
+    if (unreadable.length) reasons.push("Leitura incompleta")
+    if (ambiguous) reasons.push("Quantia ambígua")
+    if (conflict) reasons.push("Valores divergentes")
+    if (!amounts.size) reasons.push("Valor não identificado")
+    const needsReview = cents === null || !urgent || ambiguous || evidence.some(f => f.speaker === "defense" || f.speaker === "unknown" || f.stance === "unclear")
+    const confidence = needsReview ? "limited" : "direct"
+    return { evidence, cents, unreadable, conflict, confidence, needsReview, priority: urgent ? 1 : 2, reason: reasons.join(" / ") }
+  }
+  return { consume, finish }
+}
+
+export function extract(pages: string[]) {
+  const reader = documentReader()
+  reader.consume(pages)
+  return reader.finish()
 }

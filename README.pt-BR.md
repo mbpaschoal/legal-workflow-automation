@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+**v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
+
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
 **Leitor v6.2** identifica quem pede a medida e separa relatos de pedidos próprios da defesa. [Experimente a contestação fictícia](ui/public/contestacao-demo.pdf) · [Resultados e limites](evaluation/defenses/V62.md). Confira toda contestação manualmente.
@@ -29,7 +31,7 @@ A demonstração pública permite testar a leitura e a revisão no navegador. A 
 
 ## Conferir a origem de um dado
 
-Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MB e 50 páginas). Filtre as evidências por página. Use o botão de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
+Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MiB e 250 páginas). Filtre as evidências por página. Use o botão de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
 
 ![Revisão por página](docs/pdf-review.png)
 

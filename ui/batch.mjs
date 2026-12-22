@@ -1,8 +1,7 @@
 // The calling process supplies one bounded PDF on stdin. No paths or URLs.
 import { readFileSync } from "node:fs"
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
-import { extract } from "./evidence.ts"
-import { pageText } from "./pageText.ts"
+import { readBlocks } from "./pageText.ts"
 
 try {
   const bytes = readFileSync(0)
@@ -10,13 +9,13 @@ try {
   const task = getDocument({data:new Uint8Array(bytes), verbosity:0, useSystemFonts:false})
   try {
     const pdf = await task.promise
-    const result = extract(await pageText(pdf))
+    const result = await readBlocks(pdf)
     process.stdout.write(JSON.stringify({...result, pages:pdf.numPages}))
   } finally {
     await task.destroy()
   }
 } catch (error) {
-  const reason = error.name === "PasswordException" ? "password" : error.message === "pages" ? "pages" : "invalid"
+  const reason = error.name === "PasswordException" ? "password" : ["pages","text"].includes(error.message) ? error.message : "invalid"
   process.stdout.write(JSON.stringify({error:reason}))
   process.exitCode = 1
 }

@@ -11,7 +11,8 @@ export type FolderStatus = {
 export function FolderReport({folder,t}: {folder:FolderStatus; t:(pt:string,en:string)=>string}) {
   const {running,report} = folder
   const reasons:Record<string,string> = {
-    size:t("Acima de 10 MB","Over 10 MB"), pages:t("Mais de 50 páginas","Over 50 pages"),
+    size:t("Acima de 10 MiB","Over 10 MiB"), pages:t("Mais de 250 páginas","Over 250 pages"),
+    text:t("Limite de texto excedido","Text limit exceeded"),
     password:t("Protegido por senha","Password protected"), access:t("Sem acesso","Access denied"),
     timeout:t("Tempo de leitura excedido","Reader timeout"), invalid:t("PDF inválido ou incompatível","Invalid or unsupported PDF")
   }

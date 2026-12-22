@@ -11,10 +11,11 @@ from .queue_index import build_index, index_case
 from .intake_types import Amount, Fact, SAFE_INTEGER
 
 # Oldest first, also used to select the latest stored reader for a PDF.
-ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2"]
-CURRENT_READER: ReaderVersion = "pdf:v6.2"
+ReaderVersion = Literal["pdf:v3", "pdf:v4", "pdf:v5", "pdf:v6", "pdf:v6.1", "pdf:v6.2", "pdf:v6.3"]
+CURRENT_READER: ReaderVersion = "pdf:v6.3"
+MAX_PDF_PAGES = 250
 Money = Annotated[int, Field(ge=0, le=SAFE_INTEGER)]
-Page = Annotated[int, Field(ge=1, le=50)]
+Page = Annotated[int, Field(ge=1, le=MAX_PDF_PAGES)]
 
 
 class Strict(BaseModel):
@@ -26,7 +27,15 @@ class Source(Strict):
     pages: Page
 
 
-class Reference(Fact):
+class PdfFact(Fact):
+    page: Page
+
+
+class PdfAmount(Amount):
+    page: Page
+
+
+class Reference(PdfFact):
     kind: Literal["request", "precedent", "decision", "mention"]
     speaker: Literal["author", "defense", "court", "opinion", "unknown"] | None = None
     stance: Literal["own", "reported", "opposition", "unclear"] | None = None
@@ -41,7 +50,7 @@ class Reference(Fact):
         return self
 
 
-class Uncertain(Fact):
+class Uncertain(PdfFact):
     kind: Literal["uncertain"]
     check: Literal["wording"] | None = None
 
@@ -62,8 +71,8 @@ class Event(Strict):
 class PdfSubmission(Strict):
     reader: ReaderVersion
     source: Source
-    evidence: list[Annotated[Amount | Reference | Uncertain, Field(discriminator="kind")]] = Field(max_length=500)
-    unreadable: list[Page] = Field(max_length=50)
+    evidence: list[Annotated[PdfAmount | Reference | Uncertain, Field(discriminator="kind")]] = Field(max_length=500)
+    unreadable: list[Page] = Field(max_length=MAX_PDF_PAGES)
     conflict: bool
     confidence: Literal["limited", "direct"]
     needsReview: bool
@@ -79,16 +88,20 @@ class PdfSubmission(Strict):
 
     @model_validator(mode="after")
     def verify(self):
-        if self.unreadable != sorted(set(self.unreadable)) or any(
+        if self.reader != "pdf:v6.3" and self.source.pages > 50:
+            raise ValueError("Page limit exceeded for legacy reader")
+        unreadable = set(self.unreadable)
+        if self.unreadable != sorted(unreadable) or any(
             p > self.source.pages for p in self.unreadable
         ):
             raise ValueError("Invalid unreadable pages")
         for fact in self.evidence:
-            if fact.page > self.source.pages or fact.page in self.unreadable or not fact.quote.strip():
+            if fact.page > self.source.pages or fact.page in unreadable or not fact.quote.strip():
                 raise ValueError("Invalid source reference")
-            if isinstance(fact, Reference) and fact.speaker is not None and self.reader != "pdf:v6.2":
+            if (isinstance(fact, Reference) and fact.speaker is not None
+                    and self.reader not in ("pdf:v6.2", "pdf:v6.3")):
                 raise ValueError("Unexpected attribution for legacy reader")
-        amounts = {f.cents for f in self.evidence if isinstance(f, Amount)}
+        amounts = {f.cents for f in self.evidence if isinstance(f, PdfAmount)}
         urgent = any(f.kind == "request" for f in self.evidence)
         uncertain = any(f.kind == "uncertain" for f in self.evidence)
         cents = next(iter(amounts)) if len(amounts) == 1 and not (uncertain or self.unreadable) else None

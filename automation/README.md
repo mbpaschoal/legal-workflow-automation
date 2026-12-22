@@ -2,9 +2,9 @@
 
 [Credits and licenses · Créditos e licenças](../CREDITS.md)
 
-**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5, v6, v6.1 or v6.2 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
+**Synthetic data only.** This unauthenticated exercise runs on loopback, outside GitHub Pages. It accepts a labelled JSON case or a reader v3, v4, v5, v6, v6.1, v6.2 or v6.3 snapshot. The manual reader keeps the file in the browser. The optional folder reader runs on the local machine. Use a dedicated database. Never expose these ports.
 
-**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3, v4, v5, v6, v6.1 ou v6.2. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.
+**Somente dados sintéticos.** O fluxo local não tem autenticação. Mantenha as portas restritas ao computador. Envie um caso em JSON ou o resultado do leitor v3, v4, v5, v6, v6.1, v6.2 ou v6.3. Na leitura manual, o PDF fica no navegador. Na pasta automática, o leitor roda na máquina local. Use um banco exclusivo.
 
 ```mermaid
 flowchart LR
@@ -97,18 +97,18 @@ LEGALFLOW_AUTOMATION=1 python -m uvicorn src.api:app --host 127.0.0.1 --port 187
 
 **Optional export check** · **Conferência opcional da exportação**
 
-Use the current v6.2 export. The API header stays at pdf:v3 for compatibility. Each reader version has separate decisions for the same file. Files left in the monitored folder can create a new v6.2 entry. Exports without a reader version default to v3. Replace 4 with the PDF row ID. The first command sends one row. The second checks all exported PDFs against the same database in read-only mode.
+Use the current v6.3 export. The API header stays at pdf:v3 for compatibility. Each reader version has separate decisions for the same file. Files left in the monitored folder can create a new v6.3 entry. Exports without a reader version default to v3. Replace 4 with the PDF row ID. The first command sends one row. The second checks all exported PDFs against the same database in read-only mode.
 
-Use a exportação do leitor v6.2. O cabeçalho da API permanece em pdf:v3 por compatibilidade. Cada versão mantém decisões separadas para o mesmo arquivo. PDFs mantidos na pasta podem gerar uma nova entrada v6.2. Exportações sem versão são tratadas como v3. Substitua 4 pelo ID do PDF. O primeiro comando envia uma linha. O segundo compara todos os PDFs exportados com o mesmo banco em modo de leitura.
+Use a exportação do leitor v6.3. O cabeçalho da API permanece em pdf:v3 por compatibilidade. Cada versão mantém decisões separadas para o mesmo arquivo. PDFs mantidos na pasta podem gerar uma nova entrada v6.3. Exportações sem versão são tratadas como v3. Substitua 4 pelo ID do PDF. O primeiro comando envia uma linha. O segundo compara todos os PDFs exportados com o mesmo banco em modo de leitura.
 
 ```sh
 python -m src.delivery legalflow.json --id 4
 python -m automation.verify_export legalflow.json "$HOME/legalflow-synthetic.sqlite3"
 ```
 
-Only the selected PDF's SHA-256, page count, findings, review and history travel through the local workflow. The filename, browser ID and file bytes are excluded. The API checks consistency, not source authenticity. Limits per case are 50 pages, 500 facts, 4,000 characters per quote and 500 events. Oversized submissions are rejected without truncation.
+Only the selected PDF's SHA-256, page count, findings, review and history travel through the local workflow. The filename, browser ID and file bytes are excluded. The API checks consistency, not source authenticity. Limits per case are 250 pages, 500 facts, 4,000 characters per quote and 500 events. Oversized submissions are rejected without truncation.
 
-O fluxo local envia apenas o SHA-256, total de páginas, achados, revisão e histórico do PDF escolhido. O nome, ID do navegador e arquivo ficam de fora. A API confere a consistência dos dados. A autenticidade da fonte depende de conferência humana. Limites por caso de 50 páginas, 500 evidências, 4.000 caracteres por trecho e 500 eventos. Excedentes são recusados sem corte.
+O fluxo local envia apenas o SHA-256, total de páginas, achados, revisão e histórico do PDF escolhido. O nome, ID do navegador e arquivo ficam de fora. A API confere a consistência dos dados. A autenticidade da fonte depende de conferência humana. Limites por caso de 250 páginas, 500 evidências, 4.000 caracteres por trecho e 500 eventos. Excedentes são recusados sem corte.
 
 ## Stored PDFs · Fila persistente
 
@@ -155,13 +155,13 @@ python -m automation.monitor
 
 - O [agendamento do Node-RED](flows.json) solicita a verificação a cada 15 segundos. Apenas o [leitor local](../src/inbox.py) acessa a pasta configurada. O endereço da pasta não pode ser escolhido na requisição. A execução usa um processo de recepção e ignora disparos sobrepostos.
 - Cada rodada tenta até dez arquivos .pdf visíveis no primeiro nível, sem links ou subpastas. Aguarda três segundos desde a última escrita. Para cópias demoradas, termine o download fora da pasta e mova o arquivo completo para dentro.
-- Até 10 MB, 50 páginas e 12 segundos de leitura por arquivo. PDFs sem texto exigem revisão humana. Sem OCR. Substitua um arquivo com falha para tentar novamente. Não altere o nome para corrigir uma falha de conteúdo.
+- Até 10 MiB, 250 páginas e 12 segundos de leitura por arquivo. PDFs sem texto exigem revisão humana. Sem OCR. Substitua um arquivo com falha para tentar novamente. Não altere o nome para corrigir uma falha de conteúdo.
 - O arquivo original não é alterado. O banco guarda trechos e decisões. Os nomes das falhas aparecem no painel local. O resumo devolvido ao Node-RED contém apenas contagens e horário. A contagem de novos registros é relativa à execução atual. Após reiniciar, arquivos conhecidos contam como já cadastrados.
 - O agendamento exige os serviços em execução. Não há inicialização automática com o sistema, autenticação ou encaminhamento externo. A demonstração pública não monitora o computador.
 
 ### Automation scope
 
-The [Node-RED schedule](flows.json) requests a local scan every 15 seconds. Only the [local reader](../src/inbox.py) opens the preconfigured folder. One intake process skips overlapping ticks. Each scan attempts up to ten visible top-level PDFs, excluding links and subdirectories. It waits three seconds after the last write. Move completed files into the inbox for slow transfers. Limits are 10 MB, 50 pages and 12 seconds per file. Replace failed files to retry. Image-only pages require manual review. No OCR.
+The [Node-RED schedule](flows.json) requests a local scan every 15 seconds. Only the [local reader](../src/inbox.py) opens the preconfigured folder. One intake process skips overlapping ticks. Each scan attempts up to ten visible top-level PDFs, excluding links and subdirectories. It waits three seconds after the last write. Move completed files into the inbox for slow transfers. Limits are 10 MiB, 250 pages and 12 seconds per file. Replace failed files to retry. Image-only pages require manual review. No OCR.
 
 Originals stay untouched. The database retains excerpts and decisions. Failed filenames are displayed locally. Node-RED receives counts and time only. New records are counted for the current run. Known files count as duplicates after restart. Services must remain running. There is no automatic startup at login, authentication or external referral. The public demo cannot monitor local folders.
 

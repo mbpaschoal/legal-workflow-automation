@@ -7,7 +7,12 @@ type Translate = (pt: string, en: string) => string
 
 export function PdfTools({ t, add }: { t: Translate; add: (file: File, result: Analysis) => boolean }) {
   const active = useRef(true)
-  useEffect(() => () => { active.current = false }, [])
+  const pending = useRef<AbortController | null>(null)
+  const [progress, report] = useState("")
+  useEffect(() => {
+    active.current = true
+    return () => { active.current = false; pending.current?.abort() }
+  }, [])
   const picker = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [message, notify] = useState("")
@@ -17,33 +22,49 @@ export function PdfTools({ t, add }: { t: Translate; add: (file: File, result: A
     return () => clearTimeout(timer)
   }, [message])
   async function load(file?: File) {
+    if (pending.current) return
+    const controller = new AbortController()
+    pending.current = controller
+    const { signal } = controller
+    const timeout = setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), 45_000)
+    report("")
     setBusy(true)
     notify("")
     try {
       if (!file) {
-        const response = await fetch("./peticao-demo.pdf")
+        const response = await fetch("./peticao-demo.pdf", {signal})
         if (!response.ok) throw Error()
         file = new File([await response.blob()], "peticao-demo.pdf")
       }
       const { readPdf } = await import("./pdf")
-      const result = await readPdf(file)
+      const result = await readPdf(file, signal, (n,total) => report(n+" / "+total))
+      signal.throwIfAborted()
       if (active.current && !add(file, result)) notify(t("PDF já recebido. Caso reaberto.", "Existing PDF selected."))
-    } catch {
-      notify(t("Leitura falhou. Use um PDF válido, sem senha, de até 10 MB e 50 páginas.",
-        "Read failed. Use a valid unlocked PDF up to 10 MB and 50 pages."))
+    } catch (error) {
+      if (!active.current) return
+      if (signal.aborted) notify(signal.reason?.name === "TimeoutError"
+        ? t("Tempo de leitura esgotado. Tente um arquivo menor.", "Reading timed out. Try a smaller file.")
+        : t("Leitura cancelada.", "Reading canceled."))
+      else if (error instanceof Error && error.message === "text")
+        notify(t("O texto excede o limite de análise. Confira o original.", "Text exceeds the analysis limit. Check the original."))
+      else notify(t("Use um PDF válido, sem senha, de até 10 MiB e 250 páginas.",
+        "Use a valid unlocked PDF up to 10 MiB and 250 pages."))
     } finally {
-      setBusy(false)
+      clearTimeout(timeout)
+      pending.current = null
+      if (active.current) setBusy(false)
     }
   }
   return <div className="imports">
     <button className="primary" disabled={busy} onClick={() => load()}><FileSearch/>{t("Testar PDF de exemplo", "Try sample PDF")}</button>
     <button className="outline" disabled={busy} onClick={() => picker.current?.click()}><FileUp/>{t("Abrir PDF", "Open PDF")}</button>
+    {busy && <button className="outline" onClick={() => pending.current?.abort()}>{t("Cancelar leitura","Cancel reading")}</button>}
     <input hidden ref={picker} type="file" accept="application/pdf,.pdf" onChange={event => {
       const file = event.target.files?.[0]
       event.target.value = ""
       if (file) load(file)
     }}/>
-    <span className={busy || message ? "notice" : ""} role="status">{busy ? t("Lendo páginas…","Reading pages…") : message ||
+    <span className={busy || message ? "notice" : ""} role="status">{busy ? t("Lendo páginas… ","Reading pages… ")+progress : message ||
       t("Use PDFs fictícios com texto. Leitura no navegador.", "Use synthetic text PDFs. Processed in your browser.")}</span>
   </div>
 }

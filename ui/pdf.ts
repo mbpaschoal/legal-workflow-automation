@@ -1,24 +1,30 @@
 /// <reference types="vite/client" />
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
-import { pageText } from "./pageText"
-import { extract } from "./evidence"
+import { readBlocks } from "./pageText"
 
 GlobalWorkerOptions.workerSrc = worker
 
-export async function readPdf(file: File) {
+export async function readPdf(file: File, signal: AbortSignal, progress?: (done:number,total:number)=>void) {
+  signal.throwIfAborted()
   if (!file.size || file.size > 10 * 1024 * 1024) throw Error("size")
   const bytes = await file.arrayBuffer()
   if (!new TextDecoder().decode(bytes.slice(0, 1024)).includes("%PDF-")) throw Error("format")
   const digest = await crypto.subtle.digest("SHA-256", bytes)
   const sha256 = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("")
+  signal.throwIfAborted()
   const task = getDocument({ data: bytes })
+  let disposal: Promise<void> | undefined
+  const dispose = () => disposal ??= task.destroy()
+  const abort = () => { void dispose().catch(() => {}) }
+  signal.addEventListener("abort", abort, { once:true })
   try {
     const pdf = await task.promise
-    const pages = await pageText(pdf)
-    return { ...extract(pages), source: { name: file.name, pages: pdf.numPages, sha256 } }
+    const result = await readBlocks(pdf, progress, signal)
+    return { ...result, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
-    await task.destroy()
+    signal.removeEventListener("abort", abort)
+    await dispose()
   }
 }
 

@@ -264,7 +264,7 @@ function App({ data }: { data: Data }) {
       {view === "review" && <div className="workspace">
         <section className="file">
           <div className="controls">
-            <h2>{t("Petição inicial","Initial petition")}</h2>
+            <h2>{t("Documento original","Original document")}</h2>
             {pages.length > 1 && <div className="pager">
               {pages.length > 4 ? <select aria-label={t("Evidências por página","Evidence by page")} value={sheet} onChange={e => setSheet(Number(e.target.value))}>
                 <option value={0}>{t("Todas","All")}</option>
@@ -276,8 +276,13 @@ function App({ data }: { data: Data }) {
           <article key={selected}>
             {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {pdf.source.pages === 1 ? t("página","page") : t("páginas","pages")}</p>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
-              <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
-                <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>
+              {pdf.source.pages > 25 ? <div className="pager">
+                <select aria-label={t("Abrir página por número","Open page by number")} value="" onChange={e => preview(Number(e.target.value))}>
+                  <option disabled value="">{t("Escolher página","Choose page")}</option>
+                  {Array.from({length:pdf.source.pages}, (_,i) => <option key={i} value={i+1}>{t("Página","Page")} {i+1}</option>)}
+                </select>
+              </div> : <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
+                <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>}
             </details>}
             {!current.evidence.length && <p>{t("Nenhum trecho reconhecido. Confira o original.", "No recognized excerpts. Check the original.")}</p>}
             {current.evidence.filter(f => !sheet || sheet === f.page)

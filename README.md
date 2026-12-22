@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+**v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
+
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
 **Reader v6.2** identifies who requests relief and separates reported claims from the defense’s own motions. [Try a synthetic defense](ui/public/contestacao-demo.pdf) · [Results and limitations](evaluation/defenses/V62.md). Review all defenses manually.
@@ -31,7 +33,7 @@ The public demo supports reading and review in the browser. The persistent queue
 
 ## Verify source evidence
 
-Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MB and 50 pages). Use the page filters to narrow the evidence. Select an excerpt’s page button to see the original. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
+Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MiB and 250 pages). Use the page filters to narrow the evidence. Select an excerpt’s page button to see the original. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
 
 ![Page review](docs/pdf-review.png)
 

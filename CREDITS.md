@@ -2,6 +2,8 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+[v6.3](evaluation/defenses/V63.md) · [Original synthetic PDF / Exemplo fictício autoral](ui/public/blocos-demo.pdf), ReportLab 4.4.10. Referência técnica — [Mozilla PDF.js 6.5.438, API](https://github.com/mozilla/pdf.js/blob/v6.5.438/src/display/api.js). Unmodified upstream package, existing notices below. Consulta documental pública no SINTECT-MG, sem reprodução da peça.
+
 [v6.2](evaluation/defenses/V62.md) · Referências de método consultadas em 22/12/2026 — [BookNLP, David Bamman et al.](https://github.com/booknlp/booknlp) e [PARC 3.0, Silvia Pareti, 2016](https://aclanthology.org/L16-1619/). Inspiração para separar interlocutor, verbo e conteúdo. Consulta documental em JUMA, SINTECT-MG, Sindipetro-RJ e excertos públicos no Scribd. No external text, model, code or dataset redistributed. Original synthetic sample created with ReportLab.
 
 [Contestações v6.1 / Defenses](evaluation/defenses/) · [JUMA, PUC-Rio](https://plataformajuma.jur.puc-rio.br/) forneceu acesso público às peças consultadas, sem redistribuição. [Kalamkar et al., LREC 2022](https://aclanthology.org/2022.lrec-1.470/) e [implementação de referência](https://github.com/Legal-NLP-EkStep/rhetorical-role-baseline) inspiraram a análise da função de trechos em contexto. O estudo trata de decisões indianas. Methodological reference only. No third-party corpus, model or code incorporated.
