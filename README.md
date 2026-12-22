@@ -2,7 +2,7 @@
 
 [Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md)
 
-Review synthetic banking petitions in English or Portuguese. Compare the original Portuguese excerpts, inspect urgency, correct an amount or refer a case. Export JSON before reloading to keep a record. Reset starts a new session.
+Review synthetic banking petitions in English or Portuguese. Compare the original Portuguese excerpts, inspect urgency, correct an amount or refer a case. View decisions in **History**.
 
 ![Petition review workspace](docs/desktop.png)
 
@@ -20,6 +20,16 @@ Open **Queue** and select LF-003. Two pages give different amounts. Approval req
 
 The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. The PDF workflow below runs separately in your browser.
 
+## Recover and delete decisions
+
+Approve a correction, undo it, then refer the case. Reload and open **History**. Each action records the time and original amount. Undo reopens the review and retains earlier events. **Delete history** removes one case’s decisions. **Reset** clears all local LegalFlow history and closes PDFs after confirmation.
+
+![Decision history](docs/history.png)
+
+Browser localStorage holds identifiers, actions, timestamps and amounts in cents. PDF records use a SHA-256 content identifier. The log omits file bytes, filenames and excerpts. Reopen the same bytes in **Queue** to reconnect the review. Each JSON case retains the initial extraction, current `review` and chronological `history`. Open the PDF in the current session to include it in the export.
+
+Use synthetic data only. Anyone with access to the same profile or code running on the same origin can read or modify this log. It is not tamper-proof. Browser settings can block or clear storage. Avoid simultaneous edits across tabs. Deletion does not affect previous downloads.
+
 ## Run the local API and UI
 
 Use Python 3.12, Node 24 and pnpm 11 from the repository root on macOS or Linux.
@@ -29,7 +39,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-node --test ui/evidence.test.mjs
+node --test ui/*.test.mjs
 cd ui
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build

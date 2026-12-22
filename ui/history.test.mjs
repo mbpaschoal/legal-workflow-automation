@@ -1,0 +1,45 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { latest, append, caseKey, parseLog, persist, storageKey } from "./history.ts"
+
+const key = caseKey({id:3})
+const event = {key, action:"approved", at:"2026-12-22T12:00:00.000Z", original:null, cents:900000}
+const undo = {...event,action:"undone", cents:null}
+test("correction, undo and referral preserve all prior evidence", () => {
+  const before = Object.freeze([event])
+  const reopened = append(before,undo)
+  assert.equal(latest(reopened,key),null)
+  const next = append(reopened,{...undo,action:"forwarded"})
+  assert.equal(latest(next,key).action,"forwarded")
+  assert.deepEqual(parseLog(JSON.stringify(next)),next)
+  assert.equal(before.length,1)
+  assert.equal(next[0].original,null)
+  assert.equal(next[0].cents,900000)
+})
+test("PDF identity ignores session order and filename", () => {
+  const pdf = {id:3, source:{sha256:"a".repeat(64),name:"a.pdf"}}
+  assert.equal(caseKey(pdf),caseKey({id:7,source:{...pdf.source,name:"b.pdf"}}))
+  assert.notEqual(caseKey(pdf),key)
+  assert.notEqual(caseKey(pdf),caseKey({id:3,source:{sha256:"b".repeat(64)}}))
+})
+test("bad amounts, malformed history and impossible transitions are rejected", () => {
+  for(const row of [undo,{...event,cents:-1},{...event,cents:null},{...event,at:"bad"},{...event,action:"unknown"}])
+    assert.throws(()=>parseLog(JSON.stringify([row])))
+  assert.throws(()=>parseLog("["))
+  assert.throws(()=>parseLog(JSON.stringify([event,event])))
+  assert.deepEqual(parseLog(null),[])
+})
+test("zero is a valid correction and unrelated reviews stay separate", () => {
+  const rows = [event,{...event,key:caseKey({id:1}),cents:0}]
+  assert.equal(latest(rows,key).cents,900000)
+  assert.equal(latest(rows,caseKey({id:1})).cents,0)
+})
+test("a stale tab cannot restore records deleted elsewhere", () => {
+  const raw = JSON.stringify([event])
+  Object.defineProperty(globalThis,"localStorage",{configurable:true,value:{
+    getItem(k){ assert.equal(k,storageKey); return null }
+  }})
+  try {
+    assert.equal(persist({raw,entries:[event],error:""},[event,undo]).error,"conflict")
+  } finally { delete globalThis.localStorage }
+})

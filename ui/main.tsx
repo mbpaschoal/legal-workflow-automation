@@ -8,13 +8,15 @@ import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
 type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
 type Data = { mode: "snapshot" | "api"; cases: Case[] }
-type Review = { cents: number | null; action: "approved" | "forwarded" }
+import { append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
 function App({ data }: { data: Data }) {
   const [english, setEnglish] = useState(false)
   const [selected, select] = useState(data.cases[0].id)
-  const [reviews, save] = useState<Record<number, Review>>({})
-  const [view, setView] = useState<"home" | "queue" | "review">("home")
+  const [log, setLog] = useState(loadLog)
+  const [eraseKey, setEraseKey] = useState<string | null>(null)
+  const blocked = log.error === "invalid" || log.error === "conflict"
+  const [view, setView] = useState<"home" | "queue" | "review" | "history">("home")
   const [filter, setFilter] = useState(0)
   const [sheet, setSheet] = useState(0)
   const heading = React.useRef<HTMLHeadingElement>(null)
@@ -28,6 +30,8 @@ function App({ data }: { data: Data }) {
   const cases: Case[] = [...data.cases, ...imports.map(({file, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
   const current = cases.find(c => c.id === selected)!
+  const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
+  const historyKeys = [...new Set(log.entries.map(e => e.key).reverse())]
   const done = reviews[selected]
   const pending = cases.filter(c => c.priority && !reviews[c.id])
     .sort((a,b) => (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id)
@@ -51,6 +55,18 @@ function App({ data }: { data: Data }) {
     document.title = "LegalFlow AI · " + (english ? "Review" : "Triagem")
   }, [english])
 
+  useEffect(() => {
+    function refresh(event: StorageEvent) {
+      if (event.key !== storageKey && event.key !== null) return
+      setLog(old => old.error === "write" ? {...old,error:"conflict"} : loadLog())
+      edit("")
+      setEraseKey(null)
+      reset(false)
+    }
+    window.addEventListener("storage", refresh)
+    return () => window.removeEventListener("storage", refresh)
+  }, [])
+
   function navigate(next: typeof view) {
     if (next === "home") setFilter(0)
     setView(next)
@@ -68,7 +84,7 @@ function App({ data }: { data: Data }) {
   }
 
   function exportResults() {
-    const rows = cases.map(c => ({ ...c, review: reviews[c.id] ?? null }))
+    const rows = cases.map(c => ({ ...c, review: reviews[c.id] ?? null, history:log.entries.filter(e => e.key === caseKey(c)) }))
     const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], {type:"application/json"}))
     const link = document.createElement("a")
     link.href = url
@@ -77,9 +93,28 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  function decide(action: Review["action"]) {
-    save({ ...reviews, [selected]: { action, cents: action === "approved" ? cents : current.cents } })
+  function decide(action: Entry["action"]) {
+    if (blocked) return
+    const entry = {key:caseKey(current), at:new Date().toISOString(), action,
+      original:current.cents, cents:action === "approved" ? cents : current.cents}
+    setLog(persist(log, append(log.entries, entry)))
     edit("")
+  }
+
+  function erase() {
+    const next = persist(log, eraseKey ? log.entries.filter(e => e.key !== eraseKey) : [])
+    setLog(next)
+    setEraseKey(null)
+    edit("")
+    if (resetting) {
+      reset(false)
+      if (next.error && next.error !== "unavailable") return
+      restart(generation + 1)
+      setImports([])
+      select(data.cases[0].id)
+      setSheet(0)
+      navigate("home")
+    }
   }
 
   const groups = [
@@ -90,7 +125,7 @@ function App({ data }: { data: Data }) {
   ]
   const pages = [...new Set(current.evidence.map(f => f.page))].sort((a,b) => a-b)
   const mode = data.mode === "api" ? "FastAPI" : t("Exemplos pré-processados","Precomputed examples")
-  const tabs = { home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review") }
+  const tabs = { home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review"), history:t("Histórico","History") }
 
   return <>
     <header>
@@ -102,6 +137,12 @@ function App({ data }: { data: Data }) {
       </nav>
       <button className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
     </header>
+    {log.error && <div className="warning" role="alert">
+      {log.error === "invalid" ? t("Histórico local inválido. Reinicie para apagá-lo antes de decidir.","Invalid local history. Reset to delete it before deciding.")
+        : log.error === "conflict" ? t("O histórico mudou em outra aba. Recarregue antes de continuar.","History changed in another tab. Reload to continue.")
+        : t("Armazenamento indisponível. Alterações podem existir apenas nesta aba. Exporte antes de sair. A exclusão local não está garantida.","Storage unavailable. Changes may exist only in this tab. Export before leaving. Local deletion is not guaranteed.")}
+      {log.error === "conflict" && <button onClick={() => location.reload()}>{t("Recarregar","Reload")}</button>}
+    </div>}
     <main className={view}>
       {view === "home" ? <div className="hero">
         <div className="copy">
@@ -114,9 +155,9 @@ function App({ data }: { data: Data }) {
         <img className="art" src="./wave.svg" alt=""/>
       </div> : <div className="mast">
         <div>
-          <div className="kicker">{view === "queue" ? t("Triagem de petições","Petition review") :
+          <div className="kicker">{view === "history" ? t("Neste navegador","This browser") : view === "queue" ? t("Triagem de petições","Petition review") :
             idLabel(selected) + " · " + (pdf ? t("PDF local","Local PDF") : mode)}</div>
-          <h1 ref={heading} tabIndex={-1}>{view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão da petição","Petition review")}<em>.</em></h1>
+          <h1 ref={heading} tabIndex={-1}>{view === "history" ? t("Histórico","History") : view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão da petição","Petition review")}<em>.</em></h1>
         </div>
         <img className="ribbon" src="./ribbon.svg" alt=""/>
       </div>}
@@ -133,6 +174,36 @@ function App({ data }: { data: Data }) {
         choose(id)
         return !existing
       }}/>
+      {view === "history" && <section className="journal">
+        <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O arquivo e os trechos não são salvos.",
+          "Decisions and amounts. Reopen the same PDF in Queue to view its pages. Files and excerpts are not saved.")}</p>
+        {!historyKeys.length && !blocked && <div className="empty">
+          <h2>{t("Nenhuma decisão ainda.","No decisions yet.")}</h2>
+          <button className="primary" onClick={() => navigate("queue")}>{tabs.queue}<ChevronRight/></button>
+        </div>}
+        {historyKeys.map(key => {
+          const item = cases.find(c => caseKey(c) === key)
+          const events = log.entries.filter(e => e.key === key).reverse()
+          const label = key.startsWith("pdf:") ? "PDF · " + key.slice(4,16) : idLabel(Number(key.split(":").at(-1)))
+          return <section className="record" key={key}>
+            <div>
+              <h2>{label}</h2>
+              <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
+              {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
+                : <button className="outline" onClick={() => navigate("queue")}>{t("Ir à fila","Go to queue")}<ArrowUpRight/></button>}
+              <button className="erase" onClick={() => setEraseKey(key)}>{t("Excluir histórico","Delete history")}</button>
+            </div>
+            <ol>{events.map((e,i) => <li key={events.length-i}>
+              <b>{e.action === "undone" ? t("Decisão desfeita","Decision undone")
+                : e.action === "forwarded" ? t("Encaminhado","Referred")
+                : e.cents !== e.original ? t("Aprovado com correção","Approved with correction") : t("Aprovado","Approved")}</b>
+              {e.action === "approved" && e.cents !== null && <strong>{money(e.cents)}</strong>}
+              <time dateTime={e.at}>{new Date(e.at).toLocaleString(english ? "en-US" : "pt-BR")}</time>
+            </li>)}</ol>
+          </section>
+        })}
+        {!!historyKeys.length && <small>{t("O JSON inclui os exemplos e os PDFs abertos nesta sessão, com seus históricos.","JSON includes the examples and PDFs opened in this session, with their histories.")}</small>}
+      </section>}
       {view === "queue" && <>
         <div className="pager">{groups.map(({label,rows},i) =>
           <button key={i} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label} · {rows.length}</button>)}</div>
@@ -143,7 +214,7 @@ function App({ data }: { data: Data }) {
               <span className="id">{idLabel(c.id)}</span>
               <b>{title(c)}</b>
               <span className={"tag " + (reviews[c.id] ? "green" : c.priority === 1 ? "red" : c.priority ? "gold" : "")}>
-                {reviews[c.id] ? status(reviews[c.id]) : c.priority === 1 ? t("Prioritária","Priority") : c.source ? t("Revisar PDF","Review PDF") : c.priority ? t("Conferir valor","Check amount") : t("Fora da fila","No review needed")}
+                {reviews[c.id] ? status(reviews[c.id]!) : c.priority === 1 ? t("Prioritária","Priority") : c.source ? t("Revisar PDF","Review PDF") : c.priority ? t("Conferir valor","Check amount") : t("Fora da fila","No review needed")}
               </span>
               <ChevronRight/>
             </button>)}
@@ -192,16 +263,16 @@ function App({ data }: { data: Data }) {
           {done ? <div role="status"><strong><CircleCheck/> {status(done)}</strong>
             {done.action === "approved" && done.cents !== null && <p>{money(done.cents)}</p>}
             {pending.length > 0 && <button className="primary" onClick={() => choose(pending[0].id)}>{t("Próximo caso","Next case")}<ChevronRight/></button>}
-            <button onClick={() => {const next = {...reviews}; delete next[selected]; save(next)}}>{t("Desfazer decisão","Undo decision")}</button>
+            <button disabled={blocked} onClick={() => decide("undone")}>{t("Desfazer decisão","Undo decision")}</button>
           </div> : current.priority && <>
             <label>{t("Corrigir valor (R$)","Correct amount (BRL)")}
               <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : t("Manter original","Keep original")} value={amount} onChange={e => edit(e.target.value)}/>
             </label>
             {amount && cents === null && <p role="alert">{t("Use até 10 dígitos e 2 casas decimais, sem milhar.","Use up to 10 digits and 2 decimals, without grouping.")}</p>}
-            <button className="primary" disabled={cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
-            <button className="outline" onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
+            <button className="primary" disabled={blocked || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
+            <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
-          <small>{t("Simulação por regras. As decisões duram até recarregar a página.","Rule-based simulation. Decisions last until you reload.")}</small>
+          {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}
         </section>
       </div>}
       <div className="actions">
@@ -210,12 +281,14 @@ function App({ data }: { data: Data }) {
         <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>
       </div>
     </main>
-    <footer><strong>Maria Beatriz Paschoal</strong><span>{imports.length ? t("PDFs locais · Sessão temporária","Local PDFs · Temporary session") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
+    <footer><strong>Maria Beatriz Paschoal</strong><span>{imports.length ? t("PDFs locais · Arquivos temporários","Local PDFs · Temporary files") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
     {pdf && page && <PageViewer file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
-    {resetting && <dialog ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => reset(false)}>
-      <h2>{t("Limpar PDFs e decisões desta sessão?","Clear PDFs and decisions?")}</h2>
-      <button onClick={() => reset(false)}>{t("Cancelar","Cancel")}</button>
-      <button className="primary" onClick={() => {restart(generation + 1); setImports([]); save({}); select(data.cases[0].id); setFilter(0); setSheet(0); edit(""); navigate("home"); reset(false)}}>{t("Reiniciar","Reset")}</button>
+    {(resetting || eraseKey) && <dialog aria-labelledby="confirm" ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => {reset(false); setEraseKey(null)}}>
+      <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :
+        t("Excluir as decisões deste caso?","Delete this case’s decisions?")}</h2>
+      <p>{t("A exclusão neste navegador não pode ser desfeita.","Deletion in this browser cannot be undone.")}</p>
+      <button onClick={() => {reset(false); setEraseKey(null)}}>{t("Cancelar","Cancel")}</button>
+      <button className="primary" onClick={erase}>{resetting ? t("Reiniciar","Reset") : t("Excluir","Delete")}</button>
     </dialog>}
   </>
 }

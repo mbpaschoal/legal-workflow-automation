@@ -2,7 +2,7 @@
 
 [Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md)
 
-Revise petições bancárias sintéticas em português ou inglês. Confira os trechos originais em português, a urgência e o valor. Exporte o JSON antes de recarregar para guardar as decisões. Reiniciar limpa a sessão.
+Revise petições bancárias sintéticas em português ou inglês. Confira os trechos originais em português, a urgência e o valor. Consulte as decisões em **Histórico**.
 
 ![Área de triagem](docs/desktop.png)
 
@@ -20,6 +20,16 @@ Abra **Fila** e selecione LF-003. Duas páginas apresentam valores diferentes. A
 
 O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs funciona separadamente no navegador.
 
+## Recuperar e apagar decisões
+
+Aprove uma correção, desfaça e encaminhe. Recarregue e abra **Histórico**. Cada ação mantém a data e o valor original. Desfazer reabre a revisão e mantém os eventos anteriores. **Excluir histórico** remove as decisões de um caso. **Reiniciar** apaga todo o histórico local do aplicativo e fecha os PDFs após confirmação.
+
+![Histórico de decisões](docs/history.png)
+
+O navegador guarda identificadores, ações, horários e valores em centavos no localStorage. Para PDFs, usa o SHA-256 do conteúdo. O histórico não guarda o arquivo, o nome ou os trechos. Abra os mesmos bytes em **Fila** para recuperar a análise com a decisão. Cada caso no JSON mantém a extração inicial, a decisão vigente em `review` e os eventos em `history`. Para incluir um PDF no JSON, abra-o nesta sessão.
+
+Use apenas dados fictícios. Quem acessa o mesmo perfil ou executa código na mesma origem pode ler ou alterar esse registro. Ele não é uma trilha de auditoria inviolável. O navegador pode bloquear ou limpar o armazenamento. Evite edições simultâneas em várias abas. A exclusão não afeta exportações já baixadas.
+
 ## Executar a API e a interface localmente
 
 Use Python 3.12, Node 24 e pnpm 11 a partir da raiz do repositório no macOS ou Linux.
@@ -29,7 +39,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-node --test ui/evidence.test.mjs
+node --test ui/*.test.mjs
 cd ui
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build

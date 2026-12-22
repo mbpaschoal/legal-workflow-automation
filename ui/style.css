@@ -164,3 +164,31 @@ canvas {display:block;margin-top:10px;width:100%}
   .excerpt p {font-size:19px}
   footer {flex-wrap:wrap;gap:6px;font-size:12px}
 }
+
+/* Local review history */
+.history .imports {display:none}
+.warning {background:#ffe075;padding:12px 18px}
+.warning button {margin-left:12px;text-decoration:underline}
+.journal>p {max-width:68ch;margin-bottom:26px}
+.record,.empty {display:grid;grid-template-columns:40% 1fr;gap:24px;align-items:start;border-top:2px solid;padding:26px 0}
+.record p {margin:10px 0 16px;color:var(--muted)}
+.record .erase {margin-left:14px;color:#991638}
+.record ol {list-style:none;margin:0;padding:0}
+.record li {position:relative;display:grid;grid-template-columns:1fr auto;padding:0 0 20px 28px;column-gap:8px}
+.record li:before {content:"";position:absolute;top:5px;left:0;background:var(--blue);width:13px;height:13px;border-radius:50%}
+.record li:first-child:before {background:var(--pink)}
+.record li:not(:last-child):after {content:"";position:absolute;left:6px;top:18px;bottom:-5px;border-left:1px solid var(--line)}
+.record time {grid-column:1/-1;color:var(--muted);font-size:14px}
+.record strong {font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.empty {justify-items:start}
+dialog p {margin-bottom:16px}
+@media(max-width:900px){
+  .record,.empty {grid-template-columns:1fr}
+  .record li {display:flex;flex-direction:column}
+}
+@media(max-width:760px){
+  nav {gap:0;justify-content:space-between}
+  nav button {font-size:clamp(13px,3.7vw,15px)}
+  .record .erase {margin-left:8px}
+  .record button {font-size:14px}
+}
