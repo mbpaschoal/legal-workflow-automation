@@ -22,6 +22,10 @@ The public site uses precomputed output from Python rules applied to three label
 
 ### PDF checks
 
+The reader distinguishes a declared claim amount from percentage-based fee references. If the digits disagree with the parenthetical amount in words, the amount remains unconfirmed and requires review. The comparison covers common Portuguese wording and may miss alternative spelling, text across pages or amounts without the R$ symbol.
+
+![Review warning in a synthetic PDF](docs/amount-check.png)
+
 The reader checks headings and body text for requests and joins lines on the same page to recover amounts separated by legal references. **Limited confidence** means the amount is unresolved or no request was detected. This is a qualitative flag. Check the source and confirm before approving in these cases or after editing an amount. Refer unreadable pages for review. Legacy PDF decisions remain visible in History and require a fresh review with the updated reader.
 
 ## Recover and delete decisions

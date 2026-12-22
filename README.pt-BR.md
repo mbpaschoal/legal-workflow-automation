@@ -22,6 +22,10 @@ O site público carrega o resultado de regras Python aplicadas previamente a tr�
 
 ### Conferência dos PDFs
 
+O leitor diferencia a declaração do valor da causa de referências percentuais usadas no cálculo de honorários. Se a quantia em algarismos não corresponder à forma por extenso entre parênteses, o campo fica indeterminado e exige conferência. A comparação cobre formas usuais em português e pode não reconhecer outras grafias, texto dividido entre páginas ou valores sem o símbolo R$.
+
+![Alerta de conferência em um PDF fictício](docs/amount-check.png)
+
 O leitor procura pedidos no título e no corpo, incluindo verbos no plural e pedidos liminares. Ele reúne linhas da mesma página para buscar o valor após referências legais. **Confiança limitada** indica valor não resolvido ou ausência de pedido detectado. É um aviso qualitativo. Para aprovar nessas condições ou ao editar um valor, confira o documento e marque a confirmação. Se houver páginas ilegíveis, encaminhe para revisão. As decisões de PDFs da versão anterior continuam no histórico e exigem nova revisão no leitor atualizado.
 
 ## Recuperar e apagar decisões

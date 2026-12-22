@@ -189,11 +189,11 @@ function App({ data }: { data: Data }) {
         {historyKeys.map(key => {
           const item = cases.find(c => caseKey(c) === key)
           const events = log.entries.filter(e => e.key === key).reverse()
-          const label = key.startsWith("pdf:") ? "PDF · " + key.split(":").at(-1)!.slice(0,12) : idLabel(Number(key.split(":").at(-1)))
+          const label = key.startsWith("pdf:") ? "PDF · " + key.split(":").at(-1)!.slice(0,12) + " · " + (key.split(":").length === 3 ? key.split(":")[1] : "v1") : idLabel(Number(key.split(":").at(-1)))
           return <section className="record" key={key}>
             <div>
               <h2>{label}</h2>
-              {key.startsWith("pdf:") && !key.startsWith("pdf:v2:") &&
+              {key.startsWith("pdf:") && !key.startsWith("pdf:v3:") &&
                 <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
               <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
@@ -240,7 +240,7 @@ function App({ data }: { data: Data }) {
             </div>}
           </div>
           <article key={selected}>
-            {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {t("páginas","pages")}</p>}
+            {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {pdf.source.pages === 1 ? t("página","page") : t("páginas","pages")}</p>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
               <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
                 <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>
@@ -264,7 +264,8 @@ function App({ data }: { data: Data }) {
             <p>{!hasRequest
               ? t("Não localizar um pedido não exclui urgência. Confira os pedidos no original.", "A missed request may still be urgent. Check the original petition.")
               : t("Confira o pedido e o valor nas páginas originais.", "Check the request and amount on the source pages.")}</p>
-            {pdf.evidence.some(f => f.kind === "uncertain") && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
+            {pdf.evidence.some(f => f.check === "wording") && <p role="alert">{t("Não foi possível conciliar os algarismos com o valor por extenso. Confira ambos no original.", "Could not reconcile the digits with the written amount. Check both in the original.")}</p>}
+            {pdf.evidence.some(f => f.kind === "uncertain" && !f.check) && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
             {pdf.unreadable.length > 0 && <p role="alert">{t("Páginas sem texto legível", "Pages without readable text")} · {pdf.unreadable.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
           </>}

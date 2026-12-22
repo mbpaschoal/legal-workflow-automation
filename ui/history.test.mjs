@@ -51,3 +51,11 @@ test("legacy PDF decisions remain readable but cannot approve a changed extracti
   assert.equal(latest(entries,legacy.key).cents,900000)
   assert.equal(latest(entries,caseKey({id:3,source:{sha256:digest}})),null)
 })
+
+test("v2 entries survive upgrades without carrying forward an amount", () => {
+  const digest = "b".repeat(64)
+  const key = "pdf:v2:"+digest
+  const log = parseLog(JSON.stringify([{...event,key}]))
+  assert.equal(latest(log,key).cents,900000)
+  assert.equal(latest(log,caseKey({id:4,source:{sha256:digest}})),null)
+})

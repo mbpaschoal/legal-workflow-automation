@@ -78,3 +78,59 @@ test("limited evidence or conflict requires a manual check", () => {
   assert.equal(extract(["Requer tutela.", "Valor da causa: R$ 1."]).needsReview,false)
   assert.equal(extract(["Requer tutela.", "Valor da causa: R$ 1.","Valor da causa: R$ 2."]).needsReview,true)
 })
+
+test("a fee basis does not override the claim on another page", () => {
+  for (const fee of ["Honorários de 15% sobre o valor da causa.", "Sobre o valor da causa, devidos ao fundo.",
+    "Honorários de 20% (vinte porcento) do valor da causa, estes a serem recolhidos ao fundo.",
+    "Multa de R$ 250,00 calculada sobre o valor da causa."]) {
+    const result = extract([fee, "Dá-se à causa o valor de R$ 8.220,14."])
+    assert.equal(result.cents,822014)
+    assert.deepEqual(result.evidence.map(e => e.page),[2])
+    assert.equal(extract([fee]).cents,null)
+  }
+})
+
+test("reversed attribution and shortened formulas survive wrapping", () => {
+  for (const declaration of ["À causa se atribui o valor de", "Dá-se à presente", "Atribui-se à presente ação",
+    "À presente causa atribui-se", "Dá-se à presente o valor de"]) {
+    const result = extract(["VALOR DA CAUSA.\n"+declaration+(declaration.endsWith("presente") ? "\no valor de " : "\n")+"R$ 920,12."])
+    assert.equal(result.cents,92012)
+  }
+})
+
+test("ignore explicit ancillary sums but abstain on competition or incomplete amounts", () => {
+  for(const label of ["multa diária","honorários","indenização","danos materiais"]) {
+    assert.equal(extract(["Valor da causa: R$ 120,00, mais "+label+" de R$ 50,00."]).cents,12000)
+    assert.equal(extract(["Valor da causa a apurar, "+label+" de R$ 50,00."]).cents,null)
+  }
+  assert.equal(extract(["Valor da causa: R$ 5,00 ou R$ 6,00."]).cents,null)
+  assert.equal(extract(["Dá-se à presente o valor de R$ 700.","À causa se atribui R$ 900."]).conflict,true)
+  assert.equal(extract(["Valor da causa a apurar.","Valor da causa: R$ 700."]).cents,null)
+})
+
+test("unresolved or malformed claim text never inherits a different amount", () => {
+  for (const line of ["Valor da causa: R$ 1,2 e multa de R$ 200.",
+    "Valor da causa superior a R$ 300.", "Valor da causa: R$ 50,00 ou indenização de R$ 600."]) {
+    assert.equal(extract([line]).cents,null)
+  }
+})
+
+test("written amounts validate the digits without guessing between them", () => {
+  for (const amount of ["R$ 50.000,00 (cinqüenta mil reais)", "R$ 80.000,00 (oitenta mil reais)", "R$ 1.000.000,00 (hum milhão de reais)",
+      "R$ 214,51 (duzentos e catorze reais e cinquenta e um centavos)"]) {
+    assert.notEqual(extract(["Valor da causa: "+amount]).cents,null)
+  }
+  for (const amount of ["R$ 8.000,00 (oitenta mil reais)", "R$ 12.000,00\n(vinte mil reais)",
+      "R$ 14.000,00 (quarenta\nmil reais)", "R$ 15,50 (quinze reais e cinco centavos)"]) {
+    const result = extract(["Requer tutela.", "Valor da causa: "+amount])
+    assert.equal(result.cents,null)
+    assert.equal(result.needsReview,true)
+    assert.equal(result.evidence.at(-1).check,"wording")
+  }
+})
+
+test("recognize injunctions in compound headings and numbered requests", () => {
+  assert.equal(extract(["Ação de obrigação de fazer c/c pedido de tutela provisória."]).priority,1)
+  assert.equal(extract(["3 – A determinação liminar para que se cumpra o contrato."]).priority,1)
+  assert.equal(extract(["A ementa citada menciona a determinação liminar."]).priority,2)
+})
