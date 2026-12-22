@@ -55,3 +55,26 @@ test("opposing relief differs from seeking relief to remove a restriction", () =
   }
   assert.equal(extract(["Requer tutela para que se afaste o bloqueio."]).priority, 1)
 })
+
+test("plural requests and urgent injunctions retain their actual page", () => {
+  const result = extract(["Promotoria de Justiça de Tutela Coletiva", "Requerem os autores:\na concessão de tutela provisória."])
+  assert.deepEqual(result.evidence.map(e=>[e.page,e.kind]),[[2,"request"]])
+  assert.equal(extract(["Requerem, liminarmente e sem ouvir o réu, o bloqueio."]).priority,1)
+  assert.equal(extract(["Ação coletiva com pedido de medida liminar."]).priority,1)
+  assert.equal(extract(["A lei permite medida liminar."]).priority,2)
+  assert.equal(extract(["Não requerem tutela."]).priority,2)
+})
+
+test("amount spans legal references and line breaks within a page only", () => {
+  const line = "Dá-se a esta causa, nos termos do art. 291,\no valor de R$ 1.987,32."
+  assert.equal(extract([line]).cents,198732)
+  assert.equal(extract(["Dá-se à causa, nos termos do art. 291,", "R$ 920,00"]).cents,null)
+  assert.equal(extract(["Valor da causa a apurar. Multa de R$ 200."]).cents,null)
+  assert.equal(extract(["Valor da causa: multa de R$ 200."]).cents,null)
+})
+
+test("limited evidence or conflict requires a manual check", () => {
+  assert.equal(extract(["Valor da causa: R$ 1."]).needsReview,true)
+  assert.equal(extract(["Requer tutela.", "Valor da causa: R$ 1."]).needsReview,false)
+  assert.equal(extract(["Requer tutela.", "Valor da causa: R$ 1.","Valor da causa: R$ 2."]).needsReview,true)
+})

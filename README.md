@@ -20,6 +20,10 @@ Open **Queue** and select LF-003. Two pages give different amounts. Approval req
 
 The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. The PDF workflow below runs separately in your browser.
 
+### PDF checks
+
+The reader checks headings and body text for requests and joins lines on the same page to recover amounts separated by legal references. **Limited confidence** means the amount is unresolved or no request was detected. This is a qualitative flag. Check the source and confirm before approving in these cases or after editing an amount. Refer unreadable pages for review. Legacy PDF decisions remain visible in History and require a fresh review with the updated reader.
+
 ## Recover and delete decisions
 
 Approve a correction, undo it, then refer the case. Reload and open **History**. Each action records the time and original amount. Undo reopens the review and retains earlier events. **Delete history** removes one case’s decisions. **Reset** clears all local LegalFlow history and closes PDFs after confirmation.

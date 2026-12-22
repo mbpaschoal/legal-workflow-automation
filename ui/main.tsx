@@ -18,6 +18,7 @@ function App({ data }: { data: Data }) {
   const blocked = log.error === "invalid" || log.error === "conflict"
   const [view, setView] = useState<"home" | "queue" | "review" | "history">("home")
   const [filter, setFilter] = useState(0)
+  const [verified, verify] = useState(false)
   const [sheet, setSheet] = useState(0)
   const heading = React.useRef<HTMLHeadingElement>(null)
   const idLabel = (id: number) => "LF-" + String(id).padStart(3, "0")
@@ -60,6 +61,7 @@ function App({ data }: { data: Data }) {
       if (event.key !== storageKey && event.key !== null) return
       setLog(old => old.error === "write" ? {...old,error:"conflict"} : loadLog())
       edit("")
+      verify(false)
       setEraseKey(null)
       reset(false)
     }
@@ -68,6 +70,7 @@ function App({ data }: { data: Data }) {
   }, [])
 
   function navigate(next: typeof view) {
+    verify(false)
     if (next === "home") setFilter(0)
     setView(next)
     requestAnimationFrame(() => {
@@ -93,8 +96,10 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const requiresCheck = !!pdf && (pdf.needsReview || amount !== "")
   function decide(action: Entry["action"]) {
-    if (blocked) return
+    if (blocked || (action === "approved" && requiresCheck && !verified)) return
+    verify(false)
     const entry = {key:caseKey(current), at:new Date().toISOString(), action,
       original:current.cents, cents:action === "approved" ? cents : current.cents}
     setLog(persist(log, append(log.entries, entry)))
@@ -184,10 +189,12 @@ function App({ data }: { data: Data }) {
         {historyKeys.map(key => {
           const item = cases.find(c => caseKey(c) === key)
           const events = log.entries.filter(e => e.key === key).reverse()
-          const label = key.startsWith("pdf:") ? "PDF · " + key.slice(4,16) : idLabel(Number(key.split(":").at(-1)))
+          const label = key.startsWith("pdf:") ? "PDF · " + key.split(":").at(-1)!.slice(0,12) : idLabel(Number(key.split(":").at(-1)))
           return <section className="record" key={key}>
             <div>
               <h2>{label}</h2>
+              {key.startsWith("pdf:") && !key.startsWith("pdf:v2:") &&
+                <small>{t("Leitor anterior · faça nova revisão ao reabrir.", "Previous reader · review again after reopening.")}</small>}
               <p>{t("Valor original","Original amount")} · {events[0].original === null ? t("Indeterminado","Unconfirmed") : money(events[0].original)}</p>
               {item ? <button className="outline" onClick={() => choose(item.id)}>{t("Abrir caso","Open case")}<ArrowUpRight/></button>
                 : <button className="outline" onClick={() => navigate("queue")}>{t("Ir à fila","Go to queue")}<ArrowUpRight/></button>}
@@ -239,7 +246,8 @@ function App({ data }: { data: Data }) {
                 <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>
             </details>}
             {!current.evidence.length && <p>{t("Nenhum trecho reconhecido. Confira o original.", "No recognized excerpts. Check the original.")}</p>}
-            {current.evidence.filter(f => !sheet || sheet === f.page).map((fact,i) => <div className="excerpt" key={i}>
+            {current.evidence.filter(f => !sheet || sheet === f.page)
+              .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
                 <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}
               </button> : <span>{t("Página","Page")} {fact.page}</span>}
@@ -250,7 +258,12 @@ function App({ data }: { data: Data }) {
         <section className="decision">
           <h2>{t("Análise do caso","Case analysis")}</h2>
           {pdf && <>
-            <p>{t("Confira os trechos na página original antes de decidir.", "Verify each excerpt on the source page before deciding.")}</p>
+            <p className="certainty"><strong>{pdf.confidence === "limited"
+              ? t("Confiança limitada", "Limited confidence")
+              : t("Pedido e valor identificados", "Request and amount identified")}</strong></p>
+            <p>{!hasRequest
+              ? t("Não localizar um pedido não exclui urgência. Confira os pedidos no original.", "A missed request may still be urgent. Check the original petition.")
+              : t("Confira o pedido e o valor nas páginas originais.", "Check the request and amount on the source pages.")}</p>
             {pdf.evidence.some(f => f.kind === "uncertain") && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
             {pdf.unreadable.length > 0 && <p role="alert">{t("Páginas sem texto legível", "Pages without readable text")} · {pdf.unreadable.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
@@ -266,10 +279,13 @@ function App({ data }: { data: Data }) {
             <button disabled={blocked} onClick={() => decide("undone")}>{t("Desfazer decisão","Undo decision")}</button>
           </div> : current.priority && <>
             <label>{t("Corrigir valor (R$)","Correct amount (BRL)")}
-              <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : t("Manter original","Keep original")} value={amount} onChange={e => edit(e.target.value)}/>
+              <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : t("Manter original","Keep original")} value={amount} onChange={e => {edit(e.target.value); verify(false)}}/>
             </label>
             {amount && cents === null && <p role="alert">{t("Use até 10 dígitos e 2 casas decimais, sem milhar.","Use up to 10 digits and 2 decimals, without grouping.")}</p>}
-            <button className="primary" disabled={blocked || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
+            {requiresCheck && !pdf?.unreadable.length && !!current.evidence.length &&
+              <label className="verification"><input type="checkbox" checked={verified} onChange={e => verify(e.target.checked)}/>
+                {t("Conferi a urgência e o valor no original.", "I checked urgency and amount in the original.")}</label>}
+            <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
             <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
           {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}

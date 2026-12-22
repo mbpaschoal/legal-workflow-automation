@@ -110,7 +110,7 @@ dl {margin:18px 0;padding:14px 0;border-block:1px solid #faf6e94f;display:flex;f
 dt {width:44%}
 dd {width:56%;text-align:right;font-weight:700;overflow-wrap:anywhere}
 label {display:block;font-size:14px;font-weight:600}
-input:not([hidden]) {width:100%;margin:6px 0;background:#fff;color:var(--ink);border-radius:10px;min-height:46px;padding:0 14px;font-size:16px}
+input:not([hidden],[type="checkbox"]) {width:100%;margin:6px 0;background:#fff;color:var(--ink);border-radius:10px;min-height:46px;padding:0 14px;font-size:16px}
 .decision button {width:100%;margin-top:12px}
 .decision .primary {background:var(--paper);color:var(--ink)}
 .decision .primary:hover:not(:disabled) {background:var(--yellow)}
@@ -192,3 +192,7 @@ dialog p {margin-bottom:16px}
   .record .erase {margin-left:8px}
   .record button {font-size:14px}
 }
+
+.decision .certainty {color:#ffe075}
+.verification {display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px;margin:8px 0}
+.verification input {flex:none;width:21px;height:21px;accent-color:var(--green)}

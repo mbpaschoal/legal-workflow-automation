@@ -51,6 +51,6 @@ P1 indica pedido atual de tutela. P2 indica conferência sem esse alerta. A cate
 ## Execução
 
 - Inicial · Chrome 159.0.8154.113 · média de 80.1 ms do envio à identificação do PDF na tela, 20 arquivos locais. Reenvio de LF-E01.pdf sem duplicidade.
-- Após ajuste · Chrome 159.0.8154.113 · média de 77.9 ms do envio à identificação do PDF na tela, 20 arquivos locais. Reenvio de LF-E01.pdf sem duplicidade.
+- Após ajuste · Chrome 159.0.8154.113 · média de 85.0 ms do envio à identificação do PDF na tela, 20 arquivos locais. Reenvio de LF-E01.pdf sem duplicidade.
 
 Tempos incluem a automação. Uma execução por versão, sem inferência sobre ganho de desempenho. [Método e limites](README.md).

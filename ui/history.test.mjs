@@ -43,3 +43,11 @@ test("a stale tab cannot restore records deleted elsewhere", () => {
     assert.equal(persist({raw,entries:[event],error:""},[event,undo]).error,"conflict")
   } finally { delete globalThis.localStorage }
 })
+
+test("legacy PDF decisions remain readable but cannot approve a changed extraction", () => {
+  const digest = "a".repeat(64)
+  const legacy = {...event,key:"pdf:"+digest}
+  const entries = parseLog(JSON.stringify([legacy]))
+  assert.equal(latest(entries,legacy.key).cents,900000)
+  assert.equal(latest(entries,caseKey({id:3,source:{sha256:digest}})),null)
+})

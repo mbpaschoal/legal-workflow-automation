@@ -48,6 +48,17 @@ A execução substitui observed.json e RESULTS.md. O arquivo baseline.json perma
 
 Para verificar os PDFs distribuídos, instale pypdf 6.21.4 e execute `python evaluation/verify.py`. Para regenerá-los em uma cópia de trabalho, use reportlab 4.4.10 e `python evaluation/generate.py`. O avaliador exige os mesmos bytes das execuções salvas.
 
+## Segunda leitura opcional em macOS
+
+O experimento [review.swift](review.swift) usa o modelo local do sistema apenas sobre os textos fictícios. Não faz parte do site. Em um Mac compatível com Foundation Models, com o modelo disponível, rode na raiz do projeto.
+
+```sh
+swiftc -parse-as-library evaluation/review.swift -o /tmp/lf-reader
+python3 evaluation/shadow.py input | /tmp/lf-reader | python3 evaluation/shadow.py
+```
+
+No teste em macOS 27.2.1, foram 11 classificações corretas de urgência, uma incorreta e oito abstenções. Usar a divergência ou abstenção como alerta extra geraria nove conferências adicionais nos 20 exemplos que as regras já classificaram corretamente. O modelo não substitui a revisão. A saída pode variar conforme o sistema e a versão local do modelo.
+
 ## English summary
 
 Twenty synthetic Portuguese PDFs contain 38 pages and 39 labelled facts. The initial reader matched 16 of 20 cases, missed three of ten urgent requests and raised one false alert. All monetary outputs matched, including five abstentions. After rule changes all 20 cases passed on the same files. This is regression coverage, not independent evidence of generalization. The runner uses an isolated Chrome profile and the actual browser import and JSON export flow. Run the commands above to reproduce the scores or repeat the extraction.

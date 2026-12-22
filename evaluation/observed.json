@@ -1,28 +1,28 @@
 {
   "chrome": "159.0.8154.113",
-  "indexSha256": "cc7875be42ec4b48d8ba6eff8da301cf1bd7cb32aeedf11764ea8f5e8dd37e4a",
+  "indexSha256": "a3a4bf08041ca41762a36aac84ec6edd11da97e2f3d8b22c9f7e30ddac5a6afb",
   "repeat": "LF-E01.pdf",
   "timesMs": {
-    "LF-E01.pdf": 79,
-    "LF-E02.pdf": 82,
-    "LF-E03.pdf": 78,
+    "LF-E01.pdf": 95,
+    "LF-E02.pdf": 86,
+    "LF-E03.pdf": 179,
     "LF-E04.pdf": 78,
-    "LF-E05.pdf": 78,
-    "LF-E06.pdf": 78,
+    "LF-E05.pdf": 79,
+    "LF-E06.pdf": 79,
     "LF-E07.pdf": 77,
-    "LF-E08.pdf": 79,
-    "LF-E09.pdf": 80,
-    "LF-E10.pdf": 80,
-    "LF-E11.pdf": 77,
-    "LF-E12.pdf": 77,
+    "LF-E08.pdf": 80,
+    "LF-E09.pdf": 78,
+    "LF-E10.pdf": 79,
+    "LF-E11.pdf": 80,
+    "LF-E12.pdf": 80,
     "LF-E13.pdf": 80,
-    "LF-E14.pdf": 77,
-    "LF-E15.pdf": 77,
-    "LF-E16.pdf": 77,
-    "LF-E17.pdf": 76,
-    "LF-E18.pdf": 76,
-    "LF-E19.pdf": 76,
-    "LF-E20.pdf": 76
+    "LF-E14.pdf": 78,
+    "LF-E15.pdf": 80,
+    "LF-E16.pdf": 79,
+    "LF-E17.pdf": 77,
+    "LF-E18.pdf": 77,
+    "LF-E19.pdf": 79,
+    "LF-E20.pdf": 80
   },
   "rows": [
     {
@@ -42,6 +42,8 @@
       "cents": 148075,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -70,6 +72,8 @@
       "cents": 62000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -98,6 +102,8 @@
       "cents": 312000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -126,6 +132,8 @@
       "cents": 87040,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -154,6 +162,8 @@
       "cents": 1299000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -182,6 +192,8 @@
       "cents": 457890,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -204,6 +216,8 @@
       "cents": null,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela / Valor não identificado",
       "source": {
@@ -232,6 +246,8 @@
       "cents": 234500,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -260,6 +276,8 @@
       "cents": 510000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -288,6 +306,8 @@
       "cents": 78950,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -316,6 +336,8 @@
       "cents": 600000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -345,6 +367,8 @@
       "cents": 1800000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -374,6 +398,8 @@
       "cents": null,
       "unreadable": [],
       "conflict": true,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF / Valores divergentes",
       "source": {
@@ -402,6 +428,8 @@
       "cents": 2150075,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -430,6 +458,8 @@
       "cents": 980000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -458,6 +488,8 @@
       "cents": 322060,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF",
       "source": {
@@ -486,6 +518,8 @@
       "cents": 1070000,
       "unreadable": [],
       "conflict": false,
+      "confidence": "direct",
+      "needsReview": false,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela",
       "source": {
@@ -508,6 +542,8 @@
       "cents": null,
       "unreadable": [],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF / Quantia ambígua / Valor não identificado",
       "source": {
@@ -533,6 +569,8 @@
         2
       ],
       "conflict": false,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 2,
       "reason": "Conferência de PDF / Leitura incompleta",
       "source": {
@@ -572,6 +610,8 @@
       "cents": null,
       "unreadable": [],
       "conflict": true,
+      "confidence": "limited",
+      "needsReview": true,
       "priority": 1,
       "reason": "Conferência de PDF / Pedido de tutela / Valores divergentes",
       "source": {

@@ -20,6 +20,10 @@ Abra **Fila** e selecione LF-003. Duas páginas apresentam valores diferentes. A
 
 O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs funciona separadamente no navegador.
 
+### Conferência dos PDFs
+
+O leitor procura pedidos no título e no corpo, incluindo verbos no plural e pedidos liminares. Ele reúne linhas da mesma página para buscar o valor após referências legais. **Confiança limitada** indica valor não resolvido ou ausência de pedido detectado. É um aviso qualitativo. Para aprovar nessas condições ou ao editar um valor, confira o documento e marque a confirmação. Se houver páginas ilegíveis, encaminhe para revisão. As decisões de PDFs da versão anterior continuam no histórico e exigem nova revisão no leitor atualizado.
+
 ## Recuperar e apagar decisões
 
 Aprove uma correção, desfaça e encaminhe. Recarregue e abra **Histórico**. Cada ação mantém a data e o valor original. Desfazer reabre a revisão e mantém os eventos anteriores. **Excluir histórico** remove as decisões de um caso. **Reiniciar** apaga todo o histórico local do aplicativo e fecha os PDFs após confirmação.
