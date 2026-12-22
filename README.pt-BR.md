@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo de 15 segundos](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md)
+[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo da demonstração](docs/demo.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md)
 
 Revise petições bancárias sintéticas em português ou inglês. Confira os trechos originais em português, a urgência e o valor. Exporte o JSON antes de recarregar para guardar as decisões. Reiniciar limpa a sessão.
 
@@ -8,7 +8,7 @@ Revise petições bancárias sintéticas em português ou inglês. Confira os tr
 
 ## Conferir a origem de um dado
 
-Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MB e 50 páginas). Clique na página de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
+Clique em **Testar PDF de exemplo** ou abra um PDF sintético com texto em português (até 10 MB e 50 páginas). Filtre as evidências por página. Use o botão de cada trecho para conferir o original. Na amostra, a página 1 cita um precedente e informa R$ 8.000. A página 2 contém o pedido atual. A página 3 informa R$ 9.000. O valor fica indeterminado e a prioridade é preservada.
 
 ![Revisão por página](docs/pdf-review.png)
 
@@ -16,7 +16,7 @@ PDF.js lê o documento no navegador. A exportação inclui nome, SHA-256, págin
 
 ## Experimentar uma divergência
 
-Selecione LF-003. Duas páginas apresentam valores diferentes. A aprovação exige um valor. Use 9000 para simular uma correção ou encaminhe para conferência. Exporte o JSON e compare a evidência original com a decisão. O encaminhamento é simulado.
+Abra **Fila** e selecione LF-003. Duas páginas apresentam valores diferentes. A aprovação exige um valor. Use 9000 para simular uma correção ou encaminhe para conferência. Exporte o JSON e compare a evidência original com a decisão. O encaminhamento é simulado.
 
 O site público carrega o resultado de regras Python aplicadas previamente a três exemplos rotulados. As decisões ficam no navegador. A leitura de PDFs funciona separadamente no navegador.
 

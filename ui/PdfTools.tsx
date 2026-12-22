@@ -11,6 +11,11 @@ export function PdfTools({ t, add }: { t: Translate; add: (file: File, result: A
   const picker = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [message, notify] = useState("")
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => notify(""), 8000)
+    return () => clearTimeout(timer)
+  }, [message])
   async function load(file?: File) {
     setBusy(true)
     notify("")
@@ -38,7 +43,7 @@ export function PdfTools({ t, add }: { t: Translate; add: (file: File, result: A
       event.target.value = ""
       if (file) load(file)
     }}/>
-    <span role="status">{busy ? t("Lendo páginas…","Reading pages…") : message ||
+    <span className={busy || message ? "notice" : ""} role="status">{busy ? t("Lendo páginas…","Reading pages…") : message ||
       t("Use PDFs fictícios com texto. Leitura no navegador.", "Use synthetic text PDFs. Processed in your browser.")}</span>
   </div>
 }
@@ -52,7 +57,7 @@ export function PageViewer({ file, page, close, t }: {
     const target = canvas.current!
     import("./pdf").then(pdf => pdf.showPage(file, page, target)).catch(() => fail(true))
   }, [file, page])
-  return <dialog className="preview" ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
+  return <dialog aria-label={t("Página original", "Original page")} className="preview" ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
     <button className="outline" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
     {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> : <canvas ref={canvas}/>}
   </dialog>

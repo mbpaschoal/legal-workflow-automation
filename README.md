@@ -1,6 +1,6 @@
 # LegalFlow AI
 
-[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [15-second walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md)
+[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [Walkthrough](docs/demo.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md)
 
 Review synthetic banking petitions in English or Portuguese. Compare the original Portuguese excerpts, inspect urgency, correct an amount or refer a case. Export JSON before reloading to keep a record. Reset starts a new session.
 
@@ -8,7 +8,7 @@ Review synthetic banking petitions in English or Portuguese. Compare the origina
 
 ## Verify source evidence
 
-Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MB and 50 pages). Open a page from each excerpt. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
+Select **Try sample PDF** or open a synthetic Portuguese text PDF (up to 10 MB and 50 pages). Use the page filters to narrow the evidence. Select an excerpt’s page button to see the original. Page 1 cites a precedent and states BRL 8,000. Page 2 contains the actual request. Page 3 states BRL 9,000. The amount remains unresolved while priority is preserved.
 
 ![Page review](docs/pdf-review.png)
 
@@ -16,7 +16,7 @@ PDF.js reads the document in the browser. Export includes filename, SHA-256, pag
 
 ## Try a disputed amount
 
-Select LF-003. Two pages give different amounts. Approval requires a value. Use 9000 as a simulated correction or refer the case for verification. Export JSON to inspect the original evidence alongside the decision. Referrals are simulated.
+Open **Queue** and select LF-003. Two pages give different amounts. Approval requires a value. Use 9000 as a simulated correction or refer the case for verification. Export JSON to inspect the original evidence alongside the decision. Referrals are simulated.
 
 The public site uses precomputed output from Python rules applied to three labelled examples. Decisions stay in the browser. The PDF workflow below runs separately in your browser.
 

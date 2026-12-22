@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { Layers, RotateCcw, Download, Check, ArrowUpRight, FileText, ChevronRight, AlertTriangle, CircleCheck, Clock3, Languages, Scale, Inbox, ArrowLeft } from "lucide-react"
+import { RotateCcw, Download, Check, ArrowUpRight, FileText, ChevronRight, CircleCheck, Languages, ArrowLeft } from "lucide-react"
 import "@fontsource-variable/public-sans"
 import "./style.css"
 
@@ -14,7 +14,11 @@ function App({ data }: { data: Data }) {
   const [english, setEnglish] = useState(false)
   const [selected, select] = useState(data.cases[0].id)
   const [reviews, save] = useState<Record<number, Review>>({})
-  const [mobileOpen, open] = useState(false)
+  const [view, setView] = useState<"home" | "queue" | "review">("home")
+  const [filter, setFilter] = useState(0)
+  const [sheet, setSheet] = useState(0)
+  const heading = React.useRef<HTMLHeadingElement>(null)
+  const idLabel = (id: number) => "LF-" + String(id).padStart(3, "0")
   const [resetting, reset] = useState(false)
   const [amount, edit] = useState("")
   const t = (pt: string, en: string) => english ? en : pt
@@ -26,7 +30,7 @@ function App({ data }: { data: Data }) {
   const current = cases.find(c => c.id === selected)!
   const done = reviews[selected]
   const pending = cases.filter(c => c.priority && !reviews[c.id])
-  const urgent = pending.filter(c => c.priority === 1).length
+    .sort((a,b) => (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id)
   const money = (value: number) => new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
     style: "currency", currency: "BRL"
   }).format(value / 100)
@@ -47,10 +51,20 @@ function App({ data }: { data: Data }) {
     document.title = "LegalFlow AI · " + (english ? "Review" : "Triagem")
   }, [english])
 
+  function navigate(next: typeof view) {
+    if (next === "home") setFilter(0)
+    setView(next)
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    })
+  }
+
   function choose(id: number) {
     select(id)
     edit("")
-    open(true)
+    setSheet(0)
+    navigate("review")
   }
 
   function exportResults() {
@@ -68,54 +82,93 @@ function App({ data }: { data: Data }) {
     edit("")
   }
 
+  const groups = [
+    { label: t("Recebidas","Received"), rows: cases },
+    { label: t("Pendentes","Pending"), rows: pending },
+    { label: t("Urgentes","Urgent"), rows: pending.filter(c => c.priority === 1) },
+    { label: t("Revisadas","Reviewed"), rows: cases.filter(c => reviews[c.id]) }
+  ]
+  const pages = [...new Set(current.evidence.map(f => f.page))].sort((a,b) => a-b)
+  const mode = data.mode === "api" ? "FastAPI" : t("Exemplos pré-processados","Precomputed examples")
+  const tabs = { home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review") }
+
   return <>
-    <header><div className="bar">
-      <strong className="brand"><Layers size={28}/>LegalFlow <small>AI</small></strong>
-      <span className="mode">{pdf ? t("PDF · Leitura local","PDF · Local processing") : data.mode === "api" ? "FastAPI" : t("Exemplos pré-processados","Precomputed examples")}</span>
-      <button onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
-      <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>
-    </div></header>
-    <main className={mobileOpen ? "detail" : ""}>
-      <div className="heading"><h1>{t("Triagem de petições","Petition review")}</h1>
-        <button className="outline" onClick={exportResults}><Download/>{t("Exportar JSON","Export JSON")}</button>
-      </div>
+    <header>
+      <button className="brand" onClick={() => navigate("home")}><img src="./mark.svg" alt=""/>LegalFlow AI</button>
+      <nav aria-label={t("Navegação principal","Main navigation")}>
+        {(Object.keys(tabs) as (keyof typeof tabs)[]).map(key =>
+          <button key={key} aria-current={view === key ? "page" : undefined}
+            onClick={() => { if (key === "queue") setFilter(0); navigate(key) }}>{tabs[key]}</button>)}
+      </nav>
+      <button className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
+    </header>
+    <main className={view}>
+      {view === "home" ? <div className="hero">
+        <div className="copy">
+          <div className="kicker">{t("Triagem de petições","Petition review")}</div>
+          <h1 ref={heading} tabIndex={-1}>{t("Leia os","Read the")}<br/>{t("sinais","signs")}<em>.</em></h1>
+          <p>{t("Confira o pedido de tutela e compare os valores citados na petição.","Check the request for relief and compare the amounts in the petition.")}</p>
+          <button className="primary" onClick={() => choose(pending[0]?.id ?? selected)}>
+            {t("Revisar petição","Review petition")}<ArrowUpRight/></button>
+        </div>
+        <img className="art" src="./wave.svg" alt=""/>
+      </div> : <div className="mast">
+        <div>
+          <div className="kicker">{view === "queue" ? t("Triagem de petições","Petition review") :
+            idLabel(selected) + " · " + (pdf ? t("PDF local","Local PDF") : mode)}</div>
+          <h1 ref={heading} tabIndex={-1}>{view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão da petição","Petition review")}<em>.</em></h1>
+        </div>
+        <img className="ribbon" src="./ribbon.svg" alt=""/>
+      </div>}
+      {view === "home" && <div className="metrics">
+        {groups.map(({label,rows},i) => <button key={i} onClick={() => {setFilter(i); navigate("queue")}}>
+          <span>{label}</span><strong>{rows.length}<ArrowUpRight/></strong>
+        </button>)}
+      </div>}
       <PdfTools key={generation} t={t} add={(file, result) => {
         const existing = imports.find(item => item.source.sha256 === result.source.sha256)
         const id = existing?.id ?? Math.max(...cases.map(c => c.id)) + 1
         if (!existing) setImports([...imports, { ...result, id, file }])
+        setFilter(0)
         choose(id)
         return !existing
       }}/>
-      <div className="summary">
-        <span><Inbox/>{cases.length} {t("recebidas","received")}</span>
-        <span><Clock3/>{pending.length} {t("pendentes","pending")}</span>
-        <span><AlertTriangle/>{urgent} {t("com urgência","urgent")}</span>
-        <span><CircleCheck/>{Object.keys(reviews).length} {t("revisadas","reviewed")}</span>
-      </div>
-      <div className="workspace">
-        <aside><h2>{t("Fila de revisão","Review queue")}</h2>
-          {[...cases].sort((a,b) => Number(!!reviews[a.id]) - Number(!!reviews[b.id]) || (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id).map(c =>
+      {view === "queue" && <>
+        <div className="pager">{groups.map(({label,rows},i) =>
+          <button key={i} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label} · {rows.length}</button>)}</div>
+        <section className="list">
+          {!groups[filter].rows.length && <p>{t("Nenhuma petição neste filtro.","No petitions match this filter.")}</p>}
+          {[...groups[filter].rows].sort((a,b) => Number(!!reviews[a.id]) - Number(!!reviews[b.id]) || (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id).map(c =>
             <button key={c.id} className="row" aria-pressed={selected === c.id} onClick={() => choose(c.id)}>
-              <span className="id">LF-00{c.id}</span>
+              <span className="id">{idLabel(c.id)}</span>
               <b>{title(c)}</b>
               <span className={"tag " + (reviews[c.id] ? "green" : c.priority === 1 ? "red" : c.priority ? "gold" : "")}>
                 {reviews[c.id] ? status(reviews[c.id]) : c.priority === 1 ? t("Prioritária","Priority") : c.source ? t("Revisar PDF","Review PDF") : c.priority ? t("Conferir valor","Check amount") : t("Fora da fila","No review needed")}
               </span>
               <ChevronRight/>
             </button>)}
-        </aside>
+        </section>
+      </>}
+      {view === "review" && <div className="workspace">
         <section className="file">
-          <button className="back" onClick={() => open(false)}><ArrowLeft/>{t("Voltar à fila","Back to queue")}</button>
-          <div className="filetitle"><FileText/> LF-00{selected} <span>{t("Trechos da petição","Petition excerpts")}</span></div>
-          <article>
-            <Scale size={28}/><h2>{t("Petição inicial","Initial petition")}</h2>
+          <div className="controls">
+            <h2>{t("Petição inicial","Initial petition")}</h2>
+            {pages.length > 1 && <div className="pager">
+              {pages.length > 4 ? <select aria-label={t("Evidências por página","Evidence by page")} value={sheet} onChange={e => setSheet(Number(e.target.value))}>
+                <option value={0}>{t("Todas","All")}</option>
+                {pages.map(n => <option key={n} value={n}>{t("Página","Page")} {n}</option>)}
+              </select> : [0,...pages].map(n => <button key={n} aria-pressed={sheet === n} onClick={() => setSheet(n)}>
+                {n ? t("Pág. ","Pg. ") + n : t("Todas","All")}</button>)}
+            </div>}
+          </div>
+          <article key={selected}>
             {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {t("páginas","pages")}</p>}
             {pdf && <details><summary>{t("Abrir página original", "View original page")}</summary>
               <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
                 <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>
             </details>}
             {!current.evidence.length && <p>{t("Nenhum trecho reconhecido. Confira o original.", "No recognized excerpts. Check the original.")}</p>}
-            {current.evidence.map((fact,i) => <div className="excerpt" key={i}>
+            {current.evidence.filter(f => !sheet || sheet === f.page).map((fact,i) => <div className="excerpt" key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
                 <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}
               </button> : <span>{t("Página","Page")} {fact.page}</span>}
@@ -150,13 +203,19 @@ function App({ data }: { data: Data }) {
           </>}
           <small>{t("Simulação por regras. As decisões duram até recarregar a página.","Rule-based simulation. Decisions last until you reload.")}</small>
         </section>
+      </div>}
+      <div className="actions">
+        {view === "review" && <button onClick={() => navigate("queue")}><ArrowLeft/>{t("Voltar à fila","Back to queue")}</button>}
+        <button onClick={exportResults}><Download/>{t("Exportar JSON","Export JSON")}</button>
+        <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>
       </div>
     </main>
+    <footer><strong>Maria Beatriz Paschoal</strong><span>{imports.length ? t("PDFs locais · Sessão temporária","Local PDFs · Temporary session") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
     {pdf && page && <PageViewer file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
     {resetting && <dialog ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => reset(false)}>
       <h2>{t("Limpar PDFs e decisões desta sessão?","Clear PDFs and decisions?")}</h2>
       <button onClick={() => reset(false)}>{t("Cancelar","Cancel")}</button>
-      <button className="primary" onClick={() => {restart(generation + 1); setImports([]); save({}); choose(data.cases[0].id); open(false); reset(false)}}>{t("Reiniciar","Reset")}</button>
+      <button className="primary" onClick={() => {restart(generation + 1); setImports([]); save({}); select(data.cases[0].id); setFilter(0); setSheet(0); edit(""); navigate("home"); reset(false)}}>{t("Reiniciar","Reset")}</button>
     </dialog>}
   </>
 }
