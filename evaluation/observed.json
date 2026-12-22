@@ -1,0 +1,587 @@
+{
+  "chrome": "159.0.8154.113",
+  "indexSha256": "cc7875be42ec4b48d8ba6eff8da301cf1bd7cb32aeedf11764ea8f5e8dd37e4a",
+  "repeat": "LF-E01.pdf",
+  "timesMs": {
+    "LF-E01.pdf": 79,
+    "LF-E02.pdf": 82,
+    "LF-E03.pdf": 78,
+    "LF-E04.pdf": 78,
+    "LF-E05.pdf": 78,
+    "LF-E06.pdf": 78,
+    "LF-E07.pdf": 77,
+    "LF-E08.pdf": 79,
+    "LF-E09.pdf": 80,
+    "LF-E10.pdf": 80,
+    "LF-E11.pdf": 77,
+    "LF-E12.pdf": 77,
+    "LF-E13.pdf": 80,
+    "LF-E14.pdf": 77,
+    "LF-E15.pdf": 77,
+    "LF-E16.pdf": 77,
+    "LF-E17.pdf": 76,
+    "LF-E18.pdf": 76,
+    "LF-E19.pdf": 76,
+    "LF-E20.pdf": 76
+  },
+  "rows": [
+    {
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Requer a tutela de urgência para impedir novo débito.",
+          "kind": "request"
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa: R$ 1.480,75.",
+          "kind": "amount",
+          "cents": 148075
+        }
+      ],
+      "cents": 148075,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E01.pdf",
+        "pages": 2,
+        "sha256": "9aa9dde4b937e9d22f8526eb9e4a5d839b82f28980f573217d9c7890e6463c51"
+      },
+      "id": 4,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Não requer tutela antecipada.",
+          "kind": "mention"
+        },
+        {
+          "page": 1,
+          "quote": "Atribui-se à causa R$ 620,00.",
+          "kind": "amount",
+          "cents": 62000
+        }
+      ],
+      "cents": 62000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E02.pdf",
+        "pages": 1,
+        "sha256": "fcf3c37b4a27723e932773fccaa9b37172308539483ad4725964a345b8de3a92"
+      },
+      "id": 5,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ementa citada: requer a tutela de urgência em outro processo.",
+          "kind": "precedent"
+        },
+        {
+          "page": 2,
+          "quote": "Dá-se à causa o valor de R$ 3.120,00.",
+          "kind": "amount",
+          "cents": 312000
+        }
+      ],
+      "cents": 312000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E03.pdf",
+        "pages": 2,
+        "sha256": "c5f22dd363ff05158a4a540f6d74262696583ebda0b00c98fdf818d4e114e05b"
+      },
+      "id": 6,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Postula a concessão de tutela antecipada para suspender a cobrança.",
+          "kind": "request"
+        },
+        {
+          "page": 2,
+          "quote": "O valor da causa é R$ 870,40.",
+          "kind": "amount",
+          "cents": 87040
+        }
+      ],
+      "cents": 87040,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E04.pdf",
+        "pages": 2,
+        "sha256": "b2a7784aee81c8281c10817b127a0461b2a36a1eab81dfab7bbc2083c5b509ef"
+      },
+      "id": 7,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Solicita a concessão de\ntutela de urgência para bloquear o acesso à conta.",
+          "kind": "request"
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa:\nR$ 12.990,00.",
+          "kind": "amount",
+          "cents": 1299000
+        }
+      ],
+      "cents": 1299000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E05.pdf",
+        "pages": 2,
+        "sha256": "cf1a9f03089eb804cad4b57ea8ba244c8a233d065a1365d6a3dbd9d9a0301cfb"
+      },
+      "id": 8,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Indefiro a tutela antecipada por falta de elementos.",
+          "kind": "decision"
+        },
+        {
+          "page": 3,
+          "quote": "A parte atribui à causa R$ 4578,90.",
+          "kind": "amount",
+          "cents": 457890
+        }
+      ],
+      "cents": 457890,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E06.pdf",
+        "pages": 3,
+        "sha256": "4e151a02c8f591790d27d845cd967e3244e7ad0b2fcd80a877818db645762602"
+      },
+      "id": 9,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Pede-se tutela para interromper as transferências.",
+          "kind": "request"
+        }
+      ],
+      "cents": null,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela / Valor não identificado",
+      "source": {
+        "name": "LF-E07.pdf",
+        "pages": 2,
+        "sha256": "e9178a58169fb667922e74aa7ffec094e3e452bb975143a66c9000104a223fd6"
+      },
+      "id": 10,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Requer que se afaste a tutela pedida pela parte contrária.",
+          "kind": "mention"
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa de R$ 2.345,00.",
+          "kind": "amount",
+          "cents": 234500
+        }
+      ],
+      "cents": 234500,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E08.pdf",
+        "pages": 2,
+        "sha256": "754734754a363f1c7e000b31bc34ee36155aede715644ec882394a3b5025a0c5"
+      },
+      "id": 11,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Requer a retirada do registro em sede de tutela provisória.",
+          "kind": "request"
+        },
+        {
+          "page": 3,
+          "quote": "Valor da causa: R$ 5.100.",
+          "kind": "amount",
+          "cents": 510000
+        }
+      ],
+      "cents": 510000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E09.pdf",
+        "pages": 3,
+        "sha256": "32b8d6187bf1049dca61cbb3ae93bdd1e609dfe9f31e913d2ff1f65c03e40990"
+      },
+      "id": 12,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Em outro processo, a tutela foi concedida ao consumidor.",
+          "kind": "precedent"
+        },
+        {
+          "page": 1,
+          "quote": "Dá-se à causa R$ 789,50.",
+          "kind": "amount",
+          "cents": 78950
+        }
+      ],
+      "cents": 78950,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E10.pdf",
+        "pages": 1,
+        "sha256": "534d6a1a567a26945d9859be0fa807defa000cf3c3fa4106b60e35334f09c11f"
+      },
+      "id": 13,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Com base na jurisprudência, requer tutela de urgência.",
+          "kind": "request"
+        },
+        {
+          "page": 1,
+          "quote": "Atribui-se à causa o valor de R$ 6.000,00.",
+          "kind": "amount",
+          "cents": 600000
+        }
+      ],
+      "cents": 600000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E11.pdf",
+        "pages": 1,
+        "sha256": "885f8013f7786f77a04c1aa1840c97c610687eaa1ea3de98051879c497274bb4"
+      },
+      "id": 14,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Valor da causa: R$ 18.000,00.",
+          "kind": "amount",
+          "cents": 1800000
+        },
+        {
+          "page": 2,
+          "quote": "Ratifica-se o valor da causa de R$ 18.000,00.",
+          "kind": "amount",
+          "cents": 1800000
+        }
+      ],
+      "cents": 1800000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E12.pdf",
+        "pages": 2,
+        "sha256": "b28a299f2c9425fff31450f887fd70b3f8468bb4ff3dfa2e910b9ccb9c939316"
+      },
+      "id": 15,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Valor da causa: R$ 7.430,10.",
+          "kind": "amount",
+          "cents": 743010
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa: R$ 7.340,10.",
+          "kind": "amount",
+          "cents": 734010
+        }
+      ],
+      "cents": null,
+      "unreadable": [],
+      "conflict": true,
+      "priority": 2,
+      "reason": "Conferência de PDF / Valores divergentes",
+      "source": {
+        "name": "LF-E13.pdf",
+        "pages": 2,
+        "sha256": "87964049f5d561e164f57a3effdf81dc3ecbf7500fecc51df75e2969dc0e7a41"
+      },
+      "id": 16,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Pleiteia tutela provisória para impedir o reajuste.",
+          "kind": "request"
+        },
+        {
+          "page": 2,
+          "quote": "Atribui-se à causa a quantia de R$ 21.500,75.",
+          "kind": "amount",
+          "cents": 2150075
+        }
+      ],
+      "cents": 2150075,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E14.pdf",
+        "pages": 2,
+        "sha256": "7d78973117742ae5e592324ef763df9a7ed5c258c0572477e975fcf530820d1e"
+      },
+      "id": 17,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Requer-se a tutela de urgência para cessar os descontos.",
+          "kind": "request"
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa de R$ 9800.",
+          "kind": "amount",
+          "cents": 980000
+        }
+      ],
+      "cents": 980000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E15.pdf",
+        "pages": 2,
+        "sha256": "188b46bdae4549a9a9fa15bb09483eedc08874485040bee22bfc5391f2e19c71"
+      },
+      "id": 18,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "A tutela de urgência será avaliada após a perícia.",
+          "kind": "mention"
+        },
+        {
+          "page": 2,
+          "quote": "Valor da causa: R$ 3.220,60.",
+          "kind": "amount",
+          "cents": 322060
+        }
+      ],
+      "cents": 322060,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF",
+      "source": {
+        "name": "LF-E16.pdf",
+        "pages": 2,
+        "sha256": "a3138ffde338e8e88c243ec9a8f1d3029ef53a9b5cf094c91aa83e1c25b09352"
+      },
+      "id": 19,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Requer, em caráter imediato, a tutela para suspender a cobrança.",
+          "kind": "request"
+        },
+        {
+          "page": 1,
+          "quote": "Dá-se à causa R$ 10.700,00.",
+          "kind": "amount",
+          "cents": 1070000
+        }
+      ],
+      "cents": 1070000,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela",
+      "source": {
+        "name": "LF-E17.pdf",
+        "pages": 1,
+        "sha256": "918654f1435a38d7d0a692e8ac46977cd225b8837d8a1b3107ecd5951a1a749e"
+      },
+      "id": 20,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Valor da causa em discussão: R$ 900,00 ou R$ 1.250,00.",
+          "kind": "uncertain"
+        }
+      ],
+      "cents": null,
+      "unreadable": [],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF / Quantia ambígua / Valor não identificado",
+      "source": {
+        "name": "LF-E18.pdf",
+        "pages": 1,
+        "sha256": "4792888586c57852543603a39cb68df213b3c30f5d58cdde160f5f5c038b5e81"
+      },
+      "id": 21,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Valor da causa de R$ 4.740,00.",
+          "kind": "amount",
+          "cents": 474000
+        }
+      ],
+      "cents": null,
+      "unreadable": [
+        2
+      ],
+      "conflict": false,
+      "priority": 2,
+      "reason": "Conferência de PDF / Leitura incompleta",
+      "source": {
+        "name": "LF-E19.pdf",
+        "pages": 2,
+        "sha256": "275a084a705cdde4cded4c05445dc80e1153c385b7c25fb4f9738dcc10fe5909"
+      },
+      "id": 22,
+      "review": null,
+      "history": []
+    },
+    {
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Valor da causa: R$ 13.450,00.",
+          "kind": "amount",
+          "cents": 1345000
+        },
+        {
+          "page": 2,
+          "quote": "O acórdão citado concedeu tutela ao recorrente.",
+          "kind": "precedent"
+        },
+        {
+          "page": 3,
+          "quote": "Solicita tutela de urgência para suspender o débito.",
+          "kind": "request"
+        },
+        {
+          "page": 3,
+          "quote": "Valor da causa: R$ 13.540,00.",
+          "kind": "amount",
+          "cents": 1354000
+        }
+      ],
+      "cents": null,
+      "unreadable": [],
+      "conflict": true,
+      "priority": 1,
+      "reason": "Conferência de PDF / Pedido de tutela / Valores divergentes",
+      "source": {
+        "name": "LF-E20.pdf",
+        "pages": 3,
+        "sha256": "2ffea793a1155afa826947686571ec7763f9489f23812d107f334791948fdb5f"
+      },
+      "id": 23,
+      "review": null,
+      "history": []
+    }
+  ]
+}

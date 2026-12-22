@@ -1,5 +1,17 @@
 export type Fact = { page: number; quote: string; kind: string; cents?: number }
 
+function reliefKind(line: string) {
+  // Distinguish a supporting citation from an excerpt attributed to another case.
+  const claim = line.replace(/^(?:com base|com fundamento|em conformidade) na jurisprudência(?: consolidada| dominante)?,\s+/, "")
+  if (/precedente|jurisprudência|ementa|acórdão|outro processo/.test(claim)) return "precedent"
+  if (/\b(defiro|indefiro|concedo|nego)\b/.test(claim)) return "decision"
+  const request = /\b(?:requer|solicita|pede|pleiteia|postula)(?:-se)?,?\s+(.{0,70}?)\btutela\b/.exec(claim)
+  if (!request || /\b(não|sem|dispensa|desiste)\b/.test(claim)) return "mention"
+  // Only inspect the words leading up to the relief, not the remedy it seeks.
+  if (/\b(?:afaste|afastamento|revogue|revogação|indeferimento|indefira|cassação|casse)\b/.test(request[1])) return "mention"
+  return "request"
+}
+
 export function extract(pages: string[]) {
   const evidence: Fact[] = []
   const unreadable: number[] = []
@@ -10,7 +22,7 @@ export function extract(pages: string[]) {
     const blocks: string[] = []
     for (const part of text.split(/(?<=[.!?;])\s+|\n+/)) {
       const previous = blocks.at(-1) ?? ""
-      const wraps = /(?:\b(?:requer|solicita|pede|pleiteia)\b[^.!?;]{0,65}|valor(?: da causa)?(?: de| é|:)?|à causa|R\$)\s*$/i
+      const wraps = /(?:\b(?:requer|solicita|pede|pleiteia|postula)\b[^.!?;]{0,65}|valor(?: da causa)?(?: de| é|:)?|à causa|R\$)\s*$/i
       if (wraps.test(previous) && !/[.!?;]$/.test(previous.trim())) {
         blocks[blocks.length - 1] += "\n" + part
       } else {
@@ -21,12 +33,7 @@ export function extract(pages: string[]) {
       const quote = sentence.trim()
       const line = quote.normalize("NFC").toLowerCase().replace(/\s+/g, " ")
       if (/\btutela\b/.test(line)) {
-        let kind = "mention"
-        if (/precedente|jurisprudência|ementa|acórdão|outro processo/.test(line)) kind = "precedent"
-        else if (/\b(defiro|indefiro|concedo|nego)\b/.test(line)) kind = "decision"
-        else if (!/\b(não|sem|dispensa|desiste)\b/.test(line) &&
-          /\b(requer|solicita|pede|pleiteia)(-se)?\s+.{0,70}\btutela\b/.test(line)) kind = "request"
-        evidence.push({ page, quote, kind })
+        evidence.push({ page, quote, kind: reliefKind(line) })
       }
       if (!/valor\s+da\s+causa|dá-se\s+à\s+causa|atribui(?:-se)?\s+à\s+causa/.test(line)) continue
       const prices = [...line.matchAll(/r\$\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?(?!\d|[.,]\d)/g)]

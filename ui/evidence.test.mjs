@@ -35,3 +35,23 @@ test("do not guess which amount belongs to the claim", () => {
   assert.equal(extract(["Valor da causa R$ 10 e danos R$ 20."]).cents, null)
   assert.equal(extract(["Danos morais de R$ 10."]).cents, null)
 })
+
+test("a supporting citation is distinct from a quoted request", () => {
+  assert.equal(extract(["Com fundamento na jurisprudência dominante, pede tutela."]).priority, 1)
+  assert.equal(extract(["Jurisprudência citada: postula tutela."]).priority, 2)
+  assert.equal(extract(["Em outro processo, requer, de imediato, tutela."]).priority, 2)
+})
+
+test("interpolated phrases and additional request verbs can span lines", () => {
+  for (const text of ["Requer, em caráter provisório, a tutela.", "Postula a concessão de\ntutela."]) {
+    assert.equal(extract([text]).priority, 1)
+  }
+  assert.equal(extract(["Não postula tutela."]).priority, 2)
+})
+
+test("opposing relief differs from seeking relief to remove a restriction", () => {
+  for (const text of ["Pede a revogação da tutela.", "Requer que se afaste a tutela anterior."]) {
+    assert.equal(extract([text]).priority, 2)
+  }
+  assert.equal(extract(["Requer tutela para que se afaste o bloqueio."]).priority, 1)
+})

@@ -30,6 +30,12 @@ Browser localStorage holds identifiers, actions, timestamps and amounts in cents
 
 Use synthetic data only. Anyone with access to the same profile or code running on the same origin can read or modify this log. It is not tamper-proof. Browser settings can block or clear storage. Avoid simultaneous edits across tabs. Deletion does not affect previous downloads.
 
+## PDF extraction evaluation
+
+[Dataset and method](evaluation/README.md) · [Per-file results](evaluation/RESULTS.md) · [Answer key](evaluation/gold.json)
+
+The first run matched 16/20 synthetic documents. All 39 excerpts were located on the right page, but four labels were wrong. The reader missed three urgent requests and raised one false alert. After tuning the rules, the same 20 cases passed as a regression suite. No claim about real petitions is implied.
+
 ## Run the local API and UI
 
 Use Python 3.12, Node 24 and pnpm 11 from the repository root on macOS or Linux.

@@ -30,6 +30,12 @@ O navegador guarda identificadores, ações, horários e valores em centavos no 
 
 Use apenas dados fictícios. Quem acessa o mesmo perfil ou executa código na mesma origem pode ler ou alterar esse registro. Ele não é uma trilha de auditoria inviolável. O navegador pode bloquear ou limpar o armazenamento. Evite edições simultâneas em várias abas. A exclusão não afeta exportações já baixadas.
 
+## Avaliação da extração
+
+[Base e método](evaluation/README.md) · [Resultados por PDF](evaluation/RESULTS.md) · [Gabarito](evaluation/gold.json)
+
+Na primeira execução, 16/20 casos sintéticos ficaram integralmente corretos. O leitor localizou os 39 trechos na página certa, mas classificou quatro incorretamente. Perdeu três pedidos urgentes e gerou um falso alerta. Após as correções os mesmos 20 casos passaram como regressão. O desempenho em petições reais permanece desconhecido.
+
 ## Executar a API e a interface localmente
 
 Use Python 3.12, Node 24 e pnpm 11 a partir da raiz do repositório no macOS ou Linux.

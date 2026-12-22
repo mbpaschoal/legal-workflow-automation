@@ -1,0 +1,440 @@
+[
+  {
+    "id": "LF-E01",
+    "category": "Cobrança indevida",
+    "pages": 2,
+    "priority": 1,
+    "cents": 148075,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 2,
+        "kind": "request",
+        "quote": "Requer a tutela de urgência para impedir novo débito."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 1.480,75.",
+        "cents": 148075
+      }
+    ]
+  },
+  {
+    "id": "LF-E02",
+    "category": "Cobrança indevida",
+    "pages": 1,
+    "priority": 2,
+    "cents": 62000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "mention",
+        "quote": "Não requer tutela antecipada."
+      },
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Atribui-se à causa R$ 620,00.",
+        "cents": 62000
+      }
+    ]
+  },
+  {
+    "id": "LF-E03",
+    "category": "Cobrança indevida",
+    "pages": 2,
+    "priority": 2,
+    "cents": 312000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "precedent",
+        "quote": "Ementa citada: requer a tutela de urgência em outro processo."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Dá-se à causa o valor de R$ 3.120,00.",
+        "cents": 312000
+      }
+    ]
+  },
+  {
+    "id": "LF-E04",
+    "category": "Cobrança indevida",
+    "pages": 2,
+    "priority": 1,
+    "cents": 87040,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Postula a concessão de tutela antecipada para suspender a cobrança."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "O valor da causa é R$ 870,40.",
+        "cents": 87040
+      }
+    ]
+  },
+  {
+    "id": "LF-E05",
+    "category": "Fraude",
+    "pages": 2,
+    "priority": 1,
+    "cents": 1299000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Solicita a concessão de\ntutela de urgência para bloquear o acesso à conta."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa:\nR$ 12.990,00.",
+        "cents": 1299000
+      }
+    ]
+  },
+  {
+    "id": "LF-E06",
+    "category": "Fraude",
+    "pages": 3,
+    "priority": 2,
+    "cents": 457890,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 2,
+        "kind": "decision",
+        "quote": "Indefiro a tutela antecipada por falta de elementos."
+      },
+      {
+        "page": 3,
+        "kind": "amount",
+        "quote": "A parte atribui à causa R$ 4578,90.",
+        "cents": 457890
+      }
+    ]
+  },
+  {
+    "id": "LF-E07",
+    "category": "Fraude",
+    "pages": 2,
+    "priority": 1,
+    "cents": null,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Pede-se tutela para interromper as transferências."
+      }
+    ]
+  },
+  {
+    "id": "LF-E08",
+    "category": "Fraude",
+    "pages": 2,
+    "priority": 2,
+    "cents": 234500,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "mention",
+        "quote": "Requer que se afaste a tutela pedida pela parte contrária."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa de R$ 2.345,00.",
+        "cents": 234500
+      }
+    ]
+  },
+  {
+    "id": "LF-E09",
+    "category": "Negativação",
+    "pages": 3,
+    "priority": 1,
+    "cents": 510000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 2,
+        "kind": "request",
+        "quote": "Requer a retirada do registro em sede de tutela provisória."
+      },
+      {
+        "page": 3,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 5.100.",
+        "cents": 510000
+      }
+    ]
+  },
+  {
+    "id": "LF-E10",
+    "category": "Negativação",
+    "pages": 1,
+    "priority": 2,
+    "cents": 78950,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "precedent",
+        "quote": "Em outro processo, a tutela foi concedida ao consumidor."
+      },
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Dá-se à causa R$ 789,50.",
+        "cents": 78950
+      }
+    ]
+  },
+  {
+    "id": "LF-E11",
+    "category": "Negativação",
+    "pages": 1,
+    "priority": 1,
+    "cents": 600000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Com base na jurisprudência, requer tutela de urgência."
+      },
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Atribui-se à causa o valor de R$ 6.000,00.",
+        "cents": 600000
+      }
+    ]
+  },
+  {
+    "id": "LF-E12",
+    "category": "Revisão contratual",
+    "pages": 2,
+    "priority": 2,
+    "cents": 1800000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 18.000,00.",
+        "cents": 1800000
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Ratifica-se o valor da causa de R$ 18.000,00.",
+        "cents": 1800000
+      }
+    ]
+  },
+  {
+    "id": "LF-E13",
+    "category": "Revisão contratual",
+    "pages": 2,
+    "priority": 2,
+    "cents": null,
+    "conflict": true,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 7.430,10.",
+        "cents": 743010
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 7.340,10.",
+        "cents": 734010
+      }
+    ]
+  },
+  {
+    "id": "LF-E14",
+    "category": "Revisão contratual",
+    "pages": 2,
+    "priority": 1,
+    "cents": 2150075,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Pleiteia tutela provisória para impedir o reajuste."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Atribui-se à causa a quantia de R$ 21.500,75.",
+        "cents": 2150075
+      }
+    ]
+  },
+  {
+    "id": "LF-E15",
+    "category": "Empréstimo não contratado",
+    "pages": 2,
+    "priority": 1,
+    "cents": 980000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Requer-se a tutela de urgência para cessar os descontos."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa de R$ 9800.",
+        "cents": 980000
+      }
+    ]
+  },
+  {
+    "id": "LF-E16",
+    "category": "Empréstimo não contratado",
+    "pages": 2,
+    "priority": 2,
+    "cents": 322060,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "mention",
+        "quote": "A tutela de urgência será avaliada após a perícia."
+      },
+      {
+        "page": 2,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 3.220,60.",
+        "cents": 322060
+      }
+    ]
+  },
+  {
+    "id": "LF-E17",
+    "category": "Empréstimo não contratado",
+    "pages": 1,
+    "priority": 1,
+    "cents": 1070000,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "request",
+        "quote": "Requer, em caráter imediato, a tutela para suspender a cobrança."
+      },
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Dá-se à causa R$ 10.700,00.",
+        "cents": 1070000
+      }
+    ]
+  },
+  {
+    "id": "LF-E18",
+    "category": "Ambíguo",
+    "pages": 1,
+    "priority": 2,
+    "cents": null,
+    "conflict": false,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "uncertain",
+        "quote": "Valor da causa em discussão: R$ 900,00 ou R$ 1.250,00."
+      }
+    ]
+  },
+  {
+    "id": "LF-E19",
+    "category": "Ambíguo",
+    "pages": 2,
+    "priority": 2,
+    "cents": null,
+    "conflict": false,
+    "unreadable": [
+      2
+    ],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Valor da causa de R$ 4.740,00.",
+        "cents": 474000
+      }
+    ]
+  },
+  {
+    "id": "LF-E20",
+    "category": "Ambíguo",
+    "pages": 3,
+    "priority": 1,
+    "cents": null,
+    "conflict": true,
+    "unreadable": [],
+    "evidence": [
+      {
+        "page": 1,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 13.450,00.",
+        "cents": 1345000
+      },
+      {
+        "page": 2,
+        "kind": "precedent",
+        "quote": "O acórdão citado concedeu tutela ao recorrente."
+      },
+      {
+        "page": 3,
+        "kind": "request",
+        "quote": "Solicita tutela de urgência para suspender o débito."
+      },
+      {
+        "page": 3,
+        "kind": "amount",
+        "quote": "Valor da causa: R$ 13.540,00.",
+        "cents": 1354000
+      }
+    ]
+  }
+]
