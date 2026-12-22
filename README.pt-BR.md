@@ -70,3 +70,7 @@ Após compilar a interface, execute `python -m src.api` para gerar os dados est�
 Cada ID inteiro positivo identifica uma submissão. As evidências exigem página positiva, trecho e tipo (request, precedent, decision ou amount). Valores usam centavos inteiros não negativos. Pedido expresso tem prioridade 1. Valor ausente ou conflitante fica nulo e exige revisão com prioridade 2, salvo pedido urgente. O menor ID desempata.
 
 Reenviar o mesmo ID com evidências diferentes, inclusive em outra ordem, rejeita o lote. O programa confia nos rótulos e valores fornecidos. Conferir a fonte original e detectar o mesmo documento com IDs diferentes exigem etapas adicionais.
+
+## Automação local
+
+[Execute o fluxo do n8n](automation/README.md) com um caso sintético em JSON. A FastAPI valida as evidências e grava o resultado em SQLite. O teste de integração simula a perda da confirmação após a gravação e verifica que o reenvio não cria duplicatas. O serviço local é independente da demonstração pública.

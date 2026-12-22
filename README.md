@@ -70,3 +70,7 @@ After building the UI, run `python -m src.api` to generate the static fixture in
 A case has a positive integer id and ordered evidence. Each item needs a positive page, nonempty quote and kind (request, precedent, decision or amount). Amounts require nonnegative integer cents. A request triggers priority 1. Missing or conflicting amounts require review with a null value. These get priority 2 unless urgent. Ties use ascending case ID.
 
 Each ID represents one immutable submission. A repeated ID with changed evidence rejects the whole batch. The CLI trusts the supplied labels and amounts. It cannot verify the text against an original document or detect the same document under different IDs.
+
+## Local automation
+
+[Run the n8n workflow](automation/README.md) with one synthetic JSON case. FastAPI validates the evidence and stores the result in SQLite. The integration test simulates a lost receipt after commit and verifies that retrying creates no duplicate. This local service is separate from the public demo.

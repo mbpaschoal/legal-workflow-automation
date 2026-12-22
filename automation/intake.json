@@ -1,0 +1,63 @@
+{
+  "id": "LegalFlowIntake1",
+  "name": "LegalFlow - synthetic intake",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "nodes": [
+    {
+      "id": "f197731e-e2c3-4482-b219-a743266583d1",
+      "name": "Receive case",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "9d743b02-f82b-4a34-91ef-824cab362f72",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "legalflow-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "22ba4ce1-6417-431a-b1d3-24810f31eaff",
+      "name": "Persist and classify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18727/submissions",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {"response": {"fullResponse": true, "neverError": true, "responseFormat": "json"}}
+        }
+      }
+    },
+    {
+      "id": "3a5dda8a-4938-4925-80cb-bb88629af439",
+      "name": "Return receipt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [560, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body ?? { detail: 'Service unavailable, retry with the same ID' } }}",
+        "options": {"responseCode": "={{ $json.statusCode ?? 503 }}"}
+      }
+    }
+  ],
+  "connections": {
+    "Receive case": {"main": [[{"node": "Persist and classify", "type": "main", "index": 0}]]},
+    "Persist and classify": {"main": [[{"node": "Return receipt", "type": "main", "index": 0}]]}
+  }
+}
