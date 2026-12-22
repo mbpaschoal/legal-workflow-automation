@@ -1,5 +1,27 @@
 # Petições inéditas · Unseen petitions
 
+## Validação da v5 publicada · 22/12/2026
+
+[Versão congelada 1452597](https://github.com/mbpaschoal/legal-workflow-automation/tree/1452597) · 11 peças públicas em português, 267 páginas. Os arquivos foram selecionados nos portais do MPDFT, MPGO e MPPI. O portal que publica uma peça pode ser diferente do órgão que a redigiu. Não verificamos protocolo judicial. O conjunto inclui uma peça com campos do paciente em branco. Não há PDFs reais neste repositório.
+
+| Indicador / Metric | Resultado / Result |
+|---|---:|
+| Pedidos urgentes detectados / Urgent requests detected | 7/9 |
+| Falsos alertas / False alarms | 0/2 |
+| Prioridade correta / Correct priority | 9/11 |
+| Valores numéricos recuperados na página certa / Numeric amounts on the correct page | 9/10 |
+| Abstenção prevista por ausência de declaração / Expected abstention | 1/1 |
+| Ambos os campos corretos / Both fields matched | 9/11 |
+| Casos sinalizados para revisão / Cases flagged | 5/11 |
+
+O gabarito foi registrado antes da execução com conferência de pedidos, algarismos e extenso. A seleção excluiu URLs e hashes já registrados. A leitura direta e a fila em SQLite temporário coincidiram nos campos, alertas e páginas de evidência. A segunda passagem pelos arquivos não criou duplicatas. Não usamos o n8n com documentos reais.
+
+As duas urgências perdidas foram encaminhadas à fila comum com aviso de revisão. Em uma, a abreviação antes de “Juízo” separou o verbo do pedido. Na outra, o pedido veio em alínea após referências legais. Esta última peça também tinha dois-pontos após o símbolo monetário e o valor ficou em aberto. Sem a peça com campos em branco, seriam 9/10 acertos conjuntos e 7/8 urgências detectadas. Mantivemos a amostra original.
+
+Oito peças vieram do mesmo portal. Os únicos dois negativos também vieram dele. A amostra dirigida e a falta de uma segunda rotulagem jurídica independente limitam a generalização. A versão medida permaneceu inalterada. Estes casos agora servem para regressão.
+
+**English** · The frozen release was evaluated on 11 previously unseen public pleadings from three institutional portals. References were recorded before running the reader. Direct extraction and isolated queue ingestion agreed. Both missed urgent requests received review flags but stayed in the ordinary queue. One of those filings had blank patient fields and unusual currency punctuation. Only two documents lacked a current urgent request. These results do not establish production accuracy.
+
 ## Leitor v5 · 22/12/2026
 
 | Conjunto | Prioridade | Valor ou abstenção prevista | Ambos |

@@ -19,7 +19,7 @@ Imagine que o jurídico de um banco ou o escritório que o representa recebeu um
 
 A demonstração pública permite testar a leitura e a revisão no navegador. A fila persistente exige a [instalação local](automation/README.md). O leitor usa regras para reconhecer expressões em português e pode deixar passar um pedido. Páginas que contêm apenas imagens precisam de leitura humana.
 
-**Confira sempre o original.** Em [14 petições conhecidas](evaluation/HOLDOUT.md), a v5 passou de 8 para 13 acertos conjuntos. Em outras oito, a primeira execução detectou os sete pedidos urgentes e preencheu cinco valores. Uma referência precisou de correção. Consulte também o [teste de estresse sintético](evaluation/stress/README.md).
+**Confira sempre o original.** Em [11 peças públicas inéditas](evaluation/HOLDOUT.md), a v5 publicada detectou 7 de 9 pedidos urgentes e recuperou 9 de 10 valores declarados. Os dois pedidos perdidos ficaram na fila comum com aviso de revisão. Consulte o [teste de estresse sintético](evaluation/stress/README.md).
 
 ![Área de triagem](docs/desktop.png)
 
