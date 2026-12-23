@@ -2,6 +2,10 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+## v10.5 · Vídeos / Videos
+
+[Gravações e descrições originais / Original recordings and descriptions](docs/walkthrough-v10.5.md) · Beatriz definiu o fluxo de defesa. Codex gravou a aplicação com Playwright 1.62.1 e adicionou instruções bilíngues. Apenas exemplos sintéticos do projeto. / Beatriz selected the defense workflow. Codex captured the app using Playwright 1.62.1 and added bilingual guidance. Only project-generated synthetic examples appear. [W3C, WCAG 2.2 G159](https://www.w3.org/WAI/WCAG22/Techniques/general/G159) informed the text alternatives. No third-party footage or audio. Tool notices below.
+
 ## v10.5 · Códigos / Codes
 
 [Avaliação / Evaluation](evaluation/v105/README.md) · Referências de método / Method references — [Tesseract contributors, Image quality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#rescaling), [Robert Knight, tesseract-wasm 0.11.0](https://github.com/robertknight/tesseract-wasm/tree/v0.11.0), [Konstantin Bulatov, Daniil Matalov & Vladimir V. Arlazarov, MIDV-2019, field evaluation](https://arxiv.org/html/1910.04009#S3). Sem reprodução de conteúdo ou dados. Geradores e comparação literal originais do Codex para o projeto. / No content or datasets imported. Original generators and literal comparison by Codex. Existing software and notices unchanged.

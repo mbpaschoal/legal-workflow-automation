@@ -2,6 +2,8 @@
 
 **[Experimentar o LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
 
+[Vídeo de 44 segundos](docs/v10.5-pt.webm) · [Descrição em texto](docs/walkthrough-v10.5.md) · [Vídeo em inglês](docs/v10.5-en.webm)
+
 [Conferência de códigos](evaluation/v105/README.md) · Nos 24 códigos sintéticos reservados, uma opção exata apareceu em 24 casos nos dois navegadores. O WebKit passou de 23 para 24 e o Chromium manteve 24. A primeira leitura acertou 18 e 20, respectivamente. Confira na imagem, sobretudo se houver letras entre números.
 
 [Auditoria de exatidão numérica](evaluation/v104/README.md) · Campos sintéticos. Primeira leitura 30/36, pelo menos uma alternativa exata 35/36. Validação em iniciais bancárias individuais reais pendente.
@@ -48,7 +50,7 @@ O projeto demonstra como transformar documentos em informações verificáveis. 
 
 **v6.3** · [Testar com 244 páginas fictícias](ui/public/blocos-demo.pdf) · [Leitura integral, evidências e limites](evaluation/defenses/V63.md). Abra o arquivo em **Abrir PDF**.
 
-[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo v8](docs/v8.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
+[Abrir demonstração](https://mbpaschoal.github.io/legal-workflow-automation/) · [English](README.md) · [Vídeo v10.5](docs/v10.5-pt.webm) · [Celular](docs/mobile.png) · [Estudo de caso](docs/discovery.md) · [Créditos e licenças](CREDITS.md) · [Segurança](SECURITY.md)
 
 **Leitor v6.2** identifica quem pede a medida e separa relatos de pedidos próprios da defesa. [Experimente a contestação fictícia](ui/public/contestacao-demo.pdf) · [Resultados e limites](evaluation/defenses/V62.md). Confira toda contestação manualmente.
 

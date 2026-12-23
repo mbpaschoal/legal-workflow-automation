@@ -2,6 +2,8 @@
 
 **[Open LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
 
+[44-second walkthrough](docs/v10.5-en.webm) · [Text description](docs/walkthrough-v10.5.md#english) · [Portuguese video](docs/v10.5-pt.webm)
+
 [Checking numeric codes](evaluation/v105/README.md#english) · On 24 reserved synthetic codes, an exact option appeared for all 24 in both browsers, up from 23 in WebKit and unchanged in Chromium. The first reading was exact for 18 and 20 respectively. Check the image, especially for letters mixed with digits.
 
 [Exact numeric OCR audit](evaluation/v104/README.md#english) · Synthetic fields only. First reading 30/36, at least one exact alternative 35/36. Individual banking complaints remain unverified.
@@ -48,7 +50,7 @@ This project shows how to turn documents into verifiable information. PDF proces
 
 **v6.3** · [Try the 244-page synthetic PDF](ui/public/blocos-demo.pdf) · [Full-document test and limits](evaluation/defenses/V63.md). Select **Open PDF** to import it.
 
-[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [v8 walkthrough](docs/v8.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
+[Open demo](https://mbpaschoal.github.io/legal-workflow-automation/) · [Português](README.pt-BR.md) · [v10.5 walkthrough](docs/v10.5-en.webm) · [Mobile](docs/mobile.png) · [Case study](docs/discovery.md) · [Credits and licenses](CREDITS.md) · [Security](SECURITY.md)
 
 **Reader v6.2** identifies who requests relief and separates reported claims from the defense’s own motions. [Try a synthetic defense](ui/public/contestacao-demo.pdf) · [Results and limitations](evaluation/defenses/V62.md). Review all defenses manually.
 
