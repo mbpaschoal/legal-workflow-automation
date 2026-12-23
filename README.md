@@ -2,14 +2,24 @@
 
 [Português](README.pt-BR.md)
 
-## v16 · Enterprise pilot simulation
+## v16.1 · Which request needs the defense lawyer’s attention first?
 
-[Open the v16 pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Case study](docs/case-v16.md#english) · [Text and video walkthrough](docs/walkthrough-v16.md) · [Evaluation](evaluation/v16/README.md) · [Local architecture and operation](pilot/README.md) · [Credits](CREDITS.md)
+[Try the simulation in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Videos and walkthrough](docs/walkthrough-v16.md) · [Case study](docs/case-v16.md#english)
 
-The browser simulation lets an intake analyst interrupt an urgent batch, retry it, and ask a lawyer to verify the source before deciding whether to expand, fix or stop. Change assumptions and export the result as JSON. All cases and economics are synthetic. No court, ERP or authentication service is connected. The separate Python/SQLite example requires local setup. The route above targets v16. The [historical v10.5 demo](https://mbpaschoal.github.io/legal-workflow-automation/) and [legacy index](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/) remain separate. [Version changes](CHANGELOG.md).
+You’re preparing a bank’s defense. A customer asks the court to halt a charge immediately. After an interrupted transfer, all three records are back in the queue, but the request has lost its urgency flag. How would you catch what the count missed?
 
-![Pilot desktop](docs/pilot-1280.png)
-[Mobile view](docs/pilot-390.png)
+1. Start as the **Analyst**. Send the batch with the default settings. Check which record is missing, then retry. Each document should appear once.
+2. Switch to **Lawyer**. On page 2 of U-01, the customer asks for relief. Page 3 of P-02 cites an injunction granted in a different case. Check the source and restore U-01’s priority. A request alone is no evidence that the court granted it.
+3. Change the monthly caseload from 300 to 150. Under the bank’s other assumptions, estimated annual net benefit drops from BRL 560 to −BRL 2,140. See why expansion is blocked. As the lawyer, choose how to proceed and export the summary.
+
+The defense workflow starts with a distinction that matters in Brazilian banking disputes. Before filing an answer, counsel needs to separate what the claimant wants from what the court has decided. [How the workflow transfers to other fields](#why-legal-operations).
+
+**In the browser**, excerpts and costs are fictional. The pilot cannot monitor folders, authenticate users or contact a court. **With a local installation**, Node-RED can watch a configured folder. The Python and SQLite integration exercise runs separately. Use fictional examples only.
+
+[Setup and architecture](pilot/README.md) · [Verify the results](evaluation/v16/README.md) · [Privacy](docs/data-privacy.md) · [Credits](CREDITS.md) · [Changes](CHANGELOG.md)
+
+![Pilot before the analyst sends three fictional records, shown in Portuguese](docs/pilot-1280.png)
+[View at 390 px](docs/pilot-390.png) · [Original v16 pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Legacy index](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
 
 ## Earlier versions
 

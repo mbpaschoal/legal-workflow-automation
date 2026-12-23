@@ -1,27 +1,31 @@
-# Estudo de caso · Piloto LegalFlow AI v16
+# Estudo de caso · LegalFlow AI v16.1
 
-[Simulação PT](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Roteiro](walkthrough-v16.md) · [Avaliação](../evaluation/v16/README.md)
+[Simulação PT](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Roteiro](walkthrough-v16.md) · [Avaliação](../evaluation/v16/README.md)
 
-Uma equipe jurídica fictícia recebe um lote com um pedido urgente. Uma interrupção pode impedir a gravação ou perder a confirmação após gravar. A pessoa analista reenvia o lote. O advogado compara a página do pedido com um precedente de outro processo e corrige a prioridade quando necessário. A decisão de expansão depende da conferência e das premissas econômicas.
+Uma equipe jurídica fictícia prepara uma defesa. O lote inclui U-01, com pedido de suspensão imediata na página 2, e P-02, que cita uma decisão de outro processo na página 3. M-03 trata do mérito. O analista reenvia o lote após uma falha. O advogado confere a fonte de U-01, corrige a prioridade e decide se propõe outro lote. Um pedido ainda exige decisão judicial.
 
 ## Arquitetura e alternativas
 
-A interface React calcula o cenário no navegador, mantém o estado em memória e gera o JSON localmente. O [motor Python/SQLite](../pilot/README.md) é um exemplo separado, executado localmente. Uma planilha seria simples para registrar prioridades, mas exigiria conciliar reenvios e localizar fontes manualmente. Uma integração real exigiria autenticação, governança e validação próprias. A simulação permite examinar essas decisões sem acessar sistemas externos.
+A interface React calcula o cenário em memória e gera um JSON no navegador. O [motor Python e SQLite](../pilot/README.md) roda separadamente. Uma planilha simplificaria o registro de prioridades, mas deixaria a conferência de fontes e reenvios a cargo da equipe. Integrar o sistema jurídico real exigiria autenticação, regras de acesso e validação próprias.
 
 ## Evidências e limites
 
-No exercício offline, cada lote de 30, 300 e 900 registros sintéticos foi processado três vezes. Nos dois cenários de recuperação, a cópia ficou um lote atrás e foi reconciliada em até 25,354 ms com a origem ainda disponível, sem divergência final. Foram simulações locais separadas da tela.
+O motor v16 processou lotes sintéticos de 30, 300 e 900 registros, três vezes por volume, em ensaio local sem rede, PDFs ou OCR. Nos dois cenários de recuperação, a cópia ficou um lote atrás. A comparação com a origem preservada terminou em até 25,354 ms, sem divergência final. Veja os [resultados](../evaluation/v16/operational-results.json) e as [condições do teste](../evaluation/v16/README.md).
 
-Os [testes operacionais](../evaluation/v16/operational-results.json) medem cargas sintéticas locais, interrupções simuladas e recuperação. As condições e os limites estão no [relatório](../evaluation/v16/README.md). Os valores econômicos da interface são hipóteses editáveis. Não demonstram retorno financeiro, uso real ou precisão jurídica. A decisão profissional continua humana. [Créditos](../CREDITS.md).
+Oito percursos automatizados no navegador verificaram o exemplo em dois idiomas e dois motores. O saldo anual de R$ 560 do banco fictício cai para −R$ 2.140 ao reduzir o volume mensal de 300 para 150 casos. São projeções com premissas editáveis. O ensaio não mediu adoção, retorno financeiro ou precisão jurídica em uso real. A revisão e a decisão permanecem humanas. [Créditos](../CREDITS.md).
 
 ## English
 
-[Open the pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Walkthrough](walkthrough-v16.md#english)
+[Open the pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Walkthrough](walkthrough-v16.md#english)
 
-A fictional legal team receives an urgent batch. An interruption can prevent a write or lose its acknowledgement after the write. The analyst retries. A lawyer checks the request against the source page, distinguishes a precedent from the current request and corrects priority when needed. The expansion decision uses the reviewed evidence and editable assumptions.
+A fictional legal team is preparing a defense. U-01 requests immediate suspension on page 2. P-02 cites a ruling from another case on page 3. M-03 concerns the merits. After a delivery failure, the analyst retries the batch. The lawyer checks U-01 against its source, corrects the priority and decides whether to propose another batch. A request still awaits a court decision.
 
-React calculates the scenario in browser memory and exports JSON locally. The separate Python/SQLite engine requires local setup. A spreadsheet would be simpler for recording priorities but would require manual reconciliation and source lookup. A real integration would require its own authentication, governance and validation.
+## Architecture and alternatives
 
-The offline exercise ran three repetitions at each batch size of 30, 300 and 900 synthetic records. Both recovery cases started one batch behind and reconciled in at most 25.354 ms with no remaining discrepancies. This required the authoritative source to remain available. These are separate local tests, not browser timings.
+React calculates the scenario in browser memory and generates a local JSON file. The separate [Python and SQLite engine](../pilot/README.md) runs locally. A spreadsheet would simplify priority tracking while leaving source checks and retries to the team. A live legal-system integration would need its own authentication, access rules and validation.
 
-[Operational results](../evaluation/v16/operational-results.json) cover local synthetic workloads and simulated faults. Economic figures are assumptions. No actual adoption, financial return or legal accuracy is established. Human review remains necessary.
+## Evidence and limits
+
+The v16 engine processed synthetic batches of 30, 300 and 900 records three times per volume in a local test without network calls, PDFs or OCR. In both recovery scenarios, the copy was one batch behind. Comparison with the surviving source finished in up to 25.354 ms with no remaining differences. See the [results](../evaluation/v16/operational-results.json) and [test conditions](../evaluation/v16/README.md).
+
+Eight automated browser journeys covered two languages and two browser engines. The fictional bank's modeled annual net benefit falls from BRL 560 to negative BRL 2,140 when monthly volume drops from 300 to 150 cases. These figures depend on editable assumptions. The exercise did not measure real adoption, financial returns or legal accuracy. A person reviews the source and makes the decision.

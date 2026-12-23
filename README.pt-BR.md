@@ -2,14 +2,24 @@
 
 [English](README.md)
 
-## v16 · Simulação de piloto empresarial
+## v16.1 · Qual pedido a defesa precisa conferir primeiro?
 
-[Abrir o piloto v16](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Estudo de caso](docs/case-v16.md) · [Roteiro textual e vídeos](docs/walkthrough-v16.md) · [Avaliação](evaluation/v16/README.md) · [Arquitetura e operação local](pilot/README.md) · [Créditos](CREDITS.md)
+[Abrir a simulação em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Vídeos e roteiro](docs/walkthrough-v16.md) · [Estudo de caso](docs/case-v16.md)
 
-Na simulação, a pessoa analista interrompe um lote urgente, reenvia os registros e solicita ao advogado a conferência da fonte antes de decidir entre expandir, corrigir ou interromper. Altere as premissas e exporte o resultado em JSON. Casos e valores econômicos são fictícios. Não há conexão com tribunal, ERP ou autenticação. O exemplo separado em Python e SQLite exige instalação local. O endereço acima destina-se à v16. A [demonstração histórica v10.5](https://mbpaschoal.github.io/legal-workflow-automation/) e o [índice legado](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/) permanecem separados. [Mudanças](CHANGELOG.md).
+Você prepara a contestação de um banco. O cliente pede a suspensão imediata de uma cobrança. Depois de uma falha no envio, os três registros aparecem na fila, mas o pedido perdeu a marca de urgência. O que a contagem deixou passar?
 
-![Piloto em desktop](docs/pilot-1280.png)
-[Vista móvel](docs/pilot-390.png)
+1. Como **Analista**, envie o lote com as opções iniciais. Confira qual registro falta e reenvie o lote. Cada documento deve aparecer uma vez.
+2. Mude para **Advogado**. Na página 2 de U-01, a parte pede a suspensão. Na página 3 de P-02, a liminar foi concedida em outro processo. Confira a fonte e corrija a prioridade de U-01. O pedido, por si só, não comprova que o juiz o deferiu.
+3. Troque 300 por 150 casos por mês. Com as demais premissas do banco, o saldo anual estimado cai de R$ 560 para −R$ 2.140. Veja por que a expansão fica bloqueada. Como advogado, decida como seguir e exporte o resumo.
+
+A escolha de começar pela defesa vem de uma tarefa do contencioso bancário. Antes de responder à inicial, o advogado precisa separar o que a parte pede do que o juiz já decidiu. [Veja como adaptar o fluxo a outras áreas](#por-que-o-direito).
+
+**No navegador**, os trechos e os custos são fictícios. O piloto não lê sua pasta, autentica pessoas nem consulta tribunais. **Na instalação local**, o Node-RED pode monitorar uma pasta configurada. O exercício de integração em Python e SQLite roda separadamente. Use apenas exemplos fictícios.
+
+[Instalação e arquitetura](pilot/README.md) · [Como verificar os resultados](evaluation/v16/README.md) · [Privacidade](docs/data-privacy.md) · [Créditos](CREDITS.md) · [Alterações](CHANGELOG.md)
+
+![Tela do piloto antes do envio de três registros fictícios](docs/pilot-1280.png)
+[Ver a tela em 390 px](docs/pilot-390.png) · [Piloto original v16](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Índice histórico](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
 
 ## Versões anteriores
 

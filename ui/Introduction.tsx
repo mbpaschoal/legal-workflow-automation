@@ -61,10 +61,10 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     <section className="welcome">
       <div>
         <h1 ref={heading} tabIndex={-1}>{t("Por onde","Where do")}<br/>{t("começar","I start")}<em>?</em></h1>
-        <p>{t("Vai preparar uma contestação? Confira o que a parte autora alega, quanto pede e em que página está cada trecho. Explore também a réplica e as contrarrazões.","Preparing an answer? Check the plaintiff’s allegations, the amounts claimed and the source pages. Explore replies and appeal responses too.")}</p>
+        <p>{t("Para preparar uma contestação, abra a petição inicial do exemplo. Confira o que a parte autora alega e pede, com acesso à página de cada trecho. Abaixo, você também pode testar a réplica e as contrarrazões.","Preparing a defense? Open the sample complaint to check the plaintiff’s allegations and requests on their source pages. The examples below also include a reply and a response to an appeal.")}</p>
         <div className="welcome-actions">
           <button className="primary" disabled={busy} onClick={()=>run(files[0])}>{t("Analisar a inicial","Review the complaint")} <ArrowUpRight/></button>
-          <a className="pilot-link" data-testid="launch" href="#pilot">{t("Simular interrupção no banco","Simulate a bank outage")} ↗</a>
+          <a className="pilot-link" data-testid="launch" href={t("#pilot","#pilot-en")}>{t("Simular falha de envio","Simulate a delivery failure")} ↗</a>
           <button onClick={()=>{ how.current?.focus({preventScroll:true}); how.current?.scrollIntoView() }}>{t("Como funciona","How it works")} <ArrowDown/></button>
         </div>
       </div>
@@ -76,7 +76,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     </div>
     <section className="story">
       <h2 ref={how} tabIndex={-1}>{t("Da citação à defesa.","From service to defense.")}</h2>
-      <p>{t("Após a citação do banco, a equipe consulta os autos e separa a inicial, os anexos e eventuais decisões. O LegalFlow ajuda a conferir cada PDF. Um pedido de liminar já foi concedido? Só a leitura da decisão pode confirmar.","Once the bank is served, its legal team checks the court record and retrieves the complaint, exhibits and any rulings. LegalFlow helps review each PDF. Was emergency relief granted? Check the ruling to find out.")}</p>
+      <p>{t("Quando o banco é citado, a equipe jurídica reúne a inicial, os anexos e as decisões nos autos. Se a parte autora pedir a suspensão de uma cobrança, o advogado abre a página indicada e procura a decisão neste processo para saber se o pedido foi deferido.","After the bank is served, its legal team retrieves the complaint, exhibits and rulings from the court record. If the plaintiff asks to suspend a charge, the lawyer checks the source page and looks for a ruling in this case to see whether the court granted relief.")}</p>
     </section>
     <ol className="steps">{steps.map(([label,text])=><li key={label}><strong>{label}</strong>{text}</li>)}</ol>
     <section className="examples">
@@ -93,20 +93,20 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     <section className="office">
       <h2>{t("No escritório","At the office")}</h2>
       <p>{enabled ? t("Você está na instalação local. Com a automação ativa, o Node-RED verifica a pasta configurada a cada 15 segundos. A equipe confere os casos no Banco local.","This is the local installation. When enabled, Node-RED checks the configured folder every 15 seconds. Review cases in the local database.") :
-        t("Esta demonstração lê um PDF por vez no navegador. Na instalação local, o Node-RED pode verificar uma pasta a cada 15 segundos e colocar até dez PDFs por lote na fila.","This demo reads one PDF at a time in your browser. In a local installation, Node-RED can check a folder every 15 seconds and queue up to ten PDFs per batch.")}</p>
+        t("Aqui você abre um PDF por vez ou simula o envio de um lote pronto. Para monitorar uma pasta, é preciso instalar e configurar o Node-RED. Ele pode verificar a pasta a cada 15 segundos e colocar até dez PDFs por lote na fila.","Here you can open one PDF at a time or simulate sending a prepared batch. To monitor a folder, install and configure Node-RED locally. It can check the folder every 15 seconds and queue up to ten PDFs per batch.")}</p>
       <ol>{[t("Pasta local","Local folder"),"Node-RED", "LegalFlow AI", t("Fila","Queue"), t("Revisão humana","Human review"),t("Histórico","History")].map(label=><li key={label}>{label}</li>)}</ol>
     </section>
     <section className="about">
       <div><h2>{t("Resultados dos testes","Test results")}</h2>
-        <p>{t("Na v6.2, a prioridade coincidiu com a referência em 97 de 98 PDFs reais já conhecidos. Na v6.3, o leitor percorreu as 244 páginas de uma contestação e sinalizou uma página sem texto. A versão passou em 124 testes automatizados. São testes de desenvolvimento, sem garantia de acerto em casos novos.","In v6.2, priority matched the reference in 97 of 98 previously seen PDFs. In v6.3, the reader processed a 244-page defense and flagged a page without text. That release passed 124 automated tests. These development tests do not predict performance on new cases.")}</p>
-        <a href={repo+"/blob/main/evaluation/defenses/V62.md"}>{t("Estudo da v6.2","v6.2 study")}</a>
-        <a href={repo+"/blob/main/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
+        <p>{t("Na v16, oito testes de navegador simularam a interrupção e o reenvio de três peças fictícias. Para conferir um resultado, compare o pedido de U-01 na página 2 com o precedente citado em P-02 na página 3. A avaliação explica o que foi medido e os limites da amostra.","In v16, eight browser tests simulated interrupted delivery and retry using three fictional filings. To check a result, compare the request in U-01 on page 2 with the cited precedent in P-02 on page 3. The evaluation explains what was measured and the limits of the sample.")}</p>
+        <a href={repo+"/blob/v16.1/evaluation/v16/README.md"}>{t("Avaliação do piloto","Pilot evaluation")}</a>
+        <a href={repo+"/blob/v16.1/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
       </div>
       <div><h2>{t("Antes de decidir","Before you decide")}</h2>
-        <p>{t("O leitor usa regras de texto e não determina prazos. Em páginas sem texto, você pode pedir uma transcrição da imagem. Ela pode conter erros. Um pedido urgente não significa que o juiz o concedeu. Confira sempre o original.","The reader uses text rules and does not determine deadlines. You can request a transcript for image-only pages. It may contain errors. A request for urgent relief is not a ruling. Always check the original.")}</p>
-        <p>{t("Decisões e valores ficam no histórico do navegador. Não use dados pessoais ou sigilosos.","Decisions and amounts stay in browser history. Never use personal or confidential data.")}</p>
-        <a href={repo}>{t("Código e tecnologias","Code and technology")}</a>
-        <a href={repo+"/blob/main/SECURITY.md"}>{t("Segurança","Security")}</a>
+        <p>{t("Confira o PDF original antes de registrar a decisão. A transcrição de imagens pode trocar datas e valores. Para confirmar um deferimento, procure a decisão neste processo. A equipe continua responsável por conferir os prazos.","Check the original PDF before recording a decision. Image transcription can misread dates and amounts. To confirm that relief was granted, look for a ruling in this case. The legal team remains responsible for checking deadlines.")}</p>
+        <p>{t("Na revisão de PDFs, o navegador pode guardar as decisões e os valores neste dispositivo. Use somente documentos fictícios.","When reviewing PDFs, your browser can store decisions and amounts on this device. Use fictional documents only.")}</p>
+        <a href={repo+"/tree/v16.1"}>{t("Código da v16.1","v16.1 source code")}</a>
+        <a href={repo+"/blob/v16.1/SECURITY.md"}>{t("Segurança","Security")}</a>
       </div>
     </section>
     <div role="status" className="load-state">{busy ? <>{t("Lendo páginas… ","Reading pages… ")}{progress}<button onClick={cancel}>{t("Cancelar leitura","Cancel reading")}</button></> : message}</div>

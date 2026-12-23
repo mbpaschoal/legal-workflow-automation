@@ -1,23 +1,23 @@
-# LegalFlow AI v16 · Uma urgência em trânsito
+# LegalFlow AI v16.1 · Uma urgência em trânsito
 
 [Vídeo PT](pilot-pt.webm) · [English video](pilot-en.webm) · [Estudo / Case study](case-v16.md)
 
 ## Português
 
-1. Abra o [piloto](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot). Deixe Banco digital, Analista, Antes de gravar e a omissão marcados.
-2. Envie três peças fictícias. Duas ficam gravadas. Reenvie. Os três registros aparecem, sem duplicação. O pedido U-01 continua com prioridade normal por causa da falha simulada.
-3. Troque para Advogado. A página 2 de U-01 pede suspensão imediata. A página 3 de P-02 cita outro processo. Escolha a evidência de U-01 e corrija a prioridade. O contador passa de zero para uma urgência.
-4. Reduza o volume de 300 para 150 casos por mês. O saldo anual simulado passa de R$ 560 para −R$ 2.140. Expandir fica indisponível. Volte a 300, escolha Expandir e exporte o resumo JSON. Reiniciar apaga o estado da simulação, preservando o arquivo baixado.
-5. Para testar o outro incidente, escolha a interrupção após gravar. Há três registros mas falta uma confirmação. Ao reenviar, o sistema reconhece o mesmo ID.
+1. Abra o [piloto](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot). Escolha Banco digital e Analista. Mantenha a interrupção antes de gravar e a omissão de prioridade.
+2. Envie as três peças fictícias. Dois registros ficam salvos. Reenvie para recuperar U-01. Os três IDs aparecem uma única vez, mas U-01 ainda tem prioridade normal.
+3. Troque para Advogado. U-01 pede suspensão imediata na página 2. P-02 cita uma decisão de outro processo na página 3. Selecione a fonte de U-01 e corrija a prioridade. O contador passa de zero para uma urgência.
+4. Reduza o volume de 300 para 150 casos por mês. O saldo anual simulado cai de R$ 560 para −R$ 2.140. Expandir fica indisponível. Volte a 300, escolha Expandir e exporte o resumo JSON. Reiniciar limpa a simulação. Confira os downloads do navegador. Reiniciar não apaga arquivos já salvos.
+5. Fora do vídeo, para testar a outra falha, reinicie e escolha a interrupção após gravar. Os três registros ficam salvos, com uma confirmação pendente. Reenvie para confirmar o mesmo ID.
 
-As gravações são silenciosas e usam o caso do banco. O site não executa a restauração SQLite. Veja a [operação local](../pilot/README.md).
+Os vídeos silenciosos mostram o caso do banco. O texto descreve as ações e os resultados. A restauração SQLite exige o [exercício local](../pilot/README.md).
 
 ## English
 
-1. Open the [pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) as the bank analyst. Keep the pre-save interruption and missed priority enabled.
-2. Send the three synthetic filings. Two are saved. Retry to recover the third without duplicates. U-01 still has normal priority because the example deliberately missed the urgent request.
-3. Switch to Lawyer. U-01 requests immediate suspension on page 2. P-02 cites a different case on page 3. Select U-01 as the reason and correct priority. One urgent filing is now visible.
-4. Change monthly volume from 300 to 150. Simulated annual net benefit falls from BRL 560 to −2,140 and expansion is disabled. Return to 300, choose Expand and download the JSON. Reset clears the simulation. Downloaded files remain on your device.
-5. For a second exercise, choose the post-save interruption. Three records are saved but one confirmation is missing. Retry confirms the same ID.
+1. Open the [pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en). Choose Digital bank and Analyst. Keep the interruption before saving and the missed priority enabled.
+2. Send the three fictional filings. Two records are saved. Retry to recover U-01. Each ID appears once, but U-01 still has normal priority.
+3. Switch to Lawyer. U-01 requests immediate suspension on page 2. P-02 cites a ruling from another case on page 3. Select U-01 as the source and correct its priority. The count rises from zero to one urgent filing.
+4. Change monthly volume from 300 to 150. Modeled annual net benefit falls from BRL 560 to negative BRL 2,140. Expand becomes unavailable. Return to 300, choose Expand and export the JSON summary. Reset clears the simulation. Check your browser’s downloads. Reset does not delete a saved file.
+5. Beyond the video, to test the other failure, reset and choose the interruption after saving. All three records are saved, with one confirmation pending. Retry to confirm the same ID.
 
-The silent walkthroughs show the bank example. SQLite recovery requires the separate [local exercise](../pilot/README.md).
+The silent videos show the bank scenario. The text describes the actions and results. SQLite restoration requires the [local exercise](../pilot/README.md).

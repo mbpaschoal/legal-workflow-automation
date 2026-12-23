@@ -1,48 +1,70 @@
-# v16 · A urgência chegou? / Did the urgent case arrive?
+# A urgência chegou? · Did the urgent case arrive?
 
-[Acionar no navegador](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Open in English](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Passo a passo / Walkthrough](../../docs/walkthrough-v16.md) · [Operação local / Local operation](../../pilot/README.md)
+[Experimentar em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Open in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Roteiro / Walkthrough](../../docs/walkthrough-v16.md) · [Operação local / Local operation](../../pilot/README.md)
 
 ## Português
 
-**No navegador.** Três textos fictícios já estão no pacote. A tela calcula as transições e os valores em memória. Interromper antes da gravação deixa dois registros e uma pendência. Interromper depois deixa três registros e uma confirmação pendente. Reenviar duas vezes mantém três IDs. O advogado verifica o pedido na página 2 de U-01, em vez de tratar o precedente de P-02 como novo pedido. A omissão crítica ainda aberta impede ampliar o lote, mesmo com saldo positivo. Confira os [valores de referência](oracle.json) e o [teste de navegador](journey.cjs).
+A revisão editorial v16.1 usa o motor e as medições da v16. No navegador, o lote contém três trechos fictícios. Como Analista, interrompa o envio e reenvie. Antes da gravação, dois registros ficam salvos. Depois da gravação, os três ficam salvos e falta uma confirmação. Confira os três IDs após o reenvio. Como Advogado, confira o pedido de U-01 na página 2. P-02 cita um precedente na página 3. Uma omissão de prioridade impede ampliar o lote até a revisão. Os [valores de referência](oracle.json) e o [teste de navegador](journey.cjs) verificam esses resultados.
 
-O piloto usa a hipótese da [v14](../v14/README.md) com 12 meses, taxa de R$ 50/h para análise, revisão mantida e benefício arredondado em centavos antes de calcular o saldo. Um caso de meio centavo foi corrigido. Com volume 801, adesão 1%, conversão 5%, análise de 11 minutos, implantação de R$ 4 e mensalidade zero, o benefício é R$ 4,00, saldo zero e expansão bloqueada.
+O cálculo de 12 meses usa as hipóteses da [v14](../v14/README.md). A análise manual leva 12 minutos a R$ 50/h. Ambos os fluxos incluem 4 minutos de revisão a R$ 120/h. O benefício hipotético considera a parcela da capacidade convertida em economia. O saldo subtrai os custos. Um teste de arredondamento cobre o meio centavo. Com volume 801, adesão 1%, conversão 5%, análise de 11 minutos, implantação de R$ 4 e mensalidade zero, benefício e custo ficam em R$ 4. O saldo zero impede expansão.
 
-O ensaio local de aceitação usou Chromium e WebKit, português e inglês, larguras de 320 e 1280 px. As oito jornadas passaram, incluindo ida e volta ao histórico, contraste das fontes após correção, teclado, exportação, cenários econômicos negativos, campos inválidos e sessões separadas. A duração automatizada não mede compreensão ou velocidade humana. As telas menores são emulações.
+O ensaio local de aceitação da v16 cobriu Chromium e WebKit, dois idiomas e larguras de 320 e 1280 px. As oito jornadas passaram, incluindo retorno ao histórico, contraste, teclado, exportação e entradas inválidas. O tempo automatizado não mede produtividade humana. As telas menores foram emuladas. A revisão editorial conserva os resultados técnicos da v16.
 
-**No computador.** O [ERP fictício](../../pilot/integration.py) lê dois contratos. Um reenvio de mesmo conteúdo não altera o registro. Uma correção explícita pelo revisor mantém a fonte e a prioridade corrigida. Precedente e mérito com prioridade urgente são rejeitados. Na restauração, uma cópia isolada depende de uma base de referência disponível para reconciliar os fatos. A simulação não demonstra recuperação após perda total da origem.
+**Motor local.** A [integração](../../pilot/integration.py) aceita dois contratos. Repetir o mesmo conteúdo preserva o registro. Uma correção humana mantém a fonte e a prioridade corrigida. O motor rejeita prioridade urgente em precedentes e pedidos de mérito. A restauração exige uma origem de referência preservada. O teste não demonstra recuperação após perda total da origem.
 
-[Resultados locais](operational-results.json) em Darwin arm64, Python 3.14.7, SQLite 3.53.1. Três repetições por volume com gravações sequenciais, dois perfis e uma janela de até 30 s por repetição. P95 de gravação por entrada e mediana da vazão de ponta a ponta. O máximo observado foi 31,95 MiB de memória residente. O alerta por consulta imediata levou até 1,922 ms. A recuperação levou até 25,354 ms e reconciliou o lote pendente sem divergências. Os valores se aplicam a este ensaio, sem PDF, OCR, rede ou garantia de desempenho futuro.
+[Resultados operacionais](operational-results.json) em Darwin arm64, Python 3.14.7 e SQLite 3.53.1. Foram três repetições por volume, com gravações sequenciais e janela de até 30 segundos por repetição. A tabela mostra a mediana da vazão e o p95 de gravação. O pico de memória residente foi 31,95 MiB. O alerta por consulta imediata levou até 1,922 ms. A recuperação levou até 25,354 ms, com o lote pendente conciliado sem divergências. O ensaio excluiu PDF, OCR, rede e notificações.
 
-| Registros / Records | Vazão mediana / Median records per second | P95 gravação / Commit (ms) |
+| Registros | Mediana de registros/s | P95 de gravação (ms) |
+|---:|---:|---:|
+| 30 | 831,73 | 0,923 |
+| 300 | 1088,04 | 0,845 |
+| 900 | 1045,86 | 0,903 |
+
+O [ensaio de implantação](rollout.md) acrescenta treinamento, resistência, suporte e reversão fictícios. Um chamado crítico aberto impede expansão até o reteste. O banco e a banca recebem decisões distintas. Nenhum resultado autoriza produção.
+
+## English
+
+The v16.1 editorial revision uses the v16 engine and measurements. The browser holds three fictional excerpts. As the Analyst, interrupt delivery and retry. If the interruption happens before saving, two records remain. If it happens after saving, all three records are there and one acknowledgement is missing. Check the three IDs after retrying. As the Lawyer, verify the request in U-01 on page 2. P-02 cites a precedent on page 3. An unresolved priority omission blocks expansion until review. The [reference values](oracle.json) and [browser test](journey.cjs) check these outcomes.
+
+The 12-month calculation uses the [v14 assumptions](../v14/README.md). Manual analysis takes 12 minutes at BRL 50/hour. Both workflows include 4 minutes of review at BRL 120/hour. The hypothetical benefit counts the share of freed capacity converted into savings. Net benefit subtracts costs. A rounding test covers half a cent. At 801 cases, 1% adoption, 5% conversion, 11 minutes of assisted analysis, BRL 4 setup and zero monthly cost, benefit and cost both equal BRL 4. Break-even blocks expansion.
+
+The local v16 acceptance test covered Chromium and WebKit, two languages and widths of 320 and 1280 px. All eight journeys passed, including history navigation, contrast, keyboard use, export and invalid inputs. Automated timing does not measure human productivity. Smaller screens were emulated. The editorial revision retains the v16 technical results.
+
+**Local engine.** The [integration](../../pilot/integration.py) accepts two contracts. Retrying identical content preserves the record. A human correction retains the source and corrected priority. The engine rejects urgent priority for precedents and merits. Restoration requires a surviving authoritative source. The test does not establish recovery after total loss of that source.
+
+[Operational results](operational-results.json) came from Darwin arm64, Python 3.14.7 and SQLite 3.53.1. Each volume ran three times with sequential writes and a window of up to 30 seconds per run. The table shows median throughput and p95 commit time. Peak resident memory was 31.95 MiB. Immediate polling detected the issue in up to 1.922 ms. Recovery took up to 25.354 ms and reconciled the pending batch with no differences. The test excluded PDFs, OCR, network calls and notifications.
+
+| Records | Median records/s | P95 commit (ms) |
 |---:|---:|---:|
 | 30 | 831.73 | 0.923 |
 | 300 | 1088.04 | 0.845 |
 | 900 | 1045.86 | 0.903 |
 
-O [ensaio de implantação](rollout.md) testa a decisão com perfis, treinamento, resistência, suporte, veto e reversão sintéticos. Uma falha crítica adicional impede expansão até correção e reteste. A tela exercita a decisão sobre o lote. A implantação simulada acrescenta condições de adoção e suporte. Nenhuma das duas autoriza produção.
+The [rollout exercise](rollout.md) adds simulated training, resistance, support and rollback. An open critical ticket blocks expansion until retested. The bank and law firm receive different decisions. These results do not authorize production.
 
-## English
+## Reprodução local / Local reproduction
 
-The browser handles three packaged fictional excerpts. A failure before saving leaves two records. A lost acknowledgement leaves three records with one pending confirmation. Retry and compare the three IDs. A lawyer verifies U-01 against page 2 and rejects P-02 as a source of new urgency. Expansion requires human verification, full delivery and a positive modeled net benefit. A half-cent rounding regression at break-even is covered. The eight local browser journeys used isolated contexts, Chromium and WebKit, two languages and two viewport widths. No human productivity or mobile hardware was measured.
+Use Python 3.12+ and Node 24. Install Playwright 1.62.1 with Chromium and WebKit available to Node. The optional historical URL must share the build's origin. The load runner creates temporary local databases. Never run a load test against a public service.
 
-The separate offline exercise tests two input formats, repeated delivery, human corrections, quarantine, recovery and reconciliation against a surviving authoritative source. The table shows three runs at each synthetic volume. Peak RSS was 31.95 MiB. Immediate local polling detected the issue in at most 1.922 ms. Recovery took up to 25.354 ms with no remaining differences. These sequential measurements exclude OCR, PDFs, real network calls and notifications. No safe throughput above 900 records is inferred. The [rollout exercise](rollout.md) adds synthetic adoption, support and change management criteria to the browser scenario.
+```sh
+python3 -B -m unittest pilot.test_integration evaluation.v16.test_operations evaluation.v16.test_rollout
+python3 -B -m evaluation.v16.operations
+python3 -B -m evaluation.v16.rollout
+node --test ui/pilot.test.mjs
+```
 
-## Reprodução / Reproduction
+Após o build do [README](../../README.pt-BR.md), gere a amostra e sirva a pasta compilada. Execute o último comando em outro terminal. Para testar o histórico, acrescente a URL de um build histórico na mesma origem.
 
-Use Python 3.12+ on macOS or Linux and Node 24. The browser test expects Playwright 1.62.1 with Chromium and WebKit available to Node. The optional historical URL must be on the same origin as the new build. The load runner creates temporary local databases only. Never point a load run at a public service.
+After the [UI build](../../README.md), generate the fixture and serve the compiled directory. Run the last command in another terminal. To test history, append the URL of a historical build on the same origin.
 
-    python3 -B -m unittest pilot.test_integration evaluation.v16.test_operations evaluation.v16.test_rollout
-    python3 -B -m evaluation.v16.operations
-    python3 -B -m evaluation.v16.rollout
-    node --test ui/pilot.test.mjs
+```sh
+python -m src.api
+python -m http.server 19711 --bind 127.0.0.1 --directory ui/dist
+node evaluation/v16/journey.cjs http://127.0.0.1:19711/
+```
 
-Após o build descrito no [README](../../README.pt-BR.md), gere a amostra e sirva apenas a pasta compilada. Execute o último comando em outro terminal. A segunda URL é opcional e serve para testar o retorno à versão histórica na mesma origem.
+[Manifesto da v16.1 / v16.1 manifest](../v16.1/manifest.json) · [Fontes e créditos / Sources and credits](../../CREDITS.md)
 
-After the [UI build](../../README.md), generate the fixture and serve only the compiled directory. Run the last command in another terminal. Append a second URL only when hosting the historical build separately on the same origin.
+O manifesto identifica os arquivos estáticos desta revisão. Para repetir a comparação de OCR da v16, siga o [protocolo v13](../v13/README.md) e passe o caminho do JSON gerado a `python3 -B -m evaluation.v16.check_ocr`. Os 24 campos por navegador reproduziram os resultados anteriores. Nos 12 códigos mistos, o Chromium acertou um e o WebKit nenhum. Confira esses códigos na imagem.
 
-    python -m src.api
-    python -m http.server 19711 --bind 127.0.0.1 --directory ui/dist
-    node evaluation/v16/journey.cjs http://127.0.0.1:19711/
-
-[Package hashes](manifest.json) identify this static build. For the OCR regression, use the [v13 protocol](../v13/README.md) with build12f and build16e and check the output using python3 -B -m evaluation.v16.check_ocr followed by the JSON path. The 24 fields per engine reproduced the earlier aggregates. The mixed-code limitations remain. [Sources and credits](../../CREDITS.md).
+The manifest lists the static files for this revision. To reproduce the v16 OCR comparison, follow the [v13 protocol](../v13/README.md) and pass the resulting JSON path to `python3 -B -m evaluation.v16.check_ocr`. All 24 fields per browser matched the earlier results. Of the 12 mixed codes, Chromium read one exactly and WebKit read none. Check these codes against the image.

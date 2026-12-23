@@ -224,9 +224,9 @@ function App({ data }: { data: Data }) {
       <button data-testid="lang" className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
     </header>
     {log.error && <div className="warning" role="alert">
-      {log.error === "invalid" ? t("Histórico local inválido. Reinicie para apagá-lo antes de decidir.","Invalid local history. Reset to delete it before deciding.")
-        : log.error === "conflict" ? t("O histórico mudou em outra aba. Recarregue antes de continuar.","History changed in another tab. Reload to continue.")
-        : t("Armazenamento indisponível. Alterações podem existir apenas nesta aba. Exporte antes de sair. A exclusão local não está garantida.","Storage unavailable. Changes may exist only in this tab. Export before leaving. Local deletion is not guaranteed.")}
+      {log.error === "invalid" ? t("Não foi possível ler o histórico salvo. Abra Histórico, selecione Reiniciar e confirme a exclusão para voltar a registrar decisões.","We couldn’t read the saved history. Open History, select Reset and confirm deletion to record decisions again.")
+        : log.error === "conflict" ? t("Outra aba alterou o histórico. Recarregue esta página para usar a versão mais recente antes de registrar outra decisão.","Another tab changed the history. Reload this page to get the latest version before recording another decision.")
+        : t("O navegador não confirmou a gravação ou a exclusão. Abra Histórico para exportar os casos abertos antes de fechar esta aba.","The browser couldn’t confirm that it saved or deleted the history. Open History to export the open cases before closing this tab.")}
       {log.error === "conflict" && <button onClick={() => location.reload()}>{t("Recarregar","Reload")}</button>}
     </div>}
     <main className={view}>

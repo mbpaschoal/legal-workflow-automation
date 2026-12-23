@@ -1,16 +1,18 @@
 # Changelog / Histórico de alterações
 
-## v16 · Enterprise pilot / Piloto empresarial
+## v16.1 · 23/12/2026
 
-Target tag v16, development branch `evolution/v11-v16`. The historical v10.5 release at `8014d4a` and its Pages snapshot `d0477dc` remain separate.
+[Português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en)
 
-Versão prevista para a tag v16, na branch `evolution/v11-v16`. A v10.5 e sua demonstração histórica permanecem separadas.
+A revisão explica como distinguir um registro ausente de uma confirmação perdida. As telas, [gravações](docs/walkthrough-v16.md) e [instruções](pilot/README.md) acompanham o mesmo pedido. O cálculo, os testes de carga e o formato do resumo JSON continuam na v16.
 
-- Added a bilingual browser pilot with simulated roles, interruption, retry, source review, editable economics and JSON export.
-- Added an isolated local SQLite integration example with idempotent intake, priority correction, reconciliation and recovery checks.
-- Inclui testes e resultados sintéticos em [evaluation/v16](evaluation/v16/README.md). A demonstração não transmite entradas nem conecta sistemas reais.
+The revised screens, [recordings](docs/walkthrough-v16.md) and [instructions](pilot/README.md) follow one request through a failed transfer. They distinguish a missing record from a lost acknowledgement. The calculation, load measurements and JSON report format remain those of v16.
 
-See [case study / estudo de caso](docs/case-v16.md), [operation / operação](pilot/README.md) and [credits / créditos](CREDITS.md).
+## [v16](https://github.com/mbpaschoal/legal-workflow-automation/tree/v16) · bab6b30
+
+O [piloto original](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) introduziu papéis simulados, reenvio, conferência da fonte, premissas editáveis e exportação. A [avaliação](evaluation/v16/README.md) inclui testes locais de duplicidade, correção de prioridade e recuperação com SQLite.
+
+The [original pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) introduced simulated roles, retries, source checks, editable assumptions and export. The [evaluation](evaluation/v16/README.md) includes local SQLite checks for duplicates, priority corrections and recovery.
 
 ## Previous series / Série anterior
 

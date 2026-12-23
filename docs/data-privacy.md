@@ -14,8 +14,12 @@ Use pasta e banco exclusivos para testes. Não há expiração automática. Para
 
 [Review storage · Histórico](../ui/history.ts) · [Inbox · Pasta](../src/inbox.py) · [Policy · Política](../SECURITY.md)
 
-## v16 · Piloto simulado / Simulated pilot
+## v16.1 · O que fica no dispositivo? / What stays on your device?
 
-A tela do piloto usa apenas exemplos fictícios e parâmetros numéricos em memória. Trocar de papel não autentica uma pessoa. O resumo JSON é salvo no dispositivo, inclui premissas e decisões e fica fora do alcance do botão Reiniciar. Não envie documentos reais. O fluxo de revisão de PDFs e o histórico do navegador são separados do piloto. Rotas do mesmo domínio não fornecem isolamento de segurança.
+Use apenas exemplos fictícios. O piloto mantém os dados na memória da aba. Trocar de papel não confirma sua identidade. Reiniciar limpa o cenário, mas preserva o histórico da ferramenta de revisão de PDFs. Se você baixar o resumo JSON, apague o arquivo separadamente. Ele contém as premissas e a decisão.
 
-The pilot uses synthetic inputs and in-memory numerical assumptions. Switching roles is a simulation. A downloaded report includes assumptions and decisions. Delete that file separately when finished. The browser history used by the separate PDF review flow is unaffected. The static host serves assets and may log ordinary requests. No real files should be used. Local SQLite files and backups require separate operator-controlled deletion.
+O site recebe pedidos de arquivos estáticos e pode registrar esses acessos. Caminhos diferentes no mesmo domínio não isolam dados. Na instalação local, quem opera o sistema precisa excluir separadamente os arquivos SQLite e as cópias de segurança.
+
+Use fictional examples only. The pilot keeps its state in the current tab’s memory. Switching roles does not verify your identity. Reset clears the scenario and leaves the PDF review history intact. If you download a JSON summary, delete it separately. It contains your assumptions and decision.
+
+The host may log requests for static files. Different paths on the same domain do not isolate data. In a local installation, the operator must remove SQLite files and backups separately.
