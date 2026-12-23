@@ -170,3 +170,9 @@ Estudo conceitual, sem incorporar código, textos, imagens ou dependências nova
 - J. Sauvola and M. Pietikäinen (2000), [Adaptive document image binarization](https://doi.org/10.1016/S0031-3203(99)00055-2). Background on local thresholding only.
 
 Referências conceituais, sem reprodução de código, tabelas, texto ou imagens. Nenhuma dependência nova. Conceptual references only, with no copied material or new dependency.
+
+## v9.7 · Segmentação e nova leitura / Segmentation and retry
+
+Tesseract contributors, [Improving the quality of the output, page segmentation](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#page-segmentation-method), and [historical segmentation report #1339](https://github.com/tesseract-ocr/tesseract/issues/1339). The report concerns a different script and engine version. It motivated checking dropped lines, without supplying evidence for Portuguese. Local contrast background is credited under v9.6.
+
+Referências conceituais. A implementação própria mantém a página inteira. Nenhum conteúdo incorporado ou dependência adicionada. Original full-page retry, no reused content or new dependency.

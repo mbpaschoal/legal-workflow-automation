@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import {readFileSync} from "node:fs"
 import test from "node:test"
-import {checkReadings} from "./ocrChecks.ts"
+import {checkReadings,recoverReading} from "./ocrChecks.ts"
 
 test("calendário civil brasileiro com linhas físicas e anos bissextos", () => {
   const lines = ["1/2/2026", "29/02/2000", "31/02/2026", "29/02/1900", "00/01/2026", "02/13/2026", "01/01/0000", "O1/01/2026"]
@@ -93,4 +93,42 @@ test("flags a monetary difference despite a damaged label, without guessing the 
   assert.deepEqual(checkReadings(first,"Fator registrado: R$ 3450,67"),[])
   assert.deepEqual(checkReadings(first,"Saldo transferido: R$ 34580,67"),[])
   assert.deepEqual(checkReadings(first+"\nOutras custas: R$ 99,00",second),[])
+})
+
+
+const dated="Data 28/02/2023"
+const intact=dated+"\nR$ 3.071,00"
+const malformed=dated+"\nR$ 3,071,00"
+
+test("one complete retry, including a missing line and a compact date",()=>{
+  for(const input of [dated,malformed,intact.replace("R$","RS"),intact.replaceAll("/",""),"R$ 3.071,00"]) {
+    let calls=0
+    const output=recoverReading(input,input,strong=>{
+      calls++
+      assert.equal(strong,input===dated)
+      return intact
+    })
+    assert.equal(calls,1)
+    assert.equal(output,intact)
+  }
+})
+
+test("skip complete, unrelated, multi-field and long input",()=>{
+  let calls=0
+  for(const s of [intact,"sem campos",dated+"\n"+dated,dated.padEnd(1601),""]) {
+    assert.equal(recoverReading(s,s,()=>{calls++;return intact}),s)
+  }
+  assert.equal(calls,0)
+})
+
+test("preserve comparison on conflict, duplicates, invalid dates, polarity or failure",()=>{
+  for(const text of [intact.replace("071","072"),intact.replace("28","27"),intact.replace("28","31"),
+    intact+"\nR$ 1,00",intact+"\na\na",intact+" não",intact.padEnd(64001),""]) {
+    assert.equal(recoverReading(malformed,malformed,()=>text),malformed)
+  }
+  assert.equal(recoverReading(malformed,malformed,()=>{throw Error()}),malformed)
+  assert.equal(recoverReading(dated,dated,()=>intact.replace("R$", "-R$")),dated)
+  const compact="Data 27022023 R$ 3.071,00"
+  assert.equal(recoverReading(compact,compact,()=>intact),compact)
+  assert.equal(recoverReading(intact.replace("071","072"),dated,()=>intact),dated)
 })

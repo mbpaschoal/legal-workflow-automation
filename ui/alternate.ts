@@ -69,7 +69,7 @@ export function clearTrails(ink:Uint8ClampedArray,gray:Uint8ClampedArray,w:numbe
 
 // An invalid BRL grouping can signal fused punctuation at high magnification.
 // Choose another sampling scale, never substitute digits or separators in text.
-export function alternate({data,width:w,height:h}:ImageData,first="") {
+export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"contrast"|"scale") {
   if (w<1 || h<1 || w>3400 || h>3400 || w*h>5_000_000) throw Error("size")
   const gray = new Uint8ClampedArray(w*h)
   const ink = new Uint8ClampedArray(w*h)
@@ -111,7 +111,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
       const mean=sum/((right-left)*(bottom-top))
       // In shadow, normalize contrast relative to local illumination.
       // At mean 180 use gain 4. Cap it at 5 to avoid amplifying noise.
-      const gain=shadow ? 720/Math.max(144,mean) : (crisp || color>20 || mean<155 ? 5 : 3.35)
+      const gain=retry==="contrast" ? 8 : shadow ? 720/Math.max(144,mean) : (crisp || color>20 || mean<155 ? 5 : 3.35)
       ink[i]=255+gain*(gray[i]-mean)
       if (ink[i]<145 && (x+y)%3===0) {
         // Deterministic reservoir avoids giving the top of a dense page priority.
@@ -135,7 +135,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
     /\bR[$S5][ \t]*\d/iu.test(first)
   const shadowScale=shadow && Math.min(w,h)>=1600 && (compactDate || datedAmount)
     ? (compactDate ? .75 : .48) : 1
-  const ratio=resample ? .6 : shadowScale
+  const ratio=retry ? .7 : resample ? .6 : shadowScale
   const width=Math.floor(w*ratio)
   const height=Math.floor(h*ratio)
   const image=new ImageData(width,height)

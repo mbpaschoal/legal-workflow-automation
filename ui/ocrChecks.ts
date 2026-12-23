@@ -158,3 +158,54 @@ export function checkReadings(first: string, second: string | null): Warning[] {
   }
   return warnings
 }
+
+// A bounded retry for short scans. It can replace a complete comparison
+// reading, never individual characters, lines or the first transcription.
+function scanFields(text:string) {
+  const dates:string[]=[], amounts:string[]=[]
+  for(const m of text.matchAll(candidates)) {
+    const {date,amount}=m.groups!
+    const value=date ? canonicalDate(date) : canonicalAmount(amount.replace(/[.,]$/, ""))
+    if(value) (date ? dates : amounts).push(value)
+  }
+  return {dates,amounts}
+}
+
+export function recoverReading(first:string,second:string,read:(strong:boolean)=>string) {
+  if(!second || Math.max(first.length,second.length)>1600) return second
+  const a=scanFields(first), b=scanFields(second)
+  if(b.dates.length && b.amounts.length) return second
+  if([a,b].some(f=>f.dates.length>1 || f.amounts.length>1)) return second
+  const combined=first+"\n"+second
+  const markers=/\bR[$S5][ \t]*\d/iu.test(combined)
+  const dateHint=/\bdata\b/iu.test(combined)
+  if(!markers && !(dateHint && b.dates.length)) return second
+  if(!dateHint && !b.amounts.length) return second
+  try {
+    const next=read(!markers)
+    if(!next || next.length>MAX_READING || next.length<second.length*.75) return second
+    // An external sign is not part of the field parser. Never infer it.
+    if(/[+−-][ \t]*R[$S5]/iu.test(combined+"\n"+next)) return second
+    const c=scanFields(next)
+    if(c.dates.length!==1 || c.amounts.length!==1) return second
+    for(const f of [a,b]) {
+      if(f.dates.length && c.dates[0]!==f.dates[0]) return second
+      if(f.amounts.length && c.amounts[0]!==f.amounts[0]) return second
+    }
+    // A malformed group may be reread only if its digits are unchanged.
+    for(const m of combined.matchAll(/\bR[$S5][ \t]*([+-]?\d{1,3}(?:[.,]\d{3}){1,3},\d{2})(?!\d)/giu)) {
+      if(m[1].replace(/[.,+]/g,"")!==c.amounts[0].replace(",","")) return second
+    }
+    // Guard a compact date with legible digits and reject duplicated lines.
+    for(const m of combined.matchAll(/\bdata\b[^\d\n]{0,40}(\d{2})\/?(\d{2})\/?(\d{4})\b/giu)) {
+      if(canonicalDate(m[1]+"/"+m[2]+"/"+m[3])!==c.dates[0]) return second
+    }
+    const lines=next.split(/\r?\n/u).map(l=>l.trim()).filter(Boolean)
+    if(new Set(lines).size!==lines.length) return second
+    const negatives=(s:string)=>s.match(/\bn[aã]o\b/giu)?.length ?? 0
+    if(negatives(next)!==negatives(second)) return second
+    return next
+  } catch {
+    return second
+  }
+}
