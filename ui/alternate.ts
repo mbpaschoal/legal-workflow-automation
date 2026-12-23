@@ -48,16 +48,16 @@ export function unevenLight(dark:number, light:number, pixels:number) {
 
 // A faint narrow trail below a darker dot can resemble a comma.
 // Keep strong tails and wide strokes. Only inspect the second OCR raster.
-export function clearTrails(ink:Uint8ClampedArray,gray:Uint8ClampedArray,w:number,h:number) {
+export function clearTrails(ink:Uint8ClampedArray,gray:Uint8ClampedArray,w:number,h:number,relaxed=false) {
   for(let y=13;y<h-10;y++) for(let x=8;x<w-8;x++) {
     const i=y*w+x
-    if(ink[i]>=220 || gray[i]<85) continue
+    if(ink[i]>=220 || gray[i]<(relaxed ? 70 : 85)) continue
     let above=0, across=0
     for(let dx=-4;dx<=4;dx++) {
       if(ink[i+dx]<180) across++
-      if(gray[i-5*w+dx]<95) above++
+      if(gray[i-5*w+dx]<(relaxed ? 110 : 95)) above++
     }
-    if(above<3 || across>5) continue
+    if(above<(relaxed ? 2 : 3) || across>(relaxed ? 7 : 5)) continue
     // Exclude tall glyphs and strokes that continue beyond a small mark.
     let isolated=true
     for(let dx=-8;dx<=8 && isolated;dx++) {
@@ -75,7 +75,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
   const ink = new Uint8ClampedArray(w*h)
   const limit = 40000
   const xs = new Int32Array(limit), ys = new Int32Array(limit)
-  let dark = 0, light = 0
+  let dark = 0, light = 0, deep = 0
   let count = 0, color = 0, edges = 0, sharp = 0
   for (let i=0; i<gray.length; i++) {
     const r=data[4*i], g=data[4*i+1], b=data[4*i+2]
@@ -83,6 +83,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
     // Only the second reading suppresses saturated ink. Never infer covered letters.
     if (max-Math.min(r,g,b)>32) { gray[i]=255; color++ }
     else gray[i]=max
+    if (gray[i]>=45 && gray[i]<100) deep++
     if (gray[i]>=80 && gray[i]<145) dark++
     if (gray[i]>235) light++
     if (i%w) {
@@ -94,6 +95,18 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
   // Preserve the first pass contrast on crisp pages. A softer gain retains
   // interior gaps in blurred glyphs. Dark backgrounds need stronger gain.
   const shadow = unevenLight(dark,light,gray.length)
+  // Dark paper can fall below the original mid-tone window. Use the
+  // stronger profile only on short scans with an incomplete field pair.
+  const hasDate=/\b[0-3]\d\/[01]\d\/\d{4}\b/u.test(first)
+  const hasAmount=/\bR\$[ \t]*\d[\d.]*,\d{2}\b/u.test(first)
+  // Avoid amplifying noise into digits when the entire amount is absent.
+  const numericTrace=/\d[.,]\d{1,3}\b/u.test(first)
+  const deepScan=numericTrace && Math.min(w,h)>=1600 && first.length<=1600 &&
+    deep>gray.length*.40 && light>gray.length*.05
+  const weakCurrency=/\bR[S5][ \t]*\d/iu.test(first)
+  const boost=deepScan && !retry && !(hasDate && (hasAmount || weakCurrency))
+  const deepRetry=deepScan && hasDate && retry==="scale"
+  const fixedGain=deepRetry ? 12 : boost ? (hasDate ? 10 : 12) : retry==="contrast" ? 8 : 0
   const crisp = sharp > edges*.08
   const radius = Math.max(8,Math.round(w/70))
   const columns = new Int32Array(w)
@@ -111,7 +124,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
       const mean=sum/((right-left)*(bottom-top))
       // In shadow, normalize contrast relative to local illumination.
       // At mean 180 use gain 4. Cap it at 5 to avoid amplifying noise.
-      const gain=retry==="contrast" ? 8 : shadow ? 720/Math.max(144,mean) : (crisp || color>20 || mean<155 ? 5 : 3.35)
+      const gain=fixedGain || (shadow ? 720/Math.max(144,mean) : (crisp || color>20 || mean<155 ? 5 : 3.35))
       ink[i]=255+gain*(gray[i]-mean)
       if (ink[i]<145 && (x+y)%3===0) {
         // Deterministic reservoir avoids giving the top of a dense page priority.
@@ -127,15 +140,18 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
   const scale=c+Math.abs(s)*Math.max(w/h,h/w)
   const resample = Math.min(w,h)>=1600 &&
     /R[ \t]*\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}(?!\d)/iu.test(first)
-  if(resample) clearTrails(ink,gray,w,h)
+  // Preserve the conventional retry for sharp glyphs and for marks
+  // that remain ambiguous after a softer edge test on a blurred page.
+  const blurredGroup=resample && !retry && sharp<edges*.20
+  if(resample) clearTrails(ink,gray,w,h,blurredGroup)
   // Retain more detail when the first pass may have fused the date slashes.
   const compactDate=/\b[0-3]\d[01]\d{5}\b/u.test(first)
   // With little readable context, shrinking can erase an entire line.
-  const datedAmount=/\b[0-3]\d\/[01]\d\/\d{4}\b/u.test(first) &&
+  const datedAmount=hasDate &&
     /\bR[$S5][ \t]*\d/iu.test(first)
   const shadowScale=shadow && Math.min(w,h)>=1600 && (compactDate || datedAmount)
     ? (compactDate ? .75 : .48) : 1
-  const ratio=retry ? .7 : resample ? .6 : shadowScale
+  const ratio=deepRetry ? .6 : boost ? (hasDate ? 1 : .7) : (retry || blurredGroup) ? .7 : resample ? .6 : shadowScale
   const width=Math.floor(w*ratio)
   const height=Math.floor(h*ratio)
   const image=new ImageData(width,height)

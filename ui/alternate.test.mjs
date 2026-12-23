@@ -115,3 +115,36 @@ test("large shadows keep more detail for compact dates and prioritize ambiguous 
   assert.equal(alternate(page,"Data 29032024 R$ 4,002,00").image.width,960)
   assert.deepEqual(page.data,original)
 })
+
+test("deep shadows need a numeric trace and an incomplete pair before boosting",()=>{
+  const source=new ImageData(1600,1600)
+  source.data.fill(68,0,source.data.length/2)
+  const original=source.data.slice()
+  assert.equal(alternate(source,"R$ 1.470,83").image.width,1120)
+  assert.equal(alternate(source,"sem valor").image.width,1600)
+  assert.equal(alternate(source,"10/05/2026").image.width,1600)
+  assert.equal(alternate(source,"10/05/2026 R$ 1.470,83").image.width,1600)
+  assert.equal(alternate(source,"R$ 1.470,83".padEnd(1601)).image.width,1600)
+  assert.deepEqual(source.data,original)
+})
+
+test("the relaxed filter clears a blurred narrow trail",async()=>{
+  const {clearTrails}=await import("./alternate.ts")
+  const w=40,h=50
+  const gray=new Uint8ClampedArray(w*h).fill(255)
+  gray.fill(103,20*w+17,20*w+19)
+  gray[25*w+18]=80
+  const ink=gray.slice()
+  clearTrails(ink,gray,w,h)
+  assert.equal(ink[25*w+18],80)
+  clearTrails(ink,gray,w,h,true)
+  assert.equal(ink[25*w+18],255)
+  assert.equal(gray[25*w+18],80)
+})
+
+test("a damaged monetary prefix with an intact date can use the smaller retry",()=>{
+  const page=new ImageData(1600,1600)
+  page.data.fill(70,0,page.data.length/2)
+  assert.equal(alternate(page,"Data 10/11/2018 RS 1.234,56","scale").image.width,960)
+  assert.equal(alternate(page,"Data 10/11/2018","scale").image.width,1120)
+})

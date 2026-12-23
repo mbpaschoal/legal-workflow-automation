@@ -85,6 +85,12 @@ export function PageViewer({ file, page, scan, close, t }: {
   file: File; page: number; scan:boolean; close: () => void; t: Translate
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const sourceJump = useRef<HTMLButtonElement>(null)
+  const textJump = useRef<HTMLButtonElement>(null)
+  function jump(target:HTMLButtonElement|null) {
+    target?.focus({preventScroll:true})
+    target?.scrollIntoView({block:"start"})
+  }
   const pending = useRef<AbortController | null>(null)
   const [ready, setReady] = useState(false)
   const [error, fail] = useState(false)
@@ -141,13 +147,14 @@ export function PageViewer({ file, page, scan, close, t }: {
     <button className="outline close-preview" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
     {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> :
       <div className={scan?"scan-layout":undefined}>
-        <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
         {scan && <section>
           <h2>{t("Leitura da imagem","Image text")}</h2>
           {state!=="done" && <><p>{t("O navegador compara duas leituras em português. A segunda ajusta o contraste e tenta corrigir inclinação e carimbos coloridos.",
             "Your browser compares two Portuguese readings. The second adjusts contrast and tries to correct skew and reduce colored stamps.")}</p>
           <p>{t("Confira a imagem. Ao fechar, as leituras são descartadas sem alterar a análise ou a fila.",
             "Check the image. Closing discards both readings without changing the analysis or queue.")}</p></>}
+          {state==="done" && <button ref={sourceJump} className="outline scan-jump" data-to-source
+            onClick={()=>jump(textJump.current)}>{t("Ver original","View original")} · {t("Página","Page")} {page}</button>}
           <div role="status">
             {!ready && t("Abrindo página…","Opening page…")}
             {state==="reading" && t("Comparando leituras…","Comparing readings…")}
@@ -158,8 +165,8 @@ export function PageViewer({ file, page, scan, close, t }: {
               <strong>{comparison==="different" ? t("As leituras divergem","The readings differ") :
                 comparison==="same" ? t("As leituras coincidem, mas podem conter erros","Both readings match but may contain errors") :
                 t("Segunda leitura indisponível","Second reading unavailable")}</strong>
-              <p>{t("Confira negativas, datas e valores na imagem. O filtro pode apagar texto. Ao fechar, as leituras são descartadas.",
-                "Check negatives, dates and amounts against the image. Filtering can remove text. Closing discards the readings.")}</p>
+              <p>{t("Confira negativas, datas e valores na imagem. O filtro pode apagar texto e as duas leituras podem errar o mesmo dígito. Ao fechar, as leituras são descartadas.",
+                "Check negatives, dates and amounts against the image. Filtering can remove text. Both readings can misread the same digit. Closing discards the readings.")}</p>
               <OcrWarnings reading={reading} t={t}/>
               <h3>{t("Transcrição automática · Página","Automatic transcript · Page")} {page}</h3>
               {reading.text ? <p data-transcript tabIndex={0} role="region" aria-label={t("Primeira leitura","First reading")} lang="pt-BR">{reading.text}</p> : <p>{t("Sem texto reconhecido","No text recognized")}</p>}
@@ -174,6 +181,9 @@ export function PageViewer({ file, page, scan, close, t }: {
              {t("Ler imagem com OCR","Read image with OCR")}
            </button>}
         </section>}
+        {scan && state==="done" && <button ref={textJump} className="outline scan-jump" data-to-text
+          onClick={()=>jump(sourceJump.current)}>{t("Voltar à leitura","Back to transcript")}</button>}
+        <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
       </div>}
   </dialog>
 }

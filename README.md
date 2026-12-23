@@ -1,8 +1,10 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v9.7](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+**[Open LegalFlow AI v9.8](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
 
-[OCR recovery](evaluation/v97/README.md#english) · On 36 new synthetic PDFs, 27/28 amounts and 35/36 dates in Chromium and WebKit. Check both readings against the page.
+[OCR and source review](evaluation/v98/README.md#english) · Independent synthetic audit, 24/28 amounts in Chromium and 25/28 in WebKit. Both engines repeated one incorrect amount. Verify the original.
+
+v9.7 · [OCR recovery](evaluation/v97/README.md#english) · On 36 new synthetic PDFs, 27/28 amounts and 35/36 dates in Chromium and WebKit. Check both readings against the page.
 
 v9.6 · [Damaged separators](evaluation/v96/README.md#english) · Second reading on 36 new synthetic PDFs, 14 → 25/28 amounts per engine. No overall gain on dates or shadow amounts. Verify the page.
 

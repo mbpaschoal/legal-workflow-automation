@@ -174,7 +174,9 @@ function scanFields(text:string) {
 export function recoverReading(first:string,second:string,read:(strong:boolean)=>string) {
   if(!second || Math.max(first.length,second.length)>1600) return second
   const a=scanFields(first), b=scanFields(second)
-  if(b.dates.length && b.amounts.length) return second
+  const negatives=(s:string)=>s.match(/\bn[aã]o\b/giu)?.length ?? 0
+  const lostNegative=b.dates.length===1 && b.amounts.length===1 && negatives(first)===1 && negatives(second)===0
+  if(b.dates.length && b.amounts.length && !lostNegative) return second
   if([a,b].some(f=>f.dates.length>1 || f.amounts.length>1)) return second
   const combined=first+"\n"+second
   const markers=/\bR[$S5][ \t]*\d/iu.test(combined)
@@ -202,8 +204,12 @@ export function recoverReading(first:string,second:string,read:(strong:boolean)=
     }
     const lines=next.split(/\r?\n/u).map(l=>l.trim()).filter(Boolean)
     if(new Set(lines).size!==lines.length) return second
-    const negatives=(s:string)=>s.match(/\bn[aã]o\b/giu)?.length ?? 0
-    if(negatives(next)!==negatives(second)) return second
+    // Never insert a negation. Accept a complete alternative only if it
+    // reproduces the first reading's entire negative line, not just "não".
+    if(lostNegative) {
+      const negativeLine=first.split(/\r?\n/u).find(line=>negatives(line))?.trim()
+      if(!negativeLine || negatives(next)!==1 || !lines.includes(negativeLine)) return second
+    } else if(negatives(next)!==negatives(second)) return second
     return next
   } catch {
     return second

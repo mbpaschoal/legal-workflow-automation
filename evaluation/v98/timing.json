@@ -1,0 +1,270 @@
+{
+  "chromium": {
+    "engine": "chromium",
+    "browserVersion": "151.0.7922.34",
+    "samples": [
+      {
+        "version": "v97",
+        "file": "15.pdf",
+        "first": {
+          "ms": 741.5,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 729.4000000059605,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "15.pdf",
+        "first": {
+          "ms": 531.4000000059605,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 498.70000000298023,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "20.pdf",
+        "first": {
+          "ms": 575.7000000029802,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 562.5,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "20.pdf",
+        "first": {
+          "ms": 586.7000000029802,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 581,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "23.pdf",
+        "first": {
+          "ms": 578.3999999910593,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 545.5,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "23.pdf",
+        "first": {
+          "ms": 505.59999999403954,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 491,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "01.pdf",
+        "first": {
+          "ms": 781,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 780.3999999910593,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "01.pdf",
+        "first": {
+          "ms": 786.9000000059605,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 761.5,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      }
+    ]
+  },
+  "webkit": {
+    "engine": "webkit",
+    "browserVersion": "26.5",
+    "samples": [
+      {
+        "version": "v97",
+        "file": "15.pdf",
+        "first": {
+          "ms": 835,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 801,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "15.pdf",
+        "first": {
+          "ms": 460,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 452,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "20.pdf",
+        "first": {
+          "ms": 507,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 496,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "20.pdf",
+        "first": {
+          "ms": 482,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 471,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "23.pdf",
+        "first": {
+          "ms": 867,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 854,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "23.pdf",
+        "first": {
+          "ms": 466,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 457,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v98",
+        "file": "01.pdf",
+        "first": {
+          "ms": 942,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 918,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      },
+      {
+        "version": "v97",
+        "file": "01.pdf",
+        "first": {
+          "ms": 982,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 2
+        },
+        "repeat": {
+          "ms": 939,
+          "outcome": "done",
+          "comparison": "different",
+          "resourceGets": 0
+        }
+      }
+    ]
+  }
+}

@@ -176,3 +176,12 @@ Referências conceituais, sem reprodução de código, tabelas, texto ou imagens
 Tesseract contributors, [Improving the quality of the output, page segmentation](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#page-segmentation-method), and [historical segmentation report #1339](https://github.com/tesseract-ocr/tesseract/issues/1339). The report concerns a different script and engine version. It motivated checking dropped lines, without supplying evidence for Portuguese. Local contrast background is credited under v9.6.
 
 Referências conceituais. A implementação própria mantém a página inteira. Nenhum conteúdo incorporado ou dependência adicionada. Original full-page retry, no reused content or new dependency.
+
+## v9.8 · Referências de método / Method references
+
+- Dan Bloomberg and Leptonica contributors, [background normalization, 1.87.0](https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/adaptmap.c) ([BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/1.87.0/leptonica-license.txt)). Motivated testing illumination. The luminance thresholds and local gain profiles here were developed on synthetic scans.
+- Ribeiro, Wu, Guestrin and Singh, [CheckList, ACL 2020](https://aclanthology.org/2020.acl-main.442/). Behavioral tests motivated pairs differing by one negation.
+- W3C, [High Resolution Time](https://www.w3.org/TR/hr-time-3/), [User Timing](https://www.w3.org/TR/2026/CRD-user-timing-20260311/) and [WCAG 2.2 focus order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). In-page timing and keyboard review.
+- Mozilla and PDF.js contributors, [PDF.js 6.5.438 navigation](https://github.com/mozilla/pdf.js/blob/v6.5.438/web/pdf_link_service.js) ([Apache-2.0](https://github.com/mozilla/pdf.js/blob/v6.5.438/LICENSE)). The new buttons focus existing elements in the open dialog. The bundled PDF.js version is unchanged.
+
+Influência conceitual, sem cópia de conteúdo ou nova dependência. Conceptual references only. No material was imported. Evaluation scripts reuse this project's earlier runners and generators.

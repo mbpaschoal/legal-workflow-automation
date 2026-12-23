@@ -132,3 +132,28 @@ test("preserve comparison on conflict, duplicates, invalid dates, polarity or fa
   assert.equal(recoverReading(compact,compact,()=>intact),compact)
   assert.equal(recoverReading(intact.replace("071","072"),dated,()=>intact),dated)
 })
+
+test("a missing negative requires corroboration of the complete original line",()=>{
+  const line="A oficina não recebeu a peça."
+  const a=malformed+"\n"+line
+  const b=intact+"\nA oficina nãc recebeu a peça."
+  const verified=intact+"\n"+line
+  assert.equal(recoverReading(a,b,()=>verified),verified)
+  for(const c of [verified.replace("peça","caixa"),verified.replace("071","072"),b,verified+"\nnão"])
+    assert.equal(recoverReading(a,b,()=>c),b)
+})
+
+test("negation retry is single and rejects changes to other protected fields",()=>{
+  const line="A loja não autorizou a entrega."
+  const first=malformed+"\n"+line
+  const second=intact+"\nA loja autorizou a entrega."
+  const good=intact+"\n"+line
+  for(const candidate of [good,good+"\n"+line,good+"\nOutra cláusula não aceita.",
+    good+"\nR$ 0,01",good.replace("071","072"),good.replace("28/","27/"),
+    good.replace("loja","parte"),good+"\n03/07/2025"]) {
+    let calls=0
+    const actual=recoverReading(first,second,()=>{calls++;return candidate})
+    assert.equal(calls,1)
+    assert.equal(actual,candidate===good?good:second)
+  }
+})
