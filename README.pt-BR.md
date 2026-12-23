@@ -1,8 +1,10 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v9.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+**[Experimentar o LegalFlow AI v9.6](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
 
-[Sombras e escala](evaluation/v95/README.md) · Falha do WebKit corrigida no caso conhecido. Ambos mantiveram 18/20 nas sombras sintéticas inéditas. Confira as quantias na página.
+[Separadores danificados](evaluation/v96/README.md) · Segunda leitura em 36 PDFs sintéticos inéditos, 14 → 25/28 quantias por navegador. Datas e valores sob sombra ficaram estáveis. Confira a página.
+
+v9.5 · [Sombras e escala](evaluation/v95/README.md) · Falha do WebKit corrigida no caso conhecido. Ambos mantiveram 18/20 nas sombras sintéticas inéditas. Confira as quantias na página.
 
 v9.4 · [Valores monetários no OCR](evaluation/v94/README.md) · Segunda leitura em 40 quantias sintéticas inéditas, 40/40 no Chromium e 39/40 no WebKit. Conferência humana obrigatória.
 

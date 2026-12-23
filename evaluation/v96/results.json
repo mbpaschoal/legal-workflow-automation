@@ -1,0 +1,955 @@
+{
+  "webkit-reserve": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "05.pdf",
+      "06.pdf",
+      "07.pdf",
+      "08.pdf",
+      "09.pdf",
+      "10.pdf",
+      "11.pdf",
+      "12.pdf"
+    ],
+    "amount_unresolved": [
+      "04.pdf",
+      "18.pdf",
+      "23.pdf"
+    ],
+    "date_unresolved": [
+      "15.pdf",
+      "26.pdf",
+      "27.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 1582,
+      "first": {
+        "expected": 28,
+        "correct": 13,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 15,
+        "literal": 13,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1558,
+      "first": {
+        "expected": 28,
+        "correct": 13,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 15,
+        "literal": 13,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 25,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 3,
+        "literal": 25,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-reserve": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "05.pdf",
+      "06.pdf",
+      "07.pdf",
+      "08.pdf",
+      "09.pdf",
+      "10.pdf",
+      "11.pdf",
+      "12.pdf"
+    ],
+    "amount_unresolved": [
+      "04.pdf",
+      "18.pdf",
+      "23.pdf"
+    ],
+    "date_unresolved": [
+      "26.pdf",
+      "27.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 1506,
+      "first": {
+        "expected": 28,
+        "correct": 13,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 15,
+        "literal": 13,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 34,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1540,
+      "first": {
+        "expected": 28,
+        "correct": 13,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 15,
+        "literal": 13,
+        "date": 33,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 25,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 3,
+        "literal": 25,
+        "date": 34,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-old": {
+    "date_unresolved": [
+      "03.pdf"
+    ],
+    "date_gain": [
+      "04.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 1393,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1524,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-old": {
+    "date_gain": [
+      "04.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 1404,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1497,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-broad": {
+    "date_gain": [
+      "04.pdf"
+    ],
+    "amount_gain": [
+      "22.pdf",
+      "24.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 935,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1540,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-broad": {
+    "date_unresolved": [
+      "04.pdf"
+    ],
+    "amount_gain": [
+      "22.pdf",
+      "24.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 1384,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1522,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-new": {
+    "date_unresolved": [
+      "04.pdf",
+      "16.pdf"
+    ],
+    "amount_unresolved": [
+      "12.pdf"
+    ],
+    "date_gain": [
+      "14.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 896,
+      "first": {
+        "expected": 20,
+        "correct": 17,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 3,
+        "literal": 17,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1447,
+      "first": {
+        "expected": 20,
+        "correct": 17,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 3,
+        "literal": 17,
+        "date": 23,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-new": {
+    "date_unresolved": [
+      "04.pdf",
+      "16.pdf"
+    ],
+    "amount_unresolved": [
+      "12.pdf"
+    ],
+    "date_gain": [
+      "14.pdf"
+    ],
+    "before": {
+      "pages": 24,
+      "p95_ms": 1368,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1379,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-sep": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "05.pdf",
+      "06.pdf",
+      "08.pdf",
+      "09.pdf",
+      "10.pdf",
+      "11.pdf",
+      "13.pdf",
+      "14.pdf",
+      "16.pdf",
+      "17.pdf",
+      "18.pdf",
+      "19.pdf",
+      "21.pdf",
+      "22.pdf",
+      "24.pdf",
+      "25.pdf",
+      "26.pdf",
+      "27.pdf",
+      "29.pdf",
+      "30.pdf",
+      "32.pdf",
+      "33.pdf",
+      "34.pdf",
+      "35.pdf",
+      "36.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 897,
+      "first": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1558,
+      "first": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 28,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 28,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-sep": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "05.pdf",
+      "06.pdf",
+      "08.pdf",
+      "09.pdf",
+      "10.pdf",
+      "11.pdf",
+      "13.pdf",
+      "14.pdf",
+      "16.pdf",
+      "17.pdf",
+      "18.pdf",
+      "19.pdf",
+      "21.pdf",
+      "22.pdf",
+      "24.pdf",
+      "25.pdf",
+      "26.pdf",
+      "27.pdf",
+      "29.pdf",
+      "30.pdf",
+      "32.pdf",
+      "33.pdf",
+      "34.pdf",
+      "35.pdf",
+      "36.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 910,
+      "first": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1519,
+      "first": {
+        "expected": 28,
+        "correct": 0,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 28,
+        "literal": 0,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 28,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 28,
+        "date": 36,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-receipts": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 1017,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1543,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-receipts": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 990,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1421,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    }
+  },
+  "webkit-qa": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "04.pdf",
+      "07.pdf",
+      "08.pdf",
+      "10.pdf",
+      "11.pdf",
+      "12.pdf",
+      "28.pdf"
+    ],
+    "amount_unresolved": [
+      "05.pdf",
+      "06.pdf",
+      "09.pdf",
+      "15.pdf",
+      "18.pdf",
+      "27.pdf"
+    ],
+    "date_unresolved": [
+      "19.pdf",
+      "22.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 919,
+      "first": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 33,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 12,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 16,
+        "literal": 12,
+        "date": 34,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1409,
+      "first": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 33,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 22,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 6,
+        "literal": 22,
+        "date": 34,
+        "negation": 36,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  },
+  "chromium-qa": {
+    "amount_gain": [
+      "01.pdf",
+      "02.pdf",
+      "03.pdf",
+      "04.pdf",
+      "07.pdf",
+      "08.pdf",
+      "10.pdf",
+      "11.pdf",
+      "12.pdf",
+      "24.pdf",
+      "28.pdf"
+    ],
+    "amount_unresolved": [
+      "05.pdf",
+      "06.pdf",
+      "09.pdf",
+      "15.pdf",
+      "18.pdf",
+      "27.pdf"
+    ],
+    "date_unresolved": [
+      "19.pdf",
+      "22.pdf"
+    ],
+    "before": {
+      "pages": 36,
+      "p95_ms": 1374,
+      "first": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 33,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 11,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 17,
+        "literal": 11,
+        "date": 34,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 36,
+      "p95_ms": 1428,
+      "first": {
+        "expected": 28,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 14,
+        "literal": 14,
+        "date": 33,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 28,
+        "correct": 22,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 6,
+        "literal": 22,
+        "date": 34,
+        "negation": 35,
+        "controls": 8,
+        "false_positives": 0
+      }
+    }
+  }
+}

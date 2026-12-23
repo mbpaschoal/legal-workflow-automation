@@ -5,12 +5,12 @@ const fs = require("node:fs")
 const path = require("node:path")
 const [folder, port, suite="blind", engine="chromium"] = process.argv.slice(2)
 assert.match(port,/^\d{4,5}$/)
-assert.ok(["blind","skew","scan","footer","separators","receipts"].includes(suite))
+assert.ok(["blind","skew","scan","footer","separators","receipts","stress"].includes(suite))
 assert.ok(["chromium","webkit"].includes(engine))
 const origin = new URL("http://127.0.0.1:"+port).origin
 const measure = suite==="separators" || suite==="receipts"
-const cases = measure || suite==="blind"
-  ? Array.from({length:suite==="separators"?36:24},(_,i)=>({file:String(i+1).padStart(2,"0")+".pdf",pages:1}))
+const cases = measure || suite==="blind" || suite==="stress"
+  ? Array.from({length:suite==="separators" || suite==="stress"?36:24},(_,i)=>({file:String(i+1).padStart(2,"0")+".pdf",pages:1}))
   : ["gold","holdout","reserve"].flatMap(set=>require("../v93/"+set+".json").map(({pages},i)=>({
       file:set+"/"+i+"-"+suite+".pdf",pages
     })))

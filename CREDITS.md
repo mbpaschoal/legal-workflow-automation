@@ -162,3 +162,11 @@ Estudo conceitual, sem incorporar código, textos, imagens ou dependências nova
 - Tesseract contributors, [Improving the quality of the output](https://github.com/tesseract-ocr/tessdoc/blob/main/ImproveQuality.md#binarisation) and Dan Bloomberg et al., [Leptonica 1.87.0, binarize.c](https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/binarize.c) ([BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/1.87.0/leptonica-license.txt)). Uneven illumination motivated testing local contrast. The gain rule is specific to this project.
 - WHATWG, [HTML Living Standard, drawing images](https://html.spec.whatwg.org/multipage/canvas.html#drawing-images), for checking raster dimensions across engines.
 - OCR-D, [evaluation](https://ocr-d.de/en/spec/ocrd_eval), and Fagerland, Lydersen & Laake (2013), [paired binary outcomes](https://link.springer.com/article/10.1186/1471-2288-13-91). Fixed reference labels and descriptive counts of discordant pairs only.
+
+## v9.6 · Fontes de estudo / Study references
+
+- Unicode Consortium, [CLDR 48, Portuguese numbers](https://www.unicode.org/cldr/charts/48/verify/numbers/pt.html). Reference for Portuguese separators in tests.
+- Naptha contributors, [Tesseract.js 7.0.0 API](https://github.com/naptha/tesseract.js/blob/v7.0.0/docs/api.md) ([Apache-2.0](https://github.com/naptha/tesseract.js/blob/v7.0.0/LICENSE.md)). Compared cropping with full-page OCR. LegalFlow retains the existing full-page tesseract-wasm engine.
+- J. Sauvola and M. Pietikäinen (2000), [Adaptive document image binarization](https://doi.org/10.1016/S0031-3203(99)00055-2). Background on local thresholding only.
+
+Referências conceituais, sem reprodução de código, tabelas, texto ou imagens. Nenhuma dependência nova. Conceptual references only, with no copied material or new dependency.

@@ -46,6 +46,27 @@ export function unevenLight(dark:number, light:number, pixels:number) {
   return dark > pixels*.30 && light > pixels*.05
 }
 
+// A faint narrow trail below a darker dot can resemble a comma.
+// Keep strong tails and wide strokes. Only inspect the second OCR raster.
+export function clearTrails(ink:Uint8ClampedArray,gray:Uint8ClampedArray,w:number,h:number) {
+  for(let y=13;y<h-10;y++) for(let x=8;x<w-8;x++) {
+    const i=y*w+x
+    if(ink[i]>=220 || gray[i]<85) continue
+    let above=0, across=0
+    for(let dx=-4;dx<=4;dx++) {
+      if(ink[i+dx]<180) across++
+      if(gray[i-5*w+dx]<95) above++
+    }
+    if(above<3 || across>5) continue
+    // Exclude tall glyphs and strokes that continue beyond a small mark.
+    let isolated=true
+    for(let dx=-8;dx<=8 && isolated;dx++) {
+      if(ink[i-13*w+dx]<200 || ink[i+10*w+dx]<200) isolated=false
+    }
+    if(isolated) ink[i]=255
+  }
+}
+
 // An invalid BRL grouping can signal fused punctuation at high magnification.
 // Choose another sampling scale, never substitute digits or separators in text.
 export function alternate({data,width:w,height:h}:ImageData,first="") {
@@ -106,13 +127,22 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
   const scale=c+Math.abs(s)*Math.max(w/h,h/w)
   const resample = Math.min(w,h)>=1600 &&
     /R[ \t]*\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}(?!\d)/iu.test(first)
-  const width=resample ? Math.floor(w*.6) : w
-  const height=resample ? Math.floor(h*.6) : h
+  if(resample) clearTrails(ink,gray,w,h)
+  // Retain more detail when the first pass may have fused the date slashes.
+  const compactDate=/\b[0-3]\d[01]\d{5}\b/u.test(first)
+  // With little readable context, shrinking can erase an entire line.
+  const datedAmount=/\b[0-3]\d\/[01]\d\/\d{4}\b/u.test(first) &&
+    /\bR[$S5][ \t]*\d/iu.test(first)
+  const shadowScale=shadow && Math.min(w,h)>=1600 && (compactDate || datedAmount)
+    ? (compactDate ? .75 : .48) : 1
+  const ratio=resample ? .6 : shadowScale
+  const width=Math.floor(w*ratio)
+  const height=Math.floor(h*ratio)
   const image=new ImageData(width,height)
   for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
-    const u=(resample ? (x+.5)*w/width-.5-w/2 : x-w/2)*scale
-    const v=(resample ? (y+.5)*h/height-.5-h/2 : y-h/2)*scale
-    const value=angle===0 && !resample ? ink[y*w+x] : sampleInk(ink,w,h,c*u-s*v+w/2,s*u+c*v+h/2)
+    const u=(ratio!==1 ? (x+.5)*w/width-.5-w/2 : x-w/2)*scale
+    const v=(ratio!==1 ? (y+.5)*h/height-.5-h/2 : y-h/2)*scale
+    const value=angle===0 && ratio===1 ? ink[y*w+x] : sampleInk(ink,w,h,c*u-s*v+w/2,s*u+c*v+h/2)
     const i=4*(y*width+x)
     image.data[i]=image.data[i+1]=image.data[i+2]=value
     image.data[i+3]=255

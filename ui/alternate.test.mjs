@@ -86,3 +86,32 @@ test("scale threshold applies per axis and rounds down on odd dimensions",()=>{
     assert.deepEqual([result.image.width,result.image.height],[x,y])
   }
 })
+
+test("faint isolated trails are removed without thinning a tall glyph or a dark comma",async()=>{
+  const {clearTrails}=await import("./alternate.ts")
+  const w=80,h=50
+  const gray=new Uint8ClampedArray(w*h).fill(255)
+  for(const x of [12,36,60]) {
+    gray.fill(45,20*w+x-2,20*w+x+3)
+    gray[25*w+x]=x===60 ? 60 : 122
+  }
+  gray[12*w+36]=45
+  const ink=gray.slice()
+  clearTrails(ink,gray,w,h)
+  assert.equal(ink[25*w+12],255)
+  assert.equal(gray[25*w+12],122)
+  assert.equal(ink[25*w+36],122)
+  assert.equal(ink[25*w+60],60)
+})
+
+test("large shadows keep more detail for compact dates and prioritize ambiguous grouping",()=>{
+  const page=new ImageData(1600,1600)
+  page.data.fill(112,0,page.data.length/2)
+  const original=page.data.slice()
+  assert.equal(alternate(page,"R$ 4.002,00").image.width,1600)
+  assert.equal(alternate(page,"Data 29/03/2024").image.width,1600)
+  assert.equal(alternate(page,"29/03/2024 RS 4.002,00").image.width,768)
+  assert.equal(alternate(page,"Data 29032024").image.width,1200)
+  assert.equal(alternate(page,"Data 29032024 R$ 4,002,00").image.width,960)
+  assert.deepEqual(page.data,original)
+})
