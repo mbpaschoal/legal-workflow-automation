@@ -39,7 +39,7 @@ self.onmessage = async ({data}) => {
       const text = engine.getText().trim()
       if (text.length > 64_000) throw Error("size")
       self.postMessage({text,partial:true})
-      const {image,angle,color}=alternate(original)
+      const {image,angle,color}=alternate(original,text)
       engine.loadImage(image)
       const second=engine.getText().trim()
       if (second.length>64_000) throw Error("size")

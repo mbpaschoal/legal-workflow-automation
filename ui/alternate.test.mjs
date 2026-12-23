@@ -45,3 +45,29 @@ test("color suppression affects the alternate copy only", () => {
   assert.equal(result.image.data[0],255)
   assert.equal(input.data[0],160)
 })
+
+test("interpolation keeps exact pixels, thin strokes and white margins", async()=>{
+  const {sampleInk}=await import("./alternate.ts")
+  const ink=new Uint8ClampedArray([0,100,200,240])
+  assert.equal(sampleInk(ink,2,2,0,0),0)
+  assert.equal(sampleInk(ink,2,2,1,1),240)
+  assert.equal(sampleInk(ink,2,2,.5,.5),135)
+  assert.equal(sampleInk(ink,2,2,.25,0),25)
+  assert.equal(sampleInk(ink,2,2,-.5,0),127.5)
+  assert.equal(sampleInk(ink,2,2,1.5,0),177.5)
+  assert.equal(sampleInk(ink,2,2,0,1.5),227.5)
+  assert.equal(sampleInk(ink,2,2,0,-1),255)
+  assert.equal(sampleInk(ink,2,2,2,0),255)
+})
+
+test("only a malformed BRL group on a large raster changes the second scale",()=>{
+  const source=new ImageData(1600,1640)
+  const before=source.data.slice()
+  for(const text of ["R$ 1.230,45","R$ 1230,45","1,230,45","R$ 1,230,456"]){
+    assert.equal(alternate(source,text).image.width,1600)
+  }
+  const reduced=alternate(source,"R$ 1,230,45").image
+  assert.deepEqual([reduced.width,reduced.height],[960,984])
+  assert.deepEqual(source.data,before)
+  assert.equal(alternate(new ImageData(200,300),"R$ 1,230,45").image.width,200)
+})

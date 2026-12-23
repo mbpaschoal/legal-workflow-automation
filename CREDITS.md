@@ -143,3 +143,14 @@ Informational references only. No code, legal filings, models or external assets
 ## v9.3 · Paginação e OCR / Page labels and OCR
 
 [Casos e avaliação próprios / Original cases and evaluation](evaluation/v93/README.md). [OCR-D contributors · Evaluation](https://github.com/OCR-D/spec/blob/master/ocrd_eval.md), consulta em 22/12/2026, referência conceitual para erros por caractere e página. Nenhum conteúdo incorporado. Same local evaluation tools as v6.6 and v6.7. No new dependencies, third-party documents or copied implementation.
+
+## v9.4 · OCR monetário / Currency OCR
+
+[Protocolo e código autorais](evaluation/v94/PROTOCOL.md). Referências conceituais, consultadas em 22/12/2026, sem material incorporado. No additional code, assets, dependencies or external documents were distributed.
+
+- [Tesseract contributors · Improving quality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) · inclinação e escala. Motor e modelo mantidos conforme avisos acima.
+- [WHATWG · HTML Living Standard](https://html.spec.whatwg.org/multipage/canvas.html#image-smoothing) · reamostragem no navegador.
+- [OCR-D · Evaluation](https://ocr-d.de/en/spec/ocrd_eval) e [NIST IR 5932](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5932.pdf) · medição por campo e referência. Ferramentas de teste locais já creditadas na v6.6.
+- Michael D. Garris, [Methods for Evaluating the Performance of Systems Intended to Recognize Characters from Image Data Scanned from Forms](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5129.pdf), NIST IR 5129, 1993 · avaliação por campo nos formulários sintéticos.
+- Ray Smith, [An Overview of the Tesseract OCR Engine](https://tesseract-ocr.github.io/docs/tesseracticdar2007.pdf), ICDAR 2007 · segmentação e características das imagens de teste.
+- Michael D. Garris, Stanley Janet e William W. Klein, [Impact of Image Quality on Machine Print Optical Character Recognition](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6101.pdf), NIST IR 6101 · desenho do teste de degradação de imagens.

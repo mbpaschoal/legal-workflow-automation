@@ -1,0 +1,768 @@
+{
+  "skew": {
+    "before": {
+      "pages": 14,
+      "p95_ms": 889,
+      "first": {
+        "expected": 14,
+        "correct": 12,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 1,
+        "literal": 12,
+        "date": 11,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 13,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 13,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "after": {
+      "pages": 14,
+      "p95_ms": 985,
+      "first": {
+        "expected": 14,
+        "correct": 12,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 1,
+        "literal": 12,
+        "date": 11,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "second_by_group": {
+      "v93": {
+        "expected": 14,
+        "before": 13,
+        "after": 14,
+        "gains": 1,
+        "losses": 0,
+        "controls": 0
+      }
+    },
+    "malformed_first": []
+  },
+  "webkit-skew": {
+    "before": {
+      "pages": 14,
+      "p95_ms": 895,
+      "first": {
+        "expected": 14,
+        "correct": 12,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 1,
+        "literal": 12,
+        "date": 11,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 13,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 13,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "after": {
+      "pages": 14,
+      "p95_ms": 910,
+      "first": {
+        "expected": 14,
+        "correct": 12,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 1,
+        "literal": 12,
+        "date": 11,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "second_by_group": {
+      "v93": {
+        "expected": 14,
+        "before": 13,
+        "after": 14,
+        "gains": 1,
+        "losses": 0,
+        "controls": 0
+      }
+    },
+    "malformed_first": []
+  },
+  "scan": {
+    "before": {
+      "pages": 14,
+      "p95_ms": 982,
+      "first": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "after": {
+      "pages": 14,
+      "p95_ms": 1516,
+      "first": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "second_by_group": {
+      "v93": {
+        "expected": 14,
+        "before": 14,
+        "after": 14,
+        "gains": 0,
+        "losses": 0,
+        "controls": 0
+      }
+    },
+    "malformed_first": []
+  },
+  "footer": {
+    "before": {
+      "pages": 14,
+      "p95_ms": 998,
+      "first": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "after": {
+      "pages": 14,
+      "p95_ms": 1000,
+      "first": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      },
+      "second": {
+        "expected": 14,
+        "correct": 14,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 14,
+        "date": 14,
+        "negation": 14
+      }
+    },
+    "second_by_group": {
+      "v93": {
+        "expected": 14,
+        "before": 14,
+        "after": 14,
+        "gains": 0,
+        "losses": 0,
+        "controls": 0
+      }
+    },
+    "malformed_first": []
+  },
+  "first-holdout": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 910,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 986,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "referencia": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra": {
+        "expected": 5,
+        "before": 4,
+        "after": 4,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "combinado": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": [
+      "10.pdf"
+    ]
+  },
+  "retest": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 910,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1397,
+      "first": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "referencia": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra": {
+        "expected": 5,
+        "before": 4,
+        "after": 5,
+        "gains": 1,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "combinado": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": [
+      "10.pdf"
+    ]
+  },
+  "shadows-chromium": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 1397,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 1390,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 21,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "sombra-lateral": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-canto": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-dobra": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-ampla": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": []
+  },
+  "shadows-webkit": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 1397,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 20,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 901,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 22,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 1,
+        "missing_or_invalid": 0,
+        "literal": 19,
+        "date": 20,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "sombra-lateral": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-canto": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-dobra": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "sombra-ampla": {
+        "expected": 5,
+        "before": 4,
+        "after": 4,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": []
+  },
+  "tilted-chromium": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 897,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 909,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "inclinacao-1": {
+        "expected": 5,
+        "before": 4,
+        "after": 5,
+        "gains": 1,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-2": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-3": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-4": {
+        "expected": 5,
+        "before": 4,
+        "after": 5,
+        "gains": 1,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": []
+  },
+  "tilted-webkit": {
+    "before": {
+      "pages": 24,
+      "p95_ms": 895,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 18,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 2,
+        "literal": 18,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "after": {
+      "pages": 24,
+      "p95_ms": 895,
+      "first": {
+        "expected": 20,
+        "correct": 19,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 1,
+        "literal": 19,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      },
+      "second": {
+        "expected": 20,
+        "correct": 20,
+        "wrong_or_extra": 0,
+        "missing_or_invalid": 0,
+        "literal": 20,
+        "date": 24,
+        "negation": 24,
+        "controls": 4,
+        "false_positives": 0
+      }
+    },
+    "second_by_group": {
+      "inclinacao-1": {
+        "expected": 5,
+        "before": 4,
+        "after": 5,
+        "gains": 1,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-2": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-3": {
+        "expected": 5,
+        "before": 5,
+        "after": 5,
+        "gains": 0,
+        "losses": 0,
+        "controls": 1
+      },
+      "inclinacao-4": {
+        "expected": 5,
+        "before": 4,
+        "after": 5,
+        "gains": 1,
+        "losses": 0,
+        "controls": 1
+      }
+    },
+    "malformed_first": []
+  }
+}

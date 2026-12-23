@@ -51,6 +51,7 @@ function excerpt(raw: string) {
 }
 
 function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: boolean) {
+  let amountCount = 0
   const exact = new Map<string, Context | null>()
   const withoutNegation = new Map<string, Context | null>()
   const lines = text.split(/\r\n|[\r\n]/)
@@ -64,6 +65,7 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
       const {date, amount} = match.groups!
       if (amount && (cnj.test(amount) || !/[0-9o]/i.test(amount))) continue
 
+      if (amount) amountCount++
       const kind = date ? "date" : "amount"
       const value = date || amount.replace(/[.,]$/, "")
       const raw = date ? match[0] : match[0].slice(0, match[0].length - (amount.length - value.length))
@@ -95,7 +97,20 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
       withoutNegation.set(key, withoutNegation.has(key) ? null : context)
     }
   }
-  return {exact, withoutNegation}
+  return {exact, withoutNegation, amountCount}
+}
+
+// Two valid amounts can disagree even when OCR also damages their label.
+// Restrict the fallback to one amount per page and a nearly identical label.
+function labelledAmount(reading:ReturnType<typeof indexReading>) {
+  if (reading.amountCount!==1) return
+  for (const [label,context] of reading.exact) {
+    if (!context || context.fields.length!==1 || label.length>128) continue
+    const [field]=context.fields
+    if (field.kind!=="amount" || field.canonical===null) continue
+    const words=label.match(/\p{L}{4,}/gu)
+    if (words && words.length>=2) return {label,field,line:context.line}
+  }
 }
 
 export function checkReadings(first: string, second: string | null): Warning[] {
@@ -121,6 +136,15 @@ export function checkReadings(first: string, second: string | null): Warning[] {
         const kind = field.kind === "date" ? "dateMismatch" : "amountMismatch"
         warnings.push({pass: 2, line: target.line, kind, raw: excerpt(field.raw)})
       }
+    }
+  }
+
+  if (warnings.length<MAX_WARNINGS && !warnings.some(w=>w.kind==="amountMismatch")) {
+    const a=labelledAmount(initial), b=labelledAmount(alternate)
+    if (a && b && a.field.canonical!==b.field.canonical && a.label.length===b.label.length) {
+      let differences=0
+      for (let i=0;i<a.label.length;i++) if (a.label[i]!==b.label[i]) differences++
+      if (differences<=2) warnings.push({pass:2,line:b.line,kind:"amountMismatch",raw:excerpt(b.field.raw)})
     }
   }
 

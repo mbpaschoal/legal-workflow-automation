@@ -83,3 +83,14 @@ test("respeita o orçamento de entrada, quantidade e tamanho de evidência", () 
     {pass: 2, line: 1, kind: "polarity", raw: start}
   ])
 })
+
+test("flags a monetary difference despite a damaged label, without guessing the amount",()=>{
+  const first="Valor registrado: R$ 3.450,67"
+  const second="Fator registrado: R$ 34580,67"
+  assert.deepEqual(checkReadings(first,second),[
+    {kind:"amountMismatch",pass:2,line:1,raw:"R$ 34580,67"}
+  ])
+  assert.deepEqual(checkReadings(first,"Fator registrado: R$ 3450,67"),[])
+  assert.deepEqual(checkReadings(first,"Saldo transferido: R$ 34580,67"),[])
+  assert.deepEqual(checkReadings(first+"\nOutras custas: R$ 99,00",second),[])
+})

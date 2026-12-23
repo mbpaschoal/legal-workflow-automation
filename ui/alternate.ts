@@ -27,7 +27,22 @@ function tilt(xs:Int32Array, ys:Int32Array, count:number, width:number, height:n
   return best > initial*1.14 && Math.abs(angle)>=.5 ? angle : 0
 }
 
-export function alternate({data,width:w,height:h}:ImageData) {
+// A nearest-neighbour rotation can erase the thin stroke closing a digit.
+// Interpolate the four surrounding samples, treating off-page pixels as white.
+export function sampleInk(ink:Uint8ClampedArray,w:number,h:number,x:number,y:number) {
+  const left=Math.floor(x), top=Math.floor(y)
+  if (left < -1 || left >= w || top < -1 || top >= h) return 255
+  const dx=x-left, dy=y-top, i=top*w+left
+  const a=top>=0 && left>=0 ? ink[i] : 255
+  const b=top>=0 && left+1<w ? ink[i+1] : 255
+  const c=top+1<h && left>=0 ? ink[i+w] : 255
+  const d=top+1<h && left+1<w ? ink[i+w+1] : 255
+  return (1-dy)*(a+(b-a)*dx)+dy*(c+(d-c)*dx)
+}
+
+// An invalid BRL grouping can signal fused punctuation at high magnification.
+// Choose another sampling scale, never substitute digits or separators in text.
+export function alternate({data,width:w,height:h}:ImageData,first="") {
   if (w<1 || h<1 || w>3400 || h>3400 || w*h>5_000_000) throw Error("size")
   const gray = new Uint8ClampedArray(w*h)
   const ink = new Uint8ClampedArray(w*h)
@@ -76,12 +91,16 @@ export function alternate({data,width:w,height:h}:ImageData) {
   const a=angle*Math.PI/180, c=Math.cos(a), s=Math.sin(a)
   // Inverse sampling with a uniform fit keeps corners inside the original budget.
   const scale=c+Math.abs(s)*Math.max(w/h,h/w)
-  const image=new ImageData(w,h)
-  for (let y=0; y<h; y++) for (let x=0; x<w; x++) {
-    const u=(x-w/2)*scale, v=(y-h/2)*scale
-    const px=Math.round(c*u-s*v+w/2), py=Math.round(s*u+c*v+h/2)
-    const value=px>=0 && px<w && py>=0 && py<h ? ink[py*w+px] : 255
-    const i=4*(y*w+x)
+  const resample = Math.min(w,h)>=1600 &&
+    /R[ \t]*\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}(?!\d)/iu.test(first)
+  const width=resample ? Math.floor(w*.6) : w
+  const height=resample ? Math.floor(h*.6) : h
+  const image=new ImageData(width,height)
+  for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
+    const u=(resample ? (x+.5)*w/width-.5-w/2 : x-w/2)*scale
+    const v=(resample ? (y+.5)*h/height-.5-h/2 : y-h/2)*scale
+    const value=angle===0 && !resample ? ink[y*w+x] : sampleInk(ink,w,h,c*u-s*v+w/2,s*u+c*v+h/2)
+    const i=4*(y*width+x)
     image.data[i]=image.data[i+1]=image.data[i+2]=value
     image.data[i+3]=255
   }
