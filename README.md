@@ -1,5 +1,18 @@
 # LegalFlow AI
 
+[Português](README.pt-BR.md)
+
+## v16 · Enterprise pilot simulation
+
+[Open the v16 pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Case study](docs/case-v16.md#english) · [Text and video walkthrough](docs/walkthrough-v16.md) · [Evaluation](evaluation/v16/README.md) · [Local architecture and operation](pilot/README.md) · [Credits](CREDITS.md)
+
+The browser simulation lets an intake analyst interrupt an urgent batch, retry it, and ask a lawyer to verify the source before deciding whether to expand, fix or stop. Change assumptions and export the result as JSON. All cases and economics are synthetic. No court, ERP or authentication service is connected. The separate Python/SQLite example requires local setup. The route above targets v16. The [historical v10.5 demo](https://mbpaschoal.github.io/legal-workflow-automation/) and [legacy index](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/) remain separate. [Version changes](CHANGELOG.md).
+
+![Pilot desktop](docs/pilot-1280.png)
+[Mobile view](docs/pilot-390.png)
+
+## Earlier versions
+
 [New series · Operating assumptions and accessibility](docs/operations.md#english) · [Checks](evaluation/v11/README.md)
 
 **[Open LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.

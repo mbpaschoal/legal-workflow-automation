@@ -1,5 +1,18 @@
 # LegalFlow AI
 
+[English](README.md)
+
+## v16 · Simulação de piloto empresarial
+
+[Abrir o piloto v16](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Estudo de caso](docs/case-v16.md) · [Roteiro textual e vídeos](docs/walkthrough-v16.md) · [Avaliação](evaluation/v16/README.md) · [Arquitetura e operação local](pilot/README.md) · [Créditos](CREDITS.md)
+
+Na simulação, a pessoa analista interrompe um lote urgente, reenvia os registros e solicita ao advogado a conferência da fonte antes de decidir entre expandir, corrigir ou interromper. Altere as premissas e exporte o resultado em JSON. Casos e valores econômicos são fictícios. Não há conexão com tribunal, ERP ou autenticação. O exemplo separado em Python e SQLite exige instalação local. O endereço acima destina-se à v16. A [demonstração histórica v10.5](https://mbpaschoal.github.io/legal-workflow-automation/) e o [índice legado](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/) permanecem separados. [Mudanças](CHANGELOG.md).
+
+![Piloto em desktop](docs/pilot-1280.png)
+[Vista móvel](docs/pilot-390.png)
+
+## Versões anteriores
+
 [Nova série · Operação e acessibilidade](docs/operations.md) · [Verificações](evaluation/v11/README.md)
 
 **[Experimentar o LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.

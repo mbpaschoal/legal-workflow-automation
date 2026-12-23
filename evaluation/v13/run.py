@@ -50,7 +50,7 @@ def main():
 
     report = {
         "baseline": {"version": "v12", "commit": "c31fe80", "build": options.baseline},
-        "candidate": {"version": "v13", "build": options.candidate},
+        "candidate": {"version": "v"+options.candidate[5:7], "build": options.candidate},
         "sample": {"regression": 4, "reserve": 20, "synthetic_only": True,
                    "sources": {Path(m.__file__).name: hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
                                for m in (fixtures, reserve)}},

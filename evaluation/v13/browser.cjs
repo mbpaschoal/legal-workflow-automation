@@ -5,7 +5,7 @@ const fs = require("node:fs")
 const path = require("node:path")
 const [port, folder, build, mode] = process.argv.slice(2)
 assert.match(port, /^\d{4,5}$/)
-assert.match(build, /^build(?:12|13)[a-z]?$/)
+assert.match(build, /^build(?:12|13|16)[a-z]?$/)
 assert.ok(mode === "before" || mode === "after")
 const prefix = "/" + build + "/dist/"
 const origin = new URL("http://127.0.0.1:"+port).origin

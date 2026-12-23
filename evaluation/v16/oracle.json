@@ -1,0 +1,80 @@
+{
+  "version": "16.0",
+  "entryCommit": "62f08e5",
+  "decision": "DEMO-01",
+  "scope": "Synthetic browser simulation. Expected values fixed before reading the implementation. No pilot, live integration, OCR, authentication or human adoption measurements.",
+  "operational": {
+    "profiles": ["bank", "law_firm"],
+    "roles": ["analyst", "lawyer"],
+    "sourceCases": [
+      { "id": "U-01", "category": "request", "page": 2, "urgent": true },
+      { "id": "P-02", "category": "precedent", "page": 3, "urgent": false },
+      { "id": "M-03", "category": "merits", "page": 1, "urgent": false }
+    ],
+    "criticalOmission": { "id": "U-01", "urgencyRecognized": false, "expansionAllowed": false },
+    "recovered": { "records": 3, "urgent": 1, "duplicates": 0, "pending": 0 },
+    "negativeCases": [
+      "Precedent P-02 cites urgency but creates no urgent request.",
+      "Interruption leaves the delivery outcome uncertain until reconciliation, which distinguishes a missing record from a recorded one without acknowledgement.",
+      "Urgency omitted for U-01 blocks an expansion decision even when the economic result is positive.",
+      "Retrying the same batch after recovery preserves U-01, P-02 and M-03 exactly once, with unchanged source pages and urgency."
+    ]
+  },
+  "economics": {
+    "kind": "simulation",
+    "currency": "BRL",
+    "reference": "../v14/test_economics.py",
+    "bank_base": {
+      "volumeMonthly": 300, "horizonMonths": 12, "releasedHours": 180,
+      "capacityValue": 9000, "realizableBenefit": 5400, "totalCost": 4840,
+      "netBenefit": 560, "roi": 0.1157024793, "breakEvenMonths": 9.565217
+    },
+    "law_firm_base": {
+      "volumeMonthly": 100, "horizonMonths": 12, "releasedHours": 60,
+      "capacityValue": 3000, "realizableBenefit": 1800, "totalCost": 1760,
+      "netBenefit": 40, "roi": 0.0227272727, "breakEvenMonths": 11.428571
+    },
+    "bank_half_volume": {
+      "volumeMonthly": 150, "horizonMonths": 12, "releasedHours": 90,
+      "capacityValue": 4500, "realizableBenefit": 2700, "totalCost": 4840,
+      "netBenefit": -2140, "roi": -0.4421487603, "breakEvenMonths": 440
+    },
+    "bank_zero_adoption": {
+      "releasedHours": 0, "capacityValue": 0, "realizableBenefit": 0,
+      "totalCost": 4840, "netBenefit": -4840, "roi": -1, "breakEvenMonths": null
+    },
+    "bank_zero_cost": {
+      "releasedHours": 180, "capacityValue": 9000, "realizableBenefit": 5400,
+      "totalCost": 0, "netBenefit": 5400, "roi": null, "breakEvenMonths": 0
+    },
+    "invalidInputs": [
+      { "field": "volumeMonthly", "value": "-1", "expect": "textual error and no valid new result" },
+      { "field": "volumeMonthly", "value": "", "expect": "textual error and no valid new result" }
+    ]
+  },
+  "testMatrix": [
+    { "id": "D16-01", "sample": "new", "check": "Anonymous first use, orientation in PT/EN, bank and law firm, role gates and linked evidence." },
+    { "id": "D16-02", "sample": "new", "check": "Interrupt after recording U-01 without acknowledgement, reconcile the recorded ID, inspect page 2, correct urgency, retry twice and export." },
+    { "id": "D16-03", "sample": "new", "check": "Interrupt before recording U-01, reconcile the missing ID, distinguish precedent on page 3, correct and recover the full lot." },
+    { "id": "D16-04", "sample": "new", "check": "Attempt expansion and preserve critical hold with positive economics. Exercise correct, stop and expand at the corresponding state." },
+    { "id": "D16-05", "sample": "regression", "check": "Match witnessed v14 bank and law firm synthetic economics, zero adoption, zero cost and validation." },
+    { "id": "D16-06", "sample": "new", "check": "Edit bank volume from 300 to 150, validate negative recalculation, then reject invalid and blank input." },
+    { "id": "D16-07", "sample": "new", "check": "Read download bytes as JSON and verify synthetic version, premises, referenced pages, metrics, incident, correction, decision and limits." },
+    { "id": "D16-08", "sample": "new", "check": "Parallel isolated contexts, explicit reset, reload, usable focus, keyboard, live status and labeled textual errors. No browser persistence or non-asset traffic." },
+    { "id": "D16-09", "sample": "regression", "check": "Compare historical entry, direct links and assets with preserved fixtures or inventory where provided." }
+  ],
+  "execution": {
+    "playwright": "1.62.1",
+    "engines": ["chromium", "webkit"],
+    "languages": ["pt", "en"],
+    "widths": [320, 1280],
+    "public": "Fresh non-persistent contexts with same-origin static asset reads only. Public verification requires a deployed URL.",
+    "methodSources": [
+      "https://github.com/microsoft/playwright/blob/v1.62.1/docs/src/browser-contexts.md",
+      "https://github.com/microsoft/playwright/blob/v1.62.1/docs/src/downloads.md",
+      "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "https://html.spec.whatwg.org/multipage/links.html#downloading-resources",
+      "https://cloc.org/cloc-core-12/"
+    ]
+  }
+}

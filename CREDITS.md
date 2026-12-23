@@ -256,3 +256,9 @@ Original synthetic layouts generated with the existing Pillow and ReportLab tool
 Cenário e trechos originais fictícios. As duas apresentações usam os mesmos exemplos. [W3C PROV-DM §5.1.8, 2013](https://www.w3.org/TR/prov-dm/#term-Invalidation) orientou o registro de invalidação.
 
 Original implementation. [OWASP ASVS v5.0.0 V8](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x17-V8-Authorization.md) informed object-level checks. Existing [CPython 3.12 sqlite3](https://docs.python.org/3.12/library/sqlite3.html), Python-2.0, unchanged. No new distributed dependencies or external media.
+
+## v16 · Simulação empresarial / Enterprise simulation
+
+Textos, cenários, dados, capturas e gravações da interface são originais do projeto. O exercício não usa peças reais. Reutilizamos as ferramentas e licenças registradas acima, sem nova dependência distribuída. React 19.2.4, MIT, sem alteração. [React hooks 19.2.0](https://github.com/facebook/react/blob/v19.2.0/packages/react/src/ReactHooks.js) foi apenas referência de estudo.
+
+Informational references for original work, consulted on 23 December 2026. Microsoft [Playwright 1.62.1 downloads](https://github.com/microsoft/playwright/blob/v1.62.1/docs/src/downloads.md) and [browser contexts](https://github.com/microsoft/playwright/blob/v1.62.1/docs/src/browser-contexts.md), Apache-2.0, unchanged test tooling. W3C [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), WHATWG [HTML downloads](https://html.spec.whatwg.org/multipage/links.html#downloading-resources) and [CLOC Core 12](https://cloc.org/cloc-core-12/) informed keyboard interaction, local export and role-based triage. [SQLite Online Backup API](https://sqlite.org/backup.html) and [NIST SP 800-34 Rev. 1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) informed the recovery exercise. The simulation's targets are project assumptions. No external endorsement, certification or new third-party content.

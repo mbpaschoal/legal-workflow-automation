@@ -64,6 +64,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
         <p>{t("Vai preparar uma contestação? Confira o que a parte autora alega, quanto pede e em que página está cada trecho. Explore também a réplica e as contrarrazões.","Preparing an answer? Check the plaintiff’s allegations, the amounts claimed and the source pages. Explore replies and appeal responses too.")}</p>
         <div className="welcome-actions">
           <button className="primary" disabled={busy} onClick={()=>run(files[0])}>{t("Analisar a inicial","Review the complaint")} <ArrowUpRight/></button>
+          <a className="pilot-link" data-testid="launch" href="#pilot">{t("Simular interrupção no banco","Simulate a bank outage")} ↗</a>
           <button onClick={()=>{ how.current?.focus({preventScroll:true}); how.current?.scrollIntoView() }}>{t("Como funciona","How it works")} <ArrowDown/></button>
         </div>
       </div>

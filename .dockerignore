@@ -77,3 +77,6 @@
 !ui/DossierPanel.tsx
 !ui/dossier.css
 !ui/dossier.ts
+!ui/PilotPanel.tsx
+!ui/pilot.ts
+!ui/pilot.css

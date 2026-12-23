@@ -1,0 +1,393 @@
+{
+  "version": "16.0",
+  "entry_commit": "62f08e5",
+  "tested_at_utc": "2026-12-23T16:10:33.529094+00:00",
+  "integration_sha256": "4723eca5caca9038c26e21661862fc961385530bf769ca3f17956c75cd2dae78",
+  "sample": "New synthetic QA scenarios and generated corpus, independent of the browser.",
+  "host": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "os_release": "27.2.0",
+    "logical_cpus": 12,
+    "python": "3.14.7",
+    "sqlite": "3.53.1"
+  },
+  "limits": {
+    "run_seconds": 30,
+    "peak_rss_mib": 128,
+    "p95_commit_ms": 100,
+    "typical_throughput_ratio_min": 0.5,
+    "alert_seconds": 60,
+    "recovery_seconds": 300,
+    "lost_batches_before_replay": 1
+  },
+  "planned_repetitions": 3,
+  "measured_load": [
+    {
+      "volume": 30,
+      "runs": [
+        {
+          "wall_seconds": 0.04725920798955485,
+          "cpu_seconds": 0.038763000000000006,
+          "cpu_percent_one_core": 82.0221109261233,
+          "peak_rss_mib": 30.546875,
+          "records_per_second_end_to_end": 634.7969269106361,
+          "rows_by_profile": {
+            "bank": 15,
+            "firm": 15
+          }
+        },
+        {
+          "wall_seconds": 0.03606924999621697,
+          "cpu_seconds": 0.030181,
+          "cpu_percent_one_core": 83.67515266651083,
+          "peak_rss_mib": 30.59375,
+          "records_per_second_end_to_end": 831.7334018075362,
+          "rows_by_profile": {
+            "bank": 15,
+            "firm": 15
+          }
+        },
+        {
+          "wall_seconds": 0.0341552089957986,
+          "cpu_seconds": 0.028153000000000004,
+          "cpu_percent_one_core": 82.42666588122204,
+          "peak_rss_mib": 30.640625,
+          "records_per_second_end_to_end": 878.3433298180161,
+          "rows_by_profile": {
+            "bank": 15,
+            "firm": 15
+          }
+        }
+      ],
+      "operation_latency": {
+        "receive": {
+          "n": 90,
+          "median_ms": 0.5151880031917244,
+          "p95_ms": 0.9234999888576567
+        },
+        "retry": {
+          "n": 90,
+          "median_ms": 0.4556665080599487,
+          "p95_ms": 0.9542919870000333
+        },
+        "read": {
+          "n": 6,
+          "median_ms": 0.22229200112633407,
+          "p95_ms": 0.7574170012958348
+        },
+        "metrics": {
+          "n": 6,
+          "median_ms": 0.2753340086201206,
+          "p95_ms": 0.4443329817149788
+        },
+        "backup": {
+          "n": 6,
+          "median_ms": 1.1739790061255917,
+          "p95_ms": 1.6976670012809336
+        }
+      },
+      "median_throughput_records_per_second": 831.7334018075362
+    },
+    {
+      "volume": 300,
+      "runs": [
+        {
+          "wall_seconds": 0.2769214170111809,
+          "cpu_seconds": 0.22696700000000003,
+          "cpu_percent_one_core": 81.96079683892275,
+          "peak_rss_mib": 30.859375,
+          "records_per_second_end_to_end": 1083.3398270090727,
+          "rows_by_profile": {
+            "bank": 150,
+            "firm": 150
+          }
+        },
+        {
+          "wall_seconds": 0.26767816601204686,
+          "cpu_seconds": 0.21809499999999998,
+          "cpu_percent_one_core": 81.4765743688578,
+          "peak_rss_mib": 30.9375,
+          "records_per_second_end_to_end": 1120.748862223221,
+          "rows_by_profile": {
+            "bank": 150,
+            "firm": 150
+          }
+        },
+        {
+          "wall_seconds": 0.2757252079900354,
+          "cpu_seconds": 0.220192,
+          "cpu_percent_one_core": 79.85921983889034,
+          "peak_rss_mib": 30.953125,
+          "records_per_second_end_to_end": 1088.039799432636,
+          "rows_by_profile": {
+            "bank": 150,
+            "firm": 150
+          }
+        }
+      ],
+      "operation_latency": {
+        "receive": {
+          "n": 900,
+          "median_ms": 0.4223540017846972,
+          "p95_ms": 0.8452079782728106
+        },
+        "retry": {
+          "n": 900,
+          "median_ms": 0.36885400186292827,
+          "p95_ms": 0.7325420156121254
+        },
+        "read": {
+          "n": 6,
+          "median_ms": 0.3770629991777241,
+          "p95_ms": 0.5206670030020177
+        },
+        "metrics": {
+          "n": 6,
+          "median_ms": 0.4251664940966293,
+          "p95_ms": 1.1181669833604246
+        },
+        "backup": {
+          "n": 6,
+          "median_ms": 1.0906459938269109,
+          "p95_ms": 3.342374984640628
+        }
+      },
+      "median_throughput_records_per_second": 1088.039799432636
+    },
+    {
+      "volume": 900,
+      "runs": [
+        {
+          "wall_seconds": 0.8602236669976264,
+          "cpu_seconds": 0.70265,
+          "cpu_percent_one_core": 81.6822446250992,
+          "peak_rss_mib": 31.90625,
+          "records_per_second_end_to_end": 1046.2395241242339,
+          "rows_by_profile": {
+            "bank": 450,
+            "firm": 450
+          }
+        },
+        {
+          "wall_seconds": 0.8605347499833442,
+          "cpu_seconds": 0.700863,
+          "cpu_percent_one_core": 81.44505495142006,
+          "peak_rss_mib": 31.84375,
+          "records_per_second_end_to_end": 1045.861308933102,
+          "rows_by_profile": {
+            "bank": 450,
+            "firm": 450
+          }
+        },
+        {
+          "wall_seconds": 0.9014314170053694,
+          "cpu_seconds": 0.7243679999999999,
+          "cpu_percent_one_core": 80.35752763159853,
+          "peak_rss_mib": 31.953125,
+          "records_per_second_end_to_end": 998.4120622175287,
+          "rows_by_profile": {
+            "bank": 450,
+            "firm": 450
+          }
+        }
+      ],
+      "operation_latency": {
+        "receive": {
+          "n": 2700,
+          "median_ms": 0.4682919825427234,
+          "p95_ms": 0.9030000073835254
+        },
+        "retry": {
+          "n": 2700,
+          "median_ms": 0.40152099973056465,
+          "p95_ms": 0.8009580196812749
+        },
+        "read": {
+          "n": 6,
+          "median_ms": 1.4584585005650297,
+          "p95_ms": 2.751874999376014
+        },
+        "metrics": {
+          "n": 6,
+          "median_ms": 0.954103990807198,
+          "p95_ms": 1.2430829810909927
+        },
+        "backup": {
+          "n": 6,
+          "median_ms": 1.9129580032313243,
+          "p95_ms": 2.9211670043878257
+        }
+      },
+      "median_throughput_records_per_second": 1045.861308933102
+    }
+  ],
+  "saturation_signal": null,
+  "largest_safe_tested_volume": 900,
+  "incident_recovery": [
+    {
+      "profile": "bank",
+      "missing_before_replay": [
+        "U-01"
+      ],
+      "lost_batches_before_replay": 1,
+      "after_replay": {
+        "missing": [],
+        "extra": [],
+        "divergent": [],
+        "duplicate": []
+      },
+      "checkpoint_integrity": "ok",
+      "alert_seconds": 0.0019223330018576235,
+      "recovery_seconds": 0.025353791017550975,
+      "alert_while_missing": "interrupt",
+      "accepted_after_lost_ack": 1,
+      "decision_after_replay": "continue"
+    },
+    {
+      "profile": "firm",
+      "missing_before_replay": [
+        "U-01"
+      ],
+      "lost_batches_before_replay": 1,
+      "after_replay": {
+        "missing": [],
+        "extra": [],
+        "divergent": [],
+        "duplicate": []
+      },
+      "checkpoint_integrity": "ok",
+      "alert_seconds": 0.0014784999948460609,
+      "recovery_seconds": 0.005895416019484401,
+      "alert_while_missing": "interrupt",
+      "accepted_after_lost_ack": 1,
+      "decision_after_replay": "continue"
+    }
+  ],
+  "material_correction": [
+    {
+      "profile": "bank",
+      "decision_before": "interrupt",
+      "decision_after": "continue",
+      "stale_priority": [
+        "U-01"
+      ],
+      "after_replay": {
+        "missing": [],
+        "extra": [],
+        "divergent": [],
+        "duplicate": []
+      },
+      "confirmation_audit_events": 1
+    },
+    {
+      "profile": "firm",
+      "decision_before": "interrupt",
+      "decision_after": "continue",
+      "stale_priority": [
+        "U-01"
+      ],
+      "after_replay": {
+        "missing": [],
+        "extra": [],
+        "divergent": [],
+        "duplicate": []
+      },
+      "confirmation_audit_events": 1
+    }
+  ],
+  "priority_guard": [
+    {
+      "profile": "bank",
+      "rejections": [
+        {
+          "schema": 1,
+          "outcome": "precedent"
+        },
+        {
+          "schema": 1,
+          "outcome": "merit"
+        },
+        {
+          "schema": 2,
+          "outcome": "precedent"
+        },
+        {
+          "schema": 2,
+          "outcome": "merit"
+        }
+      ],
+      "accepted_before": 3,
+      "accepted_after": 3,
+      "qualified_urgent_before": 1,
+      "qualified_urgent_after": 1,
+      "legacy_decision": "interrupt",
+      "legacy_alerts": [
+        "urgent_integrity"
+      ],
+      "impostor_qualified_urgent": 0
+    },
+    {
+      "profile": "firm",
+      "rejections": [
+        {
+          "schema": 1,
+          "outcome": "precedent"
+        },
+        {
+          "schema": 1,
+          "outcome": "merit"
+        },
+        {
+          "schema": 2,
+          "outcome": "precedent"
+        },
+        {
+          "schema": 2,
+          "outcome": "merit"
+        }
+      ],
+      "accepted_before": 3,
+      "accepted_after": 3,
+      "qualified_urgent_before": 1,
+      "qualified_urgent_after": 1,
+      "legacy_decision": "interrupt",
+      "legacy_alerts": [
+        "urgent_integrity"
+      ],
+      "impostor_qualified_urgent": 0
+    }
+  ],
+  "notes": [
+    "Volumes are distinct synthetic records evenly split across profiles, per fresh worker.",
+    "Throughput includes intake, one equivalent retry per record, two reads, two metrics calls and two backups.",
+    "P95 is nearest rank across the three repetitions; wall, CPU and RSS are per worker.",
+    "Alert latency was measured at an immediate local metrics poll. No notification transport was exercised.",
+    "Fault flags simulate a service interruption and lost acknowledgement, without a real power cut.",
+    "An analyst retry cannot edit the original envelope. A simulated reviewer can approve urgency against the source.",
+    "Saturation outside this sequential SQLite workload and single machine remains unmeasured.",
+    "No carried user data, new dependencies, network or organizational adoption measurements."
+  ],
+  "references": {
+    "NIST SP 800-34 Rev. 1, sections 3.2, 3.6, 4.3 and 4.4": [
+      "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "Reference for incident, restoration and verification. Timing limits are internal."
+    ],
+    "SQLite Online Backup API": [
+      "https://www.sqlite.org/backup.html",
+      "Snapshot consistency tested with live writes after backup and isolated restore."
+    ],
+    "SQLite integrity_check": [
+      "https://www.sqlite.org/pragma.html#pragma_integrity_check",
+      "Database check after restore, before the service can serve reconciled records."
+    ],
+    "W3C PROV-DM, sections 2.1 and 5.1": [
+      "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "Informative reference for validating evidence independently, without a PROV implementation."
+    ],
+    "OWASP ASVS 5.0.0, V8": [
+      "https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x17-V8-Authorization.md",
+      "Informative reference for org and role denials. No content or code redistributed."
+    ]
+  }
+}

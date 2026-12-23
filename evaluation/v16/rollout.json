@@ -1,0 +1,1293 @@
+{
+  "version": "v16",
+  "entry": "62f08e5",
+  "kind": "synthetic simulation",
+  "limits": {
+    "training_min": "3/4",
+    "activation_min": "3/4",
+    "recurrence_min": "3/4",
+    "abandonment_max": "1/4",
+    "open_p0_or_p1_max": "0"
+  },
+  "profiles": {
+    "bank": {
+      "profile": {
+        "buyer": "legal operations director",
+        "budget_owner": "legal finance controller",
+        "operation": "legal operations lead",
+        "standard_task": "screen high-volume intake",
+        "exception": "urgent request with incomplete source",
+        "cohort_size": 8,
+        "vendor_prices_brl": {
+          "setup": 500,
+          "subscription_monthly": 360
+        }
+      },
+      "objectives": {
+        "handoffs_preserve_source_priority_disposition": "100%",
+        "urgent_handoffs_without_human_review_max": 0,
+        "adoption": "see evaluation limits"
+      },
+      "actors": {
+        "operation": "legal operations lead",
+        "security": "security lead",
+        "engineering": "handoff maintainer",
+        "support": "training coordinator",
+        "analyst": "bank-analyst",
+        "reviewer": "bank-reviewer"
+      },
+      "stages": [
+        {
+          "phase": "prepare",
+          "owner": "operation",
+          "depends_on": "defined cohort and signed limits"
+        },
+        {
+          "phase": "train",
+          "owner": "support",
+          "depends_on": "prepare",
+          "participants": [
+            "bank-T01",
+            "bank-T02",
+            "bank-T03",
+            "bank-T04",
+            "bank-T05",
+            "bank-T06",
+            "bank-T07",
+            "bank-T08"
+          ],
+          "instructions": {
+            "analyst": {
+              "pt": "Localize a fonte, classifique o pedido e encaminhe para revisão. Se falhar, registre na fila manual.",
+              "en": "Find the source, classify the request and send it for review. On failure, use the manual queue."
+            },
+            "reviewer": {
+              "pt": "Compare fonte e prioridade, registre a divergência e vete a expansão enquanto a falha persistir.",
+              "en": "Compare the source and priority, record discrepancies and veto expansion while the fault persists."
+            }
+          }
+        },
+        {
+          "phase": "limited activation, week 1",
+          "owner": "analyst",
+          "depends_on": "train",
+          "participants": [
+            "bank-T01",
+            "bank-T02",
+            "bank-T03",
+            "bank-T04",
+            "bank-T05",
+            "bank-T06",
+            "bank-T07"
+          ]
+        },
+        {
+          "phase": "observe recurrence, week 2",
+          "owner": "support",
+          "depends_on": "limited activation, week 1",
+          "participants": [
+            "bank-T01",
+            "bank-T02",
+            "bank-T03",
+            "bank-T04",
+            "bank-T05",
+            "bank-T06"
+          ]
+        },
+        {
+          "phase": "exercise interruption",
+          "owner": "reviewer",
+          "depends_on": "observe recurrence, week 2"
+        },
+        {
+          "phase": "decide",
+          "owner": "operation",
+          "depends_on": "retest and reviewer decision"
+        }
+      ],
+      "eligible": [
+        "bank-T01",
+        "bank-T02",
+        "bank-T03",
+        "bank-T04",
+        "bank-T05",
+        "bank-T06",
+        "bank-T07",
+        "bank-T08"
+      ],
+      "cohort": {
+        "rates": {
+          "training": {
+            "numerator": 8,
+            "denominator": 8,
+            "ratio": "1"
+          },
+          "activation": {
+            "numerator": 7,
+            "denominator": 8,
+            "ratio": "7/8"
+          },
+          "recurrence": {
+            "numerator": 6,
+            "denominator": 7,
+            "ratio": "6/7"
+          },
+          "abandonment": {
+            "numerator": 1,
+            "denominator": 7,
+            "ratio": "1/7"
+          }
+        },
+        "opted_out_after_training": [
+          "bank-T08"
+        ]
+      },
+      "support": {
+        "owner": "support",
+        "signal": "duplicate intake effort",
+        "actor": "bank-T08",
+        "action": "offer assisted walkthrough and manual queue",
+        "status": "follow-up pending"
+      },
+      "incident": [
+        {
+          "step": 1,
+          "actor": "analyst",
+          "action": "candidate rejected",
+          "contract": 2,
+          "reason": "missing triage_priority"
+        },
+        {
+          "step": 2,
+          "actor": "operation",
+          "action": "manual routing",
+          "handoff": {
+            "id": "bank-U01",
+            "source_ref": "synthetic-urgent-case",
+            "source_page": 2,
+            "disposition": "requested",
+            "priority": "urgent"
+          }
+        },
+        {
+          "step": 3,
+          "actor": "operation",
+          "action": "communication drafted",
+          "delivery": "local exercise only",
+          "audience": [
+            "analyst",
+            "reviewer",
+            "support"
+          ],
+          "text": {
+            "pt": "Operação assistida suspensa. Registre pedidos urgentes na fila manual e verifique a fonte.",
+            "en": "Assisted operation is paused. Record urgent requests in the manual queue and verify the source."
+          }
+        },
+        {
+          "step": 4,
+          "actor": "operation",
+          "action": "expansion proposed"
+        },
+        {
+          "step": 5,
+          "actor": "reviewer",
+          "action": "veto",
+          "decision": "interrupt"
+        },
+        {
+          "step": 6,
+          "actor": "support",
+          "action": "ticket opened",
+          "ticket": "bank-R-01",
+          "severity": 0,
+          "assigned_to": "engineering",
+          "criterion": "Reject missing priority and preserve urgency"
+        },
+        {
+          "step": 7,
+          "actor": "engineering",
+          "action": "corrected handoff",
+          "candidate": {
+            "id": "bank-U01",
+            "source_ref": "synthetic-urgent-case",
+            "source_page": 2,
+            "disposition": "requested",
+            "triage_priority": "urgent"
+          }
+        },
+        {
+          "step": 8,
+          "actor": "reviewer",
+          "action": "correction retest",
+          "ticket": "bank-R-01",
+          "contract": 2,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 9,
+          "actor": "operation",
+          "action": "revert to prior contract",
+          "ticket": "bank-R-01",
+          "contract": 1,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 10,
+          "actor": "reviewer",
+          "action": "validate return to revised contract",
+          "ticket": "bank-R-01",
+          "contract": 2,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 11,
+          "actor": "reviewer",
+          "action": "ticket closed",
+          "ticket": "bank-R-01",
+          "mode": "assisted"
+        }
+      ],
+      "maintenance": {
+        "owner": "engineering",
+        "check": "retest v1/v2 and urgent-source alignment on each revision",
+        "support_check": "review recurring use and manual backlog weekly",
+        "queue": [
+          {
+            "id": "R-01",
+            "severity": 0,
+            "value": 1,
+            "owner": "engineering",
+            "work": "restore priority validation",
+            "status": "closed"
+          },
+          {
+            "id": "R-02",
+            "severity": 2,
+            "value": 3,
+            "owner": "support",
+            "work": "repeat onboarding for resistant cohort",
+            "status": "next"
+          },
+          {
+            "id": "R-03",
+            "severity": 2,
+            "value": 1,
+            "owner": "engineering",
+            "work": "automate contract drift checks",
+            "status": "next"
+          }
+        ]
+      },
+      "decision": {
+        "operation": "expand",
+        "reviewer": "accept",
+        "critical_open": 0,
+        "service_mode": "assisted",
+        "conditions": [
+          "adoption thresholds",
+          "incident retest",
+          "reviewer agreement",
+          "base economics"
+        ],
+        "scope": "next synthetic cohort",
+        "economic_preference": "build"
+      },
+      "economics": {
+        "conservative": {
+          "manual_baseline_labor_brl": "64800.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.000000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "bank_conservative",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.400000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "1000.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "20.00",
+                  "maintenance": "50.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "96.000000",
+              "capacity_value_brl": "4800.00",
+              "realizable_benefit_brl": "1200.00",
+              "total_cost_brl": "4840.00",
+              "net_benefit_brl": "-3640.00",
+              "roi": "-0.752066",
+              "monthly_net_benefit_brl": "-120.00",
+              "break_even_months": null
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.400000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "500.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "360.00",
+                  "maintenance": "0.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "96.000000",
+              "capacity_value_brl": "4800.00",
+              "realizable_benefit_brl": "1200.00",
+              "total_cost_brl": "7820.00",
+              "net_benefit_brl": "-6620.00",
+              "roi": "-0.846547",
+              "monthly_net_benefit_brl": "-410.00",
+              "break_even_months": null
+            }
+          },
+          "best_modeled_net_benefit": "keep"
+        },
+        "base": {
+          "manual_baseline_labor_brl": "64800.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.000000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "bank_base",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.750000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "1000.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "20.00",
+                  "maintenance": "50.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "180.000000",
+              "capacity_value_brl": "9000.00",
+              "realizable_benefit_brl": "5400.00",
+              "total_cost_brl": "4840.00",
+              "net_benefit_brl": "560.00",
+              "roi": "0.115702",
+              "monthly_net_benefit_brl": "230.00",
+              "break_even_months": "9.565217"
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.750000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "500.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "360.00",
+                  "maintenance": "0.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "180.000000",
+              "capacity_value_brl": "9000.00",
+              "realizable_benefit_brl": "5400.00",
+              "total_cost_brl": "7820.00",
+              "net_benefit_brl": "-2420.00",
+              "roi": "-0.309463",
+              "monthly_net_benefit_brl": "-60.00",
+              "break_even_months": null
+            }
+          },
+          "best_modeled_net_benefit": "build"
+        },
+        "optimistic": {
+          "manual_baseline_labor_brl": "64800.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.000000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "bank_optimistic",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.950000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "1000.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "20.00",
+                  "maintenance": "50.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "228.000000",
+              "capacity_value_brl": "11400.00",
+              "realizable_benefit_brl": "9120.00",
+              "total_cost_brl": "4840.00",
+              "net_benefit_brl": "4280.00",
+              "roi": "0.884298",
+              "monthly_net_benefit_brl": "540.00",
+              "break_even_months": "4.074074"
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 300,
+                "adoption": "0.950000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "500.00",
+                  "integration": "800.00",
+                  "training": "400.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "360.00",
+                  "maintenance": "0.00",
+                  "supervision": "100.00",
+                  "support": "50.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "228.000000",
+              "capacity_value_brl": "11400.00",
+              "realizable_benefit_brl": "9120.00",
+              "total_cost_brl": "7820.00",
+              "net_benefit_brl": "1300.00",
+              "roi": "0.166240",
+              "monthly_net_benefit_brl": "250.00",
+              "break_even_months": "6.800000"
+            }
+          },
+          "best_modeled_net_benefit": "build"
+        }
+      }
+    },
+    "firm": {
+      "profile": {
+        "buyer": "managing partner",
+        "budget_owner": "practice administrator",
+        "operation": "practice lead",
+        "standard_task": "screen intake across mixed case types",
+        "exception": "prior ruling cited as precedent in a new request",
+        "cohort_size": 4,
+        "vendor_prices_brl": {
+          "setup": 250,
+          "subscription_monthly": 25
+        }
+      },
+      "objectives": {
+        "handoffs_preserve_source_priority_disposition": "100%",
+        "urgent_handoffs_without_human_review_max": 0,
+        "adoption": "see evaluation limits"
+      },
+      "actors": {
+        "operation": "practice lead",
+        "security": "security lead",
+        "engineering": "handoff maintainer",
+        "support": "training coordinator",
+        "analyst": "firm-analyst",
+        "reviewer": "firm-reviewer"
+      },
+      "stages": [
+        {
+          "phase": "prepare",
+          "owner": "operation",
+          "depends_on": "defined cohort and signed limits"
+        },
+        {
+          "phase": "train",
+          "owner": "support",
+          "depends_on": "prepare",
+          "participants": [
+            "firm-T01",
+            "firm-T02",
+            "firm-T03"
+          ],
+          "instructions": {
+            "analyst": {
+              "pt": "Localize a fonte, classifique o pedido e encaminhe para revisão. Se falhar, registre na fila manual.",
+              "en": "Find the source, classify the request and send it for review. On failure, use the manual queue."
+            },
+            "reviewer": {
+              "pt": "Compare fonte e prioridade, registre a divergência e vete a expansão enquanto a falha persistir.",
+              "en": "Compare the source and priority, record discrepancies and veto expansion while the fault persists."
+            }
+          }
+        },
+        {
+          "phase": "limited activation, week 1",
+          "owner": "analyst",
+          "depends_on": "train",
+          "participants": [
+            "firm-T01",
+            "firm-T02"
+          ]
+        },
+        {
+          "phase": "observe recurrence, week 2",
+          "owner": "support",
+          "depends_on": "limited activation, week 1",
+          "participants": [
+            "firm-T01"
+          ]
+        },
+        {
+          "phase": "exercise interruption",
+          "owner": "reviewer",
+          "depends_on": "observe recurrence, week 2"
+        },
+        {
+          "phase": "decide",
+          "owner": "operation",
+          "depends_on": "retest and reviewer decision"
+        }
+      ],
+      "eligible": [
+        "firm-T01",
+        "firm-T02",
+        "firm-T03",
+        "firm-T04"
+      ],
+      "cohort": {
+        "rates": {
+          "training": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": "3/4"
+          },
+          "activation": {
+            "numerator": 2,
+            "denominator": 3,
+            "ratio": "2/3"
+          },
+          "recurrence": {
+            "numerator": 1,
+            "denominator": 2,
+            "ratio": "1/2"
+          },
+          "abandonment": {
+            "numerator": 1,
+            "denominator": 2,
+            "ratio": "1/2"
+          }
+        },
+        "opted_out_after_training": [
+          "firm-T03"
+        ]
+      },
+      "support": {
+        "owner": "support",
+        "signal": "duplicate intake effort",
+        "actor": "firm-T03",
+        "action": "offer assisted walkthrough and manual queue",
+        "status": "follow-up pending"
+      },
+      "incident": [
+        {
+          "step": 1,
+          "actor": "analyst",
+          "action": "candidate rejected",
+          "contract": 2,
+          "reason": "missing triage_priority"
+        },
+        {
+          "step": 2,
+          "actor": "operation",
+          "action": "manual routing",
+          "handoff": {
+            "id": "firm-U01",
+            "source_ref": "synthetic-urgent-case",
+            "source_page": 2,
+            "disposition": "requested",
+            "priority": "urgent"
+          }
+        },
+        {
+          "step": 3,
+          "actor": "operation",
+          "action": "communication drafted",
+          "delivery": "local exercise only",
+          "audience": [
+            "analyst",
+            "reviewer",
+            "support"
+          ],
+          "text": {
+            "pt": "Operação assistida suspensa. Registre pedidos urgentes na fila manual e verifique a fonte.",
+            "en": "Assisted operation is paused. Record urgent requests in the manual queue and verify the source."
+          }
+        },
+        {
+          "step": 4,
+          "actor": "operation",
+          "action": "expansion proposed"
+        },
+        {
+          "step": 5,
+          "actor": "reviewer",
+          "action": "veto",
+          "decision": "interrupt"
+        },
+        {
+          "step": 6,
+          "actor": "support",
+          "action": "ticket opened",
+          "ticket": "firm-R-01",
+          "severity": 0,
+          "assigned_to": "engineering",
+          "criterion": "Reject missing priority and preserve urgency"
+        },
+        {
+          "step": 7,
+          "actor": "engineering",
+          "action": "corrected handoff",
+          "candidate": {
+            "id": "firm-U01",
+            "source_ref": "synthetic-urgent-case",
+            "source_page": 2,
+            "disposition": "requested",
+            "triage_priority": "urgent"
+          }
+        },
+        {
+          "step": 8,
+          "actor": "reviewer",
+          "action": "correction retest",
+          "ticket": "firm-R-01",
+          "contract": 2,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 9,
+          "actor": "operation",
+          "action": "revert to prior contract",
+          "ticket": "firm-R-01",
+          "contract": 1,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 10,
+          "actor": "reviewer",
+          "action": "validate return to revised contract",
+          "ticket": "firm-R-01",
+          "contract": 2,
+          "records_matched": 1,
+          "records_checked": 1
+        },
+        {
+          "step": 11,
+          "actor": "reviewer",
+          "action": "ticket closed",
+          "ticket": "firm-R-01",
+          "mode": "assisted"
+        }
+      ],
+      "maintenance": {
+        "owner": "engineering",
+        "check": "retest v1/v2 and urgent-source alignment on each revision",
+        "support_check": "review recurring use and manual backlog weekly",
+        "queue": [
+          {
+            "id": "R-01",
+            "severity": 0,
+            "value": 1,
+            "owner": "engineering",
+            "work": "restore priority validation",
+            "status": "closed"
+          },
+          {
+            "id": "R-02",
+            "severity": 2,
+            "value": 3,
+            "owner": "support",
+            "work": "repeat onboarding for resistant cohort",
+            "status": "next"
+          },
+          {
+            "id": "R-03",
+            "severity": 2,
+            "value": 1,
+            "owner": "engineering",
+            "work": "automate contract drift checks",
+            "status": "next"
+          }
+        ]
+      },
+      "decision": {
+        "operation": "correct",
+        "reviewer": "require correction",
+        "critical_open": 0,
+        "service_mode": "assisted",
+        "conditions": [
+          "adoption thresholds",
+          "incident retest",
+          "reviewer agreement",
+          "base economics"
+        ],
+        "scope": "next synthetic cohort",
+        "economic_preference": "contract_hypothetical"
+      },
+      "economics": {
+        "conservative": {
+          "manual_baseline_labor_brl": "21600.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.000000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "law_firm_conservative",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.400000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "400.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "10.00",
+                  "maintenance": "20.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "32.000000",
+              "capacity_value_brl": "1600.00",
+              "realizable_benefit_brl": "400.00",
+              "total_cost_brl": "1760.00",
+              "net_benefit_brl": "-1360.00",
+              "roi": "-0.772727",
+              "monthly_net_benefit_brl": "-46.67",
+              "break_even_months": null
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.400000",
+                "conversion": "0.250000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "250.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "25.00",
+                  "maintenance": "0.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "32.000000",
+              "capacity_value_brl": "1600.00",
+              "realizable_benefit_brl": "400.00",
+              "total_cost_brl": "1550.00",
+              "net_benefit_brl": "-1150.00",
+              "roi": "-0.741935",
+              "monthly_net_benefit_brl": "-41.67",
+              "break_even_months": null
+            }
+          },
+          "best_modeled_net_benefit": "keep"
+        },
+        "base": {
+          "manual_baseline_labor_brl": "21600.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.000000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "law_firm_base",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.750000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "400.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "10.00",
+                  "maintenance": "20.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "60.000000",
+              "capacity_value_brl": "3000.00",
+              "realizable_benefit_brl": "1800.00",
+              "total_cost_brl": "1760.00",
+              "net_benefit_brl": "40.00",
+              "roi": "0.022727",
+              "monthly_net_benefit_brl": "70.00",
+              "break_even_months": "11.428571"
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.750000",
+                "conversion": "0.600000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "250.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "25.00",
+                  "maintenance": "0.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "60.000000",
+              "capacity_value_brl": "3000.00",
+              "realizable_benefit_brl": "1800.00",
+              "total_cost_brl": "1550.00",
+              "net_benefit_brl": "250.00",
+              "roi": "0.161290",
+              "monthly_net_benefit_brl": "75.00",
+              "break_even_months": "8.666667"
+            }
+          },
+          "best_modeled_net_benefit": "contract_hypothetical"
+        },
+        "optimistic": {
+          "manual_baseline_labor_brl": "21600.00",
+          "options": {
+            "keep": {
+              "id": "keep_manual",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.000000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "0.00",
+                  "integration": "0.00",
+                  "training": "0.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "0.00",
+                  "maintenance": "0.00",
+                  "supervision": "0.00",
+                  "support": "0.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "0.000000",
+              "capacity_value_brl": "0.00",
+              "realizable_benefit_brl": "0.00",
+              "total_cost_brl": "0.00",
+              "net_benefit_brl": "0.00",
+              "roi": null,
+              "monthly_net_benefit_brl": "0.00",
+              "break_even_months": "0.000000"
+            },
+            "build": {
+              "id": "law_firm_optimistic",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.950000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "400.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "10.00",
+                  "maintenance": "20.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "76.000000",
+              "capacity_value_brl": "3800.00",
+              "realizable_benefit_brl": "3040.00",
+              "total_cost_brl": "1760.00",
+              "net_benefit_brl": "1280.00",
+              "roi": "0.727273",
+              "monthly_net_benefit_brl": "173.33",
+              "break_even_months": "4.615385"
+            },
+            "contract_hypothetical": {
+              "id": "contract_hypothetical",
+              "kind": "simulation",
+              "currency": "BRL",
+              "assumptions": {
+                "volume_monthly": 100,
+                "adoption": "0.950000",
+                "conversion": "0.800000",
+                "horizon_months": 12,
+                "analyst_hourly_brl": "50.000000",
+                "reviewer_hourly_brl": "120.000000",
+                "manual_analyst_minutes": "12.000000",
+                "manual_reviewer_minutes": "4.000000",
+                "assisted_analyst_minutes": "8.000000",
+                "assisted_reviewer_minutes": "4.000000",
+                "initial_costs_brl": {
+                  "implementation": "250.00",
+                  "integration": "200.00",
+                  "training": "200.00"
+                },
+                "monthly_costs_brl": {
+                  "infrastructure": "25.00",
+                  "maintenance": "0.00",
+                  "supervision": "30.00",
+                  "support": "20.00"
+                }
+              },
+              "manual_labor_per_case_brl": "18.00",
+              "assisted_labor_per_case_brl": "14.67",
+              "released_hours": "76.000000",
+              "capacity_value_brl": "3800.00",
+              "realizable_benefit_brl": "3040.00",
+              "total_cost_brl": "1550.00",
+              "net_benefit_brl": "1490.00",
+              "roi": "0.961290",
+              "monthly_net_benefit_brl": "178.33",
+              "break_even_months": "3.644860"
+            }
+          },
+          "best_modeled_net_benefit": "contract_hypothetical"
+        }
+      }
+    }
+  }
+}

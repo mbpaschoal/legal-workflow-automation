@@ -1,3 +1,4 @@
+import { PilotPanel } from "./PilotPanel"
 import { Dossier } from "./DossierPanel"
 import { RequestMap } from "./RequestMap"
 import { Brief, type ReviewState } from "./BriefPanel"
@@ -220,7 +221,7 @@ function App({ data }: { data: Data }) {
           <button key={key} aria-current={view === key ? "page" : undefined}
             data-tab={key} onClick={() => { if (key === "queue") { setFilter(0); setBank(enabled) } navigate(key) }}>{tabs[key]}</button>)}
       </nav>
-      <button className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
+      <button data-testid="lang" className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
     </header>
     {log.error && <div className="warning" role="alert">
       {log.error === "invalid" ? t("Histórico local inválido. Reinicie para apagá-lo antes de decidir.","Invalid local history. Reset to delete it before deciding.")
@@ -447,11 +448,20 @@ function App({ data }: { data: Data }) {
 }
 
 const root = createRoot(document.getElementById("root")!)
+function mount() {
+if(location.hash==="#pilot" || location.hash==="#pilot-en"){
+  root.render(<PilotPanel initialEnglish={location.hash==="#pilot-en"||document.documentElement.lang==="en"}/>)
+  window.scrollTo(0,0)
+  return
+}
 root.render(<main>Carregando…</main>)
 fetch("./api/cases.json").then(response => {
   if (!response.ok) throw Error()
   return response.json()
 }).then(data => {
   if (!data.cases?.length) throw Error()
-  root.render(<App data={data}/>)
+  if(!["#pilot","#pilot-en"].includes(location.hash))root.render(<App data={data}/>)
 }).catch(() => root.render(<main role="alert">Falha ao carregar os casos. <button onClick={() => location.reload()}>Tentar novamente</button></main>))
+}
+window.addEventListener("hashchange",mount)
+mount()

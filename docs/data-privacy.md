@@ -13,3 +13,9 @@ Use a separate test directory and database. No automatic expiration is configure
 Use pasta e banco exclusivos para testes. Não há expiração automática. Para descartar um ensaio, pare o monitor, confira os caminhos dedicados e remova apenas arquivos de teste, banco e cópias autorizados. Arquivos mantidos na pasta podem ser processados novamente. Mantenha esses artefatos fora do Git.
 
 [Review storage · Histórico](../ui/history.ts) · [Inbox · Pasta](../src/inbox.py) · [Policy · Política](../SECURITY.md)
+
+## v16 · Piloto simulado / Simulated pilot
+
+A tela do piloto usa apenas exemplos fictícios e parâmetros numéricos em memória. Trocar de papel não autentica uma pessoa. O resumo JSON é salvo no dispositivo, inclui premissas e decisões e fica fora do alcance do botão Reiniciar. Não envie documentos reais. O fluxo de revisão de PDFs e o histórico do navegador são separados do piloto. Rotas do mesmo domínio não fornecem isolamento de segurança.
+
+The pilot uses synthetic inputs and in-memory numerical assumptions. Switching roles is a simulation. A downloaded report includes assumptions and decisions. Delete that file separately when finished. The browser history used by the separate PDF review flow is unaffected. The static host serves assets and may log ordinary requests. No real files should be used. Local SQLite files and backups require separate operator-controlled deletion.
