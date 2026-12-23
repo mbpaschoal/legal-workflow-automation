@@ -5,11 +5,12 @@ const fs = require("node:fs")
 const path = require("node:path")
 const [folder, port, suite="blind", engine="chromium"] = process.argv.slice(2)
 assert.match(port,/^\d{4,5}$/)
-assert.ok(["blind","skew","scan","footer"].includes(suite))
+assert.ok(["blind","skew","scan","footer","separators","receipts"].includes(suite))
 assert.ok(["chromium","webkit"].includes(engine))
 const origin = new URL("http://127.0.0.1:"+port).origin
-const cases = suite==="blind"
-  ? Array.from({length:24},(_,i)=>({file:String(i+1).padStart(2,"0")+".pdf",pages:1}))
+const measure = suite==="separators" || suite==="receipts"
+const cases = measure || suite==="blind"
+  ? Array.from({length:suite==="separators"?36:24},(_,i)=>({file:String(i+1).padStart(2,"0")+".pdf",pages:1}))
   : ["gold","holdout","reserve"].flatMap(set=>require("../v93/"+set+".json").map(({pages},i)=>({
       file:set+"/"+i+"-"+suite+".pdf",pages
     })))
@@ -26,6 +27,17 @@ async function run(){
         return route.abort()
       }
       return route.continue()
+    })
+    if (measure) await context.addInitScript(()=>{
+      const NativeWorker=window.Worker
+      window.Worker=class extends NativeWorker {
+        constructor(...args) {
+          super(...args)
+          this.addEventListener("message",({data})=>{
+            if(Array.isArray(data?.qaDimensions)) window.qaDimensions=data.qaDimensions
+          })
+        }
+      }
     })
     const page=await context.newPage()
     page.setDefaultTimeout(40000)
@@ -47,13 +59,15 @@ async function run(){
       const state=await compared.count()?await compared.getAttribute("data-comparison"):"missing"
       const first=(await dialog.locator("[data-transcript]").allTextContents())[0]??""
       const second=state==="same"?first:(await dialog.locator("[data-second]").allTextContents())[0]??""
+      const dimensions=measure ? await page.evaluate(()=>window.qaDimensions) : undefined
+      if(measure) assert.equal(dimensions?.length,4,"Missing instrumented worker dimensions")
       await page.keyboard.press("Escape")
       await dialog.waitFor({state:"hidden"})
       assert.equal(await page.locator("[data-transcript]").count(),0)
       assert.ok(await page.getByRole("button",{name:"Aprovar",exact:true}).isDisabled())
       assert.deepEqual(await storage(),before)
       assert.deepEqual(errors,[])
-      console.log(JSON.stringify({file,pages,first,second,ms,state}))
+      console.log(JSON.stringify({file,pages,first,second,ms,state,dimensions}))
     }
   } finally {await browser.close()}
 }

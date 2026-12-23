@@ -71,3 +71,18 @@ test("only a malformed BRL group on a large raster changes the second scale",()=
   assert.deepEqual(source.data,before)
   assert.equal(alternate(new ImageData(200,300),"R$ 1,230,45").image.width,200)
 })
+
+test("shadow compensation requires both a dark region and a bright region",async()=>{
+  const {unevenLight}=await import("./alternate.ts")
+  for (const dark of [299,300,301]) for(const light of [49,50,51])
+    assert.equal(unevenLight(dark,light,1000),dark===301 && light===51)
+  assert.equal(unevenLight(1000,0,1000),false)
+  assert.equal(unevenLight(0,1000,1000),false)
+})
+
+test("scale threshold applies per axis and rounds down on odd dimensions",()=>{
+  for(const [w,h,x,y] of [[1599,1601,1599,1601],[1601,1599,1601,1599],[1601,1603,960,961]]){
+    const result=alternate(new ImageData(w,h),"R$ 4,512,37")
+    assert.deepEqual([result.image.width,result.image.height],[x,y])
+  }
+})

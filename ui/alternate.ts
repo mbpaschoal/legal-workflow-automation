@@ -40,6 +40,12 @@ export function sampleInk(ink:Uint8ClampedArray,w:number,h:number,x:number,y:num
   return (1-dy)*(a+(b-a)*dx)+dy*(c+(d-c)*dx)
 }
 
+// Count mid-dark areas rather than black print. A bright region must
+// coexist with them so an evenly gray page does not trigger this branch.
+export function unevenLight(dark:number, light:number, pixels:number) {
+  return dark > pixels*.30 && light > pixels*.05
+}
+
 // An invalid BRL grouping can signal fused punctuation at high magnification.
 // Choose another sampling scale, never substitute digits or separators in text.
 export function alternate({data,width:w,height:h}:ImageData,first="") {
@@ -48,6 +54,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
   const ink = new Uint8ClampedArray(w*h)
   const limit = 40000
   const xs = new Int32Array(limit), ys = new Int32Array(limit)
+  let dark = 0, light = 0
   let count = 0, color = 0, edges = 0, sharp = 0
   for (let i=0; i<gray.length; i++) {
     const r=data[4*i], g=data[4*i+1], b=data[4*i+2]
@@ -55,6 +62,8 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
     // Only the second reading suppresses saturated ink. Never infer covered letters.
     if (max-Math.min(r,g,b)>32) { gray[i]=255; color++ }
     else gray[i]=max
+    if (gray[i]>=80 && gray[i]<145) dark++
+    if (gray[i]>235) light++
     if (i%w) {
       const delta=Math.abs(gray[i]-gray[i-1])
       if (delta>18) edges++
@@ -63,6 +72,7 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
   }
   // Preserve the first pass contrast on crisp pages. A softer gain retains
   // interior gaps in blurred glyphs. Dark backgrounds need stronger gain.
+  const shadow = unevenLight(dark,light,gray.length)
   const crisp = sharp > edges*.08
   const radius = Math.max(8,Math.round(w/70))
   const columns = new Int32Array(w)
@@ -78,7 +88,10 @@ export function alternate({data,width:w,height:h}:ImageData,first="") {
       if (x>radius) sum-=columns[left-1]
       const i=y*w+x
       const mean=sum/((right-left)*(bottom-top))
-      ink[i]=255+(crisp || color>20 || mean<155 ? 5 : 3.35)*(gray[i]-mean)
+      // In shadow, normalize contrast relative to local illumination.
+      // At mean 180 use gain 4. Cap it at 5 to avoid amplifying noise.
+      const gain=shadow ? 720/Math.max(144,mean) : (crisp || color>20 || mean<155 ? 5 : 3.35)
+      ink[i]=255+gain*(gray[i]-mean)
       if (ink[i]<145 && (x+y)%3===0) {
         // Deterministic reservoir avoids giving the top of a dense page priority.
         const slot=count<limit ? count : (Math.imul(i+1,2654435761)>>>0)%(count+1)

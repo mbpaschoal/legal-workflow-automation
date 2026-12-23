@@ -154,3 +154,11 @@ Informational references only. No code, legal filings, models or external assets
 - Michael D. Garris, [Methods for Evaluating the Performance of Systems Intended to Recognize Characters from Image Data Scanned from Forms](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5129.pdf), NIST IR 5129, 1993 · avaliação por campo nos formulários sintéticos.
 - Ray Smith, [An Overview of the Tesseract OCR Engine](https://tesseract-ocr.github.io/docs/tesseracticdar2007.pdf), ICDAR 2007 · segmentação e características das imagens de teste.
 - Michael D. Garris, Stanley Janet e William W. Klein, [Impact of Image Quality on Machine Print Optical Character Recognition](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6101.pdf), NIST IR 6101 · desenho do teste de degradação de imagens.
+
+## v9.5 · Referências de método / Method references
+
+Estudo conceitual, sem incorporar código, textos, imagens ou dependências novas. Conceptual references only. No source, prose or assets reproduced. No added dependencies.
+
+- Tesseract contributors, [Improving the quality of the output](https://github.com/tesseract-ocr/tessdoc/blob/main/ImproveQuality.md#binarisation) and Dan Bloomberg et al., [Leptonica 1.87.0, binarize.c](https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/binarize.c) ([BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/1.87.0/leptonica-license.txt)). Uneven illumination motivated testing local contrast. The gain rule is specific to this project.
+- WHATWG, [HTML Living Standard, drawing images](https://html.spec.whatwg.org/multipage/canvas.html#drawing-images), for checking raster dimensions across engines.
+- OCR-D, [evaluation](https://ocr-d.de/en/spec/ocrd_eval), and Fagerland, Lydersen & Laake (2013), [paired binary outcomes](https://link.springer.com/article/10.1186/1471-2288-13-91). Fixed reference labels and descriptive counts of discordant pairs only.
