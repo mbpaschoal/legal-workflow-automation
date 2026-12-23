@@ -56,3 +56,50 @@ test("preserve short stamps and a second line below a rule",()=>{
   assert.equal(line.data[32*300*4],255)
   assert.equal(line.data[16*300*4],0)
 })
+
+import { dateConflict } from "./region.ts"
+test("other scale remains inside the shared output budget",()=>{
+  const original=globalThis.ImageData
+  try {
+    globalThis.ImageData=class {
+      constructor(width,height){this.width=width;this.height=height;this.data=new Uint8ClampedArray(width*height*4)}
+    }
+    assert.equal(enlarge(new ImageData(10,20),true).width,44)
+    assert.equal(enlarge(new ImageData(10,20),true,true).width,34)
+    assert.throws(()=>enlarge(new ImageData(510,510),true,true))
+    assert.throws(()=>enlarge(new ImageData(300,300),true))
+    assert.throws(()=>enlarge(new ImageData(510,510),true))
+  } finally {globalThis.ImageData=original}
+})
+test("review differing or missing dates without validating an agreed value",()=>{
+  assert.ok(dateConflict(["01/04/24","01/08/24"]))
+  assert.ok(dateConflict(["1º de março de 2024","1º de maio de 2024"]))
+  assert.ok(dateConflict(["01.09.1920","sem data"]))
+  assert.ok(dateConflict(["01-09-1920","01-09-1920","01-09-1920 01-09-1920"]))
+  assert.equal(dateConflict(["01 / 09 / 1920","01/09/1920"]),false)
+  assert.equal(dateConflict(["31/02/2025","31/02/2025"]),false)
+  assert.equal(dateConflict(["R$ 1.500,00","R$ 1.500,90"]),false)
+  assert.equal(dateConflict(["","03/09/2020"]),false)
+})
+
+import { widen } from "./region.ts"
+test("widen only the horizontal interval and clamp to the visible page",()=>{
+  assert.deepEqual(widen(valid),{...valid,x:19,width:12})
+  assert.deepEqual(widen({...valid,x:0,width:100}),{...valid,x:0,width:100})
+  assert.deepEqual(widen({...valid,x:89.9}),{...valid,x:88.9,width:11.1})
+  assert.deepEqual(widen({...valid,x:0.2}),{...valid,x:0,width:11.2})
+  assert.throws(()=>cropBox(2000,2000,widen({x:1,y:1,width:47,height:49})))
+})
+
+import { paperThreshold } from "./region.ts"
+test("paper estimate resists isolated dark marks and uses no artificial border",()=>{
+  function paper(value,numeric=false){
+    const data=new Uint8ClampedArray(36).fill(value)
+    data.fill(0,0,12)
+    return paperThreshold({data,width:3,height:3},numeric)
+  }
+  assert.equal(paper(255),215)
+  assert.equal(paper(255,true),102)
+  assert.equal(paper(150),130)
+  assert.equal(paper(0),0)
+})

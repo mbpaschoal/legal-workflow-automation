@@ -28,9 +28,12 @@ export function regionSize(w:number,h:number) {
 }
 
 // Interpolate within the selection only. No neighboring text or inferred digits.
-export function enlarge(input:ImageData) {
+export function enlarge(input:ImageData, alternate=false, native=false) {
   const {width:w,height:h,data}=input
-  const {width,height,scale}=regionSize(w,h)
+  const base=regionSize(w,h)
+  const scale=alternate ? (native && base.scale>1 ? 1 : base.scale-1) : base.scale
+  const width=w*scale+2*margin, height=h*scale+2*margin
+  if(alternate && (!scale || width*height+base.width*base.height>limit)) throw Error("region")
   if(data.length!==w*h*4) throw Error("region")
   const image=new ImageData(width,height)
   image.data.fill(255)
@@ -65,4 +68,36 @@ export function suppressRule({width:w,height:h,data}:ImageData) {
   if(rows[peak-2]>w*.45) return false
   data.fill(255,(peak-1)*w*4,(peak+2)*w*4)
   return true
+}
+
+// Compare ordered literal occurrences. Agreement is never proof of correctness.
+export function dateConflict(texts:string[]) {
+  const dates=texts.filter(t=>t.trim()).map(t=>{
+    const tokens=t.normalize("NFC").toLowerCase().replace(/\s+/gu," ")
+      .match(/(?<!\d)\d{1,2} *(?:[./-] *\d{1,2} *[./-] *\d{2,4}|(?:º *)?de (?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de \d{4})(?!\d)/gu)
+    return (tokens ?? []).map(value=>value.replace(/ /g,"")).join("|")
+  })
+  return dates.some(d=>d!==dates[0])
+}
+
+// Add 1% of page width on each side only after an explicit request.
+// Integer tenths keep the visible input and the sampled boundary aligned.
+export function widen(region:Region):Region {
+  const left=Math.max(0,Math.floor(region.x*10)-10)
+  const right=Math.min(1000,Math.ceil(region.x*10+region.width*10)+10)
+  return {...region,x:left/10,width:(right-left)/10}
+}
+
+// Estimate paper brightness from the source, excluding the added white margin.
+// The ratio is an empirical setting for a review alternative, not a confidence.
+export function paperThreshold({data,width,height}:ImageData, numericDate=false) {
+  const bins=new Uint32Array(256)
+  for(let i=0;i<data.length;i+=4)
+    bins[Math.round(.299*data[i]+.587*data[i+1]+.114*data[i+2])]++
+  let count=0
+  for(let level=0;level<256;level++){
+    count+=bins[level]
+    if(count*2>=width*height) return numericDate ? Math.floor(level*.4) : Math.round(level*.85/5)*5
+  }
+  throw Error("region")
 }

@@ -2,8 +2,9 @@ import { OcrWarnings } from "./OcrWarnings"
 import { Introduction, type IntroProps, type Sample } from "./Introduction"
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { FileUp, FileSearch } from "lucide-react"
+import type { Reading } from "./ocr"
 import type { readPdf } from "./pdf"
-import { cropBox, type Region } from "./region"
+import { cropBox, dateConflict, widen, type Region } from "./region"
 
 export type Analysis = Awaited<ReturnType<typeof readPdf>>
 type Translate = (pt: string, en: string) => string
@@ -117,6 +118,21 @@ function canReadRegion(region:Region|undefined, size:Pick<Region,"width"|"height
   }
 }
 
+function widenedRegion(region:Region, size:Pick<Region,"width"|"height">) {
+  try {
+    const expanded = widen(region)
+    const before = cropBox(size.width,size.height,region)
+    const after = cropBox(size.width,size.height,expanded)
+    if (after.x!==before.x || after.width!==before.width) return expanded
+  } catch {
+    // A wider crop can exceed the supported pixel limit.
+  }
+}
+
+function comparableText(text:string) {
+  return text.normalize("NFC").trim().replace(/\s+/gu," ")
+}
+
 function pointOnPage(event:PointerEvent<HTMLDivElement>) {
   const bounds = event.currentTarget.getBoundingClientRect()
   return {
@@ -143,17 +159,25 @@ function Preview({ file, page, scan, close, t, enable }: {
   const [state, setState] = useState<"idle"|"reading"|"failed"|"empty"|"done">("idle")
   const [extra,setExtra]=useState<string>()
   const [smoothing,setSmoothing]=useState(false)
-  const [reading, setReading] = useState<import("./ocr").Reading>()
+  const [reading, setReading] = useState<Reading>()
   const [regionMode, setRegionMode] = useState(false)
   const [regionInputs, setRegionInputs] = useState<RegionInputs>({})
-  const [regionState, setRegionState] = useState<"idle"|"reading"|"canceled"|"failed"|"timeout"|"empty"|"done">("idle")
-  const [contrast,setContrast]=useState("")
-  const [regionText, setRegionText] = useState("")
+  const [regionState, setRegionState] = useState<"idle"|"reading"|"canceled"|"failed"|"timeout"|"empty"|"done"|"widened">("idle")
+  const [regionReading, setRegionReading] = useState<Reading>()
   const regionToggle = useRef<HTMLButtonElement>(null)
+  const regionReadButton = useRef<HTMLButtonElement>(null)
   const regionControls = useId()
   const drag = useRef<{id:number; origin:ReturnType<typeof pointOnPage>} | null>(null)
   const region = regionFromInputs(regionInputs)
   const regionReadable = canReadRegion(region,size)
+  const expandedRegion = region && size && regionState==="done"
+    ? widenedRegion(region,size) : undefined
+  const regionText = regionReading?.text ?? ""
+  const contrast = regionReading?.second ?? ""
+  const scale = regionReading?.extra ?? ""
+  const scaleKey = comparableText(scale)
+  const showScale = !!scaleKey && ![regionText,contrast].some(text=>comparableText(text)===scaleKey)
+  const reviewDate = regionState==="done" && dateConflict([regionText,contrast,scale].filter(text=>text.trim()))
   const pageReading = state==="reading" || smoothing
   const comparison = !reading || reading.second===null ? "unavailable" :
     reading.text.normalize("NFC")===reading.second.normalize("NFC") ? "same" : "different"
@@ -233,8 +257,7 @@ function Preview({ file, page, scan, close, t, enable }: {
       pending.current = null
     }
     setRegionState("idle")
-    setRegionText("")
-    setContrast("")
+    setRegionReading(undefined)
   }
 
   function closeRegion() {
@@ -249,6 +272,14 @@ function Preview({ file, page, scan, close, t, enable }: {
     clearRegionResult()
     drag.current = null
     setRegionInputs(values=>({...values,[field]:value}))
+  }
+
+  function widenSelection() {
+    if (!expandedRegion || pending.current || drag.current) return
+    clearRegionResult()
+    setRegionInputs(values=>({...values,x:String(expandedRegion.x),width:String(expandedRegion.width)}))
+    setRegionState("widened")
+    regionReadButton.current?.focus()
   }
 
   function startRegionDrag(event:PointerEvent<HTMLDivElement>) {
@@ -287,8 +318,7 @@ function Preview({ file, page, scan, close, t, enable }: {
     const controller = new AbortController()
     const {signal} = controller
     pending.current = controller
-    setRegionText("")
-    setContrast("")
+    setRegionReading(undefined)
     setRegionState("reading")
     const timer = setTimeout(()=>{
       if (pending.current!==controller) return
@@ -302,9 +332,8 @@ function Preview({ file, page, scan, close, t, enable }: {
       const result = await recognize(canvas.current!,signal,false,region)
       signal.throwIfAborted()
       if (pending.current!==controller) return
-      setRegionText(result.text)
-      setContrast(result.second ?? "")
-      setRegionState(result.text.trim() || result.second ? "done" : "empty")
+      setRegionReading(result)
+      setRegionState([result.text,result.second,result.extra].some(text=>text?.trim()) ? "done" : "empty")
     } catch {
       controller.abort()
       if (pending.current===controller) setRegionState("failed")
@@ -414,8 +443,11 @@ function Preview({ file, page, scan, close, t, enable }: {
               </div>
             </fieldset>
             <div className="region-actions">
-              <button className="primary" data-region-read disabled={!regionReadable || pageReading || regionState==="reading"}
+              <button ref={regionReadButton} className="primary" data-region-read disabled={!regionReadable || pageReading || regionState==="reading"}
                 onClick={readRegion}>{t("Ler recorte","Read crop")}</button>
+              {expandedRegion && <button className="outline" data-region-widen disabled={pageReading} onClick={widenSelection}>
+                {t("Ampliar laterais","Widen crop")}
+              </button>}
               {regionState==="reading" && <button className="outline" onClick={()=>{
                 clearRegionResult()
                 setRegionState("canceled")
@@ -429,6 +461,8 @@ function Preview({ file, page, scan, close, t, enable }: {
                   "Keep the crop within the page, with at least 0.2% and 3 pixels along each axis, and at most one million pixels in total.")
                 : t("Nenhuma área selecionada.","No area selected."))}
               {regionState==="reading" && t("Lendo recorte…","Reading cropped area…")}
+              {regionState==="widened" && t("Recorte ampliado. Selecione Ler recorte para fazer uma nova leitura.",
+                "Crop widened. Select Read crop for a new reading.")}
               {regionState==="canceled" && t("Leitura do recorte cancelada.","Crop reading canceled.")}
               {regionState==="failed" && t("Falha ao ler o recorte. Confira a imagem ou tente novamente.",
                 "Could not read the cropped area. Check the image or try again.")}
@@ -439,14 +473,22 @@ function Preview({ file, page, scan, close, t, enable }: {
               {region && regionState==="done" && <>
                 <h3>{t("Leitura do recorte · Página","Crop reading · Page")} {page}</h3>
                 <p>{t("Esquerda","Left")} {region.x}% · {t("Topo","Top")} {region.y}% · {t("Largura","Width")} {region.width}% · {t("Altura","Height")} {region.height}%</p>
-                <p>{t("Confira o recorte na imagem. A leitura pode conter erros e será descartada ao fechar ou alterar a área.",
-                  "Check the cropped area against the image. The reading may contain errors and will be discarded when you close or change the area.")}</p>
-                {regionText && <p data-region-result role="region" tabIndex={0} lang="pt-BR"
+                <p>{t("Confira a grafia e a pontuação na imagem. Mesmo quando coincidem, as leituras podem conter erros. Elas são descartadas ao fechar ou alterar o recorte.",
+                  "Check spelling and punctuation against the image. Even matching readings can contain errors. They are discarded when you close or change the crop.")}</p>
+                {reviewDate && <p className="warning" data-region-date><strong>{t(
+                  "Confira a data na imagem. As leituras divergem ou uma delas não mostra a data.",
+                  "Check the date against the image. The readings disagree or one omits the date.")}</strong></p>}
+                {regionText.trim() && <p data-region-result role="region" tabIndex={0} lang="pt-BR"
                   aria-label={t("Texto reconhecido no recorte","Recognized text in the crop")}>{regionText}</p>}
-                {contrast && <>
+                {contrast.trim() && <>
                   <strong>{t("Com contraste adicional","With extra contrast")}</strong>
                   <p data-region-contrast role="region" tabIndex={0} lang="pt-BR"
                     aria-label={t("Recorte com contraste","High-contrast crop")}>{contrast}</p>
+                </>}
+                {showScale && <>
+                  <strong>{t("Outra escala","Another scale")}</strong>
+                  <p data-region-extra role="region" tabIndex={0} lang="pt-BR"
+                    aria-label={t("Recorte em outra escala","Crop at another scale")}>{scale}</p>
                 </>}
               </>}
             </div>

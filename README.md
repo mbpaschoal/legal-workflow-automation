@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v10.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+**[Open LegalFlow AI v10.3](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+
+[Check dates and clipped text](evaluation/v103/README.md#english) · On four unseen scanned pages, assisted crop coverage went from 15/16 to 16/16 targets. Verify each alternative against the image.
 
 [Check stamps and text with a crop](evaluation/v102/README.md#english) · An optional crop recovered one date on four unseen pages, raising coverage from 4/8 to 5/8. Compare the month with the source.
 

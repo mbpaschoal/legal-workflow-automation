@@ -1,4 +1,4 @@
-import { enlarge, suppressRule } from "./region"
+import { enlarge, paperThreshold, suppressRule } from "./region"
 import { smoothCopy } from "./smooth"
 import { missingLawHeading, recoverLawHeading, recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
@@ -55,7 +55,25 @@ self.onmessage = async ({data}) => {
             if(filtered && filtered!==text && filtered.length<=64_000) second=filtered
           } catch { /* The first crop is still available. */ }
         }
-        self.postMessage({text,second,angle:0,color:false})
+        // Optional lower magnification. Keep both previous readings even
+        // when the combined pixel budget excludes this pass.
+        let extra:string|null=null
+        // Do not turn a blank/abstention into a standalone guess.
+        if(text || second) try {
+          // Where a numeric date is visible, avoid smoothing the same digit
+          // again. Never rewrite the recognized characters.
+          const hasDate=/\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b/.test(text+" "+(second??""))
+          const smaller=enlarge(data.pixels,true,hasDate)
+          // A stricter threshold separates dark strokes that can close a digit.
+          const threshold=paperThreshold(data.pixels,hasDate)
+          const pixels=smaller.data
+          for(let i=0;i<pixels.length;i+=4)
+            pixels[i]=pixels[i+1]=pixels[i+2]=.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]<threshold ? 0 : 255
+          engine.loadImage(smaller)
+          const other=engine.getText().trim()
+          if(other && other!==text && other!==second && other.length<=64_000) extra=other
+        } catch { /* A skipped or failed alternative supplies no evidence. */ }
+        self.postMessage({text,second,extra,angle:0,color:false})
         return
       }
       if(data.smooth===true) {

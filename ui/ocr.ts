@@ -12,7 +12,7 @@ async function resource(name:string, digest:string, signal:AbortSignal) {
   return bytes
 }
 
-export type Reading = {text:string; second:string|null; angle:number; color:boolean}
+export type Reading = {text:string; second:string|null; extra?:string|null; angle:number; color:boolean}
 
 export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal, smooth=false, region?:Region):Promise<Reading> {
   signal.throwIfAborted()

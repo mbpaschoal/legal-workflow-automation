@@ -1,0 +1,292 @@
+{
+  "chromium": {
+    "defense": {
+      "spelling": {
+        "n": 3,
+        "before": 2,
+        "same_box": 3,
+        "wide_only": 2,
+        "assisted": 3,
+        "lost_if_replaced": 1,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 5,
+        "before": 5,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "bank": {
+      "date": {
+        "n": 2,
+        "before": 2,
+        "same_box": 2,
+        "wide_only": 2,
+        "assisted": 2,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 5,
+        "before": 5,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "spelling": {
+        "n": 1,
+        "before": 1,
+        "same_box": 1,
+        "wide_only": 1,
+        "assisted": 1,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "native": {
+      "date": {
+        "n": 1,
+        "before": 1,
+        "same_box": 1,
+        "wide_only": 1,
+        "assisted": 1,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 3,
+        "before": 3,
+        "same_box": 3,
+        "wide_only": 3,
+        "assisted": 3,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "development": {
+      "spelling": {
+        "n": 14,
+        "before": 13,
+        "same_box": 13,
+        "wide_only": 13,
+        "assisted": 14,
+        "lost_if_replaced": 1,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 14,
+        "before": 12,
+        "same_box": 14,
+        "wide_only": 14,
+        "assisted": 14,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "date": {
+        "n": 4,
+        "before": 3,
+        "same_box": 4,
+        "wide_only": 3,
+        "assisted": 4,
+        "lost_if_replaced": 1,
+        "alerts": 1
+      }
+    },
+    "controls": {
+      "synthetic": {
+        "n": 8,
+        "before": 8,
+        "same_box": 8,
+        "wide_only": 8,
+        "assisted": 8,
+        "lost_if_replaced": 0,
+        "alerts": 6
+      },
+      "blank": {
+        "n": 2,
+        "before_text": 0,
+        "after_text": 0
+      }
+    },
+    "retest": {
+      "date": {
+        "n": 5,
+        "before": 4,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 2
+      },
+      "spelling": {
+        "n": 8,
+        "before": 8,
+        "same_box": 8,
+        "wide_only": 8,
+        "assisted": 8,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 11,
+        "before": 11,
+        "same_box": 11,
+        "wide_only": 11,
+        "assisted": 11,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    }
+  },
+  "webkit": {
+    "defense": {
+      "spelling": {
+        "n": 3,
+        "before": 2,
+        "same_box": 3,
+        "wide_only": 2,
+        "assisted": 3,
+        "lost_if_replaced": 1,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 5,
+        "before": 5,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "bank": {
+      "date": {
+        "n": 2,
+        "before": 2,
+        "same_box": 2,
+        "wide_only": 2,
+        "assisted": 2,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 5,
+        "before": 5,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "spelling": {
+        "n": 1,
+        "before": 1,
+        "same_box": 1,
+        "wide_only": 1,
+        "assisted": 1,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "native": {
+      "date": {
+        "n": 1,
+        "before": 1,
+        "same_box": 1,
+        "wide_only": 1,
+        "assisted": 1,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 3,
+        "before": 3,
+        "same_box": 3,
+        "wide_only": 3,
+        "assisted": 3,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    },
+    "development": {
+      "spelling": {
+        "n": 14,
+        "before": 13,
+        "same_box": 13,
+        "wide_only": 13,
+        "assisted": 14,
+        "lost_if_replaced": 1,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 14,
+        "before": 11,
+        "same_box": 13,
+        "wide_only": 14,
+        "assisted": 14,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "date": {
+        "n": 4,
+        "before": 3,
+        "same_box": 4,
+        "wide_only": 3,
+        "assisted": 4,
+        "lost_if_replaced": 1,
+        "alerts": 1
+      }
+    },
+    "controls": {
+      "synthetic": {
+        "n": 8,
+        "before": 8,
+        "same_box": 8,
+        "wide_only": 8,
+        "assisted": 8,
+        "lost_if_replaced": 0,
+        "alerts": 6
+      },
+      "blank": {
+        "n": 2,
+        "before_text": 0,
+        "after_text": 0
+      }
+    },
+    "retest": {
+      "date": {
+        "n": 5,
+        "before": 4,
+        "same_box": 5,
+        "wide_only": 5,
+        "assisted": 5,
+        "lost_if_replaced": 0,
+        "alerts": 2
+      },
+      "spelling": {
+        "n": 8,
+        "before": 8,
+        "same_box": 8,
+        "wide_only": 8,
+        "assisted": 8,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      },
+      "punctuation": {
+        "n": 11,
+        "before": 11,
+        "same_box": 11,
+        "wide_only": 11,
+        "assisted": 11,
+        "lost_if_replaced": 0,
+        "alerts": 0
+      }
+    }
+  }
+}
