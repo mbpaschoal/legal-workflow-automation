@@ -8,7 +8,7 @@ export type Entry = {
 }
 
 export const readerVersion = "pdf:v8.2"
-export const storageKey = "legalflow:reviews:v1"
+export const storageKey = "legalflow:series:reviews:v1"
 
 // Bump the sample version when replacing fixtures or changing extraction semantics.
 export function caseKey(item: {id: number; source?: {sha256: string}}) {

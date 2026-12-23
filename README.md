@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+[New series · Operating assumptions and accessibility](docs/operations.md#english) · [Checks](evaluation/v11/README.md)
+
 **[Open LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
 
 [44-second walkthrough](docs/v10.5-en.webm) · [Text description](docs/walkthrough-v10.5.md#english) · [Portuguese video](docs/v10.5-pt.webm)

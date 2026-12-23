@@ -1,5 +1,7 @@
 # LegalFlow AI
 
+[Nova série · Operação e acessibilidade](docs/operations.md) · [Verificações](evaluation/v11/README.md)
+
 **[Experimentar o LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
 
 [Vídeo de 44 segundos](docs/v10.5-pt.webm) · [Descrição em texto](docs/walkthrough-v10.5.md) · [Vídeo em inglês](docs/v10.5-en.webm)

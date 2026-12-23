@@ -150,7 +150,7 @@ export function StoredQueue({ t, kinds, money, resume }: Props) {
           {!item.evidence.length && <p>{t("Nenhum trecho reconhecido.","No recognized excerpts.")}</p>}
           {item.evidence.map((f,i) => <div className="excerpt" key={i}>
             <span>{t("Página","Page")} {f.page} · {kinds[f.kind]}{attributionLabel(f,t)} {f.check === "wording" && t("· Divergência por extenso","· Written amount mismatch")}</span>
-            <p><mark>{f.quote}</mark></p>
+            <p><mark lang="pt-BR">{f.quote}</mark></p>
           </div>)}
         </article>
         <aside className="decision">

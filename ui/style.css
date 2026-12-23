@@ -9,18 +9,21 @@
   -webkit-font-smoothing:antialiased;
 }
 * {box-sizing:border-box}
+:where(button,input,select,summary,a) {scroll-margin-block:72px}
+input::placeholder {color:var(--muted);opacity:1}
+.load-state button:focus-visible {outline-color:#ffe075}
 #root {max-width:1760px;margin:auto;padding:0 var(--edge);overflow:clip;min-height:100svh;display:flex;flex-direction:column}
 main {flex:1}
 h1,h2,p,dl,dd {margin:0}
 h1,h2,.brand,.metrics strong,.id {font:800 1.5rem/1.06 var(--round);letter-spacing:-.04em}
 h1 {font-size:clamp(34px,4.6vw,80px);letter-spacing:-.052em;margin-top:9px}
-h1:focus {outline:none}
+h1:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 em {font-style:normal;color:#d51e50}
 button,input,select {font:inherit;color:inherit;background:none;border:none;padding:0}
 button,select,summary {cursor:pointer}
 button,select {display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;font-weight:600;font-size:15px}
 button:hover:not(:disabled),summary:hover {text-decoration:underline;text-underline-offset:4px}
-button:disabled {cursor:not-allowed;opacity:.55}
+button:disabled {cursor:not-allowed;opacity:.72}
 button:active:not(:disabled) {transform:translateY(1px)}
 :focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 svg {width:19px;height:19px;flex:none}
@@ -215,10 +218,10 @@ dialog p {margin-bottom:16px}
 }
 
 .queue-search,.queue-range,.queue-pages {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
-.queue-search input[type=search] {flex:1;min-width:180px;border:1px solid var(--line);border-radius:24px;padding:0 18px;margin:0}
+.queue-search input[type=search] {flex:1;min-width:180px;border:1px solid var(--muted);border-radius:24px;padding:0 18px;margin:0}
 .queue-range {justify-content:space-between;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .queue-pages {justify-content:center}
-.queue-pages input[type=number] {width:82px;border:1px solid var(--line);text-align:center}
+.queue-pages input[type=number] {width:82px;border:1px solid var(--muted);text-align:center}
 @media(max-width:600px) {
   .queue-search input[type=search] {flex-basis:100%;font-size:14px}
   .queue-pages {gap:8px}

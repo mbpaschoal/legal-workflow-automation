@@ -1,6 +1,6 @@
 import { OcrWarnings } from "./OcrWarnings"
 import { Introduction, type IntroProps, type Sample } from "./Introduction"
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
+import { useEffect, useLayoutEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { FileUp, FileSearch } from "lucide-react"
 import type { Reading } from "./ocr"
 import type { readPdf } from "./pdf"
@@ -22,6 +22,13 @@ export function PdfTools({ t, add, intro }: { intro?: IntroProps; t: Translate; 
   const picker = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [message, notify] = useState("")
+  const retryTarget = useRef<HTMLButtonElement | null>(null)
+  useLayoutEffect(() => {
+    if (busy) return
+    const button = retryTarget.current
+    retryTarget.current = null
+    if (button?.isConnected && document.activeElement===document.body) button.focus()
+  }, [busy, message])
   useEffect(() => {
     if (!message) return
     const timer = setTimeout(() => notify(""), 8000)
@@ -30,6 +37,7 @@ export function PdfTools({ t, add, intro }: { intro?: IntroProps; t: Translate; 
   async function load(file?: File, sample: Sample = "peticao-demo.pdf") {
     if (pending.current) return
     const controller = new AbortController()
+    const trigger = document.activeElement
     pending.current = controller
     const { signal } = controller
     const timeout = setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), 45_000)
@@ -48,6 +56,8 @@ export function PdfTools({ t, add, intro }: { intro?: IntroProps; t: Translate; 
       if (active.current && !add(file, result)) notify(t("PDF já recebido. Caso reaberto.", "Existing PDF selected."))
     } catch (error) {
       if (!active.current) return
+      // Native disabled buttons can lose keyboard focus during a failed read.
+      if (trigger instanceof HTMLButtonElement) retryTarget.current = trigger
       if (signal.aborted) notify(signal.reason?.name === "TimeoutError"
         ? t("Tempo de leitura esgotado. Tente um arquivo menor.", "Reading timed out. Try a smaller file.")
         : t("Leitura cancelada.", "Reading canceled."))

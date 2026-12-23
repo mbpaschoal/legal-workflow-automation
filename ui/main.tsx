@@ -37,7 +37,22 @@ function App({ data }: { data: Data }) {
   const [contexts, updateContexts] = useState<Record<number,ReviewState>>({})
   const [imports, setImports] = useState<(Analysis & { id: number; file: File })[]>([])
   const [generation, restart] = useState(0)
-  const [page, preview] = useState<number | null>(null)
+  const [page, setPage] = useState<number | null>(null)
+  const returnTo = React.useRef<HTMLElement | null>(null)
+  function preview(next:number|null) {
+    if(next!==null) {
+      const target=document.activeElement
+      returnTo.current=target instanceof HTMLElement && target!==document.body ? target : null
+    }
+    setPage(next)
+  }
+  React.useLayoutEffect(()=>{
+    if(page===null && returnTo.current) {
+      const target=returnTo.current
+      returnTo.current=null
+      if(target.isConnected) target.focus()
+    }
+  },[page])
   const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
   const scanLabel = pdf?.hasScannerMark
@@ -352,7 +367,7 @@ function App({ data }: { data: Data }) {
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
                 <FileText/>{t("Página","Page")} {fact.page} · {kinds[fact.kind]}{attributionLabel(fact,t)}
               </button> : <span>{t("Página","Page")} {fact.page}</span>}
-              <p><mark>{fact.quote}</mark></p>
+              <p><mark lang="pt-BR">{fact.quote}</mark></p>
             </div>)}
           </article>
         </section>

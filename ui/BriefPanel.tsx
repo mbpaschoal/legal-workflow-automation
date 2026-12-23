@@ -84,7 +84,7 @@ export function Brief({pdf,docs,states,t,open,choose,save}:{
       const matches=pdf.excerpts.filter(e=>e.kind===kind)
       return matches.length ? <details key={kind}><summary>{label} · {matches.length}</summary>
         {matches.map(({quote,page},i)=><div className="citation" key={i}>
-          <button className="outline" onClick={()=>open(page)}>{t("Pág.","Pg.")} {page}</button>{quote}</div>)}</details>:null
+          <button className="outline" onClick={()=>open(page)}>{t("Pág.","Pg.")} {page}</button><span lang="pt-BR">{quote}</span></div>)}</details>:null
     })}
     <p>{t("Sem trecho localizado","No excerpt found")} · {Object.entries(topics).filter(([kind])=>!pdf.excerpts.some(e=>e.kind===kind)).map(([,label])=>label).join(", ") || "—"}</p>
   </section>
