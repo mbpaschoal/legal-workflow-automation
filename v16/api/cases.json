@@ -1,0 +1,63 @@
+{
+  "mode": "snapshot",
+  "cases": [
+    {
+      "id": 1,
+      "evidence": [
+        {
+          "kind": "request",
+          "page": 1,
+          "quote": "Requer a concessão de tutela de urgência."
+        },
+        {
+          "cents": 2500000,
+          "kind": "amount",
+          "page": 2,
+          "quote": "Valor da causa de R$ 25.000,00."
+        }
+      ],
+      "priority": 1,
+      "reason": "Pedido expresso de tutela",
+      "cents": 2500000
+    },
+    {
+      "id": 3,
+      "evidence": [
+        {
+          "cents": 800000,
+          "kind": "amount",
+          "page": 1,
+          "quote": "Valor da causa de R$ 8.000,00."
+        },
+        {
+          "cents": 900000,
+          "kind": "amount",
+          "page": 2,
+          "quote": "Dá-se à causa o valor de R$ 9.000,00."
+        }
+      ],
+      "priority": 2,
+      "reason": "Valores divergentes",
+      "cents": null
+    },
+    {
+      "id": 2,
+      "evidence": [
+        {
+          "kind": "precedent",
+          "page": 1,
+          "quote": "Precedente citado: a tutela foi concedida naquele processo."
+        },
+        {
+          "cents": 1200000,
+          "kind": "amount",
+          "page": 2,
+          "quote": "Valor da causa de R$ 12.000,00."
+        }
+      ],
+      "priority": null,
+      "reason": "",
+      "cents": 1200000
+    }
+  ]
+}
