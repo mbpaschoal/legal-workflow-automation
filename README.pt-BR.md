@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v10.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+**[Experimentar o LegalFlow AI v10.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+
+[Conferir carimbos e trechos por recorte](evaluation/v102/README.md) · Em quatro páginas inéditas, o recorte opcional recuperou uma data e elevou a cobertura de 4/8 para 5/8. Confira o mês na imagem.
 
 [Iniciais e contestações](evaluation/v101/README.md) · Com a leitura suavizada opcional, a cobertura na reserva passou de 20 para 21 de 24 alvos nos dois navegadores. Confira a página original.
 

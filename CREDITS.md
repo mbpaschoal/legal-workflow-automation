@@ -204,3 +204,11 @@ Referências conceituais. Nenhum texto, código ou ativo externo incorporado. Se
 
 - [OCR-D, evaluation](https://ocr-d.de/en/spec/ocrd_eval) and [NIST, Impact of Image Quality on Machine Print OCR](https://www.nist.gov/publications/impact-image-quality-machine-print-optical-character-recognition) informed reference separation and attention to scan quality. The per-page target metric and smoothing implementation are project-specific. Referências metodológicas, sem reprodução de código ou ativos.
 - Acervos institucionais consultados localmente / Institutional archives consulted locally. [Justiça Federal em Pernambuco](https://www.jfpe.jus.br/), [Idec](https://idec.org.br/), [Sociedade Brasileira de Direito Público](https://sbdp.org.br/) e [Instituto Alana, Criança e Consumo](https://criancaeconsumo.org.br/). Sem redistribuição de peças ou transcrições / No filings or transcripts redistributed. No new runtime dependency / Sem dependência adicional em produção.
+
+## v10.2 · Recortes / Cropped readings
+
+Referências metodológicas, sem código ou conteúdo incorporado. Method references only, no new distributed dependencies or copied assets.
+
+- Tesseract contributors, [ImproveQuality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#page-segmentation-method), margins and small regions. Tesseract.js contributors, [v7.0.0 API](https://github.com/naptha/tesseract.js/blob/v7.0.0/docs/api.md#workerrecognize), Apache-2.0, rectangle concept only. The app retains the existing tesseract-wasm engine and license notices.
+- OCR-D, [Evaluation](https://ocr-d.de/en/spec/ocrd_eval), region references and Unicode normalization. Our literal coverage metric differs from character error rate.
+- [Justiça Federal em Pernambuco](https://www.jfpe.jus.br/index.php/processos-eletronicos-jef-creta.html?catid=310&id=256&view=article) and [SBDP](https://sbdp.org.br/material-didatico/), institutional collections consulted for private evaluation alongside v10.1 sources. No permission to redistribute filings is assumed. Only aggregate counts and original synthetic tests are included.

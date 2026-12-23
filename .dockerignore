@@ -38,6 +38,7 @@
 !ui/pageText.ts
 !ui/scanPages.ts
 !ui/smooth.ts
+!ui/region.ts
 !ui/pdf.ts
 !ui/reviewStats.ts
 !ui/style.css

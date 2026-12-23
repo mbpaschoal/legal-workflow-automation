@@ -1,3 +1,4 @@
+import { enlarge, suppressRule } from "./region"
 import { smoothCopy } from "./smooth"
 import { missingLawHeading, recoverLawHeading, recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
@@ -35,6 +36,28 @@ self.onmessage = async ({data}) => {
     const engine = await createOCREngine({wasmBinary:data.wasm})
     try {
       engine.loadModel(data.model)
+      if(data.region===true) {
+        const rule=suppressRule(data.pixels)
+        const image=enlarge(data.pixels)
+        engine.loadImage(image)
+        const text=engine.getText().trim()
+        if(text.length>64_000) throw Error("size")
+        let second:string|null=null
+        // Use the same buffer and the same deadline. Preserve the first
+        // result even if the contrast pass fails or erases a faint line.
+        if(!rule) {
+          const v=image.data
+          for(let i=0;i<v.length;i+=4)
+            v[i]=v[i+1]=v[i+2]=.299*v[i]+.587*v[i+1]+.114*v[i+2]<125 ? 0 : 255
+          try {
+            engine.loadImage(image)
+            const filtered=engine.getText().trim()
+            if(filtered && filtered!==text && filtered.length<=64_000) second=filtered
+          } catch { /* The first crop is still available. */ }
+        }
+        self.postMessage({text,second,angle:0,color:false})
+        return
+      }
       if(data.smooth===true) {
         enhance(data.pixels)
         smoothCopy(data.pixels)

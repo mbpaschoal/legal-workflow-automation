@@ -2,6 +2,10 @@
 
 [English](#english) · [Resultados agregados](results.json) · [Método de contagem](score.py) · [Créditos](../../CREDITS.md)
 
+**Errata v10.2** · Um dos oito alvos do controle com texto selecionável tinha uma palavra incorreta no gabarito. A leitura anterior já continha a palavra correta. O registro histórico abaixo foi mantido. [Reavaliação](../v102/README.md) sem ganho atribuído ao OCR.
+
+**Correction** · One selectable-text control reference was wrong. The previous reading already contained the correct word. Historical counts below are unchanged. No OCR gain was credited.
+
 **Como usar.** Abra a página original e clique em **Conferir imagem com OCR** se o texto selecionável estiver incompleto. Em uma digitalização sem texto, entre diretamente em **Conferir com OCR**. Após as duas leituras, use **Reler com suavização** se um trecho parecer incorreto. Confira a página antes de usar o resultado. O filtro pode eliminar acentos e sinais. Os avisos automáticos cobrem as duas primeiras leituras. A terceira não substitui nenhuma delas, nem altera a análise ou a aprovação.
 
 ## O que foi medido

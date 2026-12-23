@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Open LegalFlow AI v10.1](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+**[Open LegalFlow AI v10.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Document review for Brazilian civil litigation. Switch to **EN**, choose **Review the complaint** and select the defendant’s perspective. Verify allegations, damages and source pages before preparing an answer.
+
+[Check stamps and text with a crop](evaluation/v102/README.md#english) · An optional crop recovered one date on four unseen pages, raising coverage from 4/8 to 5/8. Compare the month with the source.
 
 [Banking filings and defenses](evaluation/v101/README.md#english) · Optional smoothing increased holdout coverage from 20 to 21 of 24 targets in both browsers. Check the original page.
 

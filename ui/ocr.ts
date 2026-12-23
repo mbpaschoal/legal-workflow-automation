@@ -1,3 +1,4 @@
+import { cropBox, type Region } from "./region"
 import OCRWorker from "./ocr.worker.ts?worker&inline"
 
 // Cache only immutable program data in memory. Never cache a raster or transcript.
@@ -13,7 +14,7 @@ async function resource(name:string, digest:string, signal:AbortSignal) {
 
 export type Reading = {text:string; second:string|null; angle:number; color:boolean}
 
-export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal, smooth=false):Promise<Reading> {
+export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal, smooth=false, region?:Region):Promise<Reading> {
   signal.throwIfAborted()
   if (!resources) resources = await Promise.all([
     resource("tesseract-core-fallback.wasm","94d9ce820d31a75814d0b4e5d099405b8738b11633bcef8c0d078a53b2b1ded2",signal),
@@ -22,7 +23,9 @@ export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal, sm
   signal.throwIfAborted()
   const [wasm,model] = resources
   if(!canvas.width || !canvas.height || canvas.width*canvas.height>5_000_000) throw Error("dimensions")
-  const pixels = canvas.getContext("2d")!.getImageData(0,0,canvas.width,canvas.height)
+  const box=region ? cropBox(canvas.width,canvas.height,region) : {x:0,y:0,width:canvas.width,height:canvas.height}
+  const pixels = canvas.getContext("2d")!.getImageData(box.x,box.y,box.width,box.height)
+  signal.throwIfAborted()
   const worker = new OCRWorker()
   let first:string|undefined
   let abort:()=>void = () => {}
@@ -36,7 +39,7 @@ export async function recognize(canvas:HTMLCanvasElement, signal:AbortSignal, sm
         else resolve(data)
       }
       worker.onerror = worker.onmessageerror = () => reject(Error("worker"))
-      worker.postMessage({pixels,wasm,model,smooth},[pixels.data.buffer])
+      worker.postMessage({pixels,wasm,model,smooth,region:!!region},[pixels.data.buffer])
     })
   } catch (error) {
     if (first!==undefined && (!signal.aborted || signal.reason?.name==="TimeoutError"))

@@ -1,8 +1,9 @@
 import { OcrWarnings } from "./OcrWarnings"
 import { Introduction, type IntroProps, type Sample } from "./Introduction"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { FileUp, FileSearch } from "lucide-react"
 import type { readPdf } from "./pdf"
+import { cropBox, type Region } from "./region"
 
 export type Analysis = Awaited<ReturnType<typeof readPdf>>
 type Translate = (pt: string, en: string) => string
@@ -91,6 +92,39 @@ export function PageViewer(props:ViewerProps) {
     enable={()=>setManual(true)}/>
 }
 
+const regionFields = ["x", "y", "width", "height"] as const
+type RegionField = typeof regionFields[number]
+type RegionInputs = Partial<Record<RegionField, string>>
+
+function regionFromInputs(values:RegionInputs) {
+  if (regionFields.some(field => !values[field])) return
+  const region = {
+    x:Number(values.x), y:Number(values.y),
+    width:Number(values.width), height:Number(values.height),
+  }
+  if (regionFields.every(field => Number.isFinite(region[field]) && region[field]>=0) &&
+      region.width>0 && region.height>0 && region.x+region.width<=100 && region.y+region.height<=100)
+    return region
+}
+
+function canReadRegion(region:Region|undefined, size:Pick<Region,"width"|"height">|undefined) {
+  if (!region || !size) return false
+  try {
+    cropBox(size.width,size.height,region)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function pointOnPage(event:PointerEvent<HTMLDivElement>) {
+  const bounds = event.currentTarget.getBoundingClientRect()
+  return {
+    x:Math.round(Math.min(100,Math.max(0,(event.clientX-bounds.left)/bounds.width*100))*10)/10,
+    y:Math.round(Math.min(100,Math.max(0,(event.clientY-bounds.top)/bounds.height*100))*10)/10,
+  }
+}
+
 function Preview({ file, page, scan, close, t, enable }: {
   enable:()=>void
   file: File; page: number; scan:boolean; close: () => void; t: Translate
@@ -103,22 +137,36 @@ function Preview({ file, page, scan, close, t, enable }: {
     target?.scrollIntoView({block:"start"})
   }
   const pending = useRef<AbortController | null>(null)
-  const [ready, setReady] = useState(false)
+  const [size, setSize] = useState<Pick<Region,"width"|"height">>()
+  const ready = !!size
   const [error, fail] = useState(false)
   const [state, setState] = useState<"idle"|"reading"|"failed"|"empty"|"done">("idle")
   const [extra,setExtra]=useState<string>()
   const [smoothing,setSmoothing]=useState(false)
   const [reading, setReading] = useState<import("./ocr").Reading>()
+  const [regionMode, setRegionMode] = useState(false)
+  const [regionInputs, setRegionInputs] = useState<RegionInputs>({})
+  const [regionState, setRegionState] = useState<"idle"|"reading"|"canceled"|"failed"|"timeout"|"empty"|"done">("idle")
+  const [contrast,setContrast]=useState("")
+  const [regionText, setRegionText] = useState("")
+  const regionToggle = useRef<HTMLButtonElement>(null)
+  const regionControls = useId()
+  const drag = useRef<{id:number; origin:ReturnType<typeof pointOnPage>} | null>(null)
+  const region = regionFromInputs(regionInputs)
+  const regionReadable = canReadRegion(region,size)
+  const pageReading = state==="reading" || smoothing
   const comparison = !reading || reading.second===null ? "unavailable" :
     reading.text.normalize("NFC")===reading.second.normalize("NFC") ? "same" : "different"
   useEffect(() => {
     const controller = new AbortController()
     const target = canvas.current!
+    let mounted = true
     const timer = setTimeout(()=>controller.abort(),30_000)
     import("./pdf").then(pdf => pdf.showPage(file,page,target,scan,controller.signal))
-      .then(()=>{ controller.signal.throwIfAborted(); setReady(true) })
-      .catch(()=>fail(true)).finally(()=>clearTimeout(timer))
+      .then(()=>{ controller.signal.throwIfAborted(); setSize({width:target.width,height:target.height}) })
+      .catch(()=>{ if (mounted) fail(true) }).finally(()=>clearTimeout(timer))
     return () => {
+      mounted = false
       clearTimeout(timer)
       controller.abort()
       pending.current?.abort()
@@ -128,7 +176,7 @@ function Preview({ file, page, scan, close, t, enable }: {
   }, [file,page,scan])
 
   async function read() {
-    if (!ready || !scan || pending.current) return
+    if (!ready || !scan || pending.current || drag.current) return
     const controller = new AbortController()
     pending.current = controller
     setReading(undefined)
@@ -151,7 +199,7 @@ function Preview({ file, page, scan, close, t, enable }: {
     }
   }
   async function smooth() {
-    if(!ready || state!=="done" || pending.current) return
+    if(!ready || state!=="done" || pending.current || drag.current) return
     const controller=new AbortController()
     pending.current=controller
     setSmoothing(true)
@@ -178,8 +226,104 @@ function Preview({ file, page, scan, close, t, enable }: {
     if(smoothing) setSmoothing(false)
     else setState("idle")
   }
+
+  function clearRegionResult() {
+    if (regionState==="reading") {
+      pending.current?.abort()
+      pending.current = null
+    }
+    setRegionState("idle")
+    setRegionText("")
+    setContrast("")
+  }
+
+  function closeRegion() {
+    clearRegionResult()
+    drag.current = null
+    setRegionInputs({})
+    setRegionMode(false)
+    regionToggle.current?.focus()
+  }
+
+  function changeRegionField(field:RegionField, value:string) {
+    clearRegionResult()
+    drag.current = null
+    setRegionInputs(values=>({...values,[field]:value}))
+  }
+
+  function startRegionDrag(event:PointerEvent<HTMLDivElement>) {
+    if (!regionMode || pageReading || !event.isPrimary || event.button!==0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    const origin = pointOnPage(event)
+    drag.current = {id:event.pointerId,origin}
+    clearRegionResult()
+    setRegionInputs({x:String(origin.x),y:String(origin.y),width:"0",height:"0"})
+  }
+
+  function moveRegionDrag(event:PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id!==event.pointerId) return
+    const {origin} = drag.current
+    const point = pointOnPage(event)
+    setRegionInputs({
+      x:String(Math.min(origin.x,point.x)), y:String(Math.min(origin.y,point.y)),
+      width:Math.abs(origin.x-point.x).toFixed(1), height:Math.abs(origin.y-point.y).toFixed(1),
+    })
+  }
+
+  function endRegionDrag(event:PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id!==event.pointerId) return
+    moveRegionDrag(event)
+    drag.current = null
+  }
+
+  function cancelRegionDrag(event:PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id!==event.pointerId) return
+    drag.current = null
+    setRegionInputs({})
+  }
+
+  async function readRegion() {
+    if (!regionMode || !region || !regionReadable || pending.current || drag.current) return
+    const controller = new AbortController()
+    const {signal} = controller
+    pending.current = controller
+    setRegionText("")
+    setContrast("")
+    setRegionState("reading")
+    const timer = setTimeout(()=>{
+      if (pending.current!==controller) return
+      controller.abort(new DOMException("OCR","TimeoutError"))
+      pending.current = null
+      setRegionState("timeout")
+    },30_000)
+    try {
+      const {recognize} = await import("./ocr")
+      signal.throwIfAborted()
+      const result = await recognize(canvas.current!,signal,false,region)
+      signal.throwIfAborted()
+      if (pending.current!==controller) return
+      setRegionText(result.text)
+      setContrast(result.second ?? "")
+      setRegionState(result.text.trim() || result.second ? "done" : "empty")
+    } catch {
+      controller.abort()
+      if (pending.current===controller) setRegionState("failed")
+    } finally {
+      clearTimeout(timer)
+      if (pending.current===controller) pending.current = null
+    }
+  }
+
+  const regionLabels = {
+    x:t("Esquerda (X, %)","Left (X, %)"), y:t("Topo (Y, %)","Top (Y, %)"),
+    width:t("Largura (%)","Width (%)"), height:t("Altura (%)","Height (%)"),
+  }
   return <dialog aria-label={t("Página original", "Original page")} className={scan?"preview scan":"preview"}
-    ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
+    ref={el => { if (el && !el.open) el.showModal() }} onClose={close} onCancel={event=>{
+      event.preventDefault()
+      if (!regionMode) return close()
+      closeRegion()
+    }}>
     <button className="outline close-preview" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
     {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> :
       <div className={scan?"scan-layout":undefined}>
@@ -220,7 +364,7 @@ function Preview({ file, page, scan, close, t, enable }: {
             </div>}
           </div>
           {state==="done" && <>
-            {extra===undefined && !smoothing && <button className="outline" data-ocr-smooth onClick={smooth}>
+            {extra===undefined && !smoothing && <button className="outline" data-ocr-smooth disabled={regionState==="reading"} onClick={smooth}>
               {t("Reler com suavização","Read with smoothing")}
             </button>}
             <div aria-live="polite">
@@ -235,13 +379,79 @@ function Preview({ file, page, scan, close, t, enable }: {
             </div>
           </>}
           {state==="reading" || smoothing ? <button className="outline" onClick={cancel}>{t("Cancelar","Cancel")}</button> :
-           state!=="done" && <button className="outline" data-ocr-run disabled={!ready} onClick={read}>
+           state!=="done" && <button className="outline" data-ocr-run disabled={!ready || regionState==="reading"} onClick={read}>
              {t("Ler imagem com OCR","Read image with OCR")}
            </button>}
         </section>}
         {scan && state==="done" && <button ref={textJump} className="outline scan-jump" data-to-text
           onClick={()=>jump(sourceJump.current)}>{t("Voltar à leitura","Back to transcript")}</button>}
-        <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
+        <div className={scan?"scan-source":undefined} data-region-mode={regionMode || undefined}>
+          {scan && ready && <button ref={regionToggle} className="outline" data-region-toggle
+            aria-expanded={regionMode} aria-controls={regionMode ? regionControls : undefined}
+            disabled={pageReading && !regionMode} onClick={regionMode ? closeRegion : ()=>setRegionMode(true)}>
+            {regionMode ? t("Fechar recorte","Close crop") : t("Selecionar recorte para OCR","Select area for OCR")}
+          </button>}
+          {regionMode && <p className="region-help" id={regionControls+"-help"}>
+            {t("Arraste sobre a imagem ou informe as medidas abaixo em porcentagem a partir do canto superior esquerdo. Deixe margem em torno das letras.",
+              "Drag over the image or enter percentages below, measured from the top left corner. Leave some space around the letters.")}
+          </p>}
+          <div className="pdf-image" data-region-selectable={regionMode && !pageReading || undefined}
+            onPointerDown={startRegionDrag} onPointerMove={moveRegionDrag} onPointerUp={endRegionDrag}
+            onPointerCancel={cancelRegionDrag} onLostPointerCapture={cancelRegionDrag}>
+            <canvas ref={canvas} aria-label={t("Imagem da página","Page image")}/>
+            {regionMode && region && <div aria-hidden="true" data-region-selection
+              style={{left:region.x+"%",top:region.y+"%",width:region.width+"%",height:region.height+"%"}}/>}
+          </div>
+          {regionMode && <div className="region-tools" id={regionControls}>
+            <fieldset disabled={pageReading}>
+              <legend>{t("Área do recorte","Crop area")}</legend>
+              <div className="region-fields">
+                {regionFields.map(field=><label key={field}>{regionLabels[field]}
+                  <input type="number" inputMode="decimal" min={field==="width" || field==="height" ? "0.2" : "0"} max="100" step="0.1"
+                    aria-describedby={regionControls+"-help"} data-region-field={field} value={regionInputs[field] ?? ""}
+                    onChange={event=>changeRegionField(field,event.target.value)}/>
+                </label>)}
+              </div>
+            </fieldset>
+            <div className="region-actions">
+              <button className="primary" data-region-read disabled={!regionReadable || pageReading || regionState==="reading"}
+                onClick={readRegion}>{t("Ler recorte","Read crop")}</button>
+              {regionState==="reading" && <button className="outline" onClick={()=>{
+                clearRegionResult()
+                setRegionState("canceled")
+              }}>
+                {t("Cancelar leitura do recorte","Cancel crop reading")}
+              </button>}
+            </div>
+            <div role="status">
+              {!regionReadable && (Object.keys(regionInputs).length
+                ? t("Use uma área dentro da página, com pelo menos 0,2% e 3 pixels em cada eixo, e até 1 milhão de pixels.",
+                  "Keep the crop within the page, with at least 0.2% and 3 pixels along each axis, and at most one million pixels in total.")
+                : t("Nenhuma área selecionada.","No area selected."))}
+              {regionState==="reading" && t("Lendo recorte…","Reading cropped area…")}
+              {regionState==="canceled" && t("Leitura do recorte cancelada.","Crop reading canceled.")}
+              {regionState==="failed" && t("Falha ao ler o recorte. Confira a imagem ou tente novamente.",
+                "Could not read the cropped area. Check the image or try again.")}
+              {regionState==="timeout" && t("Tempo de leitura do recorte esgotado. Tente uma área menor.",
+                "Crop reading timed out. Try a smaller area.")}
+              {regionState==="empty" && t("Nenhum texto reconhecido no recorte. Confira a imagem.",
+                "No text recognized in the cropped area. Check the image.")}
+              {region && regionState==="done" && <>
+                <h3>{t("Leitura do recorte · Página","Crop reading · Page")} {page}</h3>
+                <p>{t("Esquerda","Left")} {region.x}% · {t("Topo","Top")} {region.y}% · {t("Largura","Width")} {region.width}% · {t("Altura","Height")} {region.height}%</p>
+                <p>{t("Confira o recorte na imagem. A leitura pode conter erros e será descartada ao fechar ou alterar a área.",
+                  "Check the cropped area against the image. The reading may contain errors and will be discarded when you close or change the area.")}</p>
+                {regionText && <p data-region-result role="region" tabIndex={0} lang="pt-BR"
+                  aria-label={t("Texto reconhecido no recorte","Recognized text in the crop")}>{regionText}</p>}
+                {contrast && <>
+                  <strong>{t("Com contraste adicional","With extra contrast")}</strong>
+                  <p data-region-contrast role="region" tabIndex={0} lang="pt-BR"
+                    aria-label={t("Recorte com contraste","High-contrast crop")}>{contrast}</p>
+                </>}
+              </>}
+            </div>
+          </div>}
+        </div>
       </div>}
   </dialog>
 }
