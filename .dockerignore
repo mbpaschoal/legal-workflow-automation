@@ -73,3 +73,7 @@
 !ui/requests.ts
 !ui/RequestMap.tsx
 !ui/public/dossie-demo.pdf
+
+!ui/DossierPanel.tsx
+!ui/dossier.css
+!ui/dossier.ts

@@ -1,3 +1,4 @@
+import { Dossier } from "./DossierPanel"
 import { RequestMap } from "./RequestMap"
 import { Brief, type ReviewState } from "./BriefPanel"
 import { reviewStats } from "./reviewStats"
@@ -23,7 +24,7 @@ function App({ data }: { data: Data }) {
   const [log, setLog] = useState(loadLog)
   const [eraseKey, setEraseKey] = useState<string | null>(null)
   const blocked = log.error === "invalid" || log.error === "conflict"
-  const [view, setView] = useState<"intro" | "home" | "queue" | "review" | "history">("intro")
+  const [view, setView] = useState<"intro" | "home" | "queue" | "review" | "history" | "dossier">("intro")
   const enabled = data.mode === "api" && !!(data.automation ?? data.n8n)
   const [bank, setBank] = useState(enabled)
   const stored = view === "queue" && bank
@@ -209,7 +210,7 @@ function App({ data }: { data: Data }) {
   ]
   const pages = [...new Set(current.evidence.map(f => f.page))].sort((a,b) => a-b)
   const mode = data.mode === "api" ? "FastAPI" : t("Exemplos pré-processados","Precomputed examples")
-  const tabs = { intro: t("Início","Home"), home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review"), history:t("Histórico","History") }
+  const tabs = { intro: t("Início","Home"), home: t("Visão geral","Overview"), queue: t("Fila","Queue"), review: t("Revisão","Review"), dossier:t("Dossiê","Case file"), history:t("Histórico","History") }
 
   return <>
     <header>
@@ -217,7 +218,7 @@ function App({ data }: { data: Data }) {
       <nav aria-label={t("Navegação principal","Main navigation")}>
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map(key =>
           <button key={key} aria-current={view === key ? "page" : undefined}
-            onClick={() => { if (key === "queue") { setFilter(0); setBank(enabled) } navigate(key) }}>{tabs[key]}</button>)}
+            data-tab={key} onClick={() => { if (key === "queue") { setFilter(0); setBank(enabled) } navigate(key) }}>{tabs[key]}</button>)}
       </nav>
       <button className="language" aria-label={english ? "PT" : "EN"} title={english ? "Português" : "English"} onClick={() => setEnglish(!english)}><Languages/>{english ? "PT" : "EN"}</button>
     </header>
@@ -239,9 +240,9 @@ function App({ data }: { data: Data }) {
         <img className="art" src="./wave.svg" alt=""/>
       </div> : <div className="mast">
         <div>
-          <div className="kicker">{view === "history" ? t("Neste navegador","This browser") : view === "queue" ? t("Contencioso cível","Civil litigation") :
+          <div className="kicker">{view === "dossier" ? t("Processo fictício","Synthetic case") : view === "history" ? t("Neste navegador","This browser") : view === "queue" ? t("Contencioso cível","Civil litigation") :
             idLabel(selected) + " · " + (pdf ? t("PDF local","Local PDF") : mode)}</div>
-          <h1 ref={heading} tabIndex={-1}>{view === "history" ? t("Histórico","History") : view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão do documento","Document review")}<em>.</em></h1>
+          <h1 ref={heading} tabIndex={-1}>{view === "dossier" ? t("Dossiê","Case file") : view === "history" ? t("Histórico","History") : view === "queue" ? t("Fila de revisão","Review queue") : t("Revisão do documento","Document review")}<em>.</em></h1>
         </div>
         <img className="ribbon" src="./ribbon.svg" alt=""/>
       </div>}
@@ -266,7 +267,8 @@ function App({ data }: { data: Data }) {
         <button aria-pressed={bank} onClick={() => setBank(true)}>{t("Banco local","Local database")}</button>
         <button aria-pressed={!bank} onClick={() => setBank(false)}>{t("Nesta sessão","This session")}</button>
       </div>}
-      {stored ? <StoredQueue t={t} money={money} kinds={kinds} resume={resume}/>
+      <div hidden={view!=="dossier"}><Dossier t={t}/></div>
+      {view==="dossier" ? null : stored ? <StoredQueue t={t} money={money} kinds={kinds} resume={resume}/>
         : <PdfTools key={generation} t={t} add={openPdf} intro={view === "intro" ? {heading, enabled} : undefined}/>}
       {view === "history" && <section className="journal">
         <p>{t("Histórico de decisões e valores. Para rever as páginas, abra o mesmo PDF na fila. O histórico do navegador não guarda arquivos ou trechos.",
@@ -425,7 +427,7 @@ function App({ data }: { data: Data }) {
           {!log.error && <small>{t("Simulação por regras. Decisões e valores ficam no histórico deste navegador.","Rule-based simulation. Decisions and amounts are saved in this browser’s history.")}</small>}
         </section>
       </div>}
-      {view !== "intro" && !stored && <div className="actions">
+      {view !== "intro" && view !== "dossier" && !stored && <div className="actions">
         {view === "review" && <button onClick={() => navigate("queue")}><ArrowLeft/>{t("Voltar à fila","Back to queue")}</button>}
         <button onClick={exportResults}><Download/>{t("Exportar JSON","Export JSON")}</button>
         <button onClick={() => reset(true)}><RotateCcw/>{t("Reiniciar","Reset")}</button>

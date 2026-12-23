@@ -310,3 +310,11 @@ dialog p {margin-bottom:16px}
 .region-tools .mixed-field {display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;color:var(--ink)}
 .region-tools .mixed-field input {width:22px;height:22px;flex:none;accent-color:var(--ink)}
 .region-tools [data-code-review] {color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:1024px) {
+  header {height:auto;flex-wrap:wrap;gap:0;padding-top:12px}
+  header nav {order:3;width:100%;gap:0;justify-content:space-between;height:52px}
+}
+@media(max-width:500px) {
+  header nav {display:grid;grid-template-columns:repeat(3,1fr);height:auto;margin-top:8px}
+  header nav button {min-height:44px;justify-content:center}
+}
