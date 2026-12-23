@@ -307,3 +307,6 @@ dialog p {margin-bottom:16px}
   .scan-layout button.scan-jump {display:inline-flex;align-items:center;position:static;min-height:44px;scroll-margin-top:60px;margin:8px 0}
   .scan-layout [data-to-source] {color:#ffe075}
 }
+.region-tools .mixed-field {display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;color:var(--ink)}
+.region-tools .mixed-field input {width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.region-tools [data-code-review] {color:var(--ink);overflow-wrap:anywhere}

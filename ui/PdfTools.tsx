@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useId, useRef, useState, type PointerEvent 
 import { FileUp, FileSearch } from "lucide-react"
 import type { Reading } from "./ocr"
 import type { readPdf } from "./pdf"
-import { codeCandidate, codeConflict, cropBox, dateConflict, widen, type Region } from "./region"
+import { inspectCode, codeCandidate, codeConflict, cropBox, dateConflict, widen, type Region } from "./region"
 
 export type Analysis = Awaited<ReturnType<typeof readPdf>>
 type Translate = (pt: string, en: string) => string
@@ -170,6 +170,7 @@ function Preview({ file, page, scan, close, t, enable }: {
   const [extra,setExtra]=useState<string>()
   const [smoothing,setSmoothing]=useState(false)
   const [reading, setReading] = useState<Reading>()
+  const [mixedMode,setMixedMode] = useState(false)
   const [regionMode, setRegionMode] = useState(false)
   const [regionInputs, setRegionInputs] = useState<RegionInputs>({})
   const [regionState, setRegionState] = useState<"idle"|"reading"|"canceled"|"failed"|"timeout"|"empty"|"done"|"widened">("idle")
@@ -191,6 +192,7 @@ function Preview({ file, page, scan, close, t, enable }: {
   const nativeKey = comparableText(native)
   const showNative = !!nativeKey && ![regionText,contrast,scale].some(text=>comparableText(text)===nativeKey)
   const regionTexts = [regionText,contrast,scale,native].filter(text=>text.trim())
+  const inspection = inspectCode(regionTexts)
   const reviewDate = regionState==="done" && dateConflict(regionTexts)
   const reviewCode = regionState==="done" && !reviewDate && codeConflict(regionTexts)
   const pageReading = state==="reading" || smoothing
@@ -279,6 +281,7 @@ function Preview({ file, page, scan, close, t, enable }: {
     clearRegionResult()
     drag.current = null
     setRegionInputs({})
+    setMixedMode(false)
     setRegionMode(false)
     regionToggle.current?.focus()
   }
@@ -460,6 +463,11 @@ function Preview({ file, page, scan, close, t, enable }: {
                 </label>)}
               </div>
             </fieldset>
+            <label className="mixed-field">
+              <input type="checkbox" data-mixed-mode checked={mixedMode} disabled={regionState==="reading"}
+                onChange={e=>setMixedMode(e.target.checked)}/>
+              {t("Conferir código com letras e números", "Check a code with letters and numbers")}
+            </label>
             <div className="region-actions">
               <button ref={regionReadButton} className="primary" data-region-read disabled={!regionReadable || pageReading || regionState==="reading"}
                 onClick={readRegion}>{t("Ler recorte","Read crop")}</button>
@@ -488,6 +496,17 @@ function Preview({ file, page, scan, close, t, enable }: {
                 "Crop reading timed out. Try a smaller area.")}
               {regionState==="empty" && t("Nenhum texto reconhecido no recorte. Confira a imagem.",
                 "No text recognized in the cropped area. Check the image.")}
+              {mixedMode && (regionState==="done" || regionState==="empty") &&
+                <div className="warning" data-code-review={inspection.reason}>
+                  <strong>{t("Nenhum código selecionado.", "No code selected.")}</strong>{" "}
+                  {inspection.reason==="conflict" ? t("As leituras divergem.", "Readings disagree.") :
+                    inspection.reason==="empty" ? t("Recorte o campo novamente.", "Crop the field again.") :
+                    inspection.reason==="format" ? t("Confira se o recorte contém o código inteiro e apenas ele.", "Check that the crop contains the entire code and nothing else.") :
+                    t("Mesmo leituras iguais podem estar erradas.", "Matching readings may still be wrong.")}
+                  {inspection.positions.length>0 && <p>{t("Confira na imagem as posições contadas da esquerda", "Check these positions from the left in the image")} · {inspection.positions.join(", ")}.</p>}
+                  <p>{t("Compare O e 0, I e 1, S e 5, B e 8. Se houver dúvida, solicite uma cópia mais nítida.",
+                    "Compare O and 0, I and 1, S and 5, B and 8. If unsure, request a clearer copy.")}</p>
+                </div>}
               {region && regionState==="done" && <>
                 <h3>{t("Leitura do recorte · Página","Crop reading · Page")} {page}</h3>
                 <p>{t("Esquerda","Left")} {region.x}% · {t("Topo","Top")} {region.y}% · {t("Largura","Width")} {region.width}% · {t("Altura","Height")} {region.height}%</p>

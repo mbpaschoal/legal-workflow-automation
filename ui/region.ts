@@ -119,3 +119,16 @@ export function fitsNative(area:number, used:number) {
   return Number.isSafeInteger(area) && area>0 &&
     Number.isSafeInteger(used) && used>0 && area+used<=limit
 }
+
+// Positions refer to visible readings, never to a reconstructed identifier.
+export function inspectCode(texts:string[]) {
+  const unique = [...new Set(texts.map(s=>s.trim()).filter(Boolean))]
+  if (!unique.length) return {reason:'empty', positions:[]}
+  if (unique.some(s=>!/^[A-Za-z0-9]{4,32}$/.test(s))) return {reason:'format', positions:[]}
+  const positions:number[]=[]
+  for(let i=0;i<Math.max(...unique.map(s=>s.length));i++) {
+    if(unique.some(s=>s[i]!==unique[0][i] || /[01IilLoO5sS8bB]/u.test(s[i] ?? ''))) positions.push(i+1)
+  }
+  const reason=unique.length>1?'conflict':positions.length?'ambiguous':'unverified'
+  return {reason, positions}
+}

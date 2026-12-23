@@ -122,3 +122,17 @@ test("source pass counts against the existing raster budget",()=>{
   assert.equal(fitsNative(2,999999),false)
   for(const n of [-1,0,NaN,Infinity,1.5])assert.equal(fitsNative(n,1),false)
 })
+
+import {inspectCode} from './region.ts'
+test('mixed fields abstain even on a shared substitution and never manufacture a value',()=>{
+  assert.deepEqual(inspectCode(['0012','0012']),{reason:'ambiguous',positions:[1,2,3]})
+  assert.deepEqual(inspectCode(['A2CD','A3CDX']),{reason:'conflict',positions:[2,5]})
+  assert.equal(inspectCode(['A2CD','A2CD']).reason,'unverified')
+  for(const bad of ['1','A'.repeat(33),'A001/28','09:30','O 23']) assert.equal(inspectCode([bad]).reason,'format')
+  assert.equal(inspectCode([' ', '']).reason,'empty')
+})
+
+test('agreement outside the known pairs remains unverified',()=>{
+  // The synthetic source is Z2CD. Both reads misrecognize Z as 2.
+  assert.deepEqual(inspectCode(['22CD','22CD']),{reason:'unverified',positions:[]})
+})

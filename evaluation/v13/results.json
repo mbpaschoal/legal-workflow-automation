@@ -1,0 +1,1096 @@
+{
+  "baseline": {
+    "build": "build12f",
+    "commit": "c31fe80",
+    "version": "v12"
+  },
+  "candidate": {
+    "build": "build13a",
+    "version": "v13"
+  },
+  "engines": {
+    "chromium": {
+      "regression105-a": {
+        "mixed": {
+          "fields": 2,
+          "initial": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 2,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 2,
+              "wrong_without_warning": 2
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 2,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 2,
+              "wrong_without_warning": 2
+            }
+          }
+        }
+      },
+      "regression105-b": {
+        "mixed": {
+          "fields": 2,
+          "initial": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 1,
+              "abstention_format": 1,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 2,
+              "wrong_without_warning": 1
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 1,
+              "abstention_format": 1,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 2,
+              "wrong_without_warning": 1
+            }
+          }
+        }
+      },
+      "reserve13-a": {
+        "blank": {
+          "fields": 1,
+          "initial": {
+            "after": {
+              "abstained": 1,
+              "abstention_empty": 1,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 1
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 0
+            }
+          }
+        },
+        "code": {
+          "fields": 3,
+          "initial": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 3,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 0,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 3,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 0,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 0,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 3,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 0,
+              "wrong_without_warning": 0
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 3,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 0,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 3,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 0,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 0,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 3,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 0,
+              "wrong_without_warning": 0
+            }
+          }
+        },
+        "mixed": {
+          "fields": 6,
+          "initial": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 1,
+              "abstention_conflict": 3,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 1,
+              "exact_contrast": 0,
+              "exact_missing": 5,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 1,
+              "exact_with_wrong": 1,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 1,
+              "exact_contrast": 0,
+              "exact_missing": 5,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 1,
+              "exact_with_wrong": 1,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 5,
+              "wrong": 6,
+              "wrong_without_warning": 1
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 1,
+              "abstention_conflict": 3,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 1,
+              "exact_contrast": 0,
+              "exact_missing": 5,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 1,
+              "exact_with_wrong": 1,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 1,
+              "exact_contrast": 0,
+              "exact_missing": 5,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 1,
+              "exact_with_wrong": 1,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 5,
+              "wrong": 6,
+              "wrong_without_warning": 1
+            }
+          }
+        }
+      },
+      "reserve13-b": {
+        "blank": {
+          "fields": 1,
+          "initial": {
+            "after": {
+              "abstained": 1,
+              "abstention_empty": 1,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 1
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 0
+            }
+          }
+        },
+        "code": {
+          "fields": 3,
+          "initial": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 1,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 1,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          }
+        },
+        "mixed": {
+          "fields": 6,
+          "initial": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 2,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 4,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 4,
+              "omission": 0,
+              "warned": 4,
+              "wrong": 6,
+              "wrong_without_warning": 2
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 2,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 4,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 4,
+              "omission": 0,
+              "warned": 4,
+              "wrong": 6,
+              "wrong_without_warning": 2
+            }
+          }
+        }
+      }
+    },
+    "webkit": {
+      "regression105-a": {
+        "mixed": {
+          "fields": 2,
+          "initial": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 2,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 2,
+              "wrong_without_warning": 2
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 2,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 0,
+              "omission": 0,
+              "warned": 0,
+              "wrong": 2,
+              "wrong_without_warning": 2
+            }
+          }
+        }
+      },
+      "regression105-b": {
+        "mixed": {
+          "fields": 2,
+          "initial": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 1,
+              "abstention_format": 1,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 2,
+              "wrong_without_warning": 1
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 2,
+              "abstention_ambiguous": 1,
+              "abstention_format": 1,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 2,
+              "wrong": 2,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 2,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 2,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 2,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 2,
+              "wrong_without_warning": 1
+            }
+          }
+        }
+      },
+      "reserve13-a": {
+        "blank": {
+          "fields": 1,
+          "initial": {
+            "after": {
+              "abstained": 1,
+              "abstention_empty": 1,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 1
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 0
+            }
+          }
+        },
+        "code": {
+          "fields": 3,
+          "initial": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_format": 1,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 1,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 1,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 1,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 1,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_format": 1,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 1,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 1,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 3,
+              "exact_contrast": 1,
+              "exact_missing": 0,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 1,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          }
+        },
+        "mixed": {
+          "fields": 6,
+          "initial": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 1,
+              "abstention_conflict": 3,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 5,
+              "wrong": 6,
+              "wrong_without_warning": 1
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 1,
+              "abstention_conflict": 3,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 5,
+              "omission": 0,
+              "warned": 5,
+              "wrong": 6,
+              "wrong_without_warning": 1
+            }
+          }
+        }
+      },
+      "reserve13-b": {
+        "blank": {
+          "fields": 1,
+          "initial": {
+            "after": {
+              "abstained": 1,
+              "abstention_empty": 1,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 1
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 0,
+              "false_fill": 0,
+              "false_fill_without_warning": 0,
+              "fields_read": 1,
+              "legacy_disagreement": 0,
+              "warned": 0
+            }
+          }
+        },
+        "code": {
+          "fields": 3,
+          "initial": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 1,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 3,
+              "abstention_ambiguous": 2,
+              "abstention_conflict": 1,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 3,
+              "exact": 2,
+              "exact_contrast": 0,
+              "exact_missing": 1,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 2,
+              "exact_with_wrong": 0,
+              "fields_read": 3,
+              "legacy_disagreement": 1,
+              "omission": 0,
+              "warned": 1,
+              "wrong": 1,
+              "wrong_without_warning": 0
+            }
+          }
+        },
+        "mixed": {
+          "fields": 6,
+          "initial": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 3,
+              "abstention_conflict": 1,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 3,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 3,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 6,
+              "wrong_without_warning": 3
+            }
+          },
+          "wide": {
+            "after": {
+              "abstained": 6,
+              "abstention_ambiguous": 3,
+              "abstention_conflict": 1,
+              "abstention_format": 2,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 3,
+              "omission": 0,
+              "warned": 6,
+              "wrong": 6,
+              "wrong_without_warning": 0
+            },
+            "before": {
+              "abstained": 0,
+              "attributed": 6,
+              "exact": 0,
+              "exact_contrast": 0,
+              "exact_missing": 6,
+              "exact_native": 0,
+              "exact_scale": 0,
+              "exact_standard": 0,
+              "exact_with_wrong": 0,
+              "fields_read": 6,
+              "legacy_disagreement": 3,
+              "omission": 0,
+              "warned": 3,
+              "wrong": 6,
+              "wrong_without_warning": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "method": {
+    "candidate_mode": "mixed field verification enabled for all controls",
+    "literal": "NFC, outer whitespace trimmed, case and internal whitespace retained",
+    "phase": "initial crop and widened reread when the initial crop has output",
+    "privacy": "loopback GET allowlist, no WebSocket, downloads or persistent state",
+    "provenance": "page 1, crop geometry and accessible reading-channel labels",
+    "warning": "dedicated code disagreement or explicit human-review abstention"
+  },
+  "sample": {
+    "regression": 4,
+    "reserve": 20,
+    "sources": {
+      "fixtures.py": "b0de6a98254c1ad55f105675dd794970fedbf4ff5bd406e22c32e693da6e3f5f",
+      "reserve.py": "e12c9ecb91a2dd3d6d2c18609d998b7dd2e6a1f6a3f314643c9cc949aeebe0d9"
+    },
+    "synthetic_only": true
+  }
+}

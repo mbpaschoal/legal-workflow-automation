@@ -238,3 +238,9 @@ Controles sintéticos próprios. Original synthetic controls and an isolated-fie
 [Referências da descoberta / Discovery references](docs/operations.md). Cenários, gabarito e PDF de demonstração sintéticos originais, gerados por [fixtures.py](evaluation/v12/fixtures.py) com Pillow 13 e ReportLab 4.4.10. Imagem rasterizada com a fonte padrão de Pillow. Nenhum arquivo de fonte adicional distribuído.
 
 Original synthetic cases and test implementation. Informational references only, no external templates or source copied. Ribeiro et al., [CheckList, ACL 2020](https://aclanthology.org/2020.acl-main.442/) for invariance and directional tests. W3C, [PROV-DM, 2013](https://www.w3.org/TR/prov-dm/) for attribution and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for focus recovery. Microsoft [Playwright 1.62.1](https://github.com/microsoft/playwright/tree/v1.62.1), Apache-2.0, unchanged test tool. No new runtime dependency.
+
+## v13 · Conferência de códigos / Code review
+
+O [ensaio pareado](evaluation/v13/README.md) usa leiautes fictícios originais e quatro controles anteriores do próprio projeto. Referências metodológicas de OCR-D, Playwright e W3C PROV-DM identificadas acima. Mesmas ferramentas de teste e de leitura, sem alteração no modelo.
+
+Original synthetic layouts generated with the existing Pillow and ReportLab tools. The benchmark adapts this project's browser checks. No third-party code, assets, fonts or runtime dependencies added.
