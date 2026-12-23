@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-## v16.1 · Qual pedido a defesa precisa conferir primeiro?
+## v16.2 · Qual pedido a defesa precisa conferir primeiro?
 
-[Abrir a simulação em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Vídeos e roteiro](docs/walkthrough-v16.md) · [Estudo de caso](docs/case-v16.md)
+[Abrir a simulação em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot) · [Vídeos e roteiro](docs/walkthrough-v16.md) · [Estudo de caso](docs/case-v16.md)
 
 Você prepara a contestação de um banco. O cliente pede a suspensão imediata de uma cobrança. Depois de uma falha no envio, os três registros aparecem na fila, mas o pedido perdeu a marca de urgência. O que a contagem deixou passar?
 
@@ -19,7 +19,7 @@ A escolha de começar pela defesa vem de uma tarefa do contencioso bancário. An
 [Instalação e arquitetura](pilot/README.md) · [Como verificar os resultados](evaluation/v16/README.md) · [Privacidade](docs/data-privacy.md) · [Créditos](CREDITS.md) · [Alterações](CHANGELOG.md)
 
 ![Tela do piloto antes do envio de três registros fictícios](docs/pilot-1280.png)
-[Ver a tela em 390 px](docs/pilot-390.png) · [Piloto original v16](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Índice histórico](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
+[Ver a tela em 390 px](docs/pilot-390.png) · [v16.1](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Piloto original v16](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot) · [Índice histórico](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
 
 ## Versões anteriores
 

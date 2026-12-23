@@ -1,8 +1,10 @@
-# Estudo de caso · LegalFlow AI v16.1
+# Estudo de caso · LegalFlow AI v16.2
 
-[Simulação PT](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Roteiro](walkthrough-v16.md) · [Avaliação](../evaluation/v16/README.md)
+[Simulação PT](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot) · [Roteiro](walkthrough-v16.md) · [Avaliação](../evaluation/v16/README.md)
 
 Uma equipe jurídica fictícia prepara uma defesa. O lote inclui U-01, com pedido de suspensão imediata na página 2, e P-02, que cita uma decisão de outro processo na página 3. M-03 trata do mérito. O analista reenvia o lote após uma falha. O advogado confere a fonte de U-01, corrige a prioridade e decide se propõe outro lote. Um pedido ainda exige decisão judicial.
+
+Se o pedido ficar na fila comum, a defesa pode demorar a examiná-lo. A equipe pode comparar o custo de repetir a triagem com o de conferir a prioridade na origem. A simulação não mede quanto tempo um escritório economizaria.
 
 ## Arquitetura e alternativas
 
@@ -16,9 +18,11 @@ Oito percursos automatizados no navegador verificaram o exemplo em dois idiomas 
 
 ## English
 
-[Open the pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Walkthrough](walkthrough-v16.md#english)
+[Open the pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en) · [Walkthrough](walkthrough-v16.md#english)
 
 A fictional legal team is preparing a defense. U-01 requests immediate suspension on page 2. P-02 cites a ruling from another case on page 3. M-03 concerns the merits. After a delivery failure, the analyst retries the batch. The lawyer checks U-01 against its source, corrects the priority and decides whether to propose another batch. A request still awaits a court decision.
+
+A request left in the routine queue could delay the legal team’s review. The team can compare the cost of repeating intake with the cost of checking priority at the source. This simulation does not measure actual time saved at a law firm.
 
 ## Architecture and alternatives
 

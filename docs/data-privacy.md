@@ -14,7 +14,7 @@ Use pasta e banco exclusivos para testes. Não há expiração automática. Para
 
 [Review storage · Histórico](../ui/history.ts) · [Inbox · Pasta](../src/inbox.py) · [Policy · Política](../SECURITY.md)
 
-## v16.1 · O que fica no dispositivo? / What stays on your device?
+## v16.2 · O que fica no dispositivo? / What stays on your device?
 
 Use apenas exemplos fictícios. O piloto mantém os dados na memória da aba. Trocar de papel não confirma sua identidade. Reiniciar limpa o cenário, mas preserva o histórico da ferramenta de revisão de PDFs. Se você baixar o resumo JSON, apague o arquivo separadamente. Ele contém as premissas e a decisão.
 

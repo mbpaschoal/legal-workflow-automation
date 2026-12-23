@@ -2,7 +2,7 @@
 
 ## Português
 
-No [piloto v16.1](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot), comece como Analista. Se o envio parar antes de gravar, dois registros ficam salvos. Se a confirmação se perder depois da gravação, os três estão salvos. Reenvie para recuperar o registro ou a confirmação. Troque para Advogado e confira o pedido de U-01 na página 2. O precedente de P-02 na página 3 pertence a outro processo. Corrija a prioridade e decida se vale ampliar o lote.
+No [piloto v16.2](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot), comece como Analista. Se o envio parar antes de gravar, dois registros ficam salvos. Se a confirmação se perder depois da gravação, os três estão salvos. Reenvie para recuperar o registro ou a confirmação. Troque para Advogado e confira o pedido de U-01 na página 2. O precedente de P-02 na página 3 pertence a outro processo. Corrija a prioridade e decida se vale ampliar o lote.
 
 O navegador mantém os dados fictícios em memória. O motor v16 em Python e SQLite roda separadamente e exige Python 3.12 ou superior. Na raiz do repositório, execute em um diretório temporário privado.
 
@@ -18,7 +18,7 @@ A segunda execução reutiliza as chaves das operações. O histórico permanece
 
 ## English
 
-In the [v16.1 browser pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en), start as the Analyst. If delivery stops before saving, two records remain. If the acknowledgement is lost after saving, all three records are there. Retry to recover the missing record or confirmation. Switch to Lawyer and check the request in U-01 on page 2. P-02 cites a precedent on page 3 from another case. Correct the priority and decide whether to expand the batch.
+In the [v16.2 browser pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en), start as the Analyst. If delivery stops before saving, two records remain. If the acknowledgement is lost after saving, all three records are there. Retry to recover the missing record or confirmation. Switch to Lawyer and check the request in U-01 on page 2. P-02 cites a precedent on page 3 from another case. Correct the priority and decide whether to expand the batch.
 
 The browser holds fictional data in memory. The v16 Python and SQLite engine runs separately and requires Python 3.12 or later. From the repository root, run the commands above in a private temporary directory. Running the seed again reuses the operation keys. The history stays at 17 events.
 

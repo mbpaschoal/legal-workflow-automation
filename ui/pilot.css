@@ -39,3 +39,9 @@
 .pilot-proof .pilot-check {font-size:.9rem;color:#ffe075}
 .pilot .pilot-row button {max-width:100%}
 .pilot select:focus-visible,.pilot input:focus-visible {outline-width:3px}
+
+@media(max-width:650px){
+  .pilot-title {margin:16px 0}
+  .pilot-title p {margin:8px 0;line-height:1.4}
+  .pilot-grid > section:first-child {padding-top:16px}
+}

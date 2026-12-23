@@ -1,5 +1,11 @@
 # Changelog / Histórico de alterações
 
+## [v16.2](https://github.com/mbpaschoal/legal-workflow-automation/tree/v16.2) · 23/12/2026
+
+[Início](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/) e [simulação](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot) explicam quem define a prioridade, como a perda de um alerta pode atrasar a análise e quais custos comparar. A revisão preserva o motor e o formato JSON v16.
+
+[Home](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/) and the [simulation](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en) explain who sets priority, how a missing alert can delay review and which costs to compare. The v16 engine and JSON format are unchanged.
+
 ## v16.1 · 23/12/2026
 
 [Português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en)

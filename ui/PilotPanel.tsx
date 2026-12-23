@@ -49,11 +49,12 @@ export function PilotPanel({initialEnglish}:{initialEnglish:boolean}){
    </select></label>
  return <>
  <header className="pilot-top"><a className="brand" href="./"><img src="./mark.svg" alt=""/>LegalFlow AI</a>
- <b>{t('Simulação · v16.1','Simulation · v16.1')}</b>
+ <b>{t('Simulação · v16.2','Simulation · v16.2')}</b>
  <button data-testid="lang" className="language" onClick={()=>language(!en)}>{en?'PT':'EN'}</button></header>
  <main className="pilot">
   <div className="pilot-title"><div><h1 tabIndex={-1}>{t('A urgência chegou','Did the urgent case arrive')}<em>?</em></h1>
-   <p>{t('Como analista, envie três peças fictícias. Como advogado, confira a urgência na página 2 antes de decidir se vale ampliar o piloto.','As the analyst, send three fictional filings. Switch to Lawyer and check the urgent request on page 2 before deciding whether to expand the pilot.')}</p></div>
+   <p>{t('O LegalFlow AI ajuda equipes jurídicas a priorizar pedidos. Se o alerta se perder no envio, um pedido urgente para suspender uma cobrança pode esperar na fila comum.','LegalFlow AI helps legal teams prioritize requests. If an alert gets lost in transit, an urgent request to stop a charge could sit in the routine queue.')}</p>
+   <p>{t('Como analista, envie três peças fictícias. Como advogado, confira a página 2 e decida se evitar atrasos e retrabalho justifica o custo estimado do piloto.','As the analyst, send three fictional filings. Switch to Lawyer, check page 2 and decide whether avoiding delays and rework would justify the estimated cost of the pilot.')}</p></div>
    <img src="./ribbon.svg" alt=""/></div>
   <div className="pilot-grid"><section>
    <h2>{t('1. Enviar o lote','1. Send the batch')}</h2>
@@ -122,6 +123,6 @@ export function PilotPanel({initialEnglish}:{initialEnglish:boolean}){
    <button className="outline" data-testid="reset" onClick={()=>{update(setup());window.scrollTo(0,0);document.querySelector<HTMLElement>('.pilot h1')?.focus()}}>{t('Reiniciar simulação','Reset simulation')}</button></div>
   </section>
   <p>{t('A simulação usa trechos fictícios e papéis de exemplo, sem login. Para monitorar uma pasta ou testar a recuperação com banco de dados, use a instalação local. Exporte o resumo para guardar sua decisão. Reiniciar ou recarregar apaga a sessão.','The simulation uses fictional excerpts and sample roles, with no sign-in. To monitor a folder or test database recovery, use the local installation. Export the summary to keep your decision. Resetting or reloading clears the session.')}</p>
-  <div className="pilot-links"><a href="./">{t('Início','Home')}</a><a href={repo+'/tree/v16.1'}>{t('Código','Code')}</a><a href={repo+'/blob/v16.1/evaluation/v16/README.md'}>{t('Avaliação','Evaluation')}</a><a href={repo+'/blob/v16.1/pilot/README.md'}>{t('Instalação local','Local setup')}</a><a href={repo+'/blob/v16.1/docs/data-privacy.md'}>{t('Privacidade','Privacy')}</a><a href={repo+'/blob/v16.1/CREDITS.md'}>{t('Créditos','Credits')}</a><a href="../">v10.5</a></div>
+  <div className="pilot-links"><a href="./">{t('Início','Home')}</a><a href={repo+'/tree/v16.2'}>{t('Código','Code')}</a><a href={repo+'/blob/v16.2/evaluation/v16/README.md'}>{t('Avaliação','Evaluation')}</a><a href={repo+'/blob/v16.2/pilot/README.md'}>{t('Instalação local','Local setup')}</a><a href={repo+'/blob/v16.2/docs/data-privacy.md'}>{t('Privacidade','Privacy')}</a><a href={repo+'/blob/v16.2/CREDITS.md'}>{t('Créditos','Credits')}</a><a href="../">v10.5</a></div>
  </main><footer><strong>Maria Beatriz Paschoal</strong>LegalFlow AI · {t('Simulação','Simulation')}</footer></>
 }

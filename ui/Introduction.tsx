@@ -61,7 +61,7 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     <section className="welcome">
       <div>
         <h1 ref={heading} tabIndex={-1}>{t("Por onde","Where do")}<br/>{t("começar","I start")}<em>?</em></h1>
-        <p>{t("Para preparar uma contestação, abra a petição inicial do exemplo. Confira o que a parte autora alega e pede, com acesso à página de cada trecho. Abaixo, você também pode testar a réplica e as contrarrazões.","Preparing a defense? Open the sample complaint to check the plaintiff’s allegations and requests on their source pages. The examples below also include a reply and a response to an appeal.")}</p>
+        <p>{t("O LegalFlow AI ajuda o jurídico a preparar a defesa. Na inicial fictícia, o cliente pede a suspensão de uma cobrança. Se a urgência passar despercebida, a análise pode atrasar. O advogado decide o que priorizar. Abrir o pedido na página certa pode poupar tempo de busca.","LegalFlow AI helps legal teams prepare a defense. In this sample complaint, a customer asks the court to stop a charge. Missing the urgency could delay review. The lawyer decides what to prioritize. Direct links to the source pages can save time finding each request.")}</p>
         <div className="welcome-actions">
           <button className="primary" disabled={busy} onClick={()=>run(files[0])}>{t("Analisar a inicial","Review the complaint")} <ArrowUpRight/></button>
           <a className="pilot-link" data-testid="launch" href={t("#pilot","#pilot-en")}>{t("Simular falha de envio","Simulate a delivery failure")} ↗</a>
@@ -99,14 +99,14 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     <section className="about">
       <div><h2>{t("Resultados dos testes","Test results")}</h2>
         <p>{t("Na v16, oito testes de navegador simularam a interrupção e o reenvio de três peças fictícias. Para conferir um resultado, compare o pedido de U-01 na página 2 com o precedente citado em P-02 na página 3. A avaliação explica o que foi medido e os limites da amostra.","In v16, eight browser tests simulated interrupted delivery and retry using three fictional filings. To check a result, compare the request in U-01 on page 2 with the cited precedent in P-02 on page 3. The evaluation explains what was measured and the limits of the sample.")}</p>
-        <a href={repo+"/blob/v16.1/evaluation/v16/README.md"}>{t("Avaliação do piloto","Pilot evaluation")}</a>
-        <a href={repo+"/blob/v16.1/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
+        <a href={repo+"/blob/v16.2/evaluation/v16/README.md"}>{t("Avaliação do piloto","Pilot evaluation")}</a>
+        <a href={repo+"/blob/v16.2/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
       </div>
       <div><h2>{t("Antes de decidir","Before you decide")}</h2>
         <p>{t("Confira o PDF original antes de registrar a decisão. A transcrição de imagens pode trocar datas e valores. Para confirmar um deferimento, procure a decisão neste processo. A equipe continua responsável por conferir os prazos.","Check the original PDF before recording a decision. Image transcription can misread dates and amounts. To confirm that relief was granted, look for a ruling in this case. The legal team remains responsible for checking deadlines.")}</p>
         <p>{t("Na revisão de PDFs, o navegador pode guardar as decisões e os valores neste dispositivo. Use somente documentos fictícios.","When reviewing PDFs, your browser can store decisions and amounts on this device. Use fictional documents only.")}</p>
-        <a href={repo+"/tree/v16.1"}>{t("Código da v16.1","v16.1 source code")}</a>
-        <a href={repo+"/blob/v16.1/SECURITY.md"}>{t("Segurança","Security")}</a>
+        <a href={repo+"/tree/v16.2"}>{t("Código da v16.2","v16.2 source code")}</a>
+        <a href={repo+"/blob/v16.2/SECURITY.md"}>{t("Segurança","Security")}</a>
       </div>
     </section>
     <div role="status" className="load-state">{busy ? <>{t("Lendo páginas… ","Reading pages… ")}{progress}<button onClick={cancel}>{t("Cancelar leitura","Cancel reading")}</button></> : message}</div>

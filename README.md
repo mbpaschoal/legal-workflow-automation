@@ -2,9 +2,9 @@
 
 [Português](README.pt-BR.md)
 
-## v16.1 · Which request needs the defense lawyer’s attention first?
+## v16.2 · Which request needs the defense lawyer’s attention first?
 
-[Try the simulation in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Videos and walkthrough](docs/walkthrough-v16.md) · [Case study](docs/case-v16.md#english)
+[Try the simulation in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en) · [Videos and walkthrough](docs/walkthrough-v16.md) · [Case study](docs/case-v16.md#english)
 
 You’re preparing a bank’s defense. A customer asks the court to halt a charge immediately. After an interrupted transfer, all three records are back in the queue, but the request has lost its urgency flag. How would you catch what the count missed?
 
@@ -19,7 +19,7 @@ The defense workflow starts with a distinction that matters in Brazilian banking
 [Setup and architecture](pilot/README.md) · [Verify the results](evaluation/v16/README.md) · [Privacy](docs/data-privacy.md) · [Credits](CREDITS.md) · [Changes](CHANGELOG.md)
 
 ![Pilot before the analyst sends three fictional records, shown in Portuguese](docs/pilot-1280.png)
-[View at 390 px](docs/pilot-390.png) · [Original v16 pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Legacy index](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
+[View at 390 px](docs/pilot-390.png) · [v16.1](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Original v16 pilot](https://mbpaschoal.github.io/legal-workflow-automation/v16/#pilot-en) · [Legacy index](https://mbpaschoal.github.io/legal-workflow-automation/portfolio/)
 
 ## Earlier versions
 

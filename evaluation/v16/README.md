@@ -1,10 +1,10 @@
 # A urgência chegou? · Did the urgent case arrive?
 
-[Experimentar em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot) · [Open in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.1/#pilot-en) · [Roteiro / Walkthrough](../../docs/walkthrough-v16.md) · [Operação local / Local operation](../../pilot/README.md)
+[Experimentar em português](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot) · [Open in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en) · [Roteiro / Walkthrough](../../docs/walkthrough-v16.md) · [Operação local / Local operation](../../pilot/README.md)
 
 ## Português
 
-A revisão editorial v16.1 usa o motor e as medições da v16. No navegador, o lote contém três trechos fictícios. Como Analista, interrompa o envio e reenvie. Antes da gravação, dois registros ficam salvos. Depois da gravação, os três ficam salvos e falta uma confirmação. Confira os três IDs após o reenvio. Como Advogado, confira o pedido de U-01 na página 2. P-02 cita um precedente na página 3. Uma omissão de prioridade impede ampliar o lote até a revisão. Os [valores de referência](oracle.json) e o [teste de navegador](journey.cjs) verificam esses resultados.
+A revisão editorial v16.2 usa o motor e as medições da v16. No navegador, o lote contém três trechos fictícios. Como Analista, interrompa o envio e reenvie. Antes da gravação, dois registros ficam salvos. Depois da gravação, os três ficam salvos e falta uma confirmação. Confira os três IDs após o reenvio. Como Advogado, confira o pedido de U-01 na página 2. P-02 cita um precedente na página 3. Uma omissão de prioridade impede ampliar o lote até a revisão. Os [valores de referência](oracle.json) e o [teste de navegador](journey.cjs) verificam esses resultados.
 
 O cálculo de 12 meses usa as hipóteses da [v14](../v14/README.md). A análise manual leva 12 minutos a R$ 50/h. Ambos os fluxos incluem 4 minutos de revisão a R$ 120/h. O benefício hipotético considera a parcela da capacidade convertida em economia. O saldo subtrai os custos. Um teste de arredondamento cobre o meio centavo. Com volume 801, adesão 1%, conversão 5%, análise de 11 minutos, implantação de R$ 4 e mensalidade zero, benefício e custo ficam em R$ 4. O saldo zero impede expansão.
 
@@ -24,7 +24,7 @@ O [ensaio de implantação](rollout.md) acrescenta treinamento, resistência, su
 
 ## English
 
-The v16.1 editorial revision uses the v16 engine and measurements. The browser holds three fictional excerpts. As the Analyst, interrupt delivery and retry. If the interruption happens before saving, two records remain. If it happens after saving, all three records are there and one acknowledgement is missing. Check the three IDs after retrying. As the Lawyer, verify the request in U-01 on page 2. P-02 cites a precedent on page 3. An unresolved priority omission blocks expansion until review. The [reference values](oracle.json) and [browser test](journey.cjs) check these outcomes.
+The v16.2 editorial revision uses the v16 engine and measurements. The browser holds three fictional excerpts. As the Analyst, interrupt delivery and retry. If the interruption happens before saving, two records remain. If it happens after saving, all three records are there and one acknowledgement is missing. Check the three IDs after retrying. As the Lawyer, verify the request in U-01 on page 2. P-02 cites a precedent on page 3. An unresolved priority omission blocks expansion until review. The [reference values](oracle.json) and [browser test](journey.cjs) check these outcomes.
 
 The 12-month calculation uses the [v14 assumptions](../v14/README.md). Manual analysis takes 12 minutes at BRL 50/hour. Both workflows include 4 minutes of review at BRL 120/hour. The hypothetical benefit counts the share of freed capacity converted into savings. Net benefit subtracts costs. A rounding test covers half a cent. At 801 cases, 1% adoption, 5% conversion, 11 minutes of assisted analysis, BRL 4 setup and zero monthly cost, benefit and cost both equal BRL 4. Break-even blocks expansion.
 
@@ -63,7 +63,7 @@ python -m http.server 19711 --bind 127.0.0.1 --directory ui/dist
 node evaluation/v16/journey.cjs http://127.0.0.1:19711/
 ```
 
-[Manifesto da v16.1 / v16.1 manifest](../v16.1/manifest.json) · [Fontes e créditos / Sources and credits](../../CREDITS.md)
+[Manifesto da v16.2 / v16.2 manifest](../v16.2/manifest.json) · [Fontes e créditos / Sources and credits](../../CREDITS.md)
 
 O manifesto identifica os arquivos estáticos desta revisão. Para repetir a comparação de OCR da v16, siga o [protocolo v13](../v13/README.md) e passe o caminho do JSON gerado a `python3 -B -m evaluation.v16.check_ocr`. Os 24 campos por navegador reproduziram os resultados anteriores. Nos 12 códigos mistos, o Chromium acertou um e o WebKit nenhum. Confira esses códigos na imagem.
 

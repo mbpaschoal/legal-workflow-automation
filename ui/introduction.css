@@ -45,7 +45,7 @@
 @media (max-width:760px) {
   nav button {font-size:clamp(11px,3.4vw,15px)}
   .welcome {display:flex;flex-direction:column-reverse;align-items:start;gap:18px;padding:18px 0 26px}
-  .petition-art {width:min(86%,340px);align-self:end;margin-right:-6.36%}
+  .petition-art {width:min(66%,260px);align-self:end;margin-right:-6.36%}
   .welcome h1 {font-size:clamp(42px,12vw,70px)}
   .welcome-actions {margin-top:20px;gap:6px 16px}
   .welcome-actions button {font-size:14px}

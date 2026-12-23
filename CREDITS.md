@@ -274,3 +274,12 @@ Referências de consulta em 23/12/2026, sem reprodução de texto, código ou re
 - Government Digital Service · [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message/) · [8887eebf, MIT for code](https://github.com/alphagov/govuk-design-system/blob/8887eebf00765a5f545cbcd4c1166c439f7b553c/LICENSE).
 - GitHub · [Getting started](https://github.com/github/docs/blob/ac9b7623df2e37bf5b152e748c5e4674c707f170/content/contributing/style-guide-and-content-model/get-started-content-type.md) · [ac9b7623, CC BY 4.0 for documentation, MIT for code](https://github.com/github/docs/blob/ac9b7623df2e37bf5b152e748c5e4674c707f170/LICENSE).
 - Google · [Writing for a global audience](https://developers.google.com/style/translation). W3C · [WCAG 2.2, status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) and [G159, video alternatives](https://www.w3.org/WAI/WCAG22/Techniques/general/G159).
+
+## v16.2 · Primeiro acesso / First visit
+
+Redação própria, em português e inglês, com novas gravações do projeto. As referências abaixo orientaram a ordem da informação e o teste de teclado. Nenhum componente foi incorporado. As ferramentas, licenças e atribuições da v16.1 permanecem válidas.
+
+Original bilingual copy and new recordings of the project. These references informed the order of information and keyboard checks. No components were imported. The v16.1 tooling, licenses and attribution still apply.
+
+- Government Digital Service · [Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/) · [Discussion 6038](https://github.com/alphagov/govuk-design-system/discussions/6038) · [MIT for code](https://github.com/alphagov/govuk-design-system/blob/main/LICENSE).
+- W3C · [WCAG 2.2, Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible) · [Reflow](https://www.w3.org/TR/WCAG22/#reflow).
