@@ -1,11 +1,11 @@
 import React, { useMemo } from "react"
 import type { Reading } from "./ocr"
-import { checkReadings } from "./ocrChecks"
+import { reviewWarnings } from "./ocrChecks"
 
 type Props = { reading:Reading; t:(pt:string,en:string)=>string }
 
 export function OcrWarnings({reading,t}:Props) {
-  const warnings=useMemo(()=>checkReadings(reading.text,reading.second),[reading])
+  const warnings=useMemo(()=>reviewWarnings(reading.text,reading.second),[reading])
   if (!warnings.length) return null
   const labels={
     date:t("Data a conferir","Check date"),

@@ -50,8 +50,14 @@ function excerpt(raw: string) {
   return raw.slice(0, MAX_RAW).replace(/[\uD800-\uDBFF]$/, "")
 }
 
+function formLabel(lines:string[],index:number) {
+  const label=(lines[index-1]?.trim() || lines[index-2]?.trim() || "").replace(/[ \t]*[|]$/u,"").toLowerCase()
+  return /^(?:valor|total|montante) [\p{L} ]{4,64}:?$/u.test(label) ? label : ""
+}
+
 function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: boolean) {
   let amountCount = 0
+  let standalone:{label:string,field:Field,line:number}|undefined
   const exact = new Map<string, Context | null>()
   const withoutNegation = new Map<string, Context | null>()
   const lines = text.split(/\r\n|[\r\n]/)
@@ -80,6 +86,14 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
       }
     }
 
+    // A dropped currency symbol is a review cue, never a valid amount.
+    // Constrain it to a form label and an isolated two-decimal number.
+    if(warnings.length<MAX_WARNINGS && line.length<=96 &&
+      /(?:^|[ \t])R[S5][ \t]*\d{1,3}(?:\.\d{3})*,\d{2}$/iu.test(line.trim()) &&
+      (/^(?:valor|total|montante) [\p{L} ]{4,64}:? [Rr][S5]/iu.test(line.trim()) ||
+       (/^R[S5]/iu.test(line.trim()) && formLabel(lines,index)))) {
+      warnings.push({pass,line:index+1,kind:"amount",raw:line.trim()})
+    }
     if (!compare) continue
     fragments.push(line.slice(cursor).replaceAll("\u0000", " "))
     // Strip existing marks before decomposition so arbitrary mark sequences are never reordered.
@@ -88,6 +102,14 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
     const words = shape.match(/\p{L}+/gu) ?? []
     const context = {line: index + 1, raw: line.trim(), fields, negations, legal: negations === 1 && legalNegation(shape)}
 
+    // A form may print its label just above a single amount. Never
+    // pair amounts by position alone or search past intervening text.
+    if(fields.length===1 && fields[0].kind==="amount" && fields[0].canonical!==null &&
+       line.trim()===fields[0].raw && index>0) {
+      const label=formLabel(lines,index)
+      if(label)
+        standalone={label,field:fields[0],line:index+1}
+    }
     if (fields.length && words.length) {
       const key = shape.replace(/\s+/gu, " ").trim()
       exact.set(key, exact.has(key) ? null : context)
@@ -97,7 +119,7 @@ function indexReading(text: string, pass: 1 | 2, warnings: Warning[], compare: b
       withoutNegation.set(key, withoutNegation.has(key) ? null : context)
     }
   }
-  return {exact, withoutNegation, amountCount}
+  return {exact, withoutNegation, amountCount, standalone}
 }
 
 // Two valid amounts can disagree even when OCR also damages their label.
@@ -148,6 +170,12 @@ export function checkReadings(first: string, second: string | null): Warning[] {
     }
   }
 
+  if(warnings.length<MAX_WARNINGS && initial.amountCount===1 && alternate.amountCount===1) {
+    const a=initial.standalone, b=alternate.standalone
+    if(a && b && a.label===b.label && a.field.canonical!==b.field.canonical)
+      warnings.push({pass:2,line:b.line,kind:"amountMismatch",raw:excerpt(b.field.raw)})
+  }
+
   for (const [key, target] of alternate.withoutNegation) {
     if (warnings.length >= MAX_WARNINGS) return warnings
     const source = initial.withoutNegation.get(key)
@@ -171,12 +199,55 @@ function scanFields(text:string) {
   return {dates,amounts}
 }
 
-export function recoverReading(first:string,second:string,read:(strong:boolean)=>string) {
+// A shadow can hide a closed loop in a digit. Re-read the entire raster
+// only on date disagreement. Keep the first reading visible for review.
+export function shadowConflict(first:string,second:string) {
+  if(!second || Math.max(first.length,second.length)>1600) return false
+  const a=scanFields(first), b=scanFields(second)
+  return a.dates.length===1 && b.dates.length<=1 && a.dates[0]!==b.dates[0] &&
+    a.amounts.length===1 && b.amounts.length===1 && a.amounts[0]===b.amounts[0] &&
+    !/[+−-][ \t]*R[$S5]/iu.test(first+"\n"+second)
+}
+
+export function preferShadow(first:string,second:string,next:string) {
+  if(!shadowConflict(first,second) || next.length<second.length*.75 || next.length>1600 ||
+    /[+−-][ \t]*R[$S5]/iu.test(next)) return second
+  const a=scanFields(first), b=scanFields(second), c=scanFields(next)
+  if(c.dates.length!==1 || c.amounts.length!==1) return second
+  // Never replace a valid date with a third, unseen date. When the
+  // comparison date was invalid, require the amount to stay identical.
+  if(b.dates.length ? c.dates[0]!==a.dates[0] : c.amounts[0]!==b.amounts[0]) return second
+  if(c.dates[0]!==a.dates[0] && !checkReadings(first,next).slice(0,6).some(w=>w.kind==="dateMismatch")) return second
+  const negatives=(s:string)=>s.match(/\bn[aã]o\b/giu)?.length ?? 0
+  if(negatives(next)!==negatives(second)) return second
+  const lines=next.split(/\r?\n/u).map(l=>l.trim()).filter(Boolean)
+  if(new Set(lines).size!==lines.length) return second
+  for(const line of second.split(/\r?\n/u)) {
+    if(negatives(line) && !lines.includes(line.trim())) return second
+  }
+  // A different amount must remain a comparable reading, not a sign or
+  // magnitude change. Show the disagreement to the reviewer.
+  if(c.amounts[0]!==a.amounts[0]) {
+    if(!checkReadings(first,next).slice(0,6).some(w=>w.kind==="amountMismatch")) return second
+    const digits=(s:string)=>s.replace(/\D/gu,"")
+    const from=digits(a.amounts[0]), to=digits(c.amounts[0])
+    if(from.length!==to.length || a.amounts[0].startsWith("-")!==c.amounts[0].startsWith("-") ||
+      [...from].filter((digit,i)=>digit!==to[i]).length!==1) return second
+  }
+  return next
+}
+
+export function recoverReading(first:string,second:string,read:(strong:boolean,clause:boolean)=>string) {
   if(!second || Math.max(first.length,second.length)>1600) return second
   const a=scanFields(first), b=scanFields(second)
   const negatives=(s:string)=>s.match(/\bn[aã]o\b/giu)?.length ?? 0
   const lostNegative=b.dates.length===1 && b.amounts.length===1 && negatives(first)===1 && negatives(second)===0
-  if(b.dates.length && b.amounts.length && !lostNegative) return second
+  const negativeLine=(s:string)=>s.split(/\r?\n/u).find(line=>negatives(line))?.trim()
+  const source=negativeLine(first)
+  const wording=(s?:string)=>s?.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.,;:]+$/u,"")
+  const changedClause=!!source && negatives(first)===1 && negatives(second)===1 &&
+    wording(source)!==wording(negativeLine(second)) && /R\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}\b/u.test(first)
+  if(b.dates.length && b.amounts.length && !lostNegative && !changedClause) return second
   if([a,b].some(f=>f.dates.length>1 || f.amounts.length>1)) return second
   const combined=first+"\n"+second
   const markers=/\bR[$S5][ \t]*\d/iu.test(combined)
@@ -184,19 +255,34 @@ export function recoverReading(first:string,second:string,read:(strong:boolean)=
   if(!markers && !(dateHint && b.dates.length)) return second
   if(!dateHint && !b.amounts.length) return second
   try {
-    const next=read(!markers)
+    const next=read(!markers,changedClause)
     if(!next || next.length>MAX_READING || next.length<second.length*.75) return second
     // An external sign is not part of the field parser. Never infer it.
     if(/[+−-][ \t]*R[$S5]/iu.test(combined+"\n"+next)) return second
     const c=scanFields(next)
-    if(c.dates.length!==1 || c.amounts.length!==1) return second
+    if(c.dates.length!==1) return second
+    if(changedClause && (negatives(next)!==1 || negativeLine(next)?.toLowerCase()!==source.toLowerCase())) return second
+    // Preserve an invalid amount as invalid when only the wording improves.
+    const rawGroup=(text:string)=>text.match(/R\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}(?![\p{L}\p{N}.,])/u)?.[0]
+    const original=rawGroup(first)
+    const sameInvalid=changedClause && !a.amounts.length && !b.amounts.length &&
+      !!original && original===rawGroup(second)
+    if(sameInvalid && (c.amounts.length || original!==rawGroup(next) ||
+      [first,second,next].some(t=>t.match(/R\$/gu)?.length!==1))) return second
+    if(changedClause) {
+      const stable=first.split(/\r?\n/u).map(l=>l.trim()).filter(Boolean)
+      const prior=new Set(second.split(/\r?\n/u).map(l=>l.trim()))
+      const after=new Set(next.split(/\r?\n/u).map(l=>l.trim()))
+      if(stable.some(line=>prior.has(line) && !after.has(line))) return second
+    }
+    if(!sameInvalid && c.amounts.length!==1) return second
     for(const f of [a,b]) {
       if(f.dates.length && c.dates[0]!==f.dates[0]) return second
       if(f.amounts.length && c.amounts[0]!==f.amounts[0]) return second
     }
     // A malformed group may be reread only if its digits are unchanged.
     for(const m of combined.matchAll(/\bR[$S5][ \t]*([+-]?\d{1,3}(?:[.,]\d{3}){1,3},\d{2})(?!\d)/giu)) {
-      if(m[1].replace(/[.,+]/g,"")!==c.amounts[0].replace(",","")) return second
+      if(!sameInvalid && m[1].replace(/[.,+]/g,"")!==c.amounts[0].replace(",","")) return second
     }
     // Guard a compact date with legible digits and reject duplicated lines.
     for(const m of combined.matchAll(/\bdata\b[^\d\n]{0,40}(\d{2})\/?(\d{2})\/?(\d{4})\b/giu)) {
@@ -214,4 +300,46 @@ export function recoverReading(first:string,second:string,read:(strong:boolean)=
   } catch {
     return second
   }
+}
+
+// Display-only fallback. It cannot affect OCR selection, the text, or approval.
+// A damaged heading can prevent an exact match even with an identical amount.
+export function reviewWarnings(first:string,second:string|null) {
+  const warnings=checkReadings(first,second)
+  if(!second || first===second || warnings.length>=MAX_WARNINGS ||
+     Math.max(first.length,second.length)>1600) return warnings
+  // A broken final letter of “não” can hide a polarity change. Require
+  // one complete, otherwise identical line. Keep both literal readings.
+  if(!warnings.some(w=>w.kind==="polarity")) {
+    const lines=(text:string)=>text.split(/\r\n|[\r\n]/).map(s=>s.trim().toLowerCase())
+    const before=lines(first), after=lines(second)
+    for(const [i,line] of after.entries()) {
+      if(line.length<12 || line.length>MAX_RAW || !/\bnã[\p{L}\d]\b/u.test(line)) continue
+      const shape=(s:string)=>s.replace(/\bnã[\p{L}\d]\b/u,"não")
+      const matches=before.filter(s=>shape(s)===shape(line))
+      if(matches.length!==1 || after.filter(s=>shape(s)===shape(line)).length!==1 ||
+         /\bnão\b/u.test(matches[0])===/\bnão\b/u.test(line)) continue
+      warnings.push({pass:2,line:i+1,kind:"polarity",raw:second.split(/\r\n|[\r\n]/)[i].trim()})
+      break
+    }
+  }
+  if(warnings.length>=MAX_WARNINGS || warnings.some(w=>w.kind==="dateMismatch")) return warnings
+  const a=scanFields(first), b=scanFields(second)
+  if(a.dates.length!==1 || b.dates.length!==1 || a.dates[0]===b.dates[0] ||
+     a.amounts.length!==1 || b.amounts.length!==1 || a.amounts[0]!==b.amounts[0]) return warnings
+
+  function labeledDate(text:string) {
+    const lines=text.split(/\r\n|[\r\n]/)
+    for(const [i,line] of lines.entries()) {
+      const match=/^([\p{L} ]{10,64})[:;]?\s+(\d{2}\/\d{2}\/\d{4})$/u.exec(line.trim())
+      if(match && canonicalDate(match[2])) return {label:match[1].toLowerCase(),line:i+1,raw:match[2]}
+    }
+  }
+  const left=labeledDate(first), right=labeledDate(second)
+  if(left && right && left.label.length===right.label.length &&
+    (left.label.startsWith("data ") || right.label.startsWith("data ")) &&
+    [...left.label].filter((letter,i)=>letter!==right.label[i]).length<=1) {
+    warnings.push({pass:2,line:right.line,kind:"dateMismatch",raw:right.raw})
+  }
+  return warnings
 }

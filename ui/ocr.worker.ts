@@ -1,4 +1,4 @@
-import { recoverReading } from "./ocrChecks"
+import { recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
 import { createOCREngine } from "./vendor/tesseract-wasm/lib.js"
 
@@ -40,18 +40,28 @@ self.onmessage = async ({data}) => {
       const text = engine.getText().trim()
       if (text.length > 64_000) throw Error("size")
       self.postMessage({text,partial:true})
-      let {image,angle,color}=alternate(original,text)
+      let {image,angle,color,faded,finePrint}=alternate(original,text)
       engine.loadImage(image)
       let second=engine.getText().trim()
       if (second.length>64_000) throw Error("size")
       if(Math.min(original.width,original.height)>=1600) {
         let retryAngle=angle
-        const selected=recoverReading(text,second,strong=>{
-          const retry=alternate(original,text,strong ? "contrast" : "scale")
+        const read=(mode:"standard"|"shadow"|"clause"|"contrast"|"scale")=>{
+          const retry=alternate(original,text,mode)
           retryAngle=retry.angle
           engine.loadImage(retry.image)
           return engine.getText().trim()
-        })
+        }
+        let selected=second
+        if(faded && shadowConflict(text,second)) {
+          try { selected=preferShadow(text,second,read("shadow")) }
+          catch { /* Keep both previous readings. */ }
+        } else {
+          // Keep the established recovery scale if a negation disappeared.
+          const restoreScale=finePrint && /\bn[aã]o\b/iu.test(second)
+          selected=recoverReading(text,second,(strong,clause)=>
+            read(restoreScale ? "standard" : clause ? "clause" : strong ? "contrast" : "scale"))
+        }
         if(selected!==second) angle=retryAngle
         second=selected
       }

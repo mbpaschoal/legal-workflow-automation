@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import {readFileSync} from "node:fs"
 import test from "node:test"
-import {checkReadings,recoverReading} from "./ocrChecks.ts"
+import {reviewWarnings,checkReadings,recoverReading,shadowConflict,preferShadow} from "./ocrChecks.ts"
 
 test("calendário civil brasileiro com linhas físicas e anos bissextos", () => {
   const lines = ["1/2/2026", "29/02/2000", "31/02/2026", "29/02/1900", "00/01/2026", "02/13/2026", "01/01/0000", "O1/01/2026"]
@@ -156,4 +156,176 @@ test("negation retry is single and rejects changes to other protected fields",()
     assert.equal(calls,1)
     assert.equal(actual,candidate===good?good:second)
   }
+})
+
+const verifiedClause = "A vistoria não aprovou a entrega."
+const damagedClause = "A vistoria não apre vau a entrega."
+const literalRetry = (fields, clause) => `${fields}\n${clause}`
+
+test("uma releitura confirma a oração inteira e corrige apenas o agrupamento", () => {
+  const first = literalRetry(malformed, verifiedClause)
+  const second = literalRetry(intact, damagedClause)
+  const verified = literalRetry(intact, verifiedClause)
+  const attempts = []
+  const result = recoverReading(first, second, (...mode) => {
+    attempts.push(mode)
+    return verified
+  })
+
+  assert.equal(result, verified)
+  assert.deepEqual(attempts, [[false, true]])
+})
+
+test("a nova leitura preserva campos válidos, os dígitos originais e a negativa", () => {
+  const first = literalRetry(malformed, verifiedClause)
+  const second = literalRetry(intact, damagedClause)
+  const verified = literalRetry(intact, verifiedClause)
+  const counterexamples = {
+    data: verified.replace("28/02", "27/02"),
+    valor: verified.replace("071", "081"),
+    dataDuplicada: verified + "\n" + dated,
+    valorExtra: verified + "\nR$ 9,90",
+    oraçãoDuplicada: verified + "\n" + verifiedClause,
+    oraçãoAlternativa: verified.replace("aprovou", "revisou"),
+    negativaAdicional: verified + "\nA remessa não saiu.",
+  }
+
+  for (const [reason, example] of Object.entries(counterexamples)) {
+    let attempts = 0
+    assert.equal(recoverReading(first, second, () => {
+      attempts++
+      return example
+    }), second, reason)
+    assert.equal(attempts, 1, reason)
+  }
+
+  const wrongSecond = literalRetry(intact.replace("071", "081"), damagedClause)
+  assert.equal(recoverReading(first, wrongSecond, () =>
+    literalRetry(intact.replace("071", "081"), verifiedClause)), wrongSecond)
+})
+
+test("a correção da oração admite a mesma quantia inválida mantida como texto", () => {
+  const first = literalRetry(malformed, verifiedClause)
+  const second = literalRetry(malformed, damagedClause)
+  const changedOnlyClause = literalRetry(malformed, verifiedClause)
+  assert.equal(recoverReading(first, second, () => changedOnlyClause), changedOnlyClause)
+  for (const example of [
+    literalRetry(malformed.replace("071", "081"), verifiedClause),
+    literalRetry(malformed + "O", verifiedClause),
+    literalRetry(dated, verifiedClause),
+  ]) {
+    assert.equal(recoverReading(first, second, () => example), second, example)
+  }
+})
+
+test("reler uma negativa preserva o qualificativo de outra oração já estável", () => {
+  const qualifier = "A liberação depende de autorização expressa."
+  const first = literalRetry(malformed, verifiedClause) + "\n" + qualifier
+  const second = literalRetry(intact, damagedClause) + "\n" + qualifier
+  const verified = literalRetry(intact, verifiedClause) + "\n" + qualifier
+  assert.equal(recoverReading(first, second, () => verified), verified)
+  assert.equal(recoverReading(first, second, () => verified.replace(" expressa", "")), second)
+})
+
+test("uma nova oração não transforma duas quantias inválidas idênticas em valor válido",()=>{
+  const a=literalRetry(malformed,verifiedClause)
+  const b=literalRetry(malformed,damagedClause)
+  assert.equal(recoverReading(a,b,()=>literalRetry(intact,verifiedClause)),b)
+})
+
+test("a sombra permite conferir um dígito divergente sem apagar a primeira leitura",()=>{
+  const first="Data 12/04/2026\nValor apurado\n\nR$ 3.168,30"
+  const second=first.replace("2026","2028")
+  const corrected=first.replace("168","188")
+  assert.ok(shadowConflict(first,second))
+  assert.equal(preferShadow(first,second,corrected),corrected)
+  assert.ok(checkReadings(first,corrected).some(w=>w.kind==="amountMismatch"))
+  for(const next of [corrected.replace("2026","2025"),corrected.replace("188","987"),
+    corrected.replace("3.","33."),corrected.replace("3.","-3."),corrected+"\nnão",
+    corrected+"\nR$ 7,00",corrected+"\na\na",corrected.padEnd(1601)]) {
+    assert.equal(preferShadow(first,second,next),second)
+  }
+  for(const other of [first,corrected,second+"\n"+second,second.padEnd(1601),""])
+    assert.equal(shadowConflict(first,other),false)
+})
+
+test("data inválida sob sombra exige valor estável e frase negativa preservada",()=>{
+  const first="Data 12/04/2026\nR$ 1.208,00\nO pedido não foi aceito."
+  const second=first.replace("12/","39/")
+  const next=first.replace("04/","05/")
+  assert.equal(preferShadow(first,second,next),next)
+  for(const s of [next.replace("208","203"),next.replace("aceito","recusado")])
+    assert.equal(preferShadow(first,second,s),second)
+})
+
+test("quantia isolada exige rótulo coincidente e único valor por página",()=>{
+  const a="Valor apurado\n\nR$ 4.586,13"
+  const b="Valor apurado\nR$ 4.536,13"
+  assert.deepEqual(checkReadings(a,b),[{kind:"amountMismatch",pass:2,line:2,raw:"R$ 4.536,13"}])
+  for(const other of [b.replace("apurado","anterior"),b.replace("apurado","apurado\nObservação"),
+    b.replace("apurado","apurado\n\n"),b+"\nR$ 4,00",b.split("\n")[1]])
+    assert.deepEqual(checkReadings(a,other),[])
+})
+
+test("cifrão ilegível gera aviso sem transformar RS em reais",()=>{
+  const value="RS 9.183,29"
+  const original="Valor apurado\n\n"+value
+  assert.deepEqual(checkReadings(original,null),[{pass:1,line:3,kind:"amount",raw:value}])
+  for(const s of [value,"UF\n"+value,"Valor apurado\nLocal\n"+value,original+" km"])
+    assert.deepEqual(checkReadings(s,null),[])
+})
+
+test("bordas verticais e rótulo antes de RS mantêm o alerta sem inventar um campo",()=>{
+  const a="Valor apurado |\nR$ 6.083,19"
+  assert.equal(checkReadings(a,a.replace("083","063"))[0].kind,"amountMismatch")
+  assert.equal(checkReadings("Valor apurado RS 3.118,45",null)[0].kind,"amount")
+  assert.deepEqual(checkReadings("Entrega em RS 3.118,45",null),[])
+})
+
+test("a borda de tabela não promove um marcador ambíguo a cifra válida",()=>{
+  for(const raw of ["R5 15.618,57","RS 15.618,57"]) {
+    assert.deepEqual(checkReadings("Valor apurado |\n"+raw,null),[{pass:1,line:2,kind:"amount",raw}])
+  }
+  const a="12/04/2026\nR$ 1.208,00"
+  const b=a.replace("12/","39/")
+  assert.equal(preferShadow(a,b,a.replace("04/","05/")),b)
+})
+
+test("a sombra não pode apagar nao sem acento nem ocultar alertas fora da tela",()=>{
+  const a="Data 10/02/2024\nValor apurado\nR$ 7.536,43"
+  const b=a.replace("2024","2025")
+  const c=a.replace("536","586")
+  const line="\nO juiz nao deferiu a tutela."
+  assert.equal(preferShadow(a+line,b+line,c+line.replace("nao ","")),b+line)
+  const invalid=Array.from({length:6},(_,i)=>"0"+(i+1)+"/13/2018").join("\n")+"\n"
+  assert.equal(preferShadow(invalid+a,invalid+b,invalid+c),invalid+b)
+  assert.equal(preferShadow(invalid+a,invalid+b,invalid+c.replace("586","536")),invalid+a)
+})
+
+test("alerta visual compara datas com rótulo danificado sem alterar o seletor",()=>{
+  const first="Bata do registro: 21/05/1990\nR$ 5.824,99"
+  const second="Data do registro: 21/05/1390\nR$ 5.824,99"
+  assert.deepEqual(checkReadings(first,second),[])
+  assert.deepEqual(reviewWarnings(first,second),[{pass:2,line:1,kind:"dateMismatch",raw:"21/05/1390"}])
+  for(const other of [second.replace("824","825"),second+"\nR$ 9,20",
+    second+"\n08/05/1990",second.replace("registro","contrato"),second.replace("Data","Hora")])
+    assert.deepEqual(reviewWarnings(first,other),[])
+})
+
+test("uma negação borrada exige linha única igual no restante",()=>{
+  const a="O fornecedor não assinou o termo."
+  const b=a.replace("não","nãc")
+  assert.deepEqual(reviewWarnings(a,b),[{pass:2,line:1,kind:"polarity",raw:b}])
+  assert.deepEqual(reviewWarnings(b,a),[{pass:2,line:1,kind:"polarity",raw:a}])
+  assert.deepEqual(reviewWarnings(a,b+"\n"+b),[])
+  assert.deepEqual(reviewWarnings(a,b.replace("termo","acordo")),[])
+})
+
+test("avisos adicionais nunca deslocam a sexta divergência visível",()=>{
+  const first="Data 10/02/2024\nValor apurado\nR$ 7.536,43\nO fornecedor não assinou o termo.\n01/13/2018\n02/13/2018\n03/13/2018"
+  const second=first.replace("2024","2025").replace("não","nãc")
+  const next=first.replace("536","586").replace("não","nãc").replace("\n03/13/2018","")
+  assert.equal(preferShadow(first,second,next),next)
+  assert.equal(reviewWarnings(first,next)[5].kind,"amountMismatch")
+  assert.equal(reviewWarnings(first,next)[6].kind,"polarity")
 })

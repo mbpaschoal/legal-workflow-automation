@@ -185,3 +185,11 @@ Referências conceituais. A implementação própria mantém a página inteira. 
 - Mozilla and PDF.js contributors, [PDF.js 6.5.438 navigation](https://github.com/mozilla/pdf.js/blob/v6.5.438/web/pdf_link_service.js) ([Apache-2.0](https://github.com/mozilla/pdf.js/blob/v6.5.438/LICENSE)). The new buttons focus existing elements in the open dialog. The bundled PDF.js version is unchanged.
 
 Influência conceitual, sem cópia de conteúdo ou nova dependência. Conceptual references only. No material was imported. Evaluation scripts reuse this project's earlier runners and generators.
+
+## v9.9 · Contraste e conferência / Contrast and review
+
+- Tesseract contributors, [Improving quality](https://github.com/tesseract-ocr/tessdoc/blob/main/ImproveQuality.md#page-segmentation-method) and [Tesseract.js 7.0.0 API](https://github.com/naptha/tesseract.js/blob/v7.0.0/docs/api.md) ([Apache-2.0](https://github.com/naptha/tesseract.js/blob/v7.0.0/LICENSE.md)). We compared scaling and chose to retain whole-page context. Tesseract.js was not added.
+- J. Sauvola and M. Pietikäinen, [Adaptive document image binarization, 2000](https://doi.org/10.1016/S0031-3203(99)00055-2). Background on uneven lighting. Our contrast profiles use local means.
+- OCR-D, [evaluation guidelines](https://ocr-d.de/en/spec/ocrd_eval). Paired checks of individual fields and normalized clauses use our own synthetic reference text.
+
+Referências conceituais. Nenhum texto, código ou ativo externo incorporado. Sem nova dependência. Conceptual references only. No external content, source code, assets or dependencies were added.

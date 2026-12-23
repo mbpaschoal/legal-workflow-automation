@@ -148,3 +148,10 @@ test("a damaged monetary prefix with an intact date can use the smaller retry",(
   assert.equal(alternate(page,"Data 10/11/2018 RS 1.234,56","scale").image.width,960)
   assert.equal(alternate(page,"Data 10/11/2018","scale").image.width,1120)
 })
+
+test("isolated grouped currency gets a smaller retry than an inline label",()=>{
+  const page=new ImageData(1600,1600)
+  page.data.fill(70,0,page.data.length/2)
+  assert.equal(alternate(page,"Data 10/11/2018\nRS 1.234,56","scale").image.width,800)
+  assert.equal(alternate(page,"Data 10/11/2018\nRS 234,56","scale").image.width,960)
+})

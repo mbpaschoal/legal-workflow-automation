@@ -69,7 +69,7 @@ export function clearTrails(ink:Uint8ClampedArray,gray:Uint8ClampedArray,w:numbe
 
 // An invalid BRL grouping can signal fused punctuation at high magnification.
 // Choose another sampling scale, never substitute digits or separators in text.
-export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"contrast"|"scale") {
+export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"contrast"|"scale"|"clause"|"shadow"|"standard") {
   if (w<1 || h<1 || w>3400 || h>3400 || w*h>5_000_000) throw Error("size")
   const gray = new Uint8ClampedArray(w*h)
   const ink = new Uint8ClampedArray(w*h)
@@ -105,8 +105,28 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
     deep>gray.length*.40 && light>gray.length*.05
   const weakCurrency=/\bR[S5][ \t]*\d/iu.test(first)
   const boost=deepScan && !retry && !(hasDate && (hasAmount || weakCurrency))
+  const compactDate=/\b[0-3]\d[01]\d{5}\b/u.test(first)
+  // Downsampling with stronger local contrast can separate fused date
+  // slashes. Never insert punctuation into the transcription itself.
+  const compactRetry=retry==="scale" && deep>gray.length*.40 && light>gray.length*.05 &&
+    (compactDate || (!shadow && /^[ \t]*R[S5][ \t]*\d{1,3}(?:\.\d{3})+,\d{2}[ \t]*$/imu.test(first)))
   const deepRetry=deepScan && hasDate && retry==="scale"
-  const fixedGain=deepRetry ? 12 : boost ? (hasDate ? 10 : 12) : retry==="contrast" ? 8 : 0
+  // Very dark, low-detail scans can fuse digits even when the first
+  // transcription looks complete. Resample before trusting its format.
+  const faded=deepScan && !retry && hasDate && hasAmount && !shadow && sharp<edges*.01
+  const weakMark=retry==="scale" && shadow && deep>gray.length*.4 &&
+    /\bR[S5][ \t]*\d+[ \t]+\d{4,}\b/iu.test(first)
+  // A detached rule or stamp can turn into a fragment of capitals or
+  // punctuation. Avoid changing the scale of otherwise clean forms.
+  const debris=first.length<=1600 && first.split(/\r?\n/u).some(line=>
+    /^(?:\p{Lu}{2,6}|.*[^\p{L}\p{N}\s]{3,}.*)$/u.test(line.trim()))
+  const finePrint=debris && !retry && light>gray.length*.90 && Math.min(w,h)>=1600 && first.length<=1600 && sharp<edges*.10 &&
+    /\bn[aã]o\b/iu.test(first) && /R\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}\b/u.test(first)
+  const profile=retry==="clause" || finePrint ? {gain:10,ratio:1}
+    : retry==="shadow" ? {gain:12,ratio:.8}
+    : compactRetry ? (shadow && weakCurrency ? {gain:15,ratio:.6} : {gain:12,ratio:.5})
+    : weakMark ? (hasDate ? {gain:10,ratio:1} : {gain:12,ratio:.5}) : null
+  const fixedGain=profile?.gain ?? (deepRetry ? 12 : boost ? (hasDate ? 10 : 12) : retry==="contrast" ? 8 : 0)
   const crisp = sharp > edges*.08
   const radius = Math.max(8,Math.round(w/70))
   const columns = new Int32Array(w)
@@ -142,16 +162,15 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
     /R[ \t]*\$[ \t]*\d{1,3}(?:,\d{3}){1,3},\d{2}(?!\d)/iu.test(first)
   // Preserve the conventional retry for sharp glyphs and for marks
   // that remain ambiguous after a softer edge test on a blurred page.
-  const blurredGroup=resample && !retry && sharp<edges*.20
+  const blurredGroup=resample && (!retry || retry==="clause" || retry==="standard") && sharp<edges*.20
   if(resample) clearTrails(ink,gray,w,h,blurredGroup)
   // Retain more detail when the first pass may have fused the date slashes.
-  const compactDate=/\b[0-3]\d[01]\d{5}\b/u.test(first)
   // With little readable context, shrinking can erase an entire line.
   const datedAmount=hasDate &&
     /\bR[$S5][ \t]*\d/iu.test(first)
   const shadowScale=shadow && Math.min(w,h)>=1600 && (compactDate || datedAmount)
     ? (compactDate ? .75 : .48) : 1
-  const ratio=deepRetry ? .6 : boost ? (hasDate ? 1 : .7) : (retry || blurredGroup) ? .7 : resample ? .6 : shadowScale
+  const ratio=profile?.ratio ?? (deepRetry ? .6 : boost ? (hasDate ? 1 : .7) : (retry || blurredGroup) ? .7 : resample ? .6 : shadowScale)
   const width=Math.floor(w*ratio)
   const height=Math.floor(h*ratio)
   const image=new ImageData(width,height)
@@ -163,5 +182,5 @@ export function alternate({data,width:w,height:h}:ImageData,first="",retry?:"con
     image.data[i]=image.data[i+1]=image.data[i+2]=value
     image.data[i+3]=255
   }
-  return {image,angle,color:color>20}
+  return {image,angle,color:color>20,faded,finePrint}
 }

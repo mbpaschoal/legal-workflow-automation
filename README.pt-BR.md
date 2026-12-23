@@ -1,8 +1,10 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v9.8](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+**[Experimentar o LegalFlow AI v9.9](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
 
-[OCR e conferência da fonte](evaluation/v98/README.md) · Auditoria sintética inédita, 24/28 valores no Chromium e 25/28 no WebKit. Ambos repetiram uma quantia errada. Confira o original.
+[Auditoria do OCR](evaluation/v99/README.md) · Regressão de frases do WebKit corrigida. Em 48 novos PDFs sintéticos os acertos monetários se mantiveram em 29/36 no Chromium e 31/36 no WebKit. Ambos acertaram 44/48 datas. Confira a imagem original.
+
+v9.8 · [OCR e conferência da fonte](evaluation/v98/README.md) · Auditoria sintética inédita, 24/28 valores no Chromium e 25/28 no WebKit. Ambos repetiram uma quantia errada. Confira o original.
 
 v9.7 · [Recuperação de valores e datas](evaluation/v97/README.md) · Em 36 PDFs sintéticos inéditos, 27/28 valores e 35/36 datas no Chromium e no WebKit. Confira as leituras na página.
 
