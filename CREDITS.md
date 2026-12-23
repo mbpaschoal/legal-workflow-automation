@@ -232,3 +232,9 @@ Métodos consultados e implementados de forma independente. Independently implem
 ## Avaliação 10.4 / Evaluation 10.4
 
 Controles sintéticos próprios. Original synthetic controls and an isolated-field metric, reusing the project's v10.2 browser checks and v10.3 OCR engine. [Unicode UAX #15](https://www.unicode.org/reports/tr15/) and [OCR-D evaluation](https://ocr-d.de/en/spec/ocrd_eval.html) are methodological references. No external filings, datasets, third-party code or new runtime dependencies were added.
+
+## Série v11–v12 / Series v11–v12
+
+[Referências da descoberta / Discovery references](docs/operations.md). Cenários, gabarito e PDF de demonstração sintéticos originais, gerados por [fixtures.py](evaluation/v12/fixtures.py) com Pillow 13 e ReportLab 4.4.10. Imagem rasterizada com a fonte padrão de Pillow. Nenhum arquivo de fonte adicional distribuído.
+
+Original synthetic cases and test implementation. Informational references only, no external templates or source copied. Ribeiro et al., [CheckList, ACL 2020](https://aclanthology.org/2020.acl-main.442/) for invariance and directional tests. W3C, [PROV-DM, 2013](https://www.w3.org/TR/prov-dm/) for attribution and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for focus recovery. Microsoft [Playwright 1.62.1](https://github.com/microsoft/playwright/tree/v1.62.1), Apache-2.0, unchanged test tool. No new runtime dependency.

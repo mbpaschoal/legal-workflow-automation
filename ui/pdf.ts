@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { requests, type Finding } from "./requests"
 import { addBriefPage, type BriefExcerpt } from "./brief"
 import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
@@ -30,6 +31,8 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
     let firstPage="", secondPage=""
     const scanPages:number[]=[]
     let hasScannerMark=false
+    const findings:Finding[]=[]
+    let partial=false
     const excerpts: BriefExcerpt[] = []
     const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text }, (text,page)=>{
       const mark=onlyScannerMark(text)
@@ -37,9 +40,15 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
       if (!text.trim() || onlyPagination(text) || mark) scanPages.push(page)
       if (page===2) secondPage=text
       addBriefPage(excerpts,text,page)
+      if (scanPages.at(-1)!==page) {
+        const items=requests(text,page,()=>{ partial=true })
+        const capacity=80-findings.length
+        if (items.length>capacity) partial=true
+        findings.push(...items.slice(0,capacity))
+      }
     })
     const profile=documentProfile(firstPage,result.evidence,secondPage)
-    return { ...result, scanPages, hasScannerMark, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    return { ...result, findings, partial, scanPages, hasScannerMark, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()

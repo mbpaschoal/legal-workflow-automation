@@ -69,3 +69,7 @@
 !ui/public/defesa-demo.pdf
 !ui/public/apelacao-demo.pdf
 !ui/public/sentenca-demo.pdf
+
+!ui/requests.ts
+!ui/RequestMap.tsx
+!ui/public/dossie-demo.pdf

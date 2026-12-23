@@ -391,8 +391,11 @@ function Preview({ file, page, scan, close, t, enable }: {
             {state==="reading" && t("Comparando leituras…","Comparing readings…")}
             {state==="failed" && t("Falha ao ler a imagem. Verifique a conexão para carregar o leitor ou confira manualmente.",
               "Reading failed. Check your connection to load the reader or review manually.")}
-            {state==="empty" && t("Nenhum texto reconhecido. Confira a imagem manualmente.","No text recognized. Check the image manually.")}
+            {state==="empty" && t("Nenhum texto reconhecido. Confira a imagem manualmente. Solicite cópia legível se necessário.","No text recognized. Check the image manually. Request a legible copy if needed.")}
             {state==="done" && reading && <div data-comparison={comparison} data-angle={reading.angle}>
+              {![reading.text,reading.second].some(value=>value && /[\p{L}\d]{5}/u.test(value) && value.trim().length>=24) &&
+                <p data-sparse role="alert">{t("Leitura inconclusiva. Solicite uma cópia legível antes de usar qualquer dado.",
+                  "Inconclusive reading. Obtain a legible copy before using any data.")}</p>}
               <strong>{comparison==="different" ? t("As leituras divergem","The readings differ") :
                 comparison==="same" ? t("As leituras coincidem, mas podem conter erros","Both readings match but may contain errors") :
                 t("Segunda leitura indisponível","Second reading unavailable")}</strong>

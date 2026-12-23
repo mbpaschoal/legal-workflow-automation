@@ -11,3 +11,7 @@
 .brief summary {min-height:44px;padding:10px 0;border-top:1px solid var(--line)}
 .citation {font:1.08rem/1.45 Georgia,serif}
 .citation button {flex:none}
+.request-entry {padding:1rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.request-entry blockquote {font:1.1rem/1.5 Georgia,serif;margin:8px 0 12px}
+.brief .warning {color:var(--ink)}
+.row b small {display:block;font-weight:400;overflow-wrap:anywhere}

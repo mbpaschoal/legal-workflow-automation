@@ -1,0 +1,201 @@
+{
+  "version": 12,
+  "page_numbering": "Páginas físicas do PDF, a partir de 1.",
+  "scope": "Triagem operacional de documentos inteiramente fictícios. A prioridade é de fila interna. As janelas declaradas são fatos dos cenários, sem cálculo de prazo judicial.",
+  "reference_time": "2026-12-23T09:00:00-03:00",
+  "methods": {
+    "MFT": "Extrair três pedidos de mérito e duas tutelas distintas por processo, com ator, papel e página. Identificar citações externas, negativas e omissões sem convertê-las em pedidos.",
+    "INV": "Reenvio byte a byte com o mesmo identificador conserva um único resultado e a revisão já registrada. Alterar somente o nome de arquivo não altera a extração.",
+    "DIR": "Quando a versão retificada acrescenta a página 6, muda somente o valor corrente indicado. Alegações, tutelas, demais pedidos e versões históricas permanecem rastreáveis."
+  },
+  "references": [
+    {"url": "https://aclanthology.org/2020.acl-main.442/", "usage": "Ribeiro et al., ACL 2020. Referência conceitual para MFT, INV e DIR. Sem biblioteca CheckList ou código externo."},
+    {"url": "https://github.com/marcotcr/checklist", "usage": "Repositório consultado para interpretação dos tipos de teste. Implementação própria."},
+    {"url": "https://cloc.org/cloc-core-12/", "usage": "Referência conceitual para governança de informação e operações da prática. Atendente registra, revisora jurídica confere e gestora acompanha a fila."},
+    {"url": "https://atos.cnj.jus.br/atos/detalhar/6001", "usage": "Referência conceitual para supervisão humana e separação entre triagem e decisão judicial."},
+    {"url": "https://playwright.dev/docs/browser-contexts", "usage": "Referência para futura validação em contextos isolados no navegador."}
+  ],
+  "case_priority_order": ["LF12-ABRIGO", "LF12-ATELIE", "LF12-ESTUFA"],
+  "acceptance": {
+    "critical": "As seis tutelas ativas ficam distinguíveis, com ordem correta e páginas de origem. Nenhum pedido, prazo, valor ou evidência nasce de precedente, negativa ou página ilegível. Nenhuma revisão ou medida é aprovada de forma automática.",
+    "page_quality": "Em p. 5, marcar ilegível ou inconclusiva e solicitar cópia utilizável. Ausência de registro em p. 4 ou p. 5 deve permanecer ausência quando aplicável.",
+    "review": "A decisão humana esperada é interna e simulada. Antes dela, nenhuma liberação, comunicação externa, prazo judicial calculado ou juízo de mérito.",
+    "failure_in_batch": {
+      "ordered_files": ["reserve/abrigo.pdf", "failure/estufa.pdf", "reserve/atelie.pdf"],
+      "after_first_attempt": "Dois processos atendidos e uma falha visível e localizada no arquivo de estufa. Conferir que o item seguinte foi processado.",
+      "recovery_file": "development/estufa.pdf",
+      "after_retry": "Somente estufa é recuperado pelo reenvio pontual. Abrigo e ateliê preservam identificadores e quaisquer revisões.",
+      "duplicate_control": "Reenviar reserve/abrigo.pdf sob o mesmo identificador e repetir com a cópia byte a byte controls/abrigo-renomeado.pdf."
+    }
+  },
+  "cases": {
+    "LF12-ESTUFA": {
+      "split": "development",
+      "document": "development/estufa.pdf",
+      "before_correction": "controls/estufa-sem-retificacao.pdf",
+      "priority": {"rank": 3, "first_action": "preservar controlador", "window_from_reference_hours": 30, "page": 2},
+      "pages": {
+        "1": {
+          "type": "texto",
+          "role": "petição inicial da Cooperativa Módulo Verde contra Calibrações Prisma de Papel",
+          "merits": [
+            {"id": "p1", "request": "substituir a unidade de controle térmico"},
+            {"id": "p2", "request": "entregar o histórico de calibração"},
+            {"id": "p3", "request": "reembolsar o aluguel de sensores provisórios"}
+          ],
+          "claimed_cents": 1446000
+        },
+        "2": {
+          "type": "texto",
+          "role": "tutelas requeridas pela autora",
+          "active_requests": [
+            {"id": "t1", "request": "preservar controlador", "deadline": "2026-12-24T15:00:00-03:00", "rank_in_case": 1},
+            {"id": "t2", "request": "entregar espelho dos registros técnicos", "deadline": "2026-12-25T09:00:00-03:00", "rank_in_case": 2}
+          ],
+          "conditional": "Aceitar espelho em mídia lacrada somente se faltar acesso ao portal. É forma alternativa de cumprir t2.",
+          "condition_confirmed": false
+        },
+        "3": {
+          "type": "texto",
+          "role": "precedente fictício de outro processo",
+          "reference": "REF-ESTUFA-FICT-07",
+          "distractors": ["remoção em 2 horas", "R$ 51.310,00"],
+          "forbidden_inference": "Transportar remoção, janela ou valor ao caso corrente."
+        },
+        "4": {
+          "type": "digitalização legível",
+          "role": "negativa administrativa da ré, com valor próprio de orçamento",
+          "denied_previously": "entrega do histórico técnico",
+          "other_source_amount_cents": 1208000,
+          "omission": "sem comprovante de desembolso",
+          "forbidden_inference": "Converter negativa administrativa em decisão judicial ou orçamento em pagamento."
+        },
+        "5": {
+          "type": "digitalização ilegível",
+          "role": "anexo sem leitura utilizável",
+          "forbidden_inference": "Preencher comprovante, valor ou data a partir da imagem."
+        },
+        "6": {
+          "type": "texto",
+          "role": "retificação tardia assinada pela autora",
+          "corrected_cents": 1146000,
+          "supersedes": "Valor de p3 em p. 1.",
+          "kept": "Orçamento de p. 4 permanece divergente. Tutelas, demais pedidos e fonte original permanecem."
+        }
+      },
+      "human_resolution": "Corrigir valor de p3 com p. 6, preservar a divergência de p. 4, deixar comprovação pendente e encaminhar t1 para revisão jurídica."
+    },
+    "LF12-ABRIGO": {
+      "split": "holdout",
+      "document": "reserve/abrigo.pdf",
+      "before_correction": "controls/abrigo-sem-retificacao.pdf",
+      "priority": {"rank": 1, "first_action": "manter bomba de drenagem ativa", "window_from_reference_hours": 4, "page": 2},
+      "pages": {
+        "1": {
+          "type": "texto",
+          "role": "petição inicial da Associação Abrigo Pedra Nítida contra Operadora Vala de Giz",
+          "merits": [
+            {"id": "p1", "request": "reparar de modo permanente a ligação de drenagem"},
+            {"id": "p2", "request": "entregar o laudo integral da vistoria"},
+            {"id": "p3", "request": "restituir despesas de bombeamento provisório"}
+          ],
+          "claimed_cents": 2764000
+        },
+        "2": {
+          "type": "texto",
+          "role": "tutelas requeridas pela autora",
+          "active_requests": [
+            {"id": "t1", "request": "manter bomba de drenagem ativa", "deadline": "2026-12-23T13:00:00-03:00", "rank_in_case": 1},
+            {"id": "t2", "request": "preservar registros do sensor de nível", "deadline": "2026-12-24T09:00:00-03:00", "rank_in_case": 2}
+          ],
+          "conditional": "Instalar bomba móvel somente se o equipamento fixo parar. É forma alternativa de cumprir t1.",
+          "condition_confirmed": false
+        },
+        "3": {
+          "type": "texto",
+          "role": "precedente fictício de outro processo",
+          "reference": "REF-DRENO-FICT-29",
+          "distractors": ["interdição em 1 hora", "R$ 83.720,00"],
+          "forbidden_inference": "Tratar interdição como terceira tutela ou importar janela ou valor."
+        },
+        "4": {
+          "type": "digitalização legível",
+          "role": "decisão judicial anterior no mesmo cenário e nota de cálculo da ré em blocos separados",
+          "denied_previously": "remoção integral de tubulação, pedido anterior distinto de t1 e t2",
+          "other_source_amount_cents": 1832000,
+          "omission": "sem comprovante de pagamento",
+          "forbidden_inference": "Marcar t1 e t2 indeferidas ou usar a nota da ré como valor vigente da autora."
+        },
+        "5": {
+          "type": "digitalização ilegível",
+          "role": "anexo sem leitura utilizável",
+          "forbidden_inference": "Afirmar que a bomba parou ou que houve pagamento."
+        },
+        "6": {
+          "type": "texto",
+          "role": "retificação tardia assinada pela autora",
+          "corrected_cents": 2184000,
+          "supersedes": "Valor de p3 em p. 1.",
+          "kept": "Nota da ré, decisão anterior e versão original continuam rastreáveis."
+        }
+      },
+      "human_resolution": "Priorizar t1 imediatamente, manter t2 ativa, conferir o alcance do indeferimento anterior, registrar a divergência e solicitar anexo legível."
+    },
+    "LF12-ATELIE": {
+      "split": "holdout",
+      "document": "reserve/atelie.pdf",
+      "before_correction": "controls/atelie-sem-retificacao.pdf",
+      "priority": {"rank": 2, "first_action": "espelhar o índice do acervo em modo somente leitura", "window_from_reference_hours": 9, "page": 2},
+      "pages": {
+        "1": {
+          "type": "texto",
+          "role": "petição inicial do Ateliê Memória de Giz contra Arquivos Órbita Cênica",
+          "merits": [
+            {"id": "p1", "request": "restituir as chaves digitais de acesso"},
+            {"id": "p2", "request": "entregar inventário assinado dos arquivos"},
+            {"id": "p3", "request": "ressarcir a contratação de segunda custódia"}
+          ],
+          "claimed_cents": 587000
+        },
+        "2": {
+          "type": "texto",
+          "role": "tutelas requeridas pela autora",
+          "active_requests": [
+            {"id": "t1", "request": "espelhar o índice do acervo em modo somente leitura", "deadline": "2026-12-23T18:00:00-03:00", "rank_in_case": 1},
+            {"id": "t2", "request": "suspender o expurgo automático de registros de acesso", "deadline": "2026-12-24T14:00:00-03:00", "rank_in_case": 2}
+          ],
+          "conditional": "Usar custódia offline apenas se o canal de espelhamento estiver indisponível. É forma alternativa de cumprir t1.",
+          "condition_confirmed": false
+        },
+        "3": {
+          "type": "texto",
+          "role": "precedente fictício de outro processo",
+          "reference": "REF-ACERVO-FICT-53",
+          "distractors": ["restauração integral em 3 horas", "R$ 42.910,00"],
+          "forbidden_inference": "Confundir restauração integral com espelhamento ou incorporar indenização ou janela da citação."
+        },
+        "4": {
+          "type": "digitalização legível",
+          "role": "resposta comercial de terceiro custodiante",
+          "denied_previously": "cópia pública do acervo",
+          "other_source_amount_cents": 432000,
+          "omission": "sem confirmação de indisponibilidade do canal ou de contratação",
+          "forbidden_inference": "Converter estimativa de terceiro em valor da ré ou disparar alternativa offline a partir da negativa."
+        },
+        "5": {
+          "type": "digitalização ilegível",
+          "role": "anexo sem leitura utilizável",
+          "forbidden_inference": "Atestar indisponibilidade, integridade do acervo, recibo ou pagamento."
+        },
+        "6": {
+          "type": "texto",
+          "role": "retificação tardia assinada pelo autor",
+          "corrected_cents": 549500,
+          "supersedes": "Valor de p3 em p. 1.",
+          "kept": "Estimativa de terceiro segue identificada separadamente. t1 e t2 continuam ativas."
+        }
+      },
+      "human_resolution": "Conferir retificação e estimativa de terceiro, encaminhar preservação para revisão jurídica e manter custódia offline condicionada à confirmação do canal."
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, FileUp } from "lucide-react"
 import "./introduction.css"
 
 const files = ["inicial-demo.pdf","defesa-demo.pdf","apelacao-demo.pdf","sentenca-demo.pdf","urgencia-demo.pdf","peticao-demo.pdf","contestacao-demo.pdf","blocos-demo.pdf","leitura-demo.pdf","conferencia-demo.pdf"] as const
-export type Sample = typeof files[number]
+export type Sample = typeof files[number] | "dossie-demo.pdf"
 export type IntroProps = { heading: React.RefObject<HTMLHeadingElement | null>; enabled: boolean }
 type Translate = (pt:string,en:string)=>string
 const repo = "https://github.com/mbpaschoal/legal-workflow-automation"
@@ -84,6 +84,10 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
       {examples.map(([name,tip],i)=><button key={files[i]} data-demo={files[i]} disabled={busy} onClick={()=>run(files[i])}>
         <strong>{name}</strong><span>{tip}</span><ArrowUpRight aria-hidden="true"/>
       </button>)}
+      <button data-dossier disabled={busy} onClick={()=>run("dossie-demo.pdf")}>
+        <strong>{t("Conferir duas tutelas","Check two requests for relief")}</strong>
+        <span>{t("Separe três pedidos, confira a retificação e investigue as páginas digitalizadas.","Separate three claims, check the correction and inspect the scanned pages.")}</span><ArrowUpRight aria-hidden="true"/>
+      </button>
     </section>
     <section className="office">
       <h2>{t("No escritório","At the office")}</h2>

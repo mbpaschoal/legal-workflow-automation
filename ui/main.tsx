@@ -1,3 +1,4 @@
+import { RequestMap } from "./RequestMap"
 import { Brief, type ReviewState } from "./BriefPanel"
 import { reviewStats } from "./reviewStats"
 import { ReviewGuide } from "./ReviewGuide"
@@ -12,7 +13,7 @@ import { StoredQueue, type Saved } from "./StoredQueue"
 import { Delivery } from "./Delivery"
 import { PdfTools, PageViewer, type Analysis } from "./PdfTools"
 import type { Fact } from "./evidence"
-type Case = Partial<Analysis> & { id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
+type Case = Partial<Analysis> & { firstRequest?:string; id: number; priority: number | null; cents: number | null; evidence: Fact[]; reason: string }
 type Data = { automation?: boolean; n8n?: boolean; mode: "snapshot" | "api"; cases: Case[] }
 import { readerVersion, reconcile, append, caseKey, latest, loadLog, persist, storageKey, type Entry, type Review } from "./history"
 
@@ -53,7 +54,14 @@ function App({ data }: { data: Data }) {
       if(target.isConnected) target.focus()
     }
   },[page])
-  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, ...item}) => item)]
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, ...item}) => {
+    const urgent=item.findings.filter(f=>f.kind==="urgent")
+    // Keep the legacy intake snapshot untouched. This is the browser review queue.
+    return {...item,priority:urgent.length || item.partial ? 1 : item.priority,
+      firstRequest:urgent.map(f=>f.when).filter((x):x is string=>!!x).sort()[0]}
+  })]
+  const byPriority=(a:Case,b:Case)=>(a.priority ?? 3)-(b.priority ?? 3)
+    || Number(!a.firstRequest)-Number(!b.firstRequest) || (a.firstRequest??"").localeCompare(b.firstRequest??"") || a.id-b.id
   const pdf = imports.find(item => item.id === selected)
   const scanLabel = pdf?.hasScannerMark
     ? t("Páginas sem texto, só com numeração ou marca do scanner","Pages with no text, only numbering or a scanner watermark")
@@ -67,7 +75,7 @@ function App({ data }: { data: Data }) {
   const done = reviews[selected]
   const pdfHistory = pdf ? log.entries.filter(e => e.key === caseKey(current)) : []
   const pending = cases.filter(c => c.priority && !reviews[c.id])
-    .sort((a,b) => (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id)
+    .sort(byPriority)
   const money = (value: number) => new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
     style: "currency", currency: "BRL"
   }).format(value / 100)
@@ -75,7 +83,7 @@ function App({ data }: { data: Data }) {
     : c.priority ? t("Valores divergentes","Conflicting amounts") : t("Citação de precedente","Cited precedent"))
   const status = (r: Review) => r.action === "approved" ? t("Aprovado","Approved") : t("Encaminhado","Referred")
   const corrected = pdf?.evidence.some(f => f.check === "correction")
-  const hasRequest = current.evidence.some(f => f.kind === "request")
+  const hasRequest = pdf?.findings.some(f=>f.kind==="urgent") || current.evidence.some(f => f.kind === "request")
   const narrated = !!pdf && ["decision","judgment"].includes(pdf.profile.type) && (hasRequest ||
     current.evidence.some(f => f.kind === "mention" && f.speaker && f.speaker !== "court"))
   const kinds: Record<string, string> = {
@@ -166,9 +174,9 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const requiresCheck = !!pdf && (pdf.needsReview || narrated || amount !== "")
+  const requiresCheck = !!pdf && (pdf.needsReview || pdf.partial || pdf.findings.some(f=>f.kind==="urgent" || f.kind==="correction") || narrated || amount !== "")
   function decide(action: Entry["action"]) {
-    if (blocked || (action === "approved" && (pdf?.scanPages.length || (requiresCheck && !verified)))) return
+    if (blocked || (action === "approved" && (pdf?.partial || pdf?.scanPages.length || (requiresCheck && !verified)))) return
     verify(false)
     const entry = {key:caseKey(current), at:new Date().toISOString(), action,
       original:current.cents, cents:action === "approved" ? cents : current.cents}
@@ -304,10 +312,10 @@ function App({ data }: { data: Data }) {
           <button key={i} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label} · {rows.length}</button>)}</div>
         <section className="list">
           {!groups[filter].rows.length && <p>{t("Nenhum documento neste filtro.","No documents match this filter.")}</p>}
-          {[...groups[filter].rows].sort((a,b) => Number(!!reviews[a.id]) - Number(!!reviews[b.id]) || (a.priority ?? 3) - (b.priority ?? 3) || a.id - b.id).map(c =>
-            <button key={c.id} className="row" aria-pressed={selected === c.id} onClick={() => choose(c.id)}>
+          {[...groups[filter].rows].sort((a,b) => Number(!!reviews[a.id]) - Number(!!reviews[b.id]) || byPriority(a,b)).map(c =>
+            <button key={c.id} className="row" data-first-request={c.firstRequest} aria-pressed={selected === c.id} onClick={() => choose(c.id)}>
               <span className="id">{idLabel(c.id)}</span>
-              <b>{title(c)}</b>
+              <b>{title(c)}{c.firstRequest && <small>{t("Horário citado","Quoted time")} · {c.firstRequest.replace("T"," ")}</small>}</b>
               <span className={"tag " + (reviews[c.id] ? "green" : c.priority === 1 ? "red" : c.priority ? "gold" : "")}>
                 {reviews[c.id] ? status(reviews[c.id]!) : c.priority === 1 ? t("Prioritária","Priority") : c.source ? t("Revisar PDF","Review PDF") : c.priority ? t("Conferir valor","Check amount") : t("Fora da fila","No review needed")}
               </span>
@@ -340,11 +348,12 @@ function App({ data }: { data: Data }) {
                     <option disabled value="">{t("Escolher página para OCR","Choose page for OCR")}</option>
                     {pdf.scanPages.map(n=><option key={n} value={n}>{t("Página","Page")} {n}</option>)}
                   </select> :
-                  pdf.scanPages.map(n=><button key={n} data-ocr-open className="outline" onClick={()=>preview(n)}>
+                  pdf.scanPages.map(n=><button key={n} data-ocr-open data-scan-page={n} className="outline" onClick={()=>preview(n)}>
                     {t("Conferir com OCR","Check with OCR")} · {t("Página","Page")} {n}
                   </button>)}
               </div>
             </div>}
+            {pdf && (pdf.findings.length>0 || pdf.partial) && <RequestMap items={pdf.findings} open={preview} money={money} t={t} limited={pdf.partial}/>}
             {pdf && !pdf.scanPages.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
               t={t} open={()=>preview(pdf.profile.cuePage ?? 1)} jump={index=>{
                 setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
@@ -361,7 +370,7 @@ function App({ data }: { data: Data }) {
               </div> : <div className="pages">{Array.from({length: pdf.source.pages}, (_, index) =>
                 <button key={index} className="outline" onClick={() => preview(index + 1)}>{index + 1}</button>)}</div>}
             </details>}
-            {!current.evidence.length && <p>{t("Nenhum trecho de tutela ou valor da causa na triagem. Confira o original.", "No relief or claim amount excerpts in triage. Check the original.")}</p>}
+            {!current.evidence.length && !hasRequest && <p>{t("Nenhum trecho de tutela ou valor da causa na triagem. Confira o original.", "No relief or claim amount excerpts in triage. Check the original.")}</p>}
             {current.evidence.filter(f => !sheet || sheet === f.page)
               .sort((a,b) => Number(["mention","precedent"].includes(a.kind)) - Number(["mention","precedent"].includes(b.kind))).map((fact,i) => <div className="excerpt" id={"fact-"+current.evidence.indexOf(fact)} tabIndex={-1} key={i}>
               {pdf ? <button className="outline" onClick={() => preview(fact.page)}>
@@ -385,7 +394,7 @@ function App({ data }: { data: Data }) {
             {pdf.evidence.some(f => f.check === "wording") && <p role="alert">{t("Não foi possível conciliar os algarismos com o valor por extenso. Confira ambos no original.", "Could not reconcile the digits with the written amount. Check both in the original.")}</p>}
             {pdf.evidence.some(f => f.kind === "uncertain" && !f.check) && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
-            {pdf.scanPages.length > 0 && <p role="alert">{scanLabel} · {pdf.scanPages.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
+            {pdf.scanPages.length > 0 && <p role="alert">{scanLabel} · {pdf.scanPages.join(", ")}. {t("Encaminhe para revisão manual. Se ilegível, solicite uma cópia.", "Refer for manual review. If illegible, request a new copy.")}</p>}
           </>}
           {narrated && <p role="alert" data-decision-warning>{t("O título indica uma decisão. O pedido pode ser apenas um relato. Confira o que o juízo decidiu antes de tratar o caso como urgente.",
             "The heading suggests a ruling. The request may be reported speech. Check the court’s decision before treating this as urgent.")}</p>}
@@ -406,10 +415,10 @@ function App({ data }: { data: Data }) {
             {requiresCheck && !pdf?.scanPages.length && !!current.evidence.length &&
               <label className="verification"><input type="checkbox" checked={verified} onChange={e => verify(e.target.checked)}/>
                 {t("Conferi a urgência e o valor no original.", "I checked urgency and amount in the original.")}</label>}
-            <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.scanPages.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
+            <button className="primary" disabled={blocked || !!pdf?.partial || (requiresCheck && !verified) || cents === null || !!pdf?.scanPages.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
             <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
-          {pdf && enabled && <Delivery
+          {pdf && enabled && !pdf.partial && <Delivery
             key={caseKey(current) + JSON.stringify(pdfHistory)}
             pdf={pdf} review={done} history={pdfHistory}
             disabled={!!amount || !!log.error} t={t}/>}
