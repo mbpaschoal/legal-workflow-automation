@@ -174,7 +174,7 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const requiresCheck = !!pdf && (pdf.needsReview || pdf.partial || pdf.findings.some(f=>f.kind==="urgent" || f.kind==="correction") || narrated || amount !== "")
+  const requiresCheck = !!pdf && (pdf.needsReview || pdf.partial || pdf.findings.some(f=>f.kind==="urgent" || f.kind==="correction" || f.kind==="ruling") || narrated || amount !== "")
   function decide(action: Entry["action"]) {
     if (blocked || (action === "approved" && (pdf?.partial || pdf?.scanPages.length || (requiresCheck && !verified)))) return
     verify(false)

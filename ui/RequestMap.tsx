@@ -4,6 +4,7 @@ export function RequestMap({items,open,t,money,limited}:{
   items:Finding[], open:(page:number)=>void,t:T,money:(n:number)=>string,limited:boolean
 }) {
   const labels={
+    ruling:t("Decisão mencionada · confira o dispositivo","Reported ruling · check the operative text"),
     merit:t("Pedido de mérito","Main request"),
     urgent:t("Tutela solicitada","Requested relief"),
     conditional:t("Alternativa condicional · verificar condição","Conditional alternative · check condition"),

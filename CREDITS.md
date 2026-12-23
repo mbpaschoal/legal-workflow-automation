@@ -244,3 +244,9 @@ Original synthetic cases and test implementation. Informational references only,
 O [ensaio pareado](evaluation/v13/README.md) usa leiautes fictícios originais e quatro controles anteriores do próprio projeto. Referências metodológicas de OCR-D, Playwright e W3C PROV-DM identificadas acima. Mesmas ferramentas de teste e de leitura, sem alteração no modelo.
 
 Original synthetic layouts generated with the existing Pillow and ReportLab tools. The benchmark adapts this project's browser checks. No third-party code, assets, fonts or runtime dependencies added.
+
+## v14 · Comparação pareada / Paired comparison
+
+[Presidência da República, Código de Processo Civil, Lei 13.105/2015](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm), arts. 298, 319 IV e 489 §1º V. Referência conceitual para separar pedido, decisão e precedente. A classificação é uma heurística própria.
+
+[HM Treasury, Green Book 2026, Sensitivity analysis and switching values](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026) informed sensitivity analysis. [Python Software Foundation, Decimal](https://docs.python.org/3.12/library/decimal.html), existing standard library, Python-2.0, unchanged. Original cases, assumptions and tests. No copied templates, external datasets or new runtime dependencies.

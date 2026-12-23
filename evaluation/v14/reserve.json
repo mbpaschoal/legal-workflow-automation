@@ -1,0 +1,38 @@
+[
+  {
+    "id": "LF14-R01",
+    "text": "Dos pedidos\nO juízo deferiu liminar em ação diversa para preservar a maquete. Nesta peça, a autora requer tutela de urgência para impedir o descarte das matrizes.\nNo mérito, pede restituição de R$ 1.517,38 pela armazenagem.",
+    "urgent": true,
+    "cents": 151738
+  },
+  {
+    "id": "LF14-R02",
+    "text": "Dos pedidos\nA autora pede, liminarmente, que a contratada mantenha o cadastro de seus técnicos ativo.\nAo final, requer o reembolso de R$ 4.030,19 pelos crachás.",
+    "urgent": true,
+    "cents": 403019
+  },
+  {
+    "id": "LF14-R03",
+    "text": "Dos pedidos\nCom apoio em precedente citado sobre cadastros, requer agora medida liminar para que a administradora reative a inscrição da cooperativa.\nNo mérito, requer declaração de continuidade do registro.",
+    "urgent": true,
+    "cents": null
+  },
+  {
+    "id": "LF14-R04",
+    "text": "Dos pedidos\nNa ação anterior, foi deferida pelo juízo tutela de urgência para impedir o descarte das matrizes.\nNesta peça, a autora requer somente restituição de R$ 1.517,38 pela armazenagem.",
+    "urgent": false,
+    "cents": 151738
+  },
+  {
+    "id": "LF14-R05",
+    "text": "Dos pedidos\nO precedente citado descreve pedido de liminar para manter ativos cadastros de técnicos.\nAo final, a autora pede apenas reembolso de R$ 4.030,19 pelos crachás.",
+    "urgent": false,
+    "cents": 403019
+  },
+  {
+    "id": "LF14-R06",
+    "text": "Dos pedidos\nSe a administradora suspender a inscrição da cooperativa, será avaliada a apresentação de pedido de liminar.\nNo mérito, requer declaração de continuidade do registro.",
+    "urgent": false,
+    "cents": null
+  }
+]

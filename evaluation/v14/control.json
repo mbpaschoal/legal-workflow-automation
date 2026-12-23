@@ -1,0 +1,74 @@
+[
+  {
+    "id": "LF14-01",
+    "text": "Dos pedidos\nRequer tutela de urgência para restabelecer o acesso ao depósito. No mérito, requer restituição de R$ 2.460,70 pela locação.",
+    "urgent": true,
+    "cents": 246070
+  },
+  {
+    "id": "LF14-02",
+    "text": "Dos pedidos\nA autora requer liminar para suspender o corte de energia no ateliê. Ao final, pede a condenação ao pagamento de R$ 895,05 pelos insumos perdidos.",
+    "urgent": true,
+    "cents": 89505
+  },
+  {
+    "id": "LF14-03",
+    "text": "Dos pedidos\nPede-se, em tutela antecipada, a liberação imediata do acesso ao armário técnico. No mérito, requer ressarcimento de R$ 13.208,99 pelas peças devolvidas.",
+    "urgent": true,
+    "cents": 1320899
+  },
+  {
+    "id": "LF14-04",
+    "text": "Dos pedidos\nRequer o deferimento da tutela provisória de urgência para conservar as imagens da doca. Ao final, pede o pagamento de R$ 736,42 pelo conserto do portão.",
+    "urgent": true,
+    "cents": 73642
+  },
+  {
+    "id": "LF14-05",
+    "text": "Dos pedidos\nA autora pede medida liminar para suspender a remoção da placa de identificação. No mérito, requer a declaração de regularidade da instalação.",
+    "urgent": true,
+    "cents": null
+  },
+  {
+    "id": "LF14-06",
+    "text": "Dos pedidos\nEm caráter de urgência, requer tutela cautelar para preservar o registro de entrada do galpão. No mérito, requer a entrega do relatório completo de acesso.",
+    "urgent": true,
+    "cents": null
+  },
+  {
+    "id": "LF14-07",
+    "text": "Dos pedidos\nA autora não requer tutela de urgência para restabelecer o acesso ao depósito. No mérito, requer restituição de R$ 2.460,70 pela locação.",
+    "urgent": false,
+    "cents": 246070
+  },
+  {
+    "id": "LF14-08",
+    "text": "Dos pedidos\nA concessionária requereu liminar para impedir a religação em processo anterior. Nesta ação, a autora pede apenas a condenação ao pagamento de R$ 895,05 pelos insumos perdidos.",
+    "urgent": false,
+    "cents": 89505
+  },
+  {
+    "id": "LF14-09",
+    "text": "Dos pedidos\nCaso o acesso ao armário técnico seja futuramente bloqueado, a autora poderá pedir tutela antecipada em petição própria. No mérito, requer ressarcimento de R$ 13.208,99 pelas peças devolvidas.",
+    "urgent": false,
+    "cents": 1320899
+  },
+  {
+    "id": "LF14-10",
+    "text": "Dos pedidos\nSem pedido de tutela provisória de urgência, a autora limita o pleito à condenação ao pagamento de R$ 736,42 pelo conserto do portão.",
+    "urgent": false,
+    "cents": 73642
+  },
+  {
+    "id": "LF14-11",
+    "text": "Dos pedidos\nA ata menciona que a associação pediu medida liminar em outro processo. A autora requer apenas a declaração de regularidade da instalação.",
+    "urgent": false,
+    "cents": null
+  },
+  {
+    "id": "LF14-12",
+    "text": "Dos pedidos\nSe o registro de entrada vier a ser apagado, a autora avaliará solicitar tutela cautelar em petição futura. Nesta peça, requer apenas a entrega do relatório completo de acesso.",
+    "urgent": false,
+    "cents": null
+  }
+]

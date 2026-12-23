@@ -1,5 +1,5 @@
 export type Finding = {
-  kind: 'merit' | 'urgent' | 'conditional' | 'precedent' | 'correction' | 'denial' | 'other'
+  kind: 'ruling' | 'merit' | 'urgent' | 'conditional' | 'precedent' | 'correction' | 'denial' | 'other'
   page: number
   quote: string
   cents?: number
@@ -18,7 +18,12 @@ const CONDITION = /(?:^|[,.!?;:]\s+)(?:desde que|na hipotese de|em caso de|caso(
 const DISCLAIMED = /\b(?:nao\s+(?:(?:se|foi|esta|sera|e)\s+)?(?:requer\w*|pede\w*|postul\w*|solicit\w*|pleite\w*|formul\w*|pretend\w*|retific\w*)|(?:sem|nao ha)\s+(?:qualquer\s+)?(?:pedido|pleito|requerimento)|(?:tutela|liminar|pedido)\s+(?:(?:foi|esta|sera|e)\s+)?(?:dispensad[ao]|retirad[ao]|desistid[ao]|nao\s+(?:(?:e|foi|sera)\s+)?(?:formulad[ao]|requerid[ao]|pleitead[ao]|solicitad[ao])))\b/u
 const DISPOSED = /^(?:(?:ja |nao |anteriormente )?(?:foi|esta) )?(?:deferid[ao]|indeferid[ao]|negad[ao]|desistid[ao]|retirad[ao]|dispensad[ao]|revogad[ao])\b/u
 const OPPOSITION = /\b(?:indeferir|indeferimento|rejeicao|nao concessao|revogacao|se opoe|impugna)\b[^.!?;]{0,50}\b(?:tutela|liminar)\b|\b(?:seja|fosse) (?:negad[ao]|indeferid[ao]|rejeitad[ao])\b/u
-const PAST_ORDER = /^(?:(?:a|o) )?(?:tutela|liminar|pedido|medida)(?: anterior)? (?:ja )?(?:foi |esta )?(?:deferid[ao]|indeferid[ao]|negad[ao]|revogad[ao]|retirad[ao])\b/u
+// A judicial act can be quoted by either party. It is never proof of a new request.
+const ORDER = /^(?:(?:o |a )?(?:juiz[ao]?|juizo|magistrad[ao]|tribunal|decisao)(?: de origem)? (?:ja )?)?(?:defiro|indefiro|concedo|nego|deferiu|indeferiu|concedeu|negou|revogou)\b|^(?:foi |ja foi )?(?:deferid[ao]|indeferid[ao]|concedid[ao]|negad[ao])\b/u
+const ASK = /^(?:(?:em carater (?:de urgencia|liminar)|liminarmente|em sede (?:liminar|de tutela(?: de urgencia)?)),? )?(?:(?:a |o )?(?:autora?|requerente|demandante|re|reu|parte autora|associacao|empresa|cooperativa|instituicao|entidade|consumidor[a]?) )?(?:requer(?:emos)?|pede|solicita|pleiteia|postula)(?:-se)?\b/u
+const RELIEF = /\b(?:tutela|liminar|liminarmente|medida urgente|em carater de urgencia)\b/u
+const MAIN = /^(?:aqui|agora|neste feito|no presente caso|no merito|ao final|nesta (?:acao|peca)|quanto ao merito),? /u
+const PAST_ORDER = /^(?:(?:a|o) )?(?:tutela|liminar|pedido|medida)(?: anterior)? (?:ja )?(?:foi |esta )?(?:deferid[ao]|concedid[ao]|indeferid[ao]|negad[ao]|revogad[ao]|retirad[ao])\b/u
 const RENEWED = /[.!?;,]\s*(?:(?:agora|contudo|porem|ainda assim)[, ]+)?(?=(?:(?:a autora|o autor|a re|o reu) )?(?:requer|pede|solicita|pleiteia|renova)\b)/u
 const REPORTED = /^(?:(?:a|o) (?:parte|autora?|re|reu|defesa|requerente|requerid[ao]|demandante)\s+)?(?:requereu|pediu|pedira|solicitou|pleiteou|postulou|desistiu|retirou)\b/u
 const DENIED = /\b(?:negamos|recusamos|indefiro|indeferimos|negad[ao]|recusad[ao]|indeferid[ao]|(?:nega|recusa|indeferiu|negou|recusou)\s+(?:a|o|as|os)\s+|nao\s+(?:autorizamos|entregaremos|atenderemos|forneceremos))\b/u
@@ -104,31 +109,55 @@ export function requests(text: string, page: number, onLimit?: () => void): Find
     start = undefined
     if (quote.length > MAX_QUOTE) { onLimit?.(); return }
     if (!quote) return
+    // Preserve literal text and page when requests share a paragraph.
+    if (section === 'merit') {
+      const prefix = quote.match(/^(?:\d{1,3}|[a-z]|[ivxlcdm]{1,7})[.)]\s+/iu)?.[0] ?? ''
+      const pieces = quote.slice(prefix.length).split(/(?<=[.!?])\s+(?=[\p{Lu}])/u)
+      if (pieces.length > 1) {
+        pieces[0] = prefix + pieces[0]
+        for (const piece of pieces) classify(piece)
+        return
+      }
+    }
+    classify(quote)
+  }
+
+  function classify(quote:string) {
     const body = fold(quote)
     const subject = body.replace(ITEM, '').replace(URGENT_ITEM, '').replace(MERIT_ITEM, '').trimStart()
-    const historical = DISPOSED.test(subject) || REPORTED.test(subject) || PAST_ORDER.test(subject)
+    const reportedGrant = /^(?:por decisao|na decisao|na acao anterior|em processo anterior|nos autos anteriores)\b.{0,140}\b(?:deferiu|concedeu|foi (?:deferid[ao]|concedid[ao]))\b/u.test(subject)
+    const historical = reportedGrant || ORDER.test(subject) || DISPOSED.test(subject) || REPORTED.test(subject) || PAST_ORDER.test(subject)
     const renewal = historical && RENEWED.exec(subject)
     const action = renewal ? subject.slice(renewal.index + renewal[0].length) : body
+    const current = subject.replace(MAIN,'').replace(/^(?:com (?:apoio|base|fundamento) (?:em|no)|a (?:luz|vista) d[oa]) (?:precedente|julgado|jurisprudencia)\b[^,]{0,140},\s*/u,'')
     const amounts = currency(body)
     const oneAmount = amounts.length === 1 ? amounts[0] : undefined
     const add = (kind: Finding['kind'], cents?: number, when?: string) => {
       findings.push({kind, page, quote, ...(cents === undefined ? {} : {cents}), ...(when === undefined ? {} : {when})})
     }
 
-    if (section === 'precedent' || REFERENCE.test(subject)) {
+    if (section === 'precedent' || REFERENCE.test(subject) || /^(?:o precedente|o julgado|a jurisprudencia)\b/u.test(subject)) {
       add('precedent')
+    } else if (reportedGrant && !renewal) {
+      add('ruling')
+    } else if ((ORDER.test(subject) || PAST_ORDER.test(subject)) && !renewal && /\b(?:deferiu|defiro|deferid[ao]|concedeu|concedo|concedid[ao])\b/u.test(subject) && section !== 'response') {
+      add('ruling')
     } else if (section === 'response') {
       if (DENIED.test(body) && !DISCLAIMER_DENIAL.test(body)) add('denial')
       if (BUDGET.test(body) || PAYMENT.test(body)) add('other', oneAmount)
     } else if (section === 'correction' || AMENDMENT.test(body)) {
       const replacement = correctionAmount(body)
       if (replacement !== undefined && !DISCLAIMED.test(body)) add('correction', replacement)
+    } else if (section === 'merit' && /\blimita (?:o pedido|o pleito) a condenacao\b/u.test(subject)) {
+      add('merit', oneAmount)
     } else if (DISCLAIMED.test(action) || OPPOSITION.test(action) || (historical && !renewal)) {
       return
     } else if (CONDITION.test(subject)) {
       if (URGENT_ITEM.test(body) || MERIT_ITEM.test(body) || section === 'urgent' || section === 'merit' || /\b(?:tutela|pedido|requer\w*|aceita)\b/u.test(subject)) add('conditional')
-    } else if (URGENT_ITEM.test(body) || (section === 'urgent' && (ITEM.test(body) || REQUEST.test(subject)))) {
+    } else if ((section === 'merit' && ASK.test(current) && RELIEF.test(current)) || URGENT_ITEM.test(body) || (section === 'urgent' && (ITEM.test(body) || REQUEST.test(subject)))) {
       add('urgent', undefined, explicitTime(action))
+    } else if (section === 'merit' && ASK.test(current) && !BUDGET.test(body)) {
+      add('merit', oneAmount)
     } else if (MERIT_ITEM.test(body) || (section === 'merit' && (ITEM.test(body) || REQUEST.test(subject)))) {
       add('merit', BUDGET.test(body) || PAYMENT.test(body) ? undefined : oneAmount)
     } else if (BUDGET.test(body) || PAYMENT.test(body)) {

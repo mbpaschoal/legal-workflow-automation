@@ -1,0 +1,38 @@
+[
+  {
+    "id": "LF14-B01",
+    "text": "Dos pedidos\nPor decisão anterior de outro juízo, foi deferida tutela de urgência para guardar os carimbos. Aqui, requer-se tutela de urgência para preservar o livro de protocolos.\nAo final, pede restituição de R$ 3.098,51.",
+    "urgent": true,
+    "cents": 309851
+  },
+  {
+    "id": "LF14-B02",
+    "text": "Dos pedidos\nÀ vista do precedente citado sobre acervo, a associação pede, em tutela cautelar, que se impeça a destruição do inventário.\nNo mérito, requer ressarcimento de R$ 540,26 pelos custos da catalogação.",
+    "urgent": true,
+    "cents": 54026
+  },
+  {
+    "id": "LF14-B03",
+    "text": "Dos pedidos\nEm sede liminar, a parte autora postula a manutenção do acesso dos entregadores à sala de espera.\nNo mérito, pede o reconhecimento da vigência do regulamento.",
+    "urgent": true,
+    "cents": null
+  },
+  {
+    "id": "LF14-B04",
+    "text": "Dos pedidos\nNa decisão que encerrou o incidente, o juízo deferiu a tutela de urgência de guarda do livro de protocolos. Nesta peça, a autora pede apenas a restituição de R$ 2.114,07.",
+    "urgent": false,
+    "cents": 211407
+  },
+  {
+    "id": "LF14-B05",
+    "text": "Dos pedidos\nConforme precedente citado, a parte daquele processo pediu tutela cautelar de preservação de um inventário. A associação requer aqui unicamente o ressarcimento de R$ 693,84 pelos custos da catalogação.",
+    "urgent": false,
+    "cents": 69384
+  },
+  {
+    "id": "LF14-B06",
+    "text": "Dos pedidos\nO relator examinou o pedido de medida liminar da parte contrária em outro feito. O único pedido atual é o reconhecimento da vigência do regulamento.",
+    "urgent": false,
+    "cents": null
+  }
+]

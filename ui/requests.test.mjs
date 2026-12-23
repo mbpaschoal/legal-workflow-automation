@@ -138,3 +138,24 @@ test('a line break cannot turn conditional relief into an immediate request', ()
     }
   }
 })
+
+test('source pages distinguish a request, a cited decision and an apparent grant',()=>{
+  const pages=['Dos pedidos\nRequer o deferimento de liminar.',
+    'Precedente citado\nDefiro o bloqueio.',
+    'Tutela 1. O juiz deferiu o bloqueio.',
+    'Tutela 1. Defiro o bloqueio.']
+  const findings=pages.flatMap((text,i)=>requests(text,i+1))
+  assert.deepEqual(findings.map(x=>[x.kind,x.page]),[['urgent',1],['precedent',2],['ruling',3],['ruling',4]])
+  assert.ok(findings.every(x=>pages[x.page-1].includes(x.quote)))
+})
+
+test('numbered headings preserve both a reported grant and a renewed request',()=>{
+  for(const statement of ['Na decisão anterior, o juízo deferiu a liminar.',
+    'A tutela foi concedida em decisão anterior.', 'Por decisão de ontem, o juiz concedeu a tutela.']){
+    assert.deepEqual(requests('Tutela 1. '+statement, 1).map(x=>x.kind), ['ruling'])
+  }
+  const text='Dos pedidos\n1. O juízo deferiu a tutela. Agora requer a concessão de nova liminar.'
+  const items=requests(text, 1)
+  assert.deepEqual(items.map(x=>x.kind),['urgent','ruling'])
+  assert.ok(items.every(x=>text.includes(x.quote)))
+})
