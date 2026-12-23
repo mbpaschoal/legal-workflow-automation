@@ -235,13 +235,14 @@ dialog p {margin-bottom:16px}
 .scan-entry .pages {margin-top:12px}
 .preview.scan {width:min(96vw,1250px);padding:18px}
 .preview .close-preview {z-index:1}
+.preview [data-ocr-manual] {position:static;margin-top:12px}
 .scan-layout {display:grid;grid-template-columns:55% minmax(0,1fr);gap:18px;align-items:start}
 .scan-layout section {margin-top:10px;background:var(--ink);color:var(--paper);padding:24px;border-radius:24px 24px 24px 4px}
 .scan-layout section p {margin:14px 0}
 .scan-layout section strong {color:#ffe075}
 .scan-layout section button {position:static;background:transparent;margin:16px 0 0}
 .scan-layout section button:focus-visible {outline-color:#ffe075}
-.scan-layout [data-transcript],.scan-layout [data-second] {white-space:pre-wrap;overflow-wrap:anywhere;max-height:42svh;overflow:auto;font:18px/1.55 Georgia,serif}
+.scan-layout [data-transcript],.scan-layout [data-second],.scan-layout [data-smooth] {white-space:pre-wrap;overflow-wrap:anywhere;max-height:42svh;overflow:auto;font:18px/1.55 Georgia,serif}
 @media(max-width:760px) {
   .scan-layout {display:flex;flex-direction:column;gap:6px}
   .scan-layout section {width:100%;padding:18px}

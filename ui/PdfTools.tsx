@@ -81,7 +81,18 @@ export function PdfTools({ t, add, intro }: { intro?: IntroProps; t: Translate; 
   </div>
 }
 
-export function PageViewer({ file, page, scan, close, t }: {
+type ViewerProps = {
+  file: File; page: number; scan:boolean; close: () => void; t: Translate
+}
+
+export function PageViewer(props:ViewerProps) {
+  const [manual,setManual]=useState(false)
+  return <Preview key={manual?"manual":"original"} {...props} scan={props.scan || manual}
+    enable={()=>setManual(true)}/>
+}
+
+function Preview({ file, page, scan, close, t, enable }: {
+  enable:()=>void
   file: File; page: number; scan:boolean; close: () => void; t: Translate
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -95,6 +106,8 @@ export function PageViewer({ file, page, scan, close, t }: {
   const [ready, setReady] = useState(false)
   const [error, fail] = useState(false)
   const [state, setState] = useState<"idle"|"reading"|"failed"|"empty"|"done">("idle")
+  const [extra,setExtra]=useState<string>()
+  const [smoothing,setSmoothing]=useState(false)
   const [reading, setReading] = useState<import("./ocr").Reading>()
   const comparison = !reading || reading.second===null ? "unavailable" :
     reading.text.normalize("NFC")===reading.second.normalize("NFC") ? "same" : "different"
@@ -137,16 +150,46 @@ export function PageViewer({ file, page, scan, close, t }: {
       if (pending.current===controller) pending.current = null
     }
   }
+  async function smooth() {
+    if(!ready || state!=="done" || pending.current) return
+    const controller=new AbortController()
+    pending.current=controller
+    setSmoothing(true)
+    setExtra(undefined)
+    const timer=setTimeout(()=>controller.abort(),30_000)
+    try {
+      const {recognize}=await import("./ocr")
+      controller.signal.throwIfAborted()
+      const result=await recognize(canvas.current!,controller.signal,true)
+      if(pending.current===controller) setExtra(result.text)
+    } catch {
+      if(pending.current===controller) setExtra("")
+    } finally {
+      clearTimeout(timer)
+      if(pending.current===controller) {
+        pending.current=null
+        setSmoothing(false)
+      }
+    }
+  }
   function cancel() {
     pending.current?.abort()
     pending.current = null
-    setState("idle")
+    if(smoothing) setSmoothing(false)
+    else setState("idle")
   }
   return <dialog aria-label={t("Página original", "Original page")} className={scan?"preview scan":"preview"}
     ref={el => { if (el && !el.open) el.showModal() }} onCancel={close}>
     <button className="outline close-preview" onClick={close}>{t("Fechar", "Close")} · {t("Página","Page")} {page}</button>
     {error ? <p role="alert">{t("Página indisponível","Page unavailable")}</p> :
       <div className={scan?"scan-layout":undefined}>
+        {!scan && ready && <div>
+          <button className="outline" data-ocr-manual onClick={enable}>
+            {t("Conferir imagem com OCR","Check image with OCR")}
+          </button>
+          <p>{t("Use se o texto selecionável não corresponder à imagem. A análise original será mantida.",
+            "Use if the selectable text differs from the image. The original analysis stays unchanged.")}</p>
+        </div>}
         {scan && <section>
           <h2>{t("Leitura da imagem","Image text")}</h2>
           {state!=="done" && <><p>{t("O navegador compara duas leituras em português. A segunda ajusta o contraste e tenta corrigir inclinação e carimbos coloridos.",
@@ -176,7 +219,22 @@ export function PageViewer({ file, page, scan, close, t }: {
               </>}
             </div>}
           </div>
-          {state==="reading" ? <button className="outline" onClick={cancel}>{t("Cancelar","Cancel")}</button> :
+          {state==="done" && <>
+            {extra===undefined && !smoothing && <button className="outline" data-ocr-smooth onClick={smooth}>
+              {t("Reler com suavização","Read with smoothing")}
+            </button>}
+            <div aria-live="polite">
+              {smoothing && t("Relendo a imagem…","Reading the image again…")}
+              {extra==="" && <p>{t("Sem leitura adicional. Confira o original.","No extra reading. Check the source.")}</p>}
+              {extra && <>
+                <h3>{t("Imagem suavizada","Smoothed image")} · {t("Página","Page")} {page}</h3>
+                <p>{t("A suavização pode apagar sinais. Confira o original. Os avisos acima comparam apenas as duas primeiras leituras.",
+                  "Smoothing can erase marks. Check the source. The warnings above cover only the first two readings.")}</p>
+                <p data-smooth role="region" aria-label={t("Leitura suavizada","Smoothed reading")} tabIndex={0} lang="pt-BR">{extra}</p>
+              </>}
+            </div>
+          </>}
+          {state==="reading" || smoothing ? <button className="outline" onClick={cancel}>{t("Cancelar","Cancel")}</button> :
            state!=="done" && <button className="outline" data-ocr-run disabled={!ready} onClick={read}>
              {t("Ler imagem com OCR","Read image with OCR")}
            </button>}

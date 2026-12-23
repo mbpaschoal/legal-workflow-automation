@@ -1,0 +1,66 @@
+{
+  "chromium": {
+    "development": {
+      "pages": 6,
+      "targets": 24,
+      "first": 21,
+      "second": 20,
+      "smooth": 22,
+      "pair": 22,
+      "any_reading": 23,
+      "additional": 1
+    },
+    "holdout": {
+      "pages": 6,
+      "targets": 24,
+      "first": 20,
+      "second": 19,
+      "smooth": 21,
+      "pair": 20,
+      "any_reading": 21,
+      "additional": 1
+    },
+    "manual": {
+      "pages": 2,
+      "targets": 8,
+      "first": 7,
+      "second": 7,
+      "smooth": 7,
+      "pair": 7,
+      "any_reading": 7,
+      "additional": 0
+    }
+  },
+  "webkit": {
+    "development": {
+      "pages": 6,
+      "targets": 24,
+      "first": 21,
+      "second": 21,
+      "smooth": 22,
+      "pair": 23,
+      "any_reading": 23,
+      "additional": 0
+    },
+    "holdout": {
+      "pages": 6,
+      "targets": 24,
+      "first": 20,
+      "second": 18,
+      "smooth": 21,
+      "pair": 20,
+      "any_reading": 21,
+      "additional": 1
+    },
+    "manual": {
+      "pages": 2,
+      "targets": 8,
+      "first": 7,
+      "second": 7,
+      "smooth": 7,
+      "pair": 7,
+      "any_reading": 7,
+      "additional": 0
+    }
+  }
+}

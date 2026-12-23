@@ -1,3 +1,4 @@
+import { smoothCopy } from "./smooth"
 import { missingLawHeading, recoverLawHeading, recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
 import { createOCREngine } from "./vendor/tesseract-wasm/lib.js"
@@ -34,6 +35,15 @@ self.onmessage = async ({data}) => {
     const engine = await createOCREngine({wasmBinary:data.wasm})
     try {
       engine.loadModel(data.model)
+      if(data.smooth===true) {
+        enhance(data.pixels)
+        smoothCopy(data.pixels)
+        engine.loadImage(data.pixels)
+        const text=engine.getText().trim()
+        if(text.length>64_000) throw Error("size")
+        self.postMessage({text,second:null,angle:0,color:false})
+        return
+      }
       const original = new ImageData(data.pixels.data.slice(),data.pixels.width,data.pixels.height)
       enhance(data.pixels)
       engine.loadImage(data.pixels)
