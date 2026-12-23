@@ -38,8 +38,9 @@ function App({ data }: { data: Data }) {
   const [imports, setImports] = useState<(Analysis & { id: number; file: File })[]>([])
   const [generation, restart] = useState(0)
   const [page, preview] = useState<number | null>(null)
-  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, ...item}) => item)]
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
+  const paginationOnly = pdf && pdf.scanPages.length > pdf.unreadable.length
   const current = cases.find(c => c.id === selected)!
   const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
   const stats=reviewStats(cases,log.entries)
@@ -148,7 +149,7 @@ function App({ data }: { data: Data }) {
 
   const requiresCheck = !!pdf && (pdf.needsReview || narrated || amount !== "")
   function decide(action: Entry["action"]) {
-    if (blocked || (action === "approved" && requiresCheck && !verified)) return
+    if (blocked || (action === "approved" && (pdf?.scanPages.length || (requiresCheck && !verified)))) return
     verify(false)
     const entry = {key:caseKey(current), at:new Date().toISOString(), action,
       original:current.cents, cents:action === "approved" ? cents : current.cents}
@@ -309,22 +310,22 @@ function App({ data }: { data: Data }) {
           </div>
           <article key={selected}>
             {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {pdf.source.pages === 1 ? t("página","page") : t("páginas","pages")}</p>}
-            {pdf && pdf.unreadable.length > 0 && <div className="scan-entry">
-              <h3>{t("Conferir páginas sem texto","Check pages without text")}</h3>
+            {pdf && pdf.scanPages.length > 0 && <div className="scan-entry">
+              <h3>{paginationOnly ? t("Conferir páginas sem texto ou só com numeração","Check pages with no text or only numbering") : t("Conferir páginas sem texto","Check pages without text")}</h3>
               <p>{t("Compare a imagem com uma leitura automática em português. A revisão manual continua obrigatória.",
                 "Compare the image with a Portuguese transcript. Manual review is still required.")}</p>
               <div className="pages">
-                {pdf.unreadable.length > 5 ?
+                {pdf.scanPages.length > 5 ?
                   <select data-ocr-open aria-label={t("Página para OCR","Page for OCR")} value="" onChange={e=>preview(Number(e.target.value))}>
                     <option disabled value="">{t("Escolher página para OCR","Choose page for OCR")}</option>
-                    {pdf.unreadable.map(n=><option key={n} value={n}>{t("Página","Page")} {n}</option>)}
+                    {pdf.scanPages.map(n=><option key={n} value={n}>{t("Página","Page")} {n}</option>)}
                   </select> :
-                  pdf.unreadable.map(n=><button key={n} data-ocr-open className="outline" onClick={()=>preview(n)}>
+                  pdf.scanPages.map(n=><button key={n} data-ocr-open className="outline" onClick={()=>preview(n)}>
                     {t("Conferir com OCR","Check with OCR")} · {t("Página","Page")} {n}
                   </button>)}
               </div>
             </div>}
-            {pdf && !pdf.unreadable.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
+            {pdf && !pdf.scanPages.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
               t={t} open={()=>preview(pdf.profile.cuePage ?? 1)} jump={index=>{
                 setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
                 requestAnimationFrame(()=>document.getElementById("fact-"+index)?.focus())
@@ -364,7 +365,7 @@ function App({ data }: { data: Data }) {
             {pdf.evidence.some(f => f.check === "wording") && <p role="alert">{t("Não foi possível conciliar os algarismos com o valor por extenso. Confira ambos no original.", "Could not reconcile the digits with the written amount. Check both in the original.")}</p>}
             {pdf.evidence.some(f => f.kind === "uncertain" && !f.check) && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
-            {pdf.unreadable.length > 0 && <p role="alert">{t("Páginas sem texto legível", "Pages without readable text")} · {pdf.unreadable.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
+            {pdf.scanPages.length > 0 && <p role="alert">{paginationOnly ? t("Páginas sem texto ou só com numeração","Pages with no text or only numbering") : t("Páginas sem texto legível", "Pages without readable text")} · {pdf.scanPages.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
           </>}
           {narrated && <p role="alert" data-decision-warning>{t("O título indica uma decisão. O pedido pode ser apenas um relato. Confira o que o juízo decidiu antes de tratar o caso como urgente.",
             "The heading suggests a ruling. The request may be reported speech. Check the court’s decision before treating this as urgent.")}</p>}
@@ -382,10 +383,10 @@ function App({ data }: { data: Data }) {
               <input inputMode="decimal" placeholder={current.cents === null ? t("Informe o valor","Enter amount") : corrected ? t("Manter retificado","Keep corrected amount") : t("Manter original","Keep original")} value={amount} onChange={e => {edit(e.target.value); verify(false)}}/>
             </label>
             {amount && cents === null && <p role="alert">{t("Use até 10 dígitos e 2 casas decimais, sem milhar.","Use up to 10 digits and 2 decimals, without grouping.")}</p>}
-            {requiresCheck && !pdf?.unreadable.length && !!current.evidence.length &&
+            {requiresCheck && !pdf?.scanPages.length && !!current.evidence.length &&
               <label className="verification"><input type="checkbox" checked={verified} onChange={e => verify(e.target.checked)}/>
                 {t("Conferi a urgência e o valor no original.", "I checked urgency and amount in the original.")}</label>}
-            <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.unreadable.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
+            <button className="primary" disabled={blocked || (requiresCheck && !verified) || cents === null || !!pdf?.scanPages.length || !current.evidence.length} onClick={() => decide("approved")}><Check/>{t("Aprovar","Approve")}</button>
             <button className="outline" disabled={blocked} onClick={() => decide("forwarded")}><ArrowUpRight/>{t("Encaminhar para análise","Refer for review")}</button>
           </>}
           {pdf && enabled && <Delivery
@@ -402,7 +403,7 @@ function App({ data }: { data: Data }) {
       </div>}
     </main>
     <footer><strong>Maria Beatriz Paschoal</strong><span>{stored ? t("Banco local · PDFs sintéticos","Local database · Synthetic PDFs") : imports.length ? t("PDFs locais · Arquivos temporários","Local PDFs · Temporary files") : mode + t(" · Dados sintéticos"," · Synthetic data")}</span></footer>
-    {pdf && page && <PageViewer key={selected+"-"+page} scan={pdf.unreadable.includes(page)} file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
+    {pdf && page && <PageViewer key={selected+"-"+page} scan={pdf.scanPages.includes(page)} file={pdf.file} page={page} t={t} close={() => preview(null)}/>}
     {(resetting || eraseKey) && <dialog aria-labelledby="confirm" ref={el => {if (el && !el.open) el.showModal()}} onCancel={() => {reset(false); setEraseKey(null)}}>
       <h2 id="confirm">{resetting ? t("Apagar todo o histórico e fechar os PDFs?","Delete all history and close PDFs?") :
         t("Excluir as decisões deste caso?","Delete this case’s decisions?")}</h2>

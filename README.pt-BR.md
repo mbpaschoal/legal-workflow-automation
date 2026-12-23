@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v9.2](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+**[Experimentar o LegalFlow AI v9.3](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+
+[Digitalizações com numeração selecionável](evaluation/v93/README.md) · 14 iniciais sintéticas, 56 PDFs. A revisão por OCR preserva as decisões da fila.
 
 [Iniciais bancárias individuais](evaluation/v92/README.md) · 4/4 fluxos na reserva e 1/2 no lote adicional antes das correções. Textos editoriais sem autenticação nos autos.
 

@@ -38,7 +38,7 @@ function findTitle(firstPage: string): { type: DocumentType; title: string } {
 }
 
 type Opening = { type: DocumentType; title:string; cuePage?:number }
-const individualAct = /\b(?:ajuizar|propor|intentar|interpor|promover|mover|ingressar\s+com)\s+(?:(?:a|esta|uma)\s+)?(?:(?:presente|competente),?\s+)?ação\s+(?:ordinária\s+)?(?:declaratória|anulatória|revisional|de\s+(?:indenização|reparação|restituição|obrigação\s+de\s+fazer))\b/iu
+const individualAct = /\b(?:ajuizar|apresentar|propor|intentar|interpor|promover|mover|ingressar\s+com)\s+(?:(?:a|esta|uma)\s+)?(?:(?:presente|competente),?\s+)?ação\s+(?:ordinária\s+)?(?:declaratória|anulatória|revisional|indenizatória|de\s+(?:repetição\s+de\s+indébito|resolução\s+(?:de|do)\s+(?:contrato|mútuo)|indenização|reparação|restituição|obrigação\s+de\s+fazer))\b/iu
 // A missing verb needs three independent cues: direct address, formal
 // uppercase heading and a named opposing side in the same opening.
 const directHeading = /(?:,\s*|\n\s*)AÇÃO\s+(?:DECLARATÓRIA|ANULATÓRIA|REVISIONAL)\b(?=[^.!?;]{1,180}\bem\s+face\s+d[ao]\b)/u

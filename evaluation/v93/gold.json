@@ -1,0 +1,50 @@
+[
+  {
+    "pages": 1,
+    "opening": "vem propor ação declaratória de inexistência de débito",
+    "request": "requer a baixa definitiva do saldo no cartão consignado",
+    "money": "1.245,30",
+    "date": "07/02/2024",
+    "negative": false
+  },
+  {
+    "pages": 3,
+    "opening": "vem propor ação revisional de contrato de financiamento",
+    "request": "requer o recálculo das parcelas do financiamento",
+    "money": "8.032,76",
+    "date": "19/03/2024",
+    "negative": true
+  },
+  {
+    "pages": 5,
+    "opening": "vem propor ação de repetição de indébito bancário",
+    "request": "requer a devolução das tarifas do pacote de serviços",
+    "money": "2.618,45",
+    "date": "24/05/2024",
+    "negative": false
+  },
+  {
+    "pages": 25,
+    "opening": "vem propor ação indenizatória por transferência indevida",
+    "request": "requer o ressarcimento da transferência a débito da conta",
+    "money": "6.491,82",
+    "date": "11/06/2024",
+    "negative": true
+  },
+  {
+    "pages": 26,
+    "opening": "vem propor ação de obrigação de fazer contra instituição",
+    "request": "requer a entrega dos extratos da conta de pagamento",
+    "money": "4.573,09",
+    "date": "28/08/2024",
+    "negative": false
+  },
+  {
+    "pages": 28,
+    "opening": "vem propor ação de resolução de contrato de crédito",
+    "request": "requer o cancelamento da averbação no benefício",
+    "money": "9.206,57",
+    "date": "13/11/2024",
+    "negative": true
+  }
+]

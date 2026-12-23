@@ -3,6 +3,7 @@ import { addBriefPage, type BriefExcerpt } from "./brief"
 import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
+import { onlyPagination } from "./scanPages"
 import { readBlocks } from "./pageText"
 
 GlobalWorkerOptions.workerSrc = worker
@@ -23,13 +24,15 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
   try {
     const pdf = await task.promise
     let firstPage="", secondPage=""
+    const scanPages:number[]=[]
     const excerpts: BriefExcerpt[] = []
     const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text }, (text,page)=>{
+      if (!text.trim() || onlyPagination(text)) scanPages.push(page)
       if (page===2) secondPage=text
       addBriefPage(excerpts,text,page)
     })
     const profile=documentProfile(firstPage,result.evidence,secondPage)
-    return { ...result, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    return { ...result, scanPages, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()

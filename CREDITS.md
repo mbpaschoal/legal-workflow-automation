@@ -139,3 +139,7 @@ Informational references only. No code, legal filings, models or external assets
 
 - [Jus Navigandi · Petições](https://jus.com.br/peticoes), autores das respectivas peças, consulta em 22/12/2026. Leitura editorial para avaliação agregada. Direitos dos titulares preservados. Nenhum texto ou documento redistribuído. Editorial reference only, no republication.
 - [scikit-learn contributors · Cross-validation](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/doc/modules/cross_validation.rst), v1.9.1, [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/COPYING). Separação por grupos como referência metodológica. Concept only, no code or new dependency.
+
+## v9.3 · Paginação e OCR / Page labels and OCR
+
+[Casos e avaliação próprios / Original cases and evaluation](evaluation/v93/README.md). [OCR-D contributors · Evaluation](https://github.com/OCR-D/spec/blob/master/ocrd_eval.md), consulta em 22/12/2026, referência conceitual para erros por caractere e página. Nenhum conteúdo incorporado. Same local evaluation tools as v6.6 and v6.7. No new dependencies, third-party documents or copied implementation.
