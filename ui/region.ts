@@ -101,3 +101,21 @@ export function paperThreshold({data,width,height}:ImageData, numericDate=false)
   }
   throw Error("region")
 }
+
+// Eligibility only. Never replace, pad, join or remove recognized characters.
+export function codeCandidate(value:string) {
+  const token=value.trim()
+  return token.length>=4 && token.length<=32 &&
+    /^[0-9OoIlSB| /]+$/.test(token) && token.split("/").length<=2 &&
+    (token.match(/[0-9]/g)?.length ?? 0)>=3
+}
+
+export function codeConflict(texts:string[]) {
+  const readings=texts.map(s=>s.trim()).filter(Boolean)
+  return readings.some(codeCandidate) && new Set(readings).size>1
+}
+
+export function fitsNative(area:number, used:number) {
+  return Number.isSafeInteger(area) && area>0 &&
+    Number.isSafeInteger(used) && used>0 && area+used<=limit
+}

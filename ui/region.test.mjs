@@ -103,3 +103,22 @@ test("paper estimate resists isolated dark marks and uses no artificial border",
   assert.equal(paper(150),130)
   assert.equal(paper(0),0)
 })
+
+import { codeCandidate, codeConflict, fitsNative } from "./region.ts"
+test("retry isolated codes without coercing slashes or confusing letters",()=>{
+  for(const value of ["009/32","0097/32","000716","O0123","I01234","0123 456"])
+    assert.ok(codeCandidate(value),value)
+  for(const value of ["","   ","ABCD","R$ 1.200,00","02/03/2025","1.000","2020-01-01","123\n456","8".repeat(33)])
+    assert.equal(codeCandidate(value),false,value)
+  assert.equal(codeConflict(["009/32","009732"]),true)
+  assert.equal(codeConflict(["O0123","00123"]),true)
+  assert.equal(codeConflict(["0123","123"]),true)
+  assert.equal(codeConflict(["00123","00123",""," "]),false)
+  assert.equal(codeConflict(["05/12/2003","05/02/2003"]),false)
+})
+test("source pass counts against the existing raster budget",()=>{
+  assert.ok(fitsNative(63837,621333+286740))
+  assert.ok(fitsNative(1,999999))
+  assert.equal(fitsNative(2,999999),false)
+  for(const n of [-1,0,NaN,Infinity,1.5])assert.equal(fitsNative(n,1),false)
+})

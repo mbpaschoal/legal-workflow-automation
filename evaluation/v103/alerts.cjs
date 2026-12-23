@@ -19,6 +19,8 @@ const wrongMonth = "Conferir em 02/04/2025"
 const missingDate = "Conferir em"
 const literal = "Conferir em 02/03/2025 <b>rascunho</b> &amp;"
 const reading = (text, second, extra = null) => ({ text, second, extra, angle: 0, color: false })
+// Synthetic worker replies exercise literal comparison independently of OCR accuracy.
+const codeReading = { ...reading("009/32", "0097/32"), native: "009732" }
 
 async function storageSnapshot(context, page) {
   return {
@@ -92,7 +94,10 @@ async function check(browser, width, en) {
     const contrast = panel.locator("[data-region-contrast]")
     const warning = panel.locator("[data-region-date]")
     const extra = panel.locator("[data-region-extra]")
-    const readingOutputs = dialog.locator("[data-region-result], [data-region-contrast], [data-region-date], [data-region-extra]")
+    const native = panel.locator("[data-region-native]")
+    const codeWarning = panel.locator("[data-region-code]")
+    const readingOutputs = dialog.locator("[data-region-result], [data-region-contrast], [data-region-date], " +
+      "[data-region-extra], [data-region-native], [data-region-code]")
     const input = field => panel.locator(`[data-region-field="${field}"]`)
 
     async function openCrop() {
@@ -129,16 +134,75 @@ async function check(browser, width, en) {
       assert.match(await warning.innerText(), t(/data|mês/i, /date|month/i))
     }
 
+    async function assertCodeWarning() {
+      await codeWarning.waitFor()
+      const message = await codeWarning.innerText()
+      assert.match(message, t(/código|identificador/i, /code|identifier/i))
+      assert.match(message, t(/imagem/i, /image/i))
+    }
+
     await open.press("Enter")
     await toggle.waitFor()
     await openCrop()
     assert.equal(await widen.count(), 0, "A ampliação deve ser oferecida depois da leitura")
+
+    await runCrop(codeReading)
+    await assertLiteral(primary, "009/32", "A leitura inicial preserva zeros e barra")
+    await assertLiteral(contrast, "0097/32", "O contraste preserva a inserção de dígito")
+    await assertLiteral(native, "009732", "A leitura nativa preserva zeros e a omissão da barra")
+    await assertCodeWarning()
+    assert.equal(await warning.count(), 0, "A divergência de código não deve ser apresentada como data")
+    await run.focus()
+    for (let step = 0; step < 6; step++) {
+      await page.keyboard.press("Tab")
+      if (await native.evaluate(element => document.activeElement === element)) break
+    }
+    assert.ok(await native.evaluate(element => document.activeElement === element),
+      "A leitura nativa deve ser alcançável com Tab")
+
+    await input("x").fill(String(crop.x + 1))
+    assert.equal(await readingOutputs.count(), 0, "Alterar a área descarta os textos e o aviso anterior")
+    await input("x").fill(String(crop.x))
+
+    await runCrop({ ...reading("O0123", "O0123"), native: "00123" })
+    await assertLiteral(primary, "O0123", "A letra O permanece literal")
+    await assertLiteral(native, "00123", "O dígito 0 permanece literal")
+    await assertCodeWarning()
+
+    // The source line is a date. Even three identical code replies can all be wrong.
+    await runCrop({ ...reading("0097/32", "0097/32"), native: "0097/32" })
+    await assertLiteral(primary, "0097/32", "O acordo não transforma a leitura em fato")
+    assert.equal(await codeWarning.count(), 0, "Três respostas idênticas não configuram divergência")
+    const codeGuidance = await status.innerText()
+    assert.match(codeGuidance, t(/confira.*imagem/i, /check.*image/i))
+    assert.match(codeGuidance, t(/podem?[^.]*err[oae]/i, /(?:may|can)[^.]*error|can misread/i))
+    assert.doesNotMatch(codeGuidance, t(/(?:código|identificador) (?:confirmado|verificado|correto)|certeza garantida/i,
+      /(?:verified|confirmed|correct) (?:code|identifier)|(?:code|identifier) (?:is )?(?:verified|confirmed|correct)|guaranteed accuracy/i))
+    assert.ok(await approve.isDisabled())
+
+    await runCrop(codeReading)
+    await assertCodeWarning()
+    await page.keyboard.press("Escape")
+    await panel.waitFor({ state: "detached" })
+    assert.ok(await dialog.isVisible())
+    assert.equal(await readingOutputs.count(), 0, "Fechar o recorte descarta os textos e o aviso de código")
+    await openCrop()
+
+    await runCrop(codeReading)
+    await assertCodeWarning()
+    await runCrop({ failed: true })
+    await status.getByText(t("Falha ao ler o recorte. Confira a imagem ou tente novamente.",
+      "Could not read the cropped area. Check the image or try again."), { exact: true }).waitFor()
+    assert.equal(await readingOutputs.count(), 0, "A falha não mantém textos ou aviso da tentativa anterior")
+    assert.ok(await run.isEnabled())
 
     await runCrop(reading(original, wrongMonth))
     await assertLiteral(primary, original, "A leitura inicial preserva o mês")
     await assertLiteral(contrast, wrongMonth, "O contraste preserva o mês divergente")
     await assertDateWarning()
     assert.equal(await extra.count(), 0)
+    assert.equal(await native.count(), 0, "A leitura nativa é opcional")
+    assert.equal(await codeWarning.count(), 0, "Datas divergentes geram apenas o aviso de data")
 
     await runCrop(reading(original, missingDate))
     await assertLiteral(primary, original, "A data permanece na leitura inicial")
@@ -166,15 +230,6 @@ async function check(browser, width, en) {
 
     await runCrop(reading(original, wrongMonth, literal))
     await assertLiteral(extra, literal, "A leitura deve ser refeita após fechar o recorte")
-    await assertDateWarning()
-    await runCrop({ failed: true })
-    await status.getByText(t("Falha ao ler o recorte. Confira a imagem ou tente novamente.",
-      "Could not read the cropped area. Check the image or try again."), { exact: true }).waitFor()
-    assert.equal(await readingOutputs.count(), 0, "A falha não mantém textos ou aviso da tentativa anterior")
-    assert.ok(await run.isEnabled())
-
-    await runCrop(reading(original, wrongMonth, literal))
-    await assertLiteral(extra, literal, "O recorte pode ser lido novamente após uma falha")
     await assertDateWarning()
     const widenButton = widen.and(panel.getByRole("button", {
       name: t("Ampliar laterais", "Widen crop"), exact: true,

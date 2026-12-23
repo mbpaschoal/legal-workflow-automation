@@ -1,4 +1,4 @@
-import { enlarge, paperThreshold, suppressRule } from "./region"
+import { codeCandidate, fitsNative, enlarge, paperThreshold, suppressRule } from "./region"
 import { smoothCopy } from "./smooth"
 import { missingLawHeading, recoverLawHeading, recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
@@ -57,6 +57,7 @@ self.onmessage = async ({data}) => {
         }
         // Optional lower magnification. Keep both previous readings even
         // when the combined pixel budget excludes this pass.
+        let used=image.width*image.height
         let extra:string|null=null
         // Do not turn a blank/abstention into a standalone guess.
         if(text || second) try {
@@ -64,6 +65,7 @@ self.onmessage = async ({data}) => {
           // again. Never rewrite the recognized characters.
           const hasDate=/\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b/.test(text+" "+(second??""))
           const smaller=enlarge(data.pixels,true,hasDate)
+          used+=smaller.width*smaller.height
           // A stricter threshold separates dark strokes that can close a digit.
           const threshold=paperThreshold(data.pixels,hasDate)
           const pixels=smaller.data
@@ -73,7 +75,26 @@ self.onmessage = async ({data}) => {
           const other=engine.getText().trim()
           if(other && other!==text && other!==second && other.length<=64_000) extra=other
         } catch { /* A skipped or failed alternative supplies no evidence. */ }
-        self.postMessage({text,second,extra,angle:0,color:false})
+        // Read at source resolution once. Interpolation can turn a 7 into
+        // a slash. Preserve every previous reading and never guess a digit.
+        let native:string|null=null
+        const readings=[text, second??"", extra??""]
+        const source=data.pixels
+        if(!rule && fitsNative(source.width*source.height,used) && readings.some(codeCandidate)) {
+          try {
+            // An isolated edge slash may have lost a faint horizontal stroke.
+            // Increase contrast in the worker's final copy only.
+            if(readings.some(s=>codeCandidate(s) && (s.startsWith("/") || s.endsWith("/")))) {
+              const v=source.data
+              for(let i=0;i<v.length;i+=4)
+                v[i]=v[i+1]=v[i+2]=.299*v[i]+.587*v[i+1]+.114*v[i+2]<172 ? 0 : 255
+            }
+            engine.loadImage(source)
+            const original=engine.getText().trim()
+            if(original && original.length<=64_000 && !readings.includes(original)) native=original
+          } catch { /* An optional pass cannot invalidate earlier evidence. */ }
+        }
+        self.postMessage({text,second,extra,native,angle:0,color:false})
         return
       }
       if(data.smooth===true) {

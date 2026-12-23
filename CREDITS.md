@@ -2,6 +2,10 @@
 
 [English README](README.md) · [README em português](README.pt-BR.md) · [Browser license texts / Licenças do navegador](ui/public/licenses.txt) · [Published notices / Avisos publicados](https://mbpaschoal.github.io/legal-workflow-automation/licenses.txt)
 
+## v10.5 · Códigos / Codes
+
+[Avaliação / Evaluation](evaluation/v105/README.md) · Referências de método / Method references — [Tesseract contributors, Image quality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#rescaling), [Robert Knight, tesseract-wasm 0.11.0](https://github.com/robertknight/tesseract-wasm/tree/v0.11.0), [Konstantin Bulatov, Daniil Matalov & Vladimir V. Arlazarov, MIDV-2019, field evaluation](https://arxiv.org/html/1910.04009#S3). Sem reprodução de conteúdo ou dados. Geradores e comparação literal originais do Codex para o projeto. / No content or datasets imported. Original generators and literal comparison by Codex. Existing software and notices unchanged.
+
 ## v9.1 · Avaliação / Evaluation
 
 [Estudo agregado / Aggregate study](evaluation/v91/README.md). Referência conceitual para precisão e cobertura / Conceptual metric reference — [scikit-learn developers, 1.9.1](https://github.com/scikit-learn/scikit-learn/releases/tag/1.9.1), [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/1.9.1/COPYING). Sem código importado. Leitura local independente / Separate local text reading — [pypdf contributors, 6.21.4](https://pypi.org/project/pypdf/6.21.4/), BSD-3-Clause. Neither tool was modified or redistributed. No real filings or extracts included.

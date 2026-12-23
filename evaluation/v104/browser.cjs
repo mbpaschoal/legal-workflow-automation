@@ -49,6 +49,9 @@ async function run(engine) {
         for(const [key,value] of Object.entries(box)) {
           await dialog.locator('[data-region-field="'+key+'"]').fill(String(value))
         }
+        const previous = await page.locator(".decision dl").innerText()
+        const native = dialog.locator("[data-region-native]")
+        const warning = dialog.locator("[data-region-code]")
         async function read() {
           await dialog.locator("[data-region-read]").click()
           await dialog.locator(".region-tools [role=status]").filter({
@@ -61,20 +64,27 @@ async function run(engine) {
           return texts
         }
         const texts = await read()
+        const raw = (await native.allTextContents())[0] ?? ""
+        const conflict = await warning.isVisible()
         const widened = []
+        let wideRaw = ""
         if(texts.some(s=>s.trim())) {
           await dialog.locator("[data-region-widen]").click()
+          assert.equal(await native.count() + await warning.count(),0)
           widened.push(...await read())
+          wideRaw = (await native.allTextContents())[0] ?? ""
         }
         await dialog.locator(".close-preview").click()
         await dialog.waitFor({state:"hidden"})
+        assert.equal(await native.count() + await warning.count(),0)
+        assert.equal(await page.locator(".decision dl").innerText(),previous)
         assert.equal(await page.locator("[data-region-result],[data-region-extra],[data-region-contrast]").count(),0)
         assert.deepEqual(await snapshot(),before)
         await page.reload()
         await page.locator(".welcome").waitFor()
         assert.deepEqual(await snapshot(),before)
         assert.deepEqual(errors,[])
-        rows.push({id,texts,widened})
+        rows.push({id,texts,widened,raw,wideRaw,conflict})
       } finally {
         await context.close()
       }

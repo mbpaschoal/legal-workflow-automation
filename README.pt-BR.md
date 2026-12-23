@@ -1,6 +1,8 @@
 # LegalFlow AI
 
-**[Experimentar o LegalFlow AI v10.3](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+**[Experimentar o LegalFlow AI v10.5](https://mbpaschoal.github.io/legal-workflow-automation/)** · Inteligência documental para o contencioso cível. Clique em **Analisar a inicial** e selecione a defesa do réu. Confira as alegações, os pedidos de indenização e a página original antes de preparar a contestação.
+
+[Conferência de códigos](evaluation/v105/README.md) · Nos 24 códigos sintéticos reservados, uma opção exata apareceu em 24 casos nos dois navegadores. O WebKit passou de 23 para 24 e o Chromium manteve 24. A primeira leitura acertou 18 e 20, respectivamente. Confira na imagem, sobretudo se houver letras entre números.
 
 [Auditoria de exatidão numérica](evaluation/v104/README.md) · Campos sintéticos. Primeira leitura 30/36, pelo menos uma alternativa exata 35/36. Validação em iniciais bancárias individuais reais pendente.
 

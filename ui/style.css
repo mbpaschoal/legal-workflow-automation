@@ -254,8 +254,8 @@ dialog p {margin-bottom:16px}
 .region-tools .region-actions button {position:static;margin:0;max-width:100%;white-space:normal}
 .region-tools .region-actions .primary {background:var(--ink)}
 .region-tools .region-actions .primary:hover:not(:disabled) {background:#303c61}
-.region-tools [data-region-date] {color:var(--ink);border-radius:10px 10px 10px 4px}
-.region-tools [data-region-result],.region-tools [data-region-contrast],.region-tools [data-region-extra] {white-space:pre-wrap;overflow-wrap:anywhere;max-height:30svh;overflow:auto;font:18px/1.55 Georgia,serif}
+.region-tools [data-region-date],.region-tools [data-region-code] {color:var(--ink);border-radius:10px 10px 10px 4px}
+.region-tools [data-region-result],.region-tools [data-region-contrast],.region-tools [data-region-extra],.region-tools [data-region-native] {white-space:pre-wrap;overflow-wrap:anywhere;max-height:30svh;overflow:auto;font:18px/1.55 Georgia,serif}
 .scan-layout section {margin-top:10px;background:var(--ink);color:var(--paper);padding:24px;border-radius:24px 24px 24px 4px}
 .scan-layout section p {margin:14px 0}
 .scan-layout section strong {color:#ffe075}

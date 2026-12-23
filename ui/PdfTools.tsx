@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { FileUp, FileSearch } from "lucide-react"
 import type { Reading } from "./ocr"
 import type { readPdf } from "./pdf"
-import { cropBox, dateConflict, widen, type Region } from "./region"
+import { codeCandidate, codeConflict, cropBox, dateConflict, widen, type Region } from "./region"
 
 export type Analysis = Awaited<ReturnType<typeof readPdf>>
 type Translate = (pt: string, en: string) => string
@@ -175,9 +175,14 @@ function Preview({ file, page, scan, close, t, enable }: {
   const regionText = regionReading?.text ?? ""
   const contrast = regionReading?.second ?? ""
   const scale = regionReading?.extra ?? ""
+  const native = regionReading?.native ?? ""
   const scaleKey = comparableText(scale)
   const showScale = !!scaleKey && ![regionText,contrast].some(text=>comparableText(text)===scaleKey)
-  const reviewDate = regionState==="done" && dateConflict([regionText,contrast,scale].filter(text=>text.trim()))
+  const nativeKey = comparableText(native)
+  const showNative = !!nativeKey && ![regionText,contrast,scale].some(text=>comparableText(text)===nativeKey)
+  const regionTexts = [regionText,contrast,scale,native].filter(text=>text.trim())
+  const reviewDate = regionState==="done" && dateConflict(regionTexts)
+  const reviewCode = regionState==="done" && !reviewDate && codeConflict(regionTexts)
   const pageReading = state==="reading" || smoothing
   const comparison = !reading || reading.second===null ? "unavailable" :
     reading.text.normalize("NFC")===reading.second.normalize("NFC") ? "same" : "different"
@@ -333,7 +338,7 @@ function Preview({ file, page, scan, close, t, enable }: {
       signal.throwIfAborted()
       if (pending.current!==controller) return
       setRegionReading(result)
-      setRegionState([result.text,result.second,result.extra].some(text=>text?.trim()) ? "done" : "empty")
+      setRegionState([result.text,result.second,result.extra,result.native].some(text=>text?.trim()) ? "done" : "empty")
     } catch {
       controller.abort()
       if (pending.current===controller) setRegionState("failed")
@@ -478,6 +483,12 @@ function Preview({ file, page, scan, close, t, enable }: {
                 {reviewDate && <p className="warning" data-region-date><strong>{t(
                   "Confira a data na imagem. As leituras divergem ou uma delas não mostra a data.",
                   "Check the date against the image. The readings disagree or one omits the date.")}</strong></p>}
+                {reviewCode && <p className="warning" data-region-code><strong>{t(
+                  "As leituras do código divergem. Confira os zeros na imagem.",
+                  "The code readings differ. Check the zeros against the image.")}</strong></p>}
+                {!reviewDate && regionTexts.some(codeCandidate) && <p data-region-check>{t(
+                  "Compare 0 e O, 1 e I, 7 e / com a imagem, mesmo quando as leituras coincidem.",
+                  "Compare 0 and O, 1 and I, 7 and / with the image even when readings agree.")}</p>}
                 {regionText.trim() && <p data-region-result role="region" tabIndex={0} lang="pt-BR"
                   aria-label={t("Texto reconhecido no recorte","Recognized text in the crop")}>{regionText}</p>}
                 {contrast.trim() && <>
@@ -489,6 +500,11 @@ function Preview({ file, page, scan, close, t, enable }: {
                   <strong>{t("Outra escala","Another scale")}</strong>
                   <p data-region-extra role="region" tabIndex={0} lang="pt-BR"
                     aria-label={t("Recorte em outra escala","Crop at another scale")}>{scale}</p>
+                </>}
+                {showNative && <>
+                  <strong>{t("Sem ampliação","Without upscaling")}</strong>
+                  <p data-region-native role="region" tabIndex={0} lang="pt-BR"
+                    aria-label={t("Recorte sem ampliação","Crop without upscaling")}>{native}</p>
                 </>}
               </>}
             </div>
