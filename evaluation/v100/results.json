@@ -1,0 +1,358 @@
+{
+  "chromium": {
+    "development": {
+      "pages": 15,
+      "already_available": 10,
+      "newly_available": 5,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 8,
+          "before": 7,
+          "after": 7,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 4,
+          "unlocked_hits": 2
+        },
+        "date": {
+          "paired": 8,
+          "before": 5,
+          "after": 5,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 1
+        },
+        "identifier": {
+          "paired": 10,
+          "before": 6,
+          "after": 9,
+          "gains": 3,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 2
+        },
+        "phrase": {
+          "paired": 10,
+          "before": 8,
+          "after": 8,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 1
+        }
+      }
+    },
+    "source": {
+      "pages": 9,
+      "already_available": 7,
+      "newly_available": 2,
+      "blank_before": 1,
+      "fields": {
+        "amount": {
+          "paired": 5,
+          "before": 3,
+          "after": 3,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 4,
+          "before": 1,
+          "after": 1,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        },
+        "identifier": {
+          "paired": 7,
+          "before": 3,
+          "after": 3,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        },
+        "phrase": {
+          "paired": 7,
+          "before": 3,
+          "after": 4,
+          "gains": 1,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        }
+      }
+    },
+    "year": {
+      "pages": 3,
+      "already_available": 3,
+      "newly_available": 0,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 3,
+          "before": 3,
+          "after": 3,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 3,
+          "before": 1,
+          "after": 1,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "identifier": {
+          "paired": 3,
+          "before": 2,
+          "after": 3,
+          "gains": 1,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "phrase": {
+          "paired": 3,
+          "before": 2,
+          "after": 2,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        }
+      }
+    },
+    "fresh": {
+      "pages": 12,
+      "already_available": 12,
+      "newly_available": 0,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 12,
+          "before": 10,
+          "after": 10,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "identifier": {
+          "paired": 12,
+          "before": 8,
+          "after": 8,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "phrase": {
+          "paired": 12,
+          "before": 9,
+          "after": 9,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 9,
+          "before": 9,
+          "after": 9,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        }
+      }
+    }
+  },
+  "webkit": {
+    "development": {
+      "pages": 15,
+      "already_available": 10,
+      "newly_available": 5,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 8,
+          "before": 7,
+          "after": 7,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 4,
+          "unlocked_hits": 3
+        },
+        "date": {
+          "paired": 8,
+          "before": 5,
+          "after": 5,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 2
+        },
+        "identifier": {
+          "paired": 10,
+          "before": 6,
+          "after": 9,
+          "gains": 3,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 2
+        },
+        "phrase": {
+          "paired": 10,
+          "before": 6,
+          "after": 7,
+          "gains": 1,
+          "losses": 0,
+          "unlocked": 5,
+          "unlocked_hits": 1
+        }
+      }
+    },
+    "source": {
+      "pages": 9,
+      "already_available": 7,
+      "newly_available": 2,
+      "blank_before": 1,
+      "fields": {
+        "amount": {
+          "paired": 5,
+          "before": 3,
+          "after": 3,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 4,
+          "before": 1,
+          "after": 1,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        },
+        "identifier": {
+          "paired": 7,
+          "before": 3,
+          "after": 3,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        },
+        "phrase": {
+          "paired": 7,
+          "before": 3,
+          "after": 4,
+          "gains": 1,
+          "losses": 0,
+          "unlocked": 2,
+          "unlocked_hits": 2
+        }
+      }
+    },
+    "year": {
+      "pages": 3,
+      "already_available": 3,
+      "newly_available": 0,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 3,
+          "before": 2,
+          "after": 2,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 3,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "identifier": {
+          "paired": 3,
+          "before": 2,
+          "after": 3,
+          "gains": 1,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "phrase": {
+          "paired": 3,
+          "before": 2,
+          "after": 2,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        }
+      }
+    },
+    "fresh": {
+      "pages": 12,
+      "already_available": 12,
+      "newly_available": 0,
+      "blank_before": 0,
+      "fields": {
+        "amount": {
+          "paired": 12,
+          "before": 11,
+          "after": 11,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "identifier": {
+          "paired": 12,
+          "before": 8,
+          "after": 8,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "phrase": {
+          "paired": 12,
+          "before": 8,
+          "after": 8,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        },
+        "date": {
+          "paired": 9,
+          "before": 8,
+          "after": 8,
+          "gains": 0,
+          "losses": 0,
+          "unlocked": 0,
+          "unlocked_hits": 0
+        }
+      }
+    }
+  }
+}

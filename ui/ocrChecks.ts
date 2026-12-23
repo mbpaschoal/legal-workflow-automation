@@ -302,10 +302,31 @@ export function recoverReading(first:string,second:string,read:(strong:boolean,c
   }
 }
 
+// A visible round ending can contradict the last digits even if both
+// passes agree. This is only a review cue, never a full words-to-money parser.
+function checkRoundEnding(text:string, pass:1|2, warnings:Warning[]) {
+  if(text.length>MAX_READING || warnings.length>=MAX_WARNINGS) return
+  const pair=/(?<![\p{L}\p{N}])R\$\s{0,4}(\d{1,3}(?:\.\d{3}){0,4}|\d{1,15}),(\d{2})\s{0,6}\(([\p{L}\s,.:]{1,72})\)/giu
+  let cursor=0, line=1
+  for(const m of text.matchAll(pair)) {
+    if(m[0].length>MAX_RAW || m[0].split(/\r\n|[\r\n]/).length>3) continue
+    const ending=/\b(mil|cem|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos)\s+reais$/iu.exec(m[3].trim())
+    if(!ending) continue
+    const digits=m[1].replaceAll(".","")
+    if(m[2]==="00" && digits.endsWith(ending[1].toLowerCase()==="mil"?"000":"00")) continue
+    line+=text.slice(cursor,m.index).split(/\r\n|[\r\n]/).length-1
+    cursor=m.index
+    warnings.push({pass,line,kind:"amount",raw:m[0]})
+    if(warnings.length>=MAX_WARNINGS) break
+  }
+}
+
 // Display-only fallback. It cannot affect OCR selection, the text, or approval.
 // A damaged heading can prevent an exact match even with an identical amount.
 export function reviewWarnings(first:string,second:string|null) {
   const warnings=checkReadings(first,second)
+  checkRoundEnding(first,1,warnings)
+  if(second && first!==second) checkRoundEnding(second,2,warnings)
   if(!second || first===second || warnings.length>=MAX_WARNINGS ||
      Math.max(first.length,second.length)>1600) return warnings
   // A broken final letter of “não” can hide a polarity change. Require
@@ -342,4 +363,38 @@ export function reviewWarnings(first:string,second:string|null) {
     warnings.push({pass:2,line:right.line,kind:"dateMismatch",raw:right.raw})
   }
   return warnings
+}
+
+// Only a standalone heading near the top of a short scan can request
+// confirmation. A citation in prose must not trigger a full-page retry.
+function lawNumber(text:string) {
+  const lines=text.split(/\r?\n/u)
+  const headings=lines.filter(line=>/^lei[ \t]*n[º°o]/iu.test(line.trim()))
+  if(headings.length!==1 || text.indexOf(headings[0])>320) return
+  return /^lei[ \t]*n[º°o][.,]?[ \t]*(\d{1,6}\/\d{2}(?:\d{2})?)$/iu.exec(headings[0].trim())?.[1]
+}
+
+export function missingLawHeading(first:string,second:string) {
+  if(!second || Math.max(first.length,second.length)>3200) return false
+  const id=lawNumber(first)
+  return !!id && !lawNumber(second) && !second.includes(id)
+}
+
+export function recoverLawHeading(first:string,second:string,read:()=>string) {
+  if(!missingLawHeading(first,second)) return second
+  try {
+    const next=read()
+    if(next.length>3200 || next.length<.85*second.length || lawNumber(next)!==lawNumber(first)) return second
+    // Compare complete lists, including repetitions. Do not trade a number
+    // for a better title or splice one part of a reading into another.
+    const protectedLines=(s:string)=>s.split(/\r?\n/u).map(l=>l.trim())
+      .filter(l=>/\b(?:n[aã]o|sem|nem|nunca|jamais|nenhu(?:m|ma|ns|mas))\b/iu.test(l))
+    const extraFields=/\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}(?:º)?\s+de\s+(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d\.?\d{3}\b|(?:[+\p{Dash}−][\t\p{Zs}]*)?\d+(?:[.,]\d+)?\s*%/giu
+    const protectedFields=(s:string)=>JSON.stringify([scanFields(s),protectedLines(s),s.match(extraFields)])
+    if(protectedFields(second)!==protectedFields(next)) return second
+    if(/[\p{Dash}+−][\t\p{Zs}]*R[$S5]/iu.test(second+"\n"+next)) return second
+    return next
+  } catch {
+    return second
+  }
 }

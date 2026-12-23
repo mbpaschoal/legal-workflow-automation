@@ -38,9 +38,13 @@ function App({ data }: { data: Data }) {
   const [imports, setImports] = useState<(Analysis & { id: number; file: File })[]>([])
   const [generation, restart] = useState(0)
   const [page, preview] = useState<number | null>(null)
-  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, ...item}) => item)]
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, ...item}) => item)]
   const pdf = imports.find(item => item.id === selected)
-  const paginationOnly = pdf && pdf.scanPages.length > pdf.unreadable.length
+  const scanLabel = pdf?.hasScannerMark
+    ? t("Páginas sem texto, só com numeração ou marca do scanner","Pages with no text, only numbering or a scanner watermark")
+    : pdf && pdf.scanPages.length > pdf.unreadable.length
+      ? t("Páginas sem texto ou só com numeração","Pages with no text or only numbering")
+      : t("Páginas sem texto legível", "Pages without readable text")
   const current = cases.find(c => c.id === selected)!
   const reviews = Object.fromEntries(cases.map(c => [c.id, latest(log.entries, caseKey(c))]))
   const stats=reviewStats(cases,log.entries)
@@ -311,7 +315,8 @@ function App({ data }: { data: Data }) {
           <article key={selected}>
             {pdf && <p className="source">{pdf.source.name} · {pdf.source.pages} {pdf.source.pages === 1 ? t("página","page") : t("páginas","pages")}</p>}
             {pdf && pdf.scanPages.length > 0 && <div className="scan-entry">
-              <h3>{paginationOnly ? t("Conferir páginas sem texto ou só com numeração","Check pages with no text or only numbering") : t("Conferir páginas sem texto","Check pages without text")}</h3>
+              <h3>{pdf.hasScannerMark ? t("Conferir digitalizações com OCR","Check scans with OCR") :
+                pdf.scanPages.length > pdf.unreadable.length ? t("Conferir páginas sem texto ou só com numeração","Check pages with no text or only numbering") : t("Conferir páginas sem texto","Check pages without text")}</h3>
               <p>{t("Compare a imagem com uma leitura automática em português. A revisão manual continua obrigatória.",
                 "Compare the image with a Portuguese transcript. Manual review is still required.")}</p>
               <div className="pages">
@@ -365,7 +370,7 @@ function App({ data }: { data: Data }) {
             {pdf.evidence.some(f => f.check === "wording") && <p role="alert">{t("Não foi possível conciliar os algarismos com o valor por extenso. Confira ambos no original.", "Could not reconcile the digits with the written amount. Check both in the original.")}</p>}
             {pdf.evidence.some(f => f.kind === "uncertain" && !f.check) && <p role="alert">{t("Quantia ambígua. Confira o trecho.", "Ambiguous amount. Check the excerpt.")}</p>}
             {pdf.conflict && <p role="alert">{t("Valores divergentes. Confirme a quantia ou encaminhe.", "Conflicting amounts. Verify the amount or refer.")}</p>}
-            {pdf.scanPages.length > 0 && <p role="alert">{paginationOnly ? t("Páginas sem texto ou só com numeração","Pages with no text or only numbering") : t("Páginas sem texto legível", "Pages without readable text")} · {pdf.scanPages.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
+            {pdf.scanPages.length > 0 && <p role="alert">{scanLabel} · {pdf.scanPages.join(", ")}. {t("Encaminhe para revisão manual.", "Refer for manual review.")}</p>}
           </>}
           {narrated && <p role="alert" data-decision-warning>{t("O título indica uma decisão. O pedido pode ser apenas um relato. Confira o que o juízo decidiu antes de tratar o caso como urgente.",
             "The heading suggests a ruling. The request may be reported speech. Check the court’s decision before treating this as urgent.")}</p>}

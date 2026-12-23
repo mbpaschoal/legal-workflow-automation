@@ -1,9 +1,9 @@
-import { recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
+import { missingLawHeading, recoverLawHeading, recoverReading, shadowConflict, preferShadow } from "./ocrChecks"
 import { alternate } from "./alternate"
 import { createOCREngine } from "./vendor/tesseract-wasm/lib.js"
 
 // Normalize uneven lighting only for the OCR copy. Integral sums keep work linear.
-function enhance({data,width,height}:ImageData) {
+function enhance({data,width,height}:ImageData, gain=5) {
   const stride = width+1
   const sums = new Uint32Array(stride*(height+1))
   for (let y=0; y<height; y++) {
@@ -23,7 +23,7 @@ function enhance({data,width,height}:ImageData) {
         -sums[top*stride+right]+sums[top*stride+left]
       const i = 4*(y*width+x)
       const mean = total/((bottom-top)*(right-left))
-      data[i] = data[i+1] = data[i+2] = 255+5*(data[i]-mean)
+      data[i] = data[i+1] = data[i+2] = 255+gain*(data[i]-mean)
     }
   }
 }
@@ -53,7 +53,15 @@ self.onmessage = async ({data}) => {
           return engine.getText().trim()
         }
         let selected=second
-        if(faded && shadowConflict(text,second)) {
+        if(missingLawHeading(text,second)) {
+          selected=recoverLawHeading(text,second,()=>{
+            // Reuse the original geometry. Deskew can fuse slashes in a heading.
+            enhance(original,5.6)
+            retryAngle=0
+            engine.loadImage(original)
+            return engine.getText().trim()
+          })
+        } else if(faded && shadowConflict(text,second)) {
           try { selected=preferShadow(text,second,read("shadow")) }
           catch { /* Keep both previous readings. */ }
         } else {

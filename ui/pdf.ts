@@ -3,10 +3,14 @@ import { addBriefPage, type BriefExcerpt } from "./brief"
 import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url"
-import { onlyPagination } from "./scanPages"
+import { onlyPagination, onlyScannerMark } from "./scanPages"
 import { readBlocks } from "./pageText"
 
 GlobalWorkerOptions.workerSrc = worker
+
+function openDocument(data: ArrayBuffer) {
+  return getDocument({ data, wasmUrl: new URL("./pdfjs/", window.location.href).href })
+}
 
 export async function readPdf(file: File, signal: AbortSignal, progress?: (done:number,total:number)=>void) {
   signal.throwIfAborted()
@@ -16,7 +20,7 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
   const digest = await crypto.subtle.digest("SHA-256", bytes)
   const sha256 = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("")
   signal.throwIfAborted()
-  const task = getDocument({ data: bytes })
+  const task = openDocument(bytes)
   let disposal: Promise<void> | undefined
   const dispose = () => disposal ??= task.destroy()
   const abort = () => { void dispose().catch(() => {}) }
@@ -25,14 +29,17 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
     const pdf = await task.promise
     let firstPage="", secondPage=""
     const scanPages:number[]=[]
+    let hasScannerMark=false
     const excerpts: BriefExcerpt[] = []
     const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text }, (text,page)=>{
-      if (!text.trim() || onlyPagination(text)) scanPages.push(page)
+      const mark=onlyScannerMark(text)
+      if(mark) hasScannerMark=true
+      if (!text.trim() || onlyPagination(text) || mark) scanPages.push(page)
       if (page===2) secondPage=text
       addBriefPage(excerpts,text,page)
     })
     const profile=documentProfile(firstPage,result.evidence,secondPage)
-    return { ...result, scanPages, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    return { ...result, scanPages, hasScannerMark, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()
@@ -42,7 +49,7 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
 export async function showPage(file: File, number: number, canvas: HTMLCanvasElement, scan: boolean, signal:AbortSignal) {
   const data = await file.arrayBuffer()
   signal.throwIfAborted()
-  const task = getDocument({ data })
+  const task = openDocument(data)
   let disposal: Promise<void> | undefined
   const dispose = () => disposal ??= task.destroy()
   const abort = () => { void dispose().catch(() => {}) }
