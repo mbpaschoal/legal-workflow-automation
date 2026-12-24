@@ -283,3 +283,7 @@ Original bilingual copy and new recordings of the project. These references info
 
 - Government Digital Service · [Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/) · [Discussion 6038](https://github.com/alphagov/govuk-design-system/discussions/6038) · [MIT for code](https://github.com/alphagov/govuk-design-system/blob/main/LICENSE).
 - W3C · [WCAG 2.2, Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible) · [Reflow](https://www.w3.org/TR/WCAG22/#reflow).
+
+## v16.3 · Métodos / Methods
+
+[CheckList](https://aclanthology.org/2020.acl-main.442/), Ribeiro et al., ACL 2020, [repository](https://github.com/marcotcr/checklist) (MIT). [Código de Processo Civil](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm), Brasil, Lei 13.105/2015, arts. 298–300, 319 IV e 489 §1º V. Referências para contrastar pedidos, decisões e precedentes. Casos e regras próprios, sem incorporar código ou textos das fontes. These references informed the contrast tests. No external code or excerpts were incorporated.

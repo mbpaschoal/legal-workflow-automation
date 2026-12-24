@@ -22,7 +22,7 @@ export function RequestMap({items,open,t,money,limited}:{
     {amounts.size>1 && <p className="warning" data-difference>{t("Valores diferentes. Confira a retificação e a origem de cada quantia antes de somar ou corrigir.",
       "Amounts differ. Check the correction and each source before adding or changing any amount.")}</p>}
     {items.map((f,i)=><div className="request-entry" key={i} data-find={f.kind} data-page={f.page} data-cents={f.cents} data-when={f.when}>
-      <strong>{labels[f.kind]}{f.cents!==undefined && " · "+money(f.cents)}</strong>
+      <strong>{f.needsContext ? t("Possível pedido de tutela · confira autoria e condições","Possible request for relief · check who asked and on what terms") : labels[f.kind]}{f.cents!==undefined && " · "+money(f.cents)}</strong>
       <blockquote lang="pt-BR">{f.quote}</blockquote>
       <button className="outline" onClick={()=>open(f.page)}>{t("Conferir página","Check page")} {f.page}</button>
     </div>)}

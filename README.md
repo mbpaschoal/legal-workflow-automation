@@ -2,9 +2,11 @@
 
 [Português](README.pt-BR.md)
 
-## v16.2 · Which request needs the defense lawyer’s attention first?
+## v16.3 · Which request needs the defense lawyer’s attention first?
 
-[Try the simulation in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot-en) · [Videos and walkthrough](docs/walkthrough-v16.md) · [Case study](docs/case-v16.md#english)
+[Try the simulation in English](https://mbpaschoal.github.io/legal-workflow-automation/v16.3/#pilot-en) · [Videos and walkthrough](docs/walkthrough-v16.md) · [Case study](docs/case-v16.md#english)
+
+[Requests without headings](evaluation/v16.3/README.md) · The new rule surfaces excerpts for human review. Queue priorities are unchanged. [v16.2](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/)
 
 You’re preparing a bank’s defense. A customer asks the court to halt a charge immediately. After an interrupted transfer, all three records are back in the queue, but the request has lost its urgency flag. How would you catch what the count missed?
 

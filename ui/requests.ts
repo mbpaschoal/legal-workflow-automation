@@ -4,6 +4,7 @@ export type Finding = {
   quote: string
   cents?: number
   when?: string
+  needsContext?: true
 }
 
 type Section = 'neutral' | 'merit' | 'urgent' | 'precedent' | 'correction' | 'response'
@@ -95,8 +96,22 @@ function explicitTime(text: string): string | undefined {
     + 'T' + hour.padStart(2, '0') + ':' + minute
 }
 
-export function requests(text: string, page: number, onLimit?: () => void): Finding[] {
+// A missing heading is not permission to promote every mention of relief.
+// Require a direct present-tense request and its object in one clause.
+function directRelief(subject: string): boolean {
+  if (subject.length > 400 || /["“”«»!?;]|\.(?!$)/u.test(subject)) return false
+  if (/\b(?:se|caso|quando|assim que|logo que|apos|no futuro|se vier|a depender|desde que|na dependencia|sob condicao|condicion\w*|subsidiari\w*|alternativ\w*|eventual\w*|hipotese|hipotetic\w*|exempl\w*|ilustra\w*|relat\w*|aleg\w*|anterior\w*|precedente|citado|citada|outro processo|(?<!usado por )(?<!usada por )terceiro|indefer\w*|negad\w*|sem efeito|nao(?! contratad[ao]s?\b)|revoga\w*|rejeit\w*|desist\w*|deferid\w*|concedid\w*)\b/u.test(subject)) return false
+  return /^(?:(?:a autora|o autor|a parte autora|a parte re|o reu|a re|[ao] requerente) )?(?:requer|pede|pleiteia|solicita|postula|requeremos) (?:a |uma )?(?:(?:concessao|deferimento) (?:de |da |de uma ))?(?:medida liminar|liminar|tutela (?:provisoria de urgencia|de urgencia|antecipada|cautelar))\b/u.test(subject)
+}
+
+// Treat uncertain authorship conservatively. Only the new fallback is affected.
+export function reportedContext(text: string) {
+  return /[“”«»"]|\b(?:acordao|sentenca|decisao|ementa|relatorio|transcri\w*|jurisprudencia|precedente|reproducao|reproduz\w*|cita\w*|certifico|formulou|narr\w*|relat\w*|informou|sustentou|argumentou|defendeu|aduziu|asseverou|afirmava|consta|alegou|afirmou|relatou|outro processo|autos anteriores|inicial anterior|inteiro teor)\b/u.test(fold(text))
+}
+
+export function requests(text: string, page: number, onLimit?: () => void, allowDirect = true): Finding[] {
   if (typeof text !== 'string' || text.length > MAX_PAGE || !Number.isSafeInteger(page) || page < 1) return []
+  const directAllowed = allowDirect && !reportedContext(text)
   let section: Section = 'neutral'
   let start: number | undefined
   let end = 0
@@ -132,8 +147,8 @@ export function requests(text: string, page: number, onLimit?: () => void): Find
     const current = subject.replace(MAIN,'').replace(/^(?:com (?:apoio|base|fundamento) (?:em|no)|a (?:luz|vista) d[oa]) (?:precedente|julgado|jurisprudencia)\b[^,]{0,140},\s*/u,'')
     const amounts = currency(body)
     const oneAmount = amounts.length === 1 ? amounts[0] : undefined
-    const add = (kind: Finding['kind'], cents?: number, when?: string) => {
-      findings.push({kind, page, quote, ...(cents === undefined ? {} : {cents}), ...(when === undefined ? {} : {when})})
+    const add = (kind: Finding['kind'], cents?: number, when?: string, needsContext = false) => {
+      findings.push({kind, page, quote, ...(needsContext ? {needsContext: true as const} : {}), ...(cents === undefined ? {} : {cents}), ...(when === undefined ? {} : {when})})
     }
 
     if (section === 'precedent' || REFERENCE.test(subject) || /^(?:o precedente|o julgado|a jurisprudencia)\b/u.test(subject)) {
@@ -160,8 +175,11 @@ export function requests(text: string, page: number, onLimit?: () => void): Find
       add('merit', oneAmount)
     } else if (MERIT_ITEM.test(body) || (section === 'merit' && (ITEM.test(body) || REQUEST.test(subject)))) {
       add('merit', BUDGET.test(body) || PAYMENT.test(body) ? undefined : oneAmount)
-    } else if (BUDGET.test(body) || PAYMENT.test(body)) {
-      add('other', oneAmount)
+    } else {
+      if (BUDGET.test(body) || PAYMENT.test(body)) add('other', oneAmount)
+      if (directAllowed && section === 'neutral' && directRelief(subject)) {
+        add('urgent', undefined, explicitTime(action), true)
+      }
     }
   }
 

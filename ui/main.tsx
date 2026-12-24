@@ -56,7 +56,7 @@ function App({ data }: { data: Data }) {
       if(target.isConnected) target.focus()
     }
   },[page])
-  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, ...item}) => {
+  const cases: Case[] = [...data.cases, ...imports.map(({file, profile, excerpts, scanPages, hasScannerMark, suggestions, suggestionsLimited, ...item}) => {
     const urgent=item.findings.filter(f=>f.kind==="urgent")
     // Keep the legacy intake snapshot untouched. This is the browser review queue.
     return {...item,priority:urgent.length || item.partial ? 1 : item.priority,
@@ -176,7 +176,7 @@ function App({ data }: { data: Data }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const requiresCheck = !!pdf && (pdf.needsReview || pdf.partial || pdf.findings.some(f=>f.kind==="urgent" || f.kind==="correction" || f.kind==="ruling") || narrated || amount !== "")
+  const requiresCheck = !!pdf && (pdf.suggestions.length>0 || pdf.suggestionsLimited || pdf.needsReview || pdf.partial || pdf.findings.some(f=>f.kind==="urgent" || f.kind==="correction" || f.kind==="ruling") || narrated || amount !== "")
   function decide(action: Entry["action"]) {
     if (blocked || (action === "approved" && (pdf?.partial || pdf?.scanPages.length || (requiresCheck && !verified)))) return
     verify(false)
@@ -356,7 +356,7 @@ function App({ data }: { data: Data }) {
                   </button>)}
               </div>
             </div>}
-            {pdf && (pdf.findings.length>0 || pdf.partial) && <RequestMap items={pdf.findings} open={preview} money={money} t={t} limited={pdf.partial}/>}
+            {pdf && (pdf.findings.length>0 || pdf.suggestions.length>0 || pdf.partial) && <RequestMap items={[...pdf.findings,...pdf.suggestions]} open={preview} money={money} t={t} limited={pdf.partial || pdf.suggestionsLimited}/>}
             {pdf && !pdf.scanPages.includes(1) && <ReviewGuide profile={pdf.profile} facts={pdf.evidence}
               t={t} open={()=>preview(pdf.profile.cuePage ?? 1)} jump={index=>{
                 setSheet(pages.length>1 ? pdf.evidence[index].page : 0)
@@ -404,7 +404,7 @@ function App({ data }: { data: Data }) {
           {!narrated && (!pdf || hasRequest) && <p>{hasRequest ? t("O pedido expresso exige conferência prioritária.","The explicit request requires priority review.")
             : current.priority ? t("Os valores das páginas 1 e 2 divergem. Confira a fonte ou encaminhe o caso.","The amounts on pages 1 and 2 disagree. Verify the source or refer the case.")
             : t("A tutela aparece apenas em um precedente. A regra dispensa revisão.","Relief is mentioned only in a precedent. The rule skips review.")}</p>}
-          <dl><dt>{t("Pedido de tutela","Relief requested")}</dt><dd>{narrated ? t("Conferir contexto","Check context") : hasRequest ? t("Sim","Yes") : t("Não identificado","Not identified")}</dd>
+          <dl><dt>{t("Pedido de tutela","Relief requested")}</dt><dd>{narrated || (pdf?.suggestions.length && !hasRequest) ? t("Conferir contexto","Check context") : hasRequest ? t("Sim","Yes") : t("Não identificado","Not identified")}</dd>
           <dt>{corrected ? t("Valor retificado","Corrected amount") : t("Valor original","Original amount")}</dt><dd>{current.cents === null ? t("Indeterminado","Unconfirmed") : money(current.cents)}</dd></dl>
           {done ? <div role="status"><strong><CircleCheck/> {status(done)}</strong>
             {done.action === "approved" && done.cents !== null && <p>{money(done.cents)}</p>}

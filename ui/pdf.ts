@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { requests, type Finding } from "./requests"
+import { requests, reportedContext, type Finding } from "./requests"
 import { addBriefPage, type BriefExcerpt } from "./brief"
 import { documentProfile } from "./documentProfile"
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist"
@@ -32,23 +32,36 @@ export async function readPdf(file: File, signal: AbortSignal, progress?: (done:
     const scanPages:number[]=[]
     let hasScannerMark=false
     const findings:Finding[]=[]
+    const suggestions:Finding[]=[]
+    let suggestionsLimited=false
     let partial=false
     const excerpts: BriefExcerpt[] = []
+    let allowDirect=true
     const result = await readBlocks(pdf, progress, signal, text=>{ firstPage=text }, (text,page)=>{
+      // Withhold the heading-free rule in judicial documents and quoted sections.
+      if (reportedContext(text)) allowDirect=false
       const mark=onlyScannerMark(text)
       if(mark) hasScannerMark=true
       if (!text.trim() || onlyPagination(text) || mark) scanPages.push(page)
       if (page===2) secondPage=text
       addBriefPage(excerpts,text,page)
       if (scanPages.at(-1)!==page) {
-        const items=requests(text,page,()=>{ partial=true })
+        const items:Finding[]=[]
+        for (const finding of requests(text,page,()=>{ partial=true },allowDirect)) {
+          // Suggestions cannot displace a confirmed finding or change queue priority.
+          if (!finding.needsContext) items.push(finding)
+          else if (suggestions.length<80) suggestions.push(finding)
+          else suggestionsLimited=true
+        }
         const capacity=80-findings.length
         if (items.length>capacity) partial=true
         findings.push(...items.slice(0,capacity))
       }
     })
     const profile=documentProfile(firstPage,result.evidence,secondPage)
-    return { ...result, findings, partial, scanPages, hasScannerMark, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
+    const remaining=80-findings.length
+    return { ...result, findings, suggestions:suggestions.slice(0,remaining),
+      suggestionsLimited:suggestionsLimited || suggestions.length>remaining, partial, scanPages, hasScannerMark, profile, excerpts, source: { name: file.name, pages: pdf.numPages, sha256 } }
   } finally {
     signal.removeEventListener("abort", abort)
     await dispose()

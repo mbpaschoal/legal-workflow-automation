@@ -99,14 +99,14 @@ export function Introduction({heading,enabled,t,run,open,busy,progress,message,c
     <section className="about">
       <div><h2>{t("Resultados dos testes","Test results")}</h2>
         <p>{t("Na v16, oito testes de navegador simularam a interrupção e o reenvio de três peças fictícias. Para conferir um resultado, compare o pedido de U-01 na página 2 com o precedente citado em P-02 na página 3. A avaliação explica o que foi medido e os limites da amostra.","In v16, eight browser tests simulated interrupted delivery and retry using three fictional filings. To check a result, compare the request in U-01 on page 2 with the cited precedent in P-02 on page 3. The evaluation explains what was measured and the limits of the sample.")}</p>
-        <a href={repo+"/blob/v16.2/evaluation/v16/README.md"}>{t("Avaliação do piloto","Pilot evaluation")}</a>
-        <a href={repo+"/blob/v16.2/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
+        <a href={repo+"/blob/v16.3/evaluation/v16/README.md"}>{t("Avaliação do piloto","Pilot evaluation")}</a>
+        <a href={repo+"/blob/v16.3/evaluation/defenses/V63.md"}>{t("Teste de 244 páginas","244-page test")}</a>
       </div>
       <div><h2>{t("Antes de decidir","Before you decide")}</h2>
         <p>{t("Confira o PDF original antes de registrar a decisão. A transcrição de imagens pode trocar datas e valores. Para confirmar um deferimento, procure a decisão neste processo. A equipe continua responsável por conferir os prazos.","Check the original PDF before recording a decision. Image transcription can misread dates and amounts. To confirm that relief was granted, look for a ruling in this case. The legal team remains responsible for checking deadlines.")}</p>
         <p>{t("Na revisão de PDFs, o navegador pode guardar as decisões e os valores neste dispositivo. Use somente documentos fictícios.","When reviewing PDFs, your browser can store decisions and amounts on this device. Use fictional documents only.")}</p>
-        <a href={repo+"/tree/v16.2"}>{t("Código da v16.2","v16.2 source code")}</a>
-        <a href={repo+"/blob/v16.2/SECURITY.md"}>{t("Segurança","Security")}</a>
+        <a href={repo+"/tree/v16.3"}>{t("Código da v16.3","v16.3 source code")}</a>
+        <a href={repo+"/blob/v16.3/SECURITY.md"}>{t("Segurança","Security")}</a>
       </div>
     </section>
     <div role="status" className="load-state">{busy ? <>{t("Lendo páginas… ","Reading pages… ")}{progress}<button onClick={cancel}>{t("Cancelar leitura","Cancel reading")}</button></> : message}</div>

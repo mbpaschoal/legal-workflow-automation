@@ -1,5 +1,11 @@
 # Changelog / Histórico de alterações
 
+## [v16.3](https://github.com/mbpaschoal/legal-workflow-automation/tree/v16.3) · 24/12/2026
+
+O [mapa de pedidos](evaluation/v16.3/README.md) recupera pedidos urgentes diretos sem título e preserva página e trecho. Confira a autoria no documento. [Simulação](https://mbpaschoal.github.io/legal-workflow-automation/v16.3/#pilot).
+
+The [request map](evaluation/v16.3/README.md) now shows direct requests for urgent relief without section headings. Verify the speaker on the source page. [Simulation](https://mbpaschoal.github.io/legal-workflow-automation/v16.3/#pilot-en).
+
 ## [v16.2](https://github.com/mbpaschoal/legal-workflow-automation/tree/v16.2) · 23/12/2026
 
 [Início](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/) e [simulação](https://mbpaschoal.github.io/legal-workflow-automation/v16.2/#pilot) explicam quem define a prioridade, como a perda de um alerta pode atrasar a análise e quais custos comparar. A revisão preserva o motor e o formato JSON v16.
